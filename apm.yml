@@ -45,7 +45,7 @@ dependencies:
       ref: 8f2d57610a73efc97d743c9b0b0ecb1002e09fa4
       alias: japanese-tech-writing
     - git: mattpocock/skills
-      ref: abeeaf95660ba9e8b7c753eb38f441ca707a8823 # after v1.3.2
+      ref: 255351f0a1d3a3a1b6fcf87200c1110f5e8c5777 # after v1.3.2
       skills:
         - codebase-design
         - domain-modeling
@@ -61,7 +61,7 @@ dependencies:
         - codex
         - cursor
         - agent-skills
-    - nanaism/yomiyasu/skills/yomiyasu#8831b14a5c2c12d41096495f0b8fe52d46d390c6 # v3.3.0
+    - nanaism/yomiyasu/skills/yomiyasu#3979c750b5e1fe9892bd47bb354f0fb51d534ff2 # v3.4.1
     - git: t3dotgg/tstack
       ref: 11e37a74d0a6868c121cd0910ab2b3bd9873b92a
       skills:
@@ -99,7 +99,7 @@ dependencies:
         - fixing-accessibility
     - Jakubantalik/transitions-dev/skills/transitions-dev#038b0bdc75375c2beed51d1e824c98cdc7b86f8c
     - git: nextlevelbuilder/ui-ux-pro-max-skill
-      ref: 6ec2bb58334ca3014573c4cbd4834ee3a40afd9d
+      ref: 968fb3156775cd86f2b2be8652fa25971b9ecacd
       skills:
         - ui-ux-pro-max
       targets:
@@ -108,7 +108,7 @@ dependencies:
         - agent-skills
 
     # --- browser / analysis ---
-    - browser-use/browser-harness/skills/browser-harness#797f2d05e30e58b217ff621a99d302d712dc38da
+    - browser-use/browser-harness/skills/browser-harness#76f1459c4d259d3d7a29bc23eee307a2c4895391
     - jackwener/opencli/skills/opencli-usage#9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8 # v2.0.3
     - jackwener/opencli/skills/opencli-browser#9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8 # v2.0.3
     - openai/skills/skills/.curated/screenshot#49f948faa9258a0c61caceaf225e179651397431
@@ -116,7 +116,7 @@ dependencies:
 
     # --- agent tools ---
     - vercel-labs/agent-desktop/skills/agent-desktop#b0b7277bea09b770ef9d1fb45aad667bc432cd57 # v1.3.1
-    - agavra/tuicr/skills/tuicr#a8185f2c701ed213c8407b8bda79dd6487d302ec # v0.29.0
+    - agavra/tuicr/skills/tuicr#502c435dbd1f4d4814e580eb476dad19f478cd70 # v0.30.0
     - humanlayer/skills/plugins/show-me/skills/show-me#4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
   mcp:
     - name: context7
