@@ -190,7 +190,8 @@ print_catalog_summary() {
 # The config file is the root context `apm compile -g` writes from the catalog
 # instruction; no sync writes it.
 # A "-" config file marks a target without one: OpenCode gets the guide from
-# sync_opencode_instructions; see docs/package-decisions.md.
+# sync_opencode_instructions.
+# See docs/package-decisions-distribution-and-maintenance.md#opencode-の-agents-face-を-opt-out2026-09-14
 # A "-" skills override marks a target with no skills face. An "apm" agents face
 # marks a target whose agents/ is filled from an APM render of
 # catalog/.apm/agents: the sync neither writes nor prunes it, and doctor compares

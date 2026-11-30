@@ -78,5 +78,5 @@ for rollout and recovery details. Verify a Codex skill rollout by checking
    `mise run native:sync` and verify the deployed skill. See
    [`docs/native-distribution.md`](docs/native-distribution.md) for details and rollback.
 
-Adding or removing an external dependency also requires a decision record in
-[`docs/package-decisions.md`](docs/package-decisions.md).
+When adding or removing an external dependency, use the
+[decision index](docs/package-decisions.md) to find where to record the decision.

@@ -1,0 +1,253 @@
+# Package Decisions: Packages and MCP
+
+[Back to index](package-decisions.md)
+
+## plugin 形式 package の Claude 配布（2026-11-25）
+
+- Status: 採用（APM 0.38.1 更新に伴うユーザー判断）。対象は `mattpocock/skills`、`nanaism/yomiyasu`、`nextlevelbuilder/ui-ux-pro-max-skill`、`shadcn/improve` の 4 package
+- 内容: この 4 つは依存ごとに `targets: [codex, cursor, agent-skills]` を付け、Claude へは配らない。Codex / Cursor / `.agents/skills` には従来どおり配る（yomiyasu は render の構造化変換側で targets を付ける）
+- 理由: APM 0.37+ は plugin 形式の package を user scope で Claude native plugin として扱う。`skills:` の絞り込みがある 3 つは parked されて Claude に一切届かず、絞り込みのない `shadcn/improve` は `~/.claude/settings.json` へ plugin 登録を書き込む。後者は native 配布が settings.json を「変更されたら失敗させる」対象にしていることと衝突する。代替案は、(A) 絞り込みを外して whole plugin として登録する（mattpocock の 10 件への絞り込みが崩れる）、(C) manual-skills へ複写して loose skill のまま配る（週次 pin 更新の自動化から外れる）。2026-11-25 に使い捨て HOME で 0.38.1 の挙動（parked・settings.json 書込み・`--legacy-skill-paths` で回避できないこと・依存ごとの `targets:` で Claude だけ外せること）を実測したうえで、ユーザーが B（Claude だけ対象から外す）を選んだ
+- 代償: Claude Code ではこの 13 スキル（mattpocock の 10、yomiyasu、ui-ux-pro-max、improve）が使えなくなる。必要になったら、その package だけ manual lane への複写（案 C）を個別に判断する
+- 再検討するなら: APM が user scope でも `skills:` の絞り込みを loose skill として配れるようになったら、`targets:` を外して Claude へ戻す
+
+## jev-lint (mizchi/jev-lint)
+
+- Status: 採用・opt-in（2026-11-20、ユーザー判断）
+- 正本: CLI 本体は mise で `npm:jev-lint` 0.9.0 に pin。設定は root `.jev-lint.yaml`（`rules:` は allowlist）、実行は hidden タスク `jev:dry-run` / `jev:check`
+- 理由: 決定的なリンタでは表現できない意味的な指摘（コメントと実装の食い違い、エージェント向け指示の不明瞭さ、シェルスクリプトの見えない副作用）を、Jev（TypeSafe AI）の確率判定で拾う。主な対象は `.apm` 配下の SKILL.md 等の指示・文章で、走査はドットディレクトリを降りないため設定で明示列挙している
+- 境界: 判定対象のコードを TypeSafe API へ送信するため、`check` と CI には入れない。キーは環境変数 `TYPESAFE_API_KEY` でのみ渡し、設定ファイルには書かない。閾値は上流コーパスで調整されたものなので、指摘は人の判断候補として扱う
+- 公式: https://github.com/mizchi/jev-lint
+- 再検討するなら: 全量実行は dry-run 実測で約 $0.30（188 ファイル / 6,684 subjects）。利用実績が乏しい、または誤検出の精査コストが見合わなければ外す
+
+## parallel (Parallel.ai MCP)
+
+- Status: 採用・global（2026-11-11）
+- 設定: `transport: http`、`https://mcp.parallel.ai/mcp`。API key は任意で、必要なら `PARALLEL_API_KEY` を Authorization Bearer header として追加する
+- 理由: Context7 のライブラリ文書検索と分け、一般 Web の検索・取得・判断を扱う
+- 公式: https://docs.parallel.ai/integrations/mcp/quickstart
+- 再検討するなら: 組み込み `WebSearch` / `WebFetch` と役割が重複し、利用実績が乏しい場合
+
+## opencli (jackwener/opencli)
+
+- Status: 採用・global（2026-11-09、ユーザー判断）
+- 正本: `jackwener/opencli/skills/opencli-usage` と `jackwener/opencli/skills/opencli-browser`（v2.0.3 の commit `9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8` に pin）。CLI 本体は dotfiles の mise で `npm:@jackwener/opencli` として管理（実体 2.0.3）
+- 理由: ログイン済みブラウザのセッションを再利用して Web サイトを CLI 化する OpenCLI の公式エージェントスキル。usage はコマンドとサイトのリファレンス、browser はアダプタの無いページをその場で操作するためのもの。X のキーワード検索や Amazon など、通常の API やブラウザ経路では届かない読み取りをエージェントから使えるようにする
+- 他のスキル（`opencli-adapter-author`、`opencli-autofix`、`smart-search`）は入れない。アダプタの新規作成や修復が必要になったら、その時点で追加を判断する。なお README に載る `opencli-browser-sitemap` / `opencli-sitemap-author` は現行ツリーに存在しない
+- lock の扱い: この変更の `apm.lock.yaml` は `apm lock`（APM 0.35.0）で再生成した。新規 2 エントリには `deployed_files` がまだ無い（`unslop` のエントリと同じ状態）で、次の `mise run deploy` で記録される
+- 再検討するなら: CLI のバージョンを上げるときは、スキルの pin も同じタグの commit に揃える
+
+## catalog の global ガイドを APM の instruction にする（2026-11-08）
+
+- Status: 採用（REPO 側。実 HOME の切り替えは本人が `mise run migrate:roots -- --apply` を明示実行する）
+- 正本: `catalog/.apm/instructions/ai-collaboration.instructions.md`（1 ファイル。frontmatter の下の本文は旧 `catalog/AGENTS.md` と byte 一致）
+- 配布: user-scope install が Claude rule `~/.claude/rules/ai-collaboration.md` を置き、apply の `apm compile -g --clean` が `~/.codex/AGENTS.md` と `~/.cursor/AGENTS.md` を書く。旧 sync による root 3 つの上書きコピーと、project-scope の `apm compile --target codex --output` はやめた。APM の目印があり Build ID とも一致する root は APM の出力で、compile が書き直す。`--clean` が消すのは、rule と重なる未編集の Claude の生成物だけ（実測）。目印を残したまま編集された root は、APM 0.35.0 の compile が Claude 以外で上書きしてしまう（symlink ならリンク先を上書きする。実測とソース）。そのため apply は、Codex か Cursor の root（リンク先を含む）がこの状態なら compile を飛ばして警告する。編集された Claude の root は APM が残すので、compile は止めない。判定は APM と同じ規則にそろえる: `has_valid_build_id` と同じ計算、目印は先頭の空白（Python の `str.isspace()` の 29 文字。.NET の `TrimStart()` だけでは U+001C〜U+001F が残るので明示する）を除いた前方一致、CRLF と単独の CR は LF 扱い、BOM は残す（境界の 8 ケースで APM 本体と一致）
+- 1 ファイルにした理由: 本文が他の節を位置で参照している（「上の表」、「この文書」）。16 節に分けると参照の意味が変わり、Claude の rule の読み込み順も保証されない。分割は別の判断として残す
+- 既存 root の扱い: APM は目印の無い root を上書きしない。旧 sync のコピー（過去の `catalog/AGENTS.md` と byte 一致）だけを `migrate:roots` が `<name>.<UTC>.bak` へ移す（既定は dry-run）。手書きの root、symlink、APM の生成物（編集済みを含む）は触らない。`~/.claude/CLAUDE.md` が旧コピーのままだと、APM が同じ本文を rule として足し二重に読まれるため、`install:catalog`・`refresh`・`install:pins`・`upgrade` は止まる。題名（本文の先頭行）が同じで byte 一致しない編集済み・旧版のコピーも止める（git 履歴が無い checkout で古い版を見逃さないため）。目印を残して編集された `~/.claude/CLAUDE.md`、生成物への symlink、目印の行だけを消した生成物（先頭の HTML コメント行を飛ばして題名を比べる）も止める（どれも `--clean` が残すため rule と二重になる）。未編集の生成物は通し、`--clean` で消えずに rule と並んで残ったら doctor が警告する。利用者が直接打つ `apm install -g` は止められない
+- OpenCode: `~/.config/opencode/AGENTS.md` には本文を書く。ただし書くのは、そのファイルがガイドのコピーのとき、または無くて `~/.claude/CLAUDE.md`（OpenCode の fallback）が無い・旧コピー・未編集の APM の生成物のときだけ。手書きの `CLAUDE.md` を読んでいる OpenCode の挙動は変えない
+- doctor: `apm.lock.yaml` の catalog の `deployed_files` を実体と照合し、記録された path が無ければエラーにする。ただし skills と agents の path は警告と件数（stale）だけにする。apply が作業中の catalog から同期し直すので、catalog から消したファイルは push 後の `install:catalog` で lock から外れるまでの間、lock にだけ残るため。内容の差（作業中の catalog や private の上書き）は件数だけ出す。commands と rules は custom sync のままなので、従来の検品も残す
+- lint: `lint-frontmatter` と `lint-catalog-leaks` の対象に `catalog/.apm/instructions` を足した
+- `apm pack`（0.35.0）は配布経路に採らない。既定の claude-plugin 形式は bundle を作れるが、claude と codex の project に入れてもガイドは `.github/instructions` に置かれ Claude の rule にならない。agent-plugin 形式は agents と instructions を持てないとして pack を拒否する。apm 形式は空の bundle になる。そのため `apm-policy.yml` も入れない
+- 互換のために残した書き手: OpenCode は `~/.config/opencode/AGENTS.md` が無いと `~/.claude/CLAUDE.md` を読む（opencode.ai/docs/rules）。APM は host の targets に opencode が無いとこのファイルを書かず、opencode を targets に足すと拒否される agents も配られる。そのため apply が本文を書く（無いとき・旧コピーのときだけ）。Pi の `~/AGENTS.md` も本文のコピーを続ける
+- 残したもの: `claude-md-design` と `model-policy` は custom の rules sync のまま（instruction にすると Codex の root に畳み込まれる）。`claude-md-design` の `paths:` は移動先に合わせた
+- 再検討するなら: APM が user-scope の opencode root を targets と別に書けるようになったら、OpenCode のコピーを外す。分割するなら、本文の位置参照を先に解消する
+
+## agent-desktop (vercel-labs/agent-desktop)
+
+- Status: 採用・global（2026-10-31、ユーザー判断）
+- 正本: `vercel-labs/agent-desktop/skills/agent-desktop`（v1.0.2 の commit に pin）。CLI 本体は dotfiles の mise で `npm:agent-desktop` 1.0.2 に pin
+- 理由: OS のアクセシビリティツリー経由でデスクトップアプリを読んで操作する CLI。macOS では Ghostty にアクセシビリティ権限を付けて使う
+- OS 別スキル（`agent-desktop-macos` など）は入れない。本体スキルが `agent-desktop skills get platform` で CLI から読み込む設計のため
+- 再検討するなら: CLI のバージョンを上げるときは、スキルの pin も同じタグの commit に揃える
+
+## mcp-simple-voicevox
+
+- Status: global MCP から外した（2026-10-29、ユーザー判断）。2026-11-06 に、通知が邪魔になったため復活しない方針と確認した。
+- 理由: apm 0.31.0 のマニフェストには MCP を無効のまま残す項目がない（`enabled` は `extra` の拒否リストに入っている。`apm_cli/models/dependency/mcp.py`）。止めるにはエントリの削除しか手段がない。
+- 手順: `apm.yml` の `dependencies.mcp` から削除し、skill inventory の global MCP 一覧を更新した。`apm.lock.yaml` は deploy で再生成する。
+- 通知への影響: `catalog/AGENTS.md` の音声通知ルールは、2026-11-06 に削除した。
+- 復活手順: 次の定義を `apm.yml` の `dependencies.mcp` に戻し、skill inventory の一覧にも `mcp-simple-voicevox` を足して `mise run deploy` を実行する。
+
+  ```yaml
+  - name: mcp-simple-voicevox
+    registry: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - "@t09tanaka/mcp-simple-voicevox"
+  ```
+
+## aws-credential-helper
+
+- Status: global APM の管理対象から撤去（2026-10-19、ユーザー判断）。会社マーケットのプラグインで管理する形に一本化。
+- 決定: aws-credential-helper は 会社マーケットのプラグインで管理（Claude Code / Codex / Grok 共通）。理由は org 制限リポジトリの参照権限の問題と、apm との二重導入を防ぐため。
+- 手順: `apm.yml` の `# --- org-restricted ---` グループごと削除、`apm.lock.yaml` の該当レコード削除、skill inventory の global 記載を更新。
+- 経緯: 2026-10-07 に global APM へ再追加していた。2026-10-05 には一度 global から撤去し repo-local へ移管していた（依存元 `<work-marketplace>` が internal で全体更新を妨げるため）。
+- 利用側: Claude CLI / Codex CLI には marketplace プラグインとして導入済み。APM 経由の配置は次の `mise run deploy` で所有記録が消える（プラグイン側のコピーは別レーン）。
+- 再検討するなら: marketplace プラグインだけでは届かないターゲットが出たとき。
+
+## work-skill-deployer
+
+- Status: global APM の管理対象から撤去（2026-10-02）
+- 理由: 使っていないため、ユーザー判断で削除。
+- 手順: `apm.yml` の依存、`apm.lock.yaml` の該当レコードと所有する配布メタデータ、
+  skill inventory の記載を削除。残りの依存は変更せず、`aws-credential-helper` は維持する。
+- 配布先: 今回は commit / push まで。実環境への deploy は未実施。
+- 再検討するなら: スキル配布の具体的な利用が必要になったとき。
+
+## 1Password MCP
+
+- Status: global APM から撤去・host-local user scope へ移管（2026-07-22）
+- 理由: 1Password デスクトップアプリとローカル承認 UI に依存し、macOS、native Linux、
+  WSL で実行コマンドが異なる。共有 `apm.yml` の macOS 絶対パスを WSL に配布すると
+  MCP startup error になるため、ポータブルな global MCP と分離する。
+- 現在の配置: `mise bootstrap` の final hook がホスト上の MCP コマンドを解決し、Codex / Claude
+  の user-scope MCP を冪等に同期する。native 環境では `onepassword-mcp` / `1password-mcp`、
+  WSL では Windows App Execution Alias の `1password-mcp.exe` を利用する。APM は同名エントリを
+  所有せず、`~/.codex/config.toml` と `~/.claude.json` は生成先として扱う。
+- 再検討するなら: APM が MCP エントリ単位の OS / capability 条件を正式サポートした時点で、
+  host-local 配置からの再統合を検討する。
+
+## MCP 配布方針（2026-11-16）
+
+- Status: APM の公式ベストプラクティスに従い、`apm.yml` の `dependencies.mcp` で管理
+- 配布方式: `mise run native:sync` の migrate 後に `apm install -g --only mcp` で配布
+- 例外: 1Password MCP は `scripts/lib/host-mcp.sh` で個別管理（OS 依存のコマンドパスのため）
+- 出典: https://github.com/microsoft/apm/blob/v0.35.1/docs/src/content/docs/producer/author-primitives/mcp-as-primitive.md
+- 現在配布中: context7 (stdio), chrome-devtools (stdio), parallel (HTTP), linear (HTTP), aqua-voice (HTTP/OAuth)
+- 公式 (aqua-voice): https://aquavoice.com/mcp
+
+## Jina Reader MCP
+
+- Status: global APM から撤去（2026-09-28）。
+- 理由: ユーザー判断で撤去。検索と URL 取得は組み込みの `WebSearch` / `WebFetch` と `ax` で足りる。
+- 手順: `apm.yml` から外し、`mise run deploy:fresh` で `apm.lock.yaml`・`~/.claude.json`・`~/.codex/config.toml` から消した。
+- 再検討するなら: 組み込みツールで取れない検索・取得が繰り返し必要になったとき。
+
+## Mobbin MCP
+
+- Status: global APM から撤去（2026-09-25）。2026-09-06 にデザイン作業の UI reference 検索用として追加していた。
+- 理由: 有料プランでしか使えないため。
+- 手順: `apm.yml` から外し（6bfca8b）、`mise run deploy:fresh` で `apm.lock.yaml`・`~/.claude.json`・`~/.codex/config.toml` から消した。
+- 再検討するなら: 無料で使えるようになったとき、または有料プランを契約したとき。
+
+## Cursor user-scope MCP (`~/.cursor/mcp.json`)
+
+- Status: 手書き維持（2026-07-25）
+- 理由: APM の `apm install -g` は Cursor を user-scope 対象外にする（project の
+  `.cursor/mcp.json` のみ）。更新頻度も低いため、同期スクリプトや host-local レーンは作らない。
+- 現在の配置: `~/.cursor/mcp.json` を手編集。`apm.yml` の `mcp:` と内容が重なっても APM は
+  ここを再生成しない。
+- 再検討するなら: APM が `~/.cursor/mcp.json` への user-scope 書き込みを正式サポートした時点。
+
+## emilkowalski/skills (emil-design-eng ほか)
+
+- Status: 採用・global（2026-07-16）
+- 正本: `emilkowalski/skills` リポジトリ配下
+  - `skills/emil-design-eng`
+  - `skills/review-animations`
+  - `skills/improve-animations`
+  - `skills/find-animation-opportunities`
+  - `skills/apple-design`
+- 理由: UI Skills ディレクトリ精査で選定。Emil Kowalski のデザインエンジニアリング哲学
+  （アニメーション判断フレームワーク、easing/duration 基準、Sonner 原則）に特化しており、
+  `frontend-design`（生成方向）や `baseline-ui`（高速 deslop）と役割が重ならない。
+  UI の仕上げ品質・モーション判断のレビュー基準として補完。同リポジトリの姉妹スキル
+  （レビュー・監査プラン・用語逆引き・アニメーション機会発見）も併せて導入。
+  `find-animation-opportunities` は read-only でアニメーション追加候補を提案するのみ、
+  実装は行わない点に注意（`improve-animations` / `review-animations` と役割分担）。
+- 撤去: `animation-vocabulary`（2026-08-09）。用語逆引きはモデルが素で答えられるため、
+  trigger を持つスキルとして常駐させる価値がない。`/review` `/fix` `/find` 系のように
+  「頼みたい作業の完成品プロンプト」になる verb スキルは残す。
+- 見送った同群: `vitest` / `pnpm`（モデル既知 + mise/lefthook 運用と衝突しうる）、
+  `12-principles-of-animation`（`fixing-motion-performance` + `transitions-dev` でカバー）、
+  `playwright-cli`（`browser-harness` で代替）、`shadcn`（`ui-styling` でカバー）。
+- 再検討するなら: `frontend-design` / `baseline-ui` との発火競合が実運用で目立つ場合。
+
+## understand (Lum1104/Understand-Anything)
+
+- Status: 撤去（2026-09-05）
+- 旧正本: `Lum1104/Understand-Anything/understand-anything-plugin/skills/understand`
+- 理由: 初見リポジトリで実際に起動するかを観察対象にしていたが、観察期間中に一度も
+  起動しなかった。コードベースの knowledge graph を生成する重量スキルで、実際の入口は
+  「どこにあるか」「どう繋がっているか」の問いであり、そこは `deep-explore` /
+  `researcher` の 2 者で埋まっている（`serena` は 2026-09-09 に撤去）。常駐 trigger を
+  持つ価値がない。
+- 従属品: `understand-dashboard` は 2026-08-09 に先行撤去済み（本体の出力を表示するだけ）。
+- 追記（2026-09-23）: `deep-explore` agent を削除した。grepai が未導入で、実行しても
+  組み込み Explore agent へ縮退していたため。単一 subsystem の位置確認は組み込み
+  Explore agent、複数 subsystem に跨る調査は `researcher` に統一する。
+- 再検討するなら: 単発の探索ではなく、同一リポジトリを繰り返し横断して構造を参照する
+  作業が定着したときに見る。その場合も global ではなく対象リポジトリの `apm.yml` へ
+  repo-local で入れる。
+
+## 社員向けスキル検索 index / CLI（自作案）
+
+- Status: 見送り（2026-09-05）
+- 提案: 2026-07-15。global から専門スキルを外し、軽量な検索・導入入口だけを global に残す案。
+- 理由: スキルの採用は検索して選ぶのではなく、話題になったものを試して残すか決める形で
+  回っている。検索 index が要る前提そのものが成立していない。`apm search` は
+  マーケットプレイスのプラグイン検索で別物、`find-skills` は skills.sh / `npx skills`
+  向けで社内 catalog と APM の scope 判定を扱わないため、作るなら自作になる。
+  その工数を払う需要が観測されていない。
+- 再検討するなら: 自分以外の利用者が増えて「どのスキルがあるか分からない」が実際に
+  詰まりになったときに見る。それまでは `docs/skill-inventory.md` の一覧で足りる。
+- 再検討時の出発点（2026-07-15 の設計メモ）:
+  - 検索インデックスは `catalog/**`、`optional-skills/**`、root `apm.yml` / `apm.lock.yaml` の external 依存を統合する。
+  - 検索結果には skill id、用途、scope、source kind、upstream / package ref、trust・license 情報、導入コマンド、現在の global 配布状態を表示する。
+  - 導入先リポジトリで `apm.yml` を更新する。workspace-owned optional は単体 ref、external bundle は必要な場合だけ `--skill <id>` を使い、global へ直接追加しない。
+  - `find-skills` は検索体験・候補説明・導入導線の参考にとどめ、APM-aware な index / CLI を別途設計する。
+
+## agmsg (fujibee/agmsg) の worktree path の癖
+
+- Status: 回避策で運用（2026-09-05）。upstream への起票はしない
+- 症状: `join.sh` は linked worktree の path を repo root へ正規化して登録するが、
+  `identities.sh` に worktree path を渡すと空を返す。`agmsg-delegation` の Lifecycle 3 が
+  求める exact identity verification が、worktree から呼ぶとそのままでは成立しない。
+- 回避策: `identities.sh` へは canonical な repo root を渡す。
+  `git -C <worktree> rev-parse --path-format=absolute --git-common-dir` の親、または
+  `git -C <worktree> worktree list --porcelain` の先頭 entry で求める（どちらも
+  `pwd -P` と一致することを実測済み）。手順は `agmsg-delegation` の Lifecycle 3 に記載。
+- なぜ直さないか: 外部パッケージで、こちらから触れるのは呼び出し側だけ。回避策が
+  スキルに入って運用が回っており、起票して追随を待つ利益が小さい。
+- 再検討するなら: worktree からの委譲が日常になり、呼び出し側の正規化を毎回書くのが
+  負担になったときに見る。
+
+## make-interfaces-feel-better (jakubkrehel)
+
+- Status: 撤去（2026-07-23、下記「skill 監査に基づく撤去」参照）
+- 旧 Status: 採用・global（2026-07-16）
+- 正本: `jakubkrehel/make-interfaces-feel-better/skills/make-interfaces-feel-better`
+- 理由: UI Skills ディレクトリ精査で選定。マイクロインタラクション・タイポグラフィ・
+  surface の具体的な数値基準（concentric border radius、scale(0.96)、tabular-nums、
+  hit area 44px 等）を持ち、`baseline-ui` の高速パスに対する深掘りレビューとして棲み分け可能。
+- 再検討するなら: `emil-design-eng` と指摘が重複しすぎる場合はどちらかに寄せる。
+
+## japanese-tech-writing (k16shikano の gist)
+
+- Status: alias 付き外部依存（2026-09-08）。2026-07-03 から catalog に vendored していたが、
+  adapter の alias 対応（commit `9d820b3`）が入ったので「第三者 skill の既定レーン（2026-09-08）」の
+  既定へ移した。`catalog/skills/japanese-tech-writing/SKILL.md` は削除済み。
+- 正本: 上流 gist。`apm.yml` の object form の依存宣言が参照を持つ。
+  `git: https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git`
+  - `ref: c7189cdc9c2520be50418209834145bdf3a46e97` + `alias: japanese-tech-writing`。
+- 上流: `k16shikano` の gist `fd287c3133457c4fd8f5601d34aa817d`（第三者、現存・更新継続中）。
+  https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d
+- `git:` は `https://` を明示する。短縮形へ正規化されると apm が SSH を先に試し、
+  `gist.github.com` の host key 未登録で `Host key verification failed` になる。
+  https 明示なら初回試行が HTTPS に固定され、`APM_ALLOW_PROTOCOL_FALLBACK` も
+  `known_hosts` の変更も要らない。
+- 追随: `ref` の SHA を更新して rollout する。手動 diff は不要になった。
+- 恒久的な差分は解消した（2026-09-08）。vendored の間は `scripts/replace-bold-headings.ts` が
+  LLM 口調リストの太字ラベル 6 箇所を house style として剥がしていたが、外部依存は
+  `apm_modules/` の clone をそのまま配るため整形の対象外で、上流と完全一致する
+  （実測: 配布物の sha256 が 4 面とも一致、太字 6 箇所を保持）。
+- 供給元が面によって違う。`~/.claude` / `~/.cursor` / `~/.opencode` / `~/.agents` は
+  `scripts/apm-workspace.sh` がローカル作業ツリーから stage するので `mise run apply` で即時に入れ替わる。
+  `~/.config/opencode` は upstream apm が `jey3dayo/apm-workspace/catalog#main` の取得済みコピーから
+  配るため、push と `mise run refresh` を回すまで旧 vendored 版を配り続ける（2026-09-08 実測）。
+- `natural-japanese`（`coji/natural-japanese`、外部依存）との棲み分け: 本スキルは
+  技術書の章・記事の規範（一文一行、脚注、パラグラフライティング、論証の厳密さ）を扱い、
+  `natural-japanese` はビジネス文書の自然さと AI 臭さの除去を扱う。名前が近く混同しやすい。
+- 再検討するなら: 上流 gist が消えた場合は vendor へ戻す。その場合の置き場は `catalog` ではなく
+  `manual-skills/.apm/skills/**` + `upstreams/japanese-tech-writing/PROVENANCE.md`。
