@@ -66,8 +66,7 @@ Triage:
 4. If the dependency must stay SHA-pinned, bump the pin by hand and use the
    dependency refresh sequence above instead of `apm update`.
 
-Workspace precedent: `ibelick/ui-skills` (`docs/package-decisions.md`,
-2026-09-28).
+Workspace precedent: `ibelick/ui-skills` (`docs/package-decisions-distribution-and-maintenance.md#ibelickui-skills-を-ref-main-で追跡2026-09-28`).
 
 ## `apm uninstall -g` side effects (Fast Path 9)
 
