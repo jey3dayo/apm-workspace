@@ -1,0 +1,371 @@
+# Advanced Workflow Patterns
+
+## Advanced Workflows
+
+### AI Agent Parallel Execution
+
+Multiple AI agents working on different tasks in parallel.
+
+### Architecture
+
+```
+Main Repo (coordinator)
+├── .worktrees/agent-1-task-a/  # Agent 1: Feature A
+├── .worktrees/agent-2-task-b/  # Agent 2: Feature B
+└── .worktrees/agent-3-task-c/  # Agent 3: Feature C
+```
+
+### Setup Script
+
+```bash
+#!/bin/bash
+# setup-agent-worktrees.sh
+
+TASKS=("task-a" "task-b" "task-c")
+
+for i in "${!TASKS[@]}"; do
+  TASK="${TASKS[$i]}"
+  AGENT_ID=$((i + 1))
+
+  # Create worktree for each agent
+  git wt "agent-${AGENT_ID}-${TASK}"
+
+  # Copy necessary files
+  scripts/copy-env-files.sh ".worktrees/agent-${AGENT_ID}-${TASK}"
+
+  echo "Worktree for Agent ${AGENT_ID} (${TASK}) created"
+done
+```
+
+### Agent Execution
+
+```bash
+# Agent 1
+cd .worktrees/agent-1-task-a
+# ... AI agent works here ...
+
+# Agent 2 (parallel)
+cd .worktrees/agent-2-task-b
+# ... AI agent works here ...
+
+# Agent 3 (parallel)
+cd .worktrees/agent-3-task-c
+# ... AI agent works here ...
+```
+
+### Cleanup
+
+Agent worktrees may have no PR, so remove them directly:
+
+```bash
+git worktree remove <absolute-worktree-path>
+```
+
+Deleting the branch is the user's call.
+
+### Continuous Integration (CI) Workflow
+
+Use worktrees for parallel CI builds.
+
+### Scenario
+
+```bash
+#!/bin/bash
+# ci-parallel-test.sh
+
+BRANCHES=("feature/new-api" "feature/payments")
+
+for branch in "${BRANCHES[@]}"; do
+  # Create worktree for each branch
+  git wt -b "$branch" "${branch//\//-}" --basedir ci-builds
+
+  # Run tests in background
+  (
+    cd "ci-builds/${branch//\//-}"
+    npm install
+    npm test
+    npm run build
+  ) &
+done
+
+# Wait for all tests to complete
+wait
+
+echo "All CI tests completed"
+```
+
+### Benefits
+
+- Parallel execution (faster CI)
+- Isolated dependencies
+- No branch switching overhead
+
+### Release Branch Maintenance
+
+Maintain multiple release branches simultaneously.
+
+### Scenario
+
+```bash
+# Create worktrees for each release branch
+git wt -b release/v1.x v1 --basedir releases
+git wt -b release/v2.x v2 --basedir releases
+git wt -b release/v3.x v3 --basedir releases
+
+# Backport fix to all versions
+cd releases/v1
+git cherry-pick abc123
+git push origin release/v1.x
+
+cd ../v2
+git cherry-pick abc123
+git push origin release/v2.x
+
+cd ../v3
+git cherry-pick abc123
+git push origin release/v3.x
+```
+
+### Bisect with Worktrees
+
+Use worktrees for git bisect without interrupting current work.
+
+```bash
+# Create worktree for bisect (throwaway branch at HEAD)
+git wt --basedir .worktrees bisect-session HEAD
+
+cd .worktrees/bisect-session
+
+# Start bisect
+git bisect start
+git bisect bad HEAD
+git bisect good v1.0.0
+
+# Test each commit
+git bisect run npm test
+
+# Found bad commit
+git bisect log
+
+# Clean up
+cd /path/to/repo
+git wt -d bisect-session
+```
+
+## Hooks
+
+`git-wt` uses Git config entries for hooks.
+
+### Post-Create Hook: Dependency Installation
+
+Run setup commands after creating a new worktree. Hooks run in the new worktree directory.
+
+```bash
+git config --add wt.hook "npm install"
+git config --add wt.hook "go generate ./..."
+```
+
+Hooks do not run when switching to an existing worktree.
+
+### Copy Local Files
+
+Use `wt.copy` for local files that should follow new worktrees.
+
+```bash
+git config --add wt.copy ".env.local"
+git config --add wt.copy ".vscode/"
+```
+
+For broader copying, enable ignored, untracked, or modified file copying intentionally.
+
+```bash
+git config wt.copyignored true
+git config wt.copyuntracked true
+git config wt.copymodified true
+```
+
+### Pre-Delete Hook
+
+Run cleanup or safety checks before deleting a worktree.
+
+```bash
+git config --add wt.deletehook "git status --short"
+```
+
+## Team Collaboration
+
+### Shared Worktree Convention
+
+Establish team conventions for worktree usage.
+
+### Team Guidelines
+
+1. Base Directory: Always use `.worktrees/`
+2. Naming Convention: `{type}/{description}` (e.g., `feature/user-auth`)
+3. Main Branch Protection: 並行作業で編集が重なりうる、または不明な間は main repository で直接作業しない
+4. Cleanup: Remove worktrees after PR merge
+
+### Shared Configuration
+
+```gitattributes
+# .gitattributes
+.worktrees/** linguist-vendored
+```
+
+### Shared Configuration
+
+```gitignore
+# .gitignore
+.worktrees/
+```
+
+### Shared Configuration
+
+```toml
+# mise.toml
+[tasks.worktree-create]
+run = "git wt $1"
+
+[tasks.worktree-cleanup]
+run = "git wt --json"
+```
+
+### Code Review with Worktrees
+
+Efficient code review workflow for teams.
+
+### Reviewer Workflow
+
+```bash
+# Reviewer fetches PR into a local branch without switching the main checkout
+git fetch origin pull/456/head:pr-456-review
+
+# Create worktree for review
+git wt pr-456-review
+
+cd .worktrees/pr-456-review
+
+# Run tests
+npm test
+
+# Test manually
+npm run dev
+
+# Leave review
+gh pr review 456 --comment -b "LGTM! Tests pass."
+
+# Clean up
+cd /path/to/repo
+git wt -d pr-456-review
+```
+
+### Author Workflow
+
+```bash
+# Create worktree for PR fixes
+git wt pr-456-fixes
+
+cd .worktrees/pr-456-fixes
+
+# Address comments
+vim src/file.ts
+git add src/file.ts
+git commit -m "fix: address review comments"
+git push origin pr-456-fixes
+
+# Clean up after merge
+cd /path/to/repo
+git wt -d pr-456-fixes
+```
+
+## Performance Optimization
+
+### Shared Object Database
+
+Worktrees share the same `.git` object database, saving disk space.
+
+### Disk Usage Comparison
+
+```bash
+# Without worktrees (3 clones)
+3 × (repo size) = 3 × 1GB = 3GB
+
+# With worktrees (1 repo + 2 worktrees)
+1 × (repo size) + 2 × (working directory) = 1GB + 2 × 100MB = 1.2GB
+```
+
+### Parallel Operations
+
+Leverage worktrees for parallel operations.
+
+### Example: Parallel Testing
+
+```bash
+#!/bin/bash
+# parallel-test.sh
+
+BRANCHES=("feature/new-feature" "feature/payments")
+
+for branch in "${BRANCHES[@]}"; do
+  (
+    git wt -b "$branch" "test-${branch//\//-}"
+    cd "test-${branch//\//-}"
+    npm test
+    cd ..
+    git wt -d "test-${branch//\//-}"
+  ) &
+done
+
+wait
+echo "All tests completed"
+```
+
+### Build Caching
+
+Share build caches between worktrees.
+
+### Configuration
+
+```bash
+# Shared cache directory
+BUILD_CACHE_DIR=/path/to/repo/.cache/build
+NODE_MODULES_CACHE=/path/to/repo/.cache/node_modules
+```
+
+### Hook Integration
+
+```bash
+git config --add wt.symlink ".cache/"
+```
+
+## Troubleshooting Workflows
+
+### Stale Worktree Recovery
+
+Recover from accidentally deleted worktree directories.
+
+```bash
+# List all worktrees (including stale)
+git worktree list
+
+# Prune stale worktrees
+git worktree prune -v
+
+# Recreate if needed
+git wt existing-branch
+```
+
+### Locked Worktree Resolution
+
+Resolve locked worktree issues.
+
+```bash
+# Check if worktree is locked
+git worktree list
+
+# Unlock worktree
+git worktree unlock .worktrees/locked-worktree
+
+# Remove worktree
+git wt -d locked-worktree
+```
