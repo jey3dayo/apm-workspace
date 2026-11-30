@@ -6,6 +6,8 @@
 
 ## Decision records
 
+決定を記録するときは、内容に合うファイルに節を追加してください。
+
 - [Packages and MCP](package-decisions-packages-and-mcp.md)
 - [Skill reorganization](package-decisions-skill-reorganization.md)
 - [Distribution and maintenance](package-decisions-distribution-and-maintenance.md)

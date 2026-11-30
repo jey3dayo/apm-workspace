@@ -11,7 +11,8 @@ Use this lock regeneration and review sequence for Fast Path 9 removals too.
 
 Read `docs/dependency-holds.txt` before bumping: a held dependency keeps its pin
 (`check` fails otherwise), and a hold is released by deleting its line in the same
-PR and recording the decision in `docs/package-decisions.md`.
+PR and recording the decision in the relevant part linked from
+`docs/package-decisions.md`.
 
 For a SHA pin, change the intended pin in `apm.yml` by hand. For branch or tag
 tracking, retain or update the intended manifest ref. Then run
@@ -61,7 +62,7 @@ Triage:
 3. If the annotated tag commit is stale but `main` (or a lightweight tag) has
    the intended `skills/` bundle, switch the manifest to branch tracking
    (`git:` + `ref: main`) so revision-pin rewrite no longer applies. Record the
-   reason in `docs/package-decisions.md`. The lock still records
+   reason in the relevant part linked from `docs/package-decisions.md`. The lock still records
    `resolved_commit` at install time.
 4. If the dependency must stay SHA-pinned, bump the pin by hand and use the
    dependency refresh sequence above instead of `apm update`.

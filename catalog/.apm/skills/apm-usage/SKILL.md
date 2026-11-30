@@ -302,5 +302,5 @@ skipped bump as a defect, not a cosmetic lag. When nobody owns that discipline,
 
 9. Global external dependency removed:
    - confirm `git status --short apm.lock.yaml` is clean, delete its `apm.yml` line, and follow [the lock regeneration and review sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7); verify the removed entry and unrelated drift before rollout with section B
-   - verify the skill is gone from both deployed targets, and record the removal in `docs/package-decisions.md`
+   - verify the skill is gone from both deployed targets, and use the `docs/package-decisions.md` index to find where to record the removal
    - do not run `apm uninstall -g <manifest-ref>` on the native HOME: it writes the consumer `~/.apm` and the real HOME, and the next native rollout overrides it; `references/rollout-fast-paths.md` keeps its old-path side effects as a record
