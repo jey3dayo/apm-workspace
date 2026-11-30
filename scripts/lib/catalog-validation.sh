@@ -63,7 +63,7 @@ validate_dependency_holds() {
   done <<EOF
 $violations
 EOF
-  fail "apm.yml does not match docs/dependency-holds.txt; to release a hold, delete its line in the same PR and record the decision in docs/package-decisions.md."
+  fail "apm.yml does not match docs/dependency-holds.txt; to release a hold, delete its line in the same PR and record the decision in the relevant part linked from docs/package-decisions.md."
 }
 
 cmd_validate() {

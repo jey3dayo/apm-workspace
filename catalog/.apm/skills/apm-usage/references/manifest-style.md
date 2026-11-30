@@ -7,7 +7,7 @@ Applies to the APM workspace checkout's root `apm.yml` and to repo-local manifes
 - Shorthand is the default: `owner/repo[/path]#<ref>`, with `github.com` omitted (upstream canonical form).
 - Use the object form (`git:` + `ref:`) only for a field shorthand cannot carry: `skills:` to install a subset, `alias:`, or a non-GitHub host such as a gist URL.
 - External dependencies pin a full 40-character commit SHA. Workspace-owned refs (`jey3dayo/apm-workspace/...`) and self-referencing repo-local skills use `#main` (see Self-Referencing Repo-Local Skills in `SKILL.md`). A trailing `# vX.Y.Z` comment stays as `apm update` writes it.
-- Exception: when the `apm update` revision-pin rewrite targets an annotated tag whose tree is not a valid skill bundle, use `git:` + `ref: main` (or another branch) on the object form and document it in `docs/package-decisions.md`. See `references/rollout-fast-paths.md` (Revision-pin failures on `apm update`).
+- Exception: when the `apm update` revision-pin rewrite targets an annotated tag whose tree is not a valid skill bundle, use `git:` + `ref: main` (or another branch) on the object form. Follow `rollout-fast-paths.md` (Revision-pin failures on `apm update`) to record the decision.
 
 ## Grouping (root `apm.yml`)
 
@@ -23,4 +23,4 @@ Remote servers use `transport: http`. `http` and `streamable-http` deploy identi
 
 ## Comments
 
-Beyond group headers, a comment states a contract or a lasting reason the entry cannot show, such as why a SaaS MCP sits here despite the connector priority in `docs/saas-connectors.md`. Change history belongs in the commit message or `docs/package-decisions.md`.
+Beyond group headers, a comment states a contract or a lasting reason the entry cannot show, such as why a SaaS MCP sits here despite the connector priority in `docs/saas-connectors.md`. Change history belongs in the commit message or the relevant decision record indexed by `docs/package-decisions.md`.

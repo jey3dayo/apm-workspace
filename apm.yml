@@ -17,7 +17,8 @@ dependencies:
     # --- review ---
     - cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review#7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9
     # Plugin-form package: APM 0.37+ would register it as a Claude native plugin and
-    # rewrite ~/.claude/settings.json, so Claude is excluded (see docs/package-decisions.md).
+    # rewrite ~/.claude/settings.json, so Claude is excluded.
+    # See docs/package-decisions-packages-and-mcp.md#plugin-形式-package-の-claude-配布2026-11-25
     - git: shadcn/improve
       ref: cac56e1ebd3c279aa9153616cfeac7b174ab90f9
       targets:
@@ -25,7 +26,9 @@ dependencies:
         - cursor
         - agent-skills
     # pstack (v0.15.48): no-comments and the skills it directly references, plus reframe / sharpen, the correct set and how.
-    # poteto-mode and arena are intentionally not pinned; see docs/package-decisions.md.
+    # poteto-mode and arena are intentionally not pinned.
+    # docs/package-decisions-distribution-and-maintenance.md#cursorplugins-の-pstack-から-no-comments-一式を採用2026-11-25
+    # docs/package-decisions-distribution-and-maintenance.md#cursorplugins-の-pstack-から-correct-セットと-how-を追加採用2026-11-26
     - cursor/plugins/pstack/skills/no-comments#ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
     - cursor/plugins/pstack/skills/why#ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
     - cursor/plugins/pstack/skills/architect#ca782ed8b3c2c521cead8e1720d55c3a5dbf2347

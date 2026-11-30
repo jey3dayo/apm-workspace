@@ -1,7 +1,8 @@
 name: catalog
 version: 1.0.0
 description: Managed catalog package for global APM rollout
-# Codex には制限付き agent を配らない。理由は docs/package-decisions.md の Codex 変換の却下。
+# Codex には制限付き agent を配らない。理由は次の決定記録を参照。
+# docs/package-decisions-distribution-and-maintenance.md#codex-の-agents-face-を-opt-out2026-09-24
 targets: [claude, cursor, agent-skills, antigravity]
 dependencies:
   apm: []
