@@ -19,7 +19,7 @@ private skills under `~/.apm/skills/` (see the Private local overrides row).
 | Manual upstream copies                     | `manual-skills/.apm/skills/**` + `manual-skills/upstreams/**` | Use only when the normal managed lane cannot package or deploy the upstream skill.                                                                                                                                           |
 | Host-local MCP                             | `mise.toml` + `scripts/apm-workspace.sh`                      | Reconcile through `mise bootstrap`; do not edit runtime config.                                                                                                                                                              |
 | Cursor user-scope MCP                      | `~/.cursor/mcp.json`                                          | Hand-maintained and outside global APM.                                                                                                                                                                                      |
-| Decision records and task ownership        | `docs/package-decisions.md`, `docs/apm-task-coverage.md`      | Record external dependency adds/removals in the former.                                                                                                                                                                      |
+| Decision records and task ownership        | `docs/package-decisions.md`, `docs/apm-task-coverage.md`      | Use the decision index to find where to record external dependency adds/removals.                                                                                                                                            |
 
 `apm_modules/`, `~/.claude/`, `~/.codex/`, and `~/.agents/skills/` are cache or
 delivery surfaces. Regenerate them instead of editing them. `apm compile -g`
@@ -32,7 +32,7 @@ old path are covered in the known issues of `docs/native-distribution.md`.
 `todo.txt` is the source of truth for unfinished work and is managed with
 `TODO_FILE=todo.txt tuxedo`. Completed internal tasks are archived in the
 sibling `done.txt`. Decision history (why a package or lane was adopted,
-removed, or deferred) belongs in `docs/package-decisions.md`; code-change
+removed, or deferred) is indexed by `docs/package-decisions.md`. Code-change
 history lives in git log. `plans/` is gitignored and holds local plan output.
 Do not introduce `CHANGELOG.md` and do not recreate `TODO.md` for active work —
 those roles are already covered by the three surfaces above.
@@ -90,7 +90,8 @@ Windows is out of scope.
   `catalog/.apm/skills/apm-usage/SKILL.md`.
 - Read `docs/dependency-holds.txt` before bumping an external dependency. Do not
   bump a held one; `validate:workspace` fails on it. Release a hold by deleting
-  its line in the same PR and recording the decision in `docs/package-decisions.md`.
+  its line in the same PR and recording the decision in the relevant part linked
+  from `docs/package-decisions.md`.
 - Do not hard-code versioned model IDs in role or tier guidance in skills,
   agent definitions, instructions, or docs. Write in terms of role and tier;
   concrete policy IDs belong in

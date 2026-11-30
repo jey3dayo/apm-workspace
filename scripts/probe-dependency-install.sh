@@ -197,7 +197,7 @@ cmd_holds() {
     return 0
   fi
 
-  body="$body"$'\n\n''解除の手順: docs/dependency-holds.txt の該当行を消し、apm.yml の pin と apm.lock.yaml を上げ、docs/package-decisions.md に理由を記録して、mise run native:sync の rehearsal で確かめる。'
+  body="$body"$'\n\n''解除の手順: docs/dependency-holds.txt の該当行を消し、apm.yml の pin と apm.lock.yaml を上げる。docs/package-decisions.md の索引から追記先を選んで理由を記録し、mise run native:sync の rehearsal で確かめる。'
   emit_github_output 1 "保留中の依存に解除候補: $titles" "$body"
 }
 

@@ -417,6 +417,6 @@ vim.g.node_host_prog = vim.fn.expand("~/.local/share/mise/installs/node/24.16.0/
 
 ## Related Documents
 
-- Detailed Guide: `references/tool-management.md`
+- Detailed Guide: [Migration from global-package.json](../../references/tool-management-configuration.md#migration-from-global-packagejson)
 - Configuration Template: `resources/templates/mise-config-template.toml`
 - Task Aliases: See `SKILL.md` → Aggregation vs alias
