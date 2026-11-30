@@ -27,9 +27,6 @@ jobs:
         with:
           cache: true
 
-      - name: Install workspace tools
-        run: mise install
-
       - name: Probe held dependencies
         id: holds
         run: bash scripts/probe-dependency-install.sh holds
