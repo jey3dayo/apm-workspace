@@ -33,13 +33,13 @@ dependencies:
   - .claude/skills/tuicr/tuicr-wrapper-zellij.sh
   - .claude/skills/tuicr/tuicr-wrapper.sh
   deployed_file_hashes:
-    .agents/skills/tuicr/SKILL.md: sha256:c97f2b6cc17549536de167ef0bd9dad17ee8be10f8213dd567523f593418fcda
+    .agents/skills/tuicr/SKILL.md: sha256:b61691a85ec14712f9e2e2a69120da9f8cbd5809b1b741d6c7d8cc9eaae30c6a
     .agents/skills/tuicr/_tuicr-common.sh: sha256:de2192f6a9b72d51222b6e9acd47351bcfb53bdd1198cd5db64ce81c4e86fe40
     .agents/skills/tuicr/tuicr-wrapper-cmux.sh: sha256:c28ceba9ff9608c6391fd823acb6860c62f43d0dd6e998d6b1095c5034879e9d
     .agents/skills/tuicr/tuicr-wrapper-herdr.sh: sha256:cb8e9713b049508324cae24d4252b591cf6216307982ce35ed1e646b51e132c0
     .agents/skills/tuicr/tuicr-wrapper-zellij.sh: sha256:e442e97902abaa4924ab295707de455a15371f0d72e89c1b76f0563bbf43125a
     .agents/skills/tuicr/tuicr-wrapper.sh: sha256:69ba7c046e36058a8c5431ac2df1258bf1547df8844ffbbf3c68112d7b546784
-    .claude/skills/tuicr/SKILL.md: sha256:c97f2b6cc17549536de167ef0bd9dad17ee8be10f8213dd567523f593418fcda
+    .claude/skills/tuicr/SKILL.md: sha256:b61691a85ec14712f9e2e2a69120da9f8cbd5809b1b741d6c7d8cc9eaae30c6a
     .claude/skills/tuicr/_tuicr-common.sh: sha256:de2192f6a9b72d51222b6e9acd47351bcfb53bdd1198cd5db64ce81c4e86fe40
     .claude/skills/tuicr/tuicr-wrapper-cmux.sh: sha256:c28ceba9ff9608c6391fd823acb6860c62f43d0dd6e998d6b1095c5034879e9d
     .claude/skills/tuicr/tuicr-wrapper-herdr.sh: sha256:cb8e9713b049508324cae24d4252b591cf6216307982ce35ed1e646b51e132c0
@@ -8768,7 +8768,7 @@ deployments:
   owners:
   - agavra/tuicr/skills/tuicr
   active_owner: agavra/tuicr/skills/tuicr
-  content_hash: sha256:c97f2b6cc17549536de167ef0bd9dad17ee8be10f8213dd567523f593418fcda
+  content_hash: sha256:b61691a85ec14712f9e2e2a69120da9f8cbd5809b1b741d6c7d8cc9eaae30c6a
 - kind: project-relative
   target: claude
   value: .claude/skills/tuicr/_tuicr-common.sh
@@ -15095,7 +15095,7 @@ deployments:
   owners:
   - agavra/tuicr/skills/tuicr
   active_owner: agavra/tuicr/skills/tuicr
-  content_hash: sha256:c97f2b6cc17549536de167ef0bd9dad17ee8be10f8213dd567523f593418fcda
+  content_hash: sha256:b61691a85ec14712f9e2e2a69120da9f8cbd5809b1b741d6c7d8cc9eaae30c6a
 - kind: project-relative
   target: codex
   value: .agents/skills/tuicr/_tuicr-common.sh
