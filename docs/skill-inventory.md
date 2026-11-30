@@ -24,7 +24,7 @@ Cursor の user-scope MCP（`~/.cursor/mcp.json`）は APM 管理外です。詳
 
 ## workspace 専用（`.apm/skills/`）
 
-- `agent-curation`: `catalog/.apm/agents` と採用記録の運用
+- `agent-curation`: エージェント定義と採用記録の運用。共通定義は `catalog/.apm/agents/`、Claude Code 向けは `catalog/agents/claude/.apm/agents/`、Cursor 向けは `catalog/agents/cursor/.apm/agents/` に置きます。
 - `skill-auditor`: スキル棚卸し
 - `find-skills`: スキル探索
 

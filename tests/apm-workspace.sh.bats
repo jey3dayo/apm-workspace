@@ -5,31 +5,37 @@ setup() {
   SCRIPT_UNDER_TEST="$REPO_ROOT/scripts/apm-workspace.sh"
 }
 
-@test "catalog instruction allowlist accepts the scoped design rule and still rejects another instruction" {
+@test "catalog instructions are limited to the two named files in the parent package" {
   local fixture
   fixture="$BATS_TEST_TMPDIR/catalog-layout"
   mkdir -p \
     "$fixture/catalog/.apm/instructions" \
     "$fixture/catalog/.apm/skills/example" \
     "$fixture/catalog/.apm/agents" \
+    "$fixture/catalog/agents/cursor/.apm/agents" \
     "$fixture/catalog/commands" \
     "$fixture/catalog/rules"
   git -C "$fixture" init -q
   printf 'dependencies:\n  apm:\n    - jey3dayo/apm-workspace/catalog#main\n' >"$fixture/apm.yml"
   printf 'name: catalog\n' >"$fixture/catalog/apm.yml"
+  printf 'name: catalog-cursor-agents\ntargets: [cursor]\n' >"$fixture/catalog/agents/cursor/apm.yml"
   printf '# catalog\n' >"$fixture/catalog/README.md"
   printf -- '---\ndescription: fixture guide\n---\n\nguide\n' >"$fixture/catalog/.apm/instructions/ai-collaboration.instructions.md"
   printf 'design\n' >"$fixture/catalog/.apm/instructions/claude-md-design.instructions.md"
   printf 'skill\n' >"$fixture/catalog/.apm/skills/example/SKILL.md"
+  printf 'agent\n' >"$fixture/catalog/agents/cursor/.apm/agents/example.agent.md"
 
   run env APM_WORKSPACE_DIR="$fixture" bash "$SCRIPT_UNDER_TEST" validate:catalog
   [ "$status" -eq 0 ]
   [[ "$output" == *"Catalog validation passed"* ]]
 
   printf 'other\n' >"$fixture/catalog/.apm/instructions/other.instructions.md"
+  mkdir -p "$fixture/catalog/agents/cursor/.apm/instructions"
+  printf 'design\n' >"$fixture/catalog/agents/cursor/.apm/instructions/claude-md-design.instructions.md"
   run env APM_WORKSPACE_DIR="$fixture" bash "$SCRIPT_UNDER_TEST" validate:catalog
   [ "$status" -ne 0 ]
   [[ "$output" == *"instructions/other.instructions.md"* ]]
+  [[ "$output" == *"catalog/agents/cursor/.apm/instructions/claude-md-design.instructions.md"* ]]
 }
 
 make_doctor_fixture() {

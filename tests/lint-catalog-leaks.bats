@@ -21,6 +21,34 @@ run_fixture() {
   run tsx "$SCRIPT_UNDER_TEST" "$FIXTURE_DIR/catalog/.apm/agents" "$FIXTURE_DIR/catalog/.apm/skills"
 }
 
+@test "resolves agent references in each catalog target that receives the file" {
+  local claude_agents="$FIXTURE_DIR/catalog/agents/claude/.apm/agents"
+  local cursor_agents="$FIXTURE_DIR/catalog/agents/cursor/.apm/agents"
+  local skill="$FIXTURE_DIR/catalog/.apm/skills/consumer.md"
+  local script="$FIXTURE_DIR/scripts/lint-catalog-leaks.ts"
+  mkdir -p "$claude_agents" "$cursor_agents" "$FIXTURE_DIR/scripts"
+  cp "$SCRIPT_UNDER_TEST" "$script"
+  touch "$claude_agents/delegate.agent.md" "$cursor_agents/delegate.agent.md"
+  printf '(use delegate)\n' >"$skill"
+  printf '(use existing-agent)\n(use delegate)\n' >"$cursor_agents/consumer.agent.md"
+  printf '(use delegate)\n' >"$claude_agents/consumer.agent.md"
+
+  run tsx "$script"
+  [ "$status" -eq 0 ]
+
+  mv "$cursor_agents/delegate.agent.md" "$FIXTURE_DIR/"
+  run tsx "$script"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"consumer.md:1: unresolved agent reference: delegate (missing from cursor)"* ]]
+  [[ "$output" == *"cursor/.apm/agents/consumer.agent.md:2: unresolved agent reference: delegate (missing from cursor)"* ]]
+  [[ "$output" != *"claude/.apm/agents/consumer.agent.md:1: unresolved agent reference"* ]]
+
+  ln -s "$FIXTURE_DIR/catalog/.apm/skills" "$FIXTURE_DIR/scoped-skills"
+  run tsx "$script" "$FIXTURE_DIR/scoped-skills/consumer.md"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"consumer.md:1: unresolved agent reference: delegate (missing from cursor)"* ]]
+}
+
 @test "fails on a denylisted organization term without echoing it" {
   printf '# comment\nexample-org\n' >"$APM_LEAK_DENYLIST"
   cat >"$FIXTURE_DIR/catalog/.apm/skills/broken.md" <<'EOF'
