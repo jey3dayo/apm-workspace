@@ -642,7 +642,7 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
   引き受けられない (c) 上流が git で取得できない形式で公開されている。
 - 根拠: apm 0.29.0 で gist 依存を `alias` 付きで解決させ、`.claude/skills/<alias>/` と
   `.agents/skills/<alias>/` へ正しい名前で配布されることを実測した（2026-09-08）。
-  alias は `apm_cli/install/phases/integrate.py:612` と `download.py:58` が
+  alias は `apm_cli/install/phases/integrate.py:619` と `download.py:58` が
   `apm_modules/<alias>/` の staging を決め、lockfile の `deployed_files` にも実配布パスが残る。
   upstream（`microsoft/apm`）の一次情報でも object form + `alias` が唯一の公式手段で、
   文字列 shorthand の `@alias` は非対応。gist 専用の仕組みは存在しない。
