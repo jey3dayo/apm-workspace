@@ -285,7 +285,9 @@ function main() {
   const denylist = loadDenylist();
   const denylistFiles =
     denylist.length === 0 ? [] : args.length > 0 ? collectTextFiles(targetDirs) : collectTrackedFiles();
-  const agentDirectories = args.length === 0 ? DEFAULT_AGENT_DIRECTORIES : [findAgentDirectory(targetDirs)];
+  const agentDirectory = findAgentDirectory(targetDirs);
+  const managedCatalogPath = path.join(REPO_ROOT, "catalog") + path.sep;
+  const agentDirectories = agentDirectory.startsWith(managedCatalogPath) ? DEFAULT_AGENT_DIRECTORIES : [agentDirectory];
   const agentNames = collectAgentNames(agentDirectories);
   const failures: Issue[] = [];
   const warnings: Issue[] = [];
