@@ -128,7 +128,7 @@ handoff は T3 Code（T3 MCP）経由で Architect pane へ送るか、人間へ
 
 ### agent / skill 定義側のモデル割り当て
 
-- 各 agent のモデルは `catalog/.apm/agents/*.agent.md` の frontmatter `model:` に書く
+- 各 agent のモデルは共有または target-specific package の `.agent.md` frontmatter `model:` に書く
 - Orchestrator 役はメインセッションが担い、agent 化しない
 - 判断の結果が本番反映・承認・却下に直結する agent は `model` を指定せず親モデルを継承させる（read-only の triage も含む）
 - スキル定義の `model:` は、fork 実行され末端で完結し、手順が固定され判断を含まないものにだけ書く（`atomic-commit` / `apm-deploy-verify` / `docs-manager` / `polish`）。`context: fork` が無いと `model:` は親のそのターンの残り作業まで降格させるため、`context: fork` + `agent:` + `background: false` を併記してサブエージェントだけに効かせる。fork 側は会話履歴を見ずユーザーにも確認できないため、対象は引数と git 状態から決め、判断は親へ返す

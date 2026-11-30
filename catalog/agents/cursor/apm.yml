@@ -1,0 +1,8 @@
+name: catalog-cursor-agents
+version: 1.0.0
+description: Cursor-specific agent definitions
+targets: [cursor]
+dependencies:
+  apm: []
+  mcp: []
+scripts: {}

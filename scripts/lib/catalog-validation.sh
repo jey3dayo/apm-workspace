@@ -144,11 +144,18 @@ cmd_validate_catalog() {
     has_failure=1
   fi
 
-  apm_dir_claim_message=$(catalog_apm_dir_claim_message)
+  apm_dir_claim_message=$(catalog_apm_dir_claim_message "$(tracked_catalog_dir)/.apm" "$CATALOG_INSTRUCTIONS_FILE_NAME")
   if [ -n "$apm_dir_claim_message" ]; then
     error "$apm_dir_claim_message"
     has_failure=1
   fi
+  for target_apm_dir in "$(tracked_catalog_dir)"/agents/*/.apm; do
+    apm_dir_claim_message=$(catalog_apm_dir_claim_message "$target_apm_dir")
+    if [ -n "$apm_dir_claim_message" ]; then
+      error "$apm_dir_claim_message"
+      has_failure=1
+    fi
+  done
 
   claude_rules_root=$(tracked_catalog_claude_rules_root)
   if [ -d "$claude_rules_root" ]; then

@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 
 // Checks the managed catalog for repository-specific values and references to
-// agents that are not present in catalog/.apm/agents. Only catalog agents,
+// agents that are not present in the managed catalog. Only catalog agents,
 // instructions and skills are in scope; commands and rules deliberately remain untouched.
 //
 // Organization names must not appear anywhere in this public repository, but
@@ -21,7 +21,18 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..");
-const DEFAULT_TARGET_SUBDIRS = ["catalog/.apm/agents", "catalog/.apm/instructions", "catalog/.apm/skills"];
+const CATALOG_DIR = path.join(REPO_ROOT, "catalog");
+const SHARED_AGENTS_DIR = path.join(CATALOG_DIR, ".apm", "agents");
+const AGENT_TARGETS = ["claude", "cursor"].map((name) => {
+  const packageDir = path.join(CATALOG_DIR, "agents", name);
+  return { name, packageDir, agentsDir: path.join(packageDir, ".apm", "agents") };
+});
+const DEFAULT_TARGET_DIRS = [
+  SHARED_AGENTS_DIR,
+  path.join(CATALOG_DIR, ".apm", "instructions"),
+  path.join(CATALOG_DIR, ".apm", "skills"),
+  ...AGENT_TARGETS.map(({ agentsDir }) => agentsDir),
+];
 
 const EXCLUDED_AGENTS = new Set([
   "Explore",
@@ -36,6 +47,11 @@ interface Issue {
   filePath: string;
   line: number;
   message: string;
+}
+
+interface AgentReferenceTarget {
+  name?: string;
+  agentNames: Set<string>;
 }
 
 function collectMarkdownFiles(targetDirs: string[]): string[] {
@@ -84,7 +100,7 @@ function findAgentDirectory(targetDirs: string[]): string {
     .find((candidate) => fs.existsSync(candidate));
   if (siblingAgentsDir) return siblingAgentsDir;
 
-  return path.join(REPO_ROOT, "catalog", ".apm", "agents");
+  return SHARED_AGENTS_DIR;
 }
 
 function collectAgentNames(agentDirectory: string): Set<string> {
@@ -128,21 +144,24 @@ function lineNumberAt(content: string, index: number): number {
 function addAgentReferenceFailures(
   filePath: string,
   content: string,
-  agentNames: Set<string>,
+  targets: AgentReferenceTarget[],
   failures: Issue[],
 ) {
   const reported = new Set<string>();
   for (const reference of collectAgentReferences(content)) {
-    if (agentNames.has(reference.name)) continue;
+    const missingTargets = targets.filter(({ agentNames }) => !agentNames.has(reference.name));
+    if (missingTargets.length === 0) continue;
 
     const line = lineNumberAt(content, reference.index);
     const key = `${line}:${reference.name}`;
     if (reported.has(key)) continue;
     reported.add(key);
+    const targetNames = missingTargets.map(({ name }) => name).filter(Boolean);
+    const targetDetail = targetNames.length > 0 ? ` (missing from ${targetNames.join(", ")})` : "";
     failures.push({
       filePath,
       line,
-      message: `unresolved agent reference: ${reference.name}`,
+      message: `unresolved agent reference: ${reference.name}${targetDetail}`,
     });
   }
 }
@@ -271,18 +290,29 @@ function main() {
   const targetDirs =
     args.length > 0
       ? args.map((arg) => path.resolve(process.cwd(), arg))
-      : DEFAULT_TARGET_SUBDIRS.map((subdir) => path.join(REPO_ROOT, subdir));
+      : DEFAULT_TARGET_DIRS;
   const files = collectMarkdownFiles(targetDirs);
   const denylist = loadDenylist();
   const denylistFiles =
     denylist.length === 0 ? [] : args.length > 0 ? collectTextFiles(targetDirs) : collectTrackedFiles();
-  const agentNames = collectAgentNames(findAgentDirectory(targetDirs));
+  const sharedAgentNames = collectAgentNames(SHARED_AGENTS_DIR);
+  const catalogTargets = AGENT_TARGETS.map(({ name, packageDir, agentsDir }) => ({
+    name,
+    packageDir,
+    agentNames: new Set([...sharedAgentNames, ...collectAgentNames(agentsDir)]),
+  }));
+  const scopedAgentDir = findAgentDirectory(targetDirs);
+  const scopedTargets = [{ agentNames: scopedAgentDir === SHARED_AGENTS_DIR ? sharedAgentNames : collectAgentNames(scopedAgentDir) }];
   const failures: Issue[] = [];
   const warnings: Issue[] = [];
 
   for (const filePath of files) {
     const content = fs.readFileSync(filePath, "utf8");
-    addAgentReferenceFailures(filePath, content, agentNames, failures);
+    const resolvedPath = fs.realpathSync(filePath);
+    const packageTarget = catalogTargets.find(({ packageDir }) => resolvedPath.startsWith(packageDir + path.sep));
+    const sharedTargets = resolvedPath.startsWith(CATALOG_DIR + path.sep) ? catalogTargets : scopedTargets;
+    const referenceTargets = packageTarget ? [packageTarget] : sharedTargets;
+    addAgentReferenceFailures(filePath, content, referenceTargets, failures);
     addWarnings(filePath, content, warnings);
   }
 

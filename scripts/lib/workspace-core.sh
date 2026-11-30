@@ -84,6 +84,10 @@ tracked_catalog_agents_root() {
   printf '%s/.apm/agents\n' "$(tracked_catalog_dir)"
 }
 
+tracked_catalog_target_agents_root() {
+  printf '%s/agents/%s/.apm/agents\n' "$(tracked_catalog_dir)" "$1"
+}
+
 tracked_catalog_commands_root() {
   printf '%s/commands\n' "$(tracked_catalog_dir)"
 }

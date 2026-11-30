@@ -26,6 +26,8 @@ files:
     catalog/.apm/skills,
     catalog/.apm/instructions,
     catalog/.apm/agents,
+    catalog/agents/claude/.apm/agents,
+    catalog/agents/cursor/.apm/agents,
     .apm/skills,
     docs,
     scripts,

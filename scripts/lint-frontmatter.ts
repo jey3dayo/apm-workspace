@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 
 // Validates YAML frontmatter in the managed catalog (catalog/.apm/agents,
-// catalog/.apm/skills, catalog/commands, catalog/rules) and in the
+// catalog/agents/*/.apm/agents, catalog/.apm/skills, catalog/commands, catalog/rules) and in the
 // optional-skills and manual-skills lanes. `mise run check` never
 // parsed frontmatter, so an unquoted "key: value: more" in a `description`
 // field (broken YAML: a colon+space inside a plain scalar) passed the gate
@@ -26,6 +26,8 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 
 const DEFAULT_TARGET_SUBDIRS = [
   "catalog/.apm/agents",
+  "catalog/agents/claude/.apm/agents",
+  "catalog/agents/cursor/.apm/agents",
   "catalog/.apm/instructions",
   "catalog/.apm/skills",
   "catalog/commands",
@@ -40,9 +42,7 @@ const DEFAULT_TARGET_SUBDIRS = [
 function requiresNameAndDescription(filePath: string): boolean {
   const base = path.basename(filePath);
   if (base === "SKILL.md") return true;
-  // Matches catalog/.apm/agents/*.agent.md in the real catalog, and an
-  // "agents/*.md" fixture directory in tests (which does not sit under a
-  // "catalog" root).
+  // Agent directories are named "agents" in both the catalog and fixtures.
   const parentDir = path.basename(path.dirname(filePath));
   if (parentDir === "agents" && base.endsWith(".md")) return true;
   return false;

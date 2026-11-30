@@ -188,15 +188,16 @@ report_dependency_state() {
 }
 
 agents_differing_from_catalog() {
-  target_agents_root="$1"
-  agents_root=$(tracked_catalog_agents_root)
-  tracked_catalog_agent_relative_paths | while IFS= read -r agent_relative_path; do
-    case "$agent_relative_path" in
-      *.agent.md) ;;
-      *) continue ;;
-    esac
-    deployed_agent="$target_agents_root/${agent_relative_path%.agent.md}.md"
-    cmp -s "$agents_root/$agent_relative_path" "$deployed_agent" || printf '%s\n' "$deployed_agent"
+  local target_agents_root="$1" target_name="$2" agents_root agent_relative_path deployed_agent
+  for agents_root in "$(tracked_catalog_agents_root)" "$(tracked_catalog_target_agents_root "$target_name")"; do
+    relative_file_list "$agents_root" | while IFS= read -r agent_relative_path; do
+      case "$agent_relative_path" in
+        *.agent.md) ;;
+        *) continue ;;
+      esac
+      deployed_agent="$target_agents_root/${agent_relative_path%.agent.md}.md"
+      cmp -s "$agents_root/$agent_relative_path" "$deployed_agent" || printf '%s\n' "$deployed_agent"
+    done
   done
 }
 
@@ -273,10 +274,10 @@ cmd_doctor() {
         error "Required catalog output is missing or has wrong type (directory): $target_root/agents"
         has_failure=1
       elif [ "$RT_AGENTS_FACE" = "apm" ]; then
-        differing_agents=$(agents_differing_from_catalog "$target_root/agents")
+        differing_agents=$(agents_differing_from_catalog "$target_root/agents" "$RT_TARGET_NAME")
         if [ -n "$differing_agents" ]; then
           printf '%s\n' "$differing_agents" | while IFS= read -r differing_agent; do
-            error "Deployed agent is missing or differs from catalog/.apm/agents (APM skips a locally modified file and still exits 0): $differing_agent"
+            error "Deployed agent is missing or differs from its catalog package (APM skips a locally modified file and still exits 0): $differing_agent"
           done
           has_failure=1
         fi

@@ -1,9 +1,8 @@
-# The catalog package carries only skills, agents and the two named instructions, while APM
-# installs .apm/<primitive>/** whatever the package type. Prints a message when catalog/.apm holds anything else.
 catalog_apm_dir_claim_message() {
-  apm_dir="$(tracked_catalog_dir)/.apm"
+  local apm_dir="$1" instructions_file="${2:-}" apm_label
+  apm_label="${apm_dir#"$WORKSPACE_DIR"/}"
   if [ -L "$apm_dir" ]; then
-    printf 'catalog/.apm is a symlink; validate:catalog needs a real directory there. Replace the link with a directory.\n'
+    printf '%s is a symlink; validate:catalog needs a real directory there. Replace the link with a directory.\n' "$apm_label"
     return 0
   fi
   [ -d "$apm_dir" ] || return 0
@@ -11,21 +10,21 @@ catalog_apm_dir_claim_message() {
   # A failed scan must claim: an unreadable directory would otherwise hide what the catalog package would carry.
   if ! non_regular_entries=$(cd "$apm_dir" && find . -mindepth 1 ! -type d ! -type f) ||
     ! regular_files=$(cd "$apm_dir" && find . -mindepth 1 -type f); then
-    printf 'catalog/.apm could not be fully read, so validate:catalog cannot tell what it holds. Make every entry under catalog/.apm readable first.\n'
+    printf '%s could not be fully read, so validate:catalog cannot tell what it holds. Make every entry under it readable first.\n' "$apm_label"
     return 0
   fi
   # The classification below reads paths line by line, so a name with a newline could pose as SKILL.md; claim it instead.
   newline=$(printf '\n_')
   newline=${newline%_}
   if ! newline_entries=$(cd "$apm_dir" && find . -mindepth 1 -name "*$newline*") || [ -n "$newline_entries" ]; then
-    printf 'catalog/.apm holds an entry whose name contains a newline, which the catalog guard cannot classify. Rename it.\n'
+    printf '%s holds an entry whose name contains a newline, which the catalog guard cannot classify. Rename it.\n' "$apm_label"
     return 0
   fi
 
   claimed_entry=$({
     printf '%s\n' "$non_regular_entries" | sed -n 's#^\./#N #p'
     printf '%s\n' "$regular_files" | sed -n 's#^\./#F #p'
-  } | awk -v instructions_file="$CATALOG_INSTRUCTIONS_FILE_NAME" '
+  } | awk -v instructions_file="$instructions_file" '
     {
       kind = substr($0, 1, 1)
       entry = substr($0, 3)
@@ -42,6 +41,7 @@ catalog_apm_dir_claim_message() {
         entry = entries[i]
         if (kinds[i] != "F") { print entry; continue }
         if (entry ~ /^agents\/[^\/]+\.agent\.md$/) continue
+        if (instructions_file == "") { print entry; continue }
         if (entry == "instructions/" instructions_file) continue
         if (entry == "instructions/claude-md-design.instructions.md") continue
         enclosed = 0
@@ -56,10 +56,15 @@ catalog_apm_dir_claim_message() {
     }' | sort | sed -n 1p)
   [ -n "$claimed_entry" ] || return 0
 
+  if [ -z "$instructions_file" ]; then
+    printf '%s/%s is outside the allowed catalog layout: target agent packages carry only regular agents/<name>.agent.md files.\n' "$apm_label" "$claimed_entry"
+    return 0
+  fi
+
   case "$claimed_entry" in
     skills/* | agents/* | instructions/*)
       if [ -f "$apm_dir/$claimed_entry" ] && [ ! -L "$apm_dir/$claimed_entry" ]; then
-        printf 'catalog/.apm holds %s, which is outside the allowed catalog layout: it keeps only files inside a skill directory (one holding SKILL.md), agents named agents/<name>.agent.md and the named instructions/%s and instructions/claude-md-design.instructions.md. Move it into a skill, rename the agent, or merge it into the appropriate instruction.\n' "$claimed_entry" "$CATALOG_INSTRUCTIONS_FILE_NAME"
+        printf 'catalog/.apm holds %s, which is outside the allowed catalog layout: it keeps only files inside a skill directory (one holding SKILL.md), agents named agents/<name>.agent.md and the named instructions/%s and instructions/claude-md-design.instructions.md. Move it into a skill, rename the agent, or merge it into the appropriate instruction.\n' "$claimed_entry" "$instructions_file"
         return 0
       fi
       ;;
@@ -128,7 +133,12 @@ managed_skill_ids() {
 }
 
 managed_agent_relative_paths() {
-  tracked_catalog_agent_relative_paths
+  {
+    tracked_catalog_agent_relative_paths
+    for target in claude cursor; do
+      relative_file_list "$(tracked_catalog_target_agents_root "$target")"
+    done
+  } | sort -u
 }
 
 tracked_catalog_agent_relative_paths() {
@@ -193,9 +203,8 @@ print_catalog_summary() {
 # sync_opencode_instructions.
 # See docs/package-decisions-distribution-and-maintenance.md#opencode-の-agents-face-を-opt-out2026-09-14
 # A "-" skills override marks a target with no skills face. An "apm" agents face
-# marks a target whose agents/ is filled from an APM render of
-# catalog/.apm/agents: the sync neither writes nor prunes it, and doctor compares
-# its content. A "-" agents face
+# marks a target whose agents/ is filled by APM; doctor compares shared agents
+# and that target's package. A "-" agents face
 # marks one that must not receive the catalog agents at all (any agents/ is
 # removed). OpenCode takes both "-" faces:
 # it reads skills from ~/.claude/skills and ~/.agents/skills already, and it

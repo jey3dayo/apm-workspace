@@ -11,7 +11,7 @@ private skills under `~/.apm/skills/` (see the Private local overrides row).
 
 | Asset                                      | Source of truth                                               | Rule                                                                                                                                                                                                                         |
 | ------------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Global personal skills and shared guidance | `catalog/**`                                                  | Edit here; personal skills live in `catalog/.apm/skills/<id>/`, agents in `catalog/.apm/agents/<name>.agent.md`; shared guidance also lives here.                                                                            |
+| Global personal skills and shared guidance | `catalog/**`                                                  | Edit personal skills in `catalog/.apm/skills/<id>/`. See the [agent placement guide](docs/agents-provenance.md) for agent definitions.                                                                                       |
 | Repository-scoped skills                   | `optional-skills/<id>/**`                                     | The consuming repository installs its direct ref; never add the collection to root `apm.yml`.                                                                                                                                |
 | Workspace-only skills                      | `.apm/skills/**`                                              | Maintain child symlinks in `.claude/skills/` and `.agents/skills/`; edit neither bridge.                                                                                                                                     |
 | Private local overrides                    | `private-skills/.apm/skills/**`                               | Gitignored here, tracked in the private repo. Native distribution does not deliver it: place it under the consumer `~/.apm/skills/` (the one allowed edit of `~/.apm`; `docs/native-distribution.md` "native と手動の境界"). |
@@ -23,9 +23,10 @@ private skills under `~/.apm/skills/` (see the Private local overrides row).
 
 `apm_modules/`, `~/.claude/`, `~/.codex/`, and `~/.agents/skills/` are cache or
 delivery surfaces. Regenerate them instead of editing them. `apm compile -g`
-writes the guide to `~/.codex/AGENTS.md` and `~/.cursor/AGENTS.md`, and Claude
-reads it as `~/.claude/rules/ai-collaboration.md`. Legacy root copies from the
-old path are covered in the known issues of `docs/native-distribution.md`.
+writes the guide to `~/.codex/AGENTS.md`, `~/.cursor/AGENTS.md`, and
+`~/.gemini/config/AGENTS.md` (Antigravity). `apm install -g` deploys the Claude
+rule at `~/.claude/rules/ai-collaboration.md`. Legacy root copies from the old
+path are covered in the known issues of `docs/native-distribution.md`.
 
 ## Task Tracking
 

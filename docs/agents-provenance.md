@@ -1,12 +1,12 @@
 # Curated Agents: Placement, Distribution & Sources
 
-Entry-point memo for the curated agents under `catalog/.apm/agents/`. It records where curated agents live, how they are distributed, which upstreams they come from, and how to add a new one. Repo-level installability evaluation stays in the `agent-curation` skill registry; this file is the day-to-day placement guide.
+Entry-point memo for curated agents in the catalog. It records their source, target package, and distribution. Upstream installability evaluation stays in the `agent-curation` skill registry.
 
 ## Placement & Distribution
 
-- Location: `catalog/.apm/agents/<name>.agent.md` — all curated / vendored agents live here.
-- Distribution: native distribution (`docs/native-distribution.md`) installs the tracked `catalog/.apm/agents/<name>.agent.md` with `apm install -g` into `~/.claude/agents` and `~/.cursor/agents`. `catalog/apm.yml` `targets` omits `codex`, so Codex receives no agents; `antigravity` is listed in `targets`, but the Antigravity target itself does not support agents. `mise run doctor` compares content. `~/.agents` is a skills-only target and receives no agents. `~/.codex/agents` is never populated, because codex-cli only discovers `~/.codex/agents/*.toml` and silently ignores the catalog's Claude-format `.md` agent files.
-- Formatting: `catalog/.apm/agents/` is listed in `.prettierignore`, so the formatter leaves curated agent files in their upstream-derived shape. Only our own generated artifacts get reformatted.
+- Location: Shared definitions live in `catalog/.apm/agents/`. Target-specific definitions live in `catalog/agents/<target>/.apm/agents/`.
+- Distribution: the catalog package provides shared agents to Claude and Cursor. Its child packages provide variants through their `targets` fields. Definitions that list the delegation tool use `Agent` for Claude Code and `TASK` for Cursor. `mise run doctor` compares shared and target-specific content for each destination. Codex and Antigravity receive no agents, and `~/.agents` remains skills-only.
+- Formatting: both source directories are listed in `.prettierignore`, preserving curated agent formatting.
 
 ## Sources
 
@@ -22,12 +22,12 @@ Repo-level detail (APM-installability evidence, upstream Codex lane) lives in th
 
 The `msitarzewski/agency-agents` rows are curated (adapted) from that repo: renamed and with frontmatter adjusted for Claude Code / Codex (`name`, `tools`, `color`); upstream `emoji` / `vibe` dropped. Not verbatim copies. Rows naming another upstream in their path follow the same curation shape for that source.
 
-| Local agent (`catalog/.apm/agents/`) | Upstream path                                     | Consumed by             |
-| ------------------------------------ | ------------------------------------------------- | ----------------------- |
-| `frontend-developer.agent.md`        | `engineering/engineering-frontend-developer.md`   | general frontend work   |
-| `ui-designer.agent.md`               | `design/design-ui-designer.md`                    | visual design / handoff |
-| `accessibility-auditor.agent.md`     | `testing/testing-accessibility-auditor.md`        | accessibility review    |
-| `comment-sicko.agent.md`             | `pstack/agents/comment-sicko.md` (cursor/plugins) | `no-comments` skill     |
+| Local agent (`catalog/agents/{claude,cursor}/.apm/agents/`) | Upstream path                                     | Consumed by             |
+| ----------------------------------------------------------- | ------------------------------------------------- | ----------------------- |
+| `frontend-developer.agent.md`                               | `engineering/engineering-frontend-developer.md`   | general frontend work   |
+| `ui-designer.agent.md`                                      | `design/design-ui-designer.md`                    | visual design / handoff |
+| `accessibility-auditor.agent.md`                            | `testing/testing-accessibility-auditor.md`        | accessibility review    |
+| `comment-sicko.agent.md`                                    | `pstack/agents/comment-sicko.md` (cursor/plugins) | `no-comments` skill     |
 
 ## Retired Agent Contracts
 
@@ -42,7 +42,7 @@ The following verbose persona agents were retired. Their useful contracts are in
 
 ## Adding a Curated Agent
 
-1. Place the adapted agent at `catalog/.apm/agents/<name>.agent.md` (rename, trim upstream-specific assumptions).
+1. Place shared definitions in `catalog/.apm/agents/`. Use a target package when the definition differs by target.
 2. Add one row to the Per-Agent Mapping above; add a new Sources row if the upstream repo is new.
 3. For upstream evaluation (is it APM-installable?), follow the `agent-curation` skill and record repo-level findings in its registry.
 4. Distribute with `mise run native:sync` (use `-- --https` without SSH); see section B of `docs/native-distribution.md`.

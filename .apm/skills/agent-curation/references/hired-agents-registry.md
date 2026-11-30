@@ -13,9 +13,9 @@ This registry tracks external agent collections that were evaluated or curated i
 
 ### Hired Agents
 
-| Local agent                                  | Source path                      | Selection reason                                                                                                      | Status                                  |
-| -------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `catalog/.apm/agents/comment-sicko.agent.md` | `pstack/agents/comment-sicko.md` | The worker the `no-comments` skill spawns: deletes comments in scope and flags symbols that must be reshaped instead. | Curated into workspace-managed catalog. |
+| Local agent                                                         | Source path                      | Selection reason                                                                                                      | Status                                  |
+| ------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `catalog/agents/{claude,cursor}/.apm/agents/comment-sicko.agent.md` | `pstack/agents/comment-sicko.md` | The worker the `no-comments` skill spawns: deletes comments in scope and flags symbols that must be reshaped instead. | Curated into workspace-managed catalog. |
 
 ### Related Candidates
 
@@ -37,11 +37,11 @@ This registry tracks external agent collections that were evaluated or curated i
 
 ### Hired Agents
 
-| Local agent                                          | Source path                                     | Selection reason                                                                                        | Status                                  |
-| ---------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `catalog/.apm/agents/frontend-developer.agent.md`    | `engineering/engineering-frontend-developer.md` | General frontend implementation, UI integration, performance, accessibility, and test expectations.     | Curated into workspace-managed catalog. |
-| `catalog/.apm/agents/ui-designer.agent.md`           | `design/design-ui-designer.md`                  | Visual design systems, component visual language, UI specifications, and design handoff.                | Curated into workspace-managed catalog. |
-| `catalog/.apm/agents/accessibility-auditor.agent.md` | `testing/testing-accessibility-auditor.md`      | WCAG review, assistive technology testing plans, accessibility audit reports, and remediation guidance. | Curated into workspace-managed catalog. |
+| Local agent                                                                 | Source path                                     | Selection reason                                                                                        | Status                                  |
+| --------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `catalog/agents/{claude,cursor}/.apm/agents/frontend-developer.agent.md`    | `engineering/engineering-frontend-developer.md` | General frontend implementation, UI integration, performance, accessibility, and test expectations.     | Curated into workspace-managed catalog. |
+| `catalog/agents/{claude,cursor}/.apm/agents/ui-designer.agent.md`           | `design/design-ui-designer.md`                  | Visual design systems, component visual language, UI specifications, and design handoff.                | Curated into workspace-managed catalog. |
+| `catalog/agents/{claude,cursor}/.apm/agents/accessibility-auditor.agent.md` | `testing/testing-accessibility-auditor.md`      | WCAG review, assistive technology testing plans, accessibility audit reports, and remediation guidance. | Curated into workspace-managed catalog. |
 
 ### Retired Agent Contracts
 
