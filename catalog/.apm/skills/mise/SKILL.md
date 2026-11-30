@@ -96,7 +96,7 @@ Within `[tasks]`: individual commands → aggregation tasks → aliases/meta-tas
 - Resolve the newest acceptable version first, then record the concrete version — no floating channels in committed configs or CI
 - Add tools to `[tools]` only when tasks or documented setup flows actually invoke them
 - pnpm is the pinning exception: the version lives only in `package.json` `packageManager` (CI's `pnpm/action-setup` reads it, so a mise.toml pin is a drifting duplicate). Put no pnpm line in `[tools]`; set `[settings] idiomatic_version_file_enable_tools = ["pnpm"]` so mise reads package.json. Never use the `npm:pnpm` backend or corepack (Node 25+ no longer ships it)
-- Migration from `global-package.json`, pinning policy, pipx/CI caveats: `references/tool-management.md`
+- Migration from `global-package.json`, pinning policy, pipx/CI caveats: [configuration guide](references/tool-management-configuration.md) and [integration guide](references/tool-management-integration.md)
 
 ## mise bootstrap (user-global / dotfiles mode)
 
@@ -146,6 +146,6 @@ Load as needed:
 - `references/task-family-splitting.md` — project-local split rules for DB/env/secrets/infra/deploy/tools families
 - `references/task-config-includes.md` — user-global `[task_config].includes` split guidance
 - `references/windows-shells.md` — Windows shell selection, `run_windows` syntax, quoting, generated-file pitfalls
-- `references/tool-management.md` — version pinning policy, npm/pipx migration, troubleshooting
+- [Tool management index](references/tool-management.md) — version pinning policy, npm/pipx migration, troubleshooting
 - `resources/examples/npm-package-migration.md` — worked npm migration example
 - `resources/templates/mise-config-template.toml` — starter template
