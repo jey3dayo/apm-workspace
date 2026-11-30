@@ -141,7 +141,7 @@ Load as needed:
 
 - `references/best-practices.md` — full run-vs-depends mental model, command composition patterns, advanced features (`depends_post`, `wait_for`, `retry`, `timeout`), CI integration, performance
 - `references/bootstrap.md` — mise bootstrap sections, packages subcommands/backends, prune safety, Brewfile migration
-- `references/config-templates.md` — common mise.toml templates
+- [mise.toml template index](references/config-templates.md) — configuration templates, task patterns, CI/CD, and a checklist
 - `references/current-patterns.md` — real-world dotfiles task patterns
 - `references/task-family-splitting.md` — project-local split rules for DB/env/secrets/infra/deploy/tools families
 - `references/task-config-includes.md` — user-global `[task_config].includes` split guidance
