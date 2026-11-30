@@ -1,6 +1,6 @@
 # APM native の配布（単一 mise 入口）
 
-APM CLI は `mise.toml` で指定したバージョンを使います。配布の入口は `mise run native:sync` のみで、plan・backup・migrate rehearsal・migration・OpenCode・doctor を順に実行します。migration は問題のない rehearsal がある場合だけ実 HOME に書き込み、失敗時は退避した root を自動で戻します。
+APM CLI は `mise.toml` で指定したバージョンを使います。配布の入口は `mise run native:sync` のみで、plan・backup・migrate rehearsal・migration・MCP 配布・OpenCode・doctor を順に実行します。migration は問題のない rehearsal がある場合だけ実 HOME に書き込み、失敗時は退避した root を自動で戻します。
 
 実 HOME は 2026-11-10 に native へ切り替え済みで、authoring の checkout は `~/.apm` の外（`~/src/github.com/jey3dayo/apm-workspace`）にあります。内部 stage は sync の一貫した guard・排他・復旧の仕組みを実装するために残していますが、個別の mise task や手動の配布入口にはしていません。
 
@@ -10,7 +10,7 @@ Issue [#68](https://github.com/jey3dayo/apm-workspace/issues/68) の対象だっ
 
 ## 入口
 
-`mise run native:sync` だけが公開されている native task です。push 済み `main` の確認から backup・migrate rehearsal・実配布・OpenCode・doctor までを通して実行します（手順の詳細は下の B を参照）。
+`mise run native:sync` だけが公開されている native task です。push 済み `main` の確認から配布後の診断までを通して実行します（手順の詳細は下の B を参照）。
 
 sync と内部 stage は HOME ごとに同じ排他ロックを取得します。sync は backup の前から配布後の確認までロックを保持します。backup と rehearsal も排他用の `<HOME>/.cache/apm-native-operation.lock` を作りますが、配布対象データは書き換えません。このロックファイルは退避対象の `.cache/apm` の外にあり、親の symlink とロックファイルの hard link を拒否します。ロックファイル自体は削除せず、そのロックを継承した全プロセスが終了したときに異常終了時も含めて OS が排他を解放します。別のプロセスが保持中のロックファイルを移動・削除しないでください。
 
@@ -77,6 +77,8 @@ apm は空の環境に必要な値だけを渡して起動します。渡すの�
 | host-local の MCP                                            | 手動（APM 非対応） | これまでどおり `mise run setup:mcp:host`（`mise bootstrap`）を使います                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | ソース                                                                                                                                                                    |
 | Cursor の `~/.cursor/mcp.json`                               | 手動（APM 非対応） | これまでどおり手動で管理します                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | ソース                                                                                                                                                                    |
 | この repo の `.apm/skills`、`optional-skills/`               | first cut の外     | 配布対象ではありません（作業用の bridge と、使う repo が導入する skill）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | -                                                                                                                                                                         |
+
+表にある MCP 設定ファイルの退避条件は B5a を参照してください。
 
 手動の項目のために新しい同期処理は追加しません。
 
@@ -211,6 +213,8 @@ lock は `scripts/lock-hashes.py` が YAML として読み込みます（`depend
 
 rollback（自動実行も、sync が表示する直接コマンドも）が戻すのは 5 つの root だけで、今の root は `<root>.native-<UTC>` に残ります。`<HOME>/.apm/apm.yml`・`apm.lock.yaml`・`deployment-receipts`、rules、compile が書いた root は native が書いたまま残ります。これらを元に戻すには、sync が残した backup と `apm.yml.<UTC>.bak` を使います。どちらも名前が既にあれば何も動かさずに失敗します。
 
+B5a が退避した MCP 設定を戻す場合は、その sync の `mcp-distribution.log` に記録された退避ファイルを使います。退避名の `<UTC>` は B5a の開始時に取得します。
+
 root の移動は record に `moved` を書いてから行い、移し終えたら `done` を足します。rollback は戻した root に `restored` を足すため、途中で止まった rollback は原因を直して同じコマンドをもう一度実行すれば続きから完了できます。`restored` の root は飛ばし、root を戻し終えて `restored` を書く前に止まったときは、`done` があり、`<root>.bak-<UTC>` がなく、root と `<root>.native-<UTC>` がある組を戻し済みとして `restored` を足します。`done` がなく backup もない root は、移す前に止まったものとして触りません。`done` があるのに `<root>.bak-<UTC>` がない（手動で消した）ときは、何も動かさずに停止します。
 
 rollback で旧経路の状態へ戻した HOME は、この branch にない旧ツール（`deploy`・`apply` など）を使って保守します。旧ツールは commit `0bcce09` にあります。
@@ -252,7 +256,7 @@ checkout を `~/.apm` の外へ移したあと最初の `migrate` までは `~/.
 
 B. 切り替えのたび（新しい SHA を配るときも同じ）
 
-通常の更新は、push 済みの checkout で `mise run native:sync` を実行します。local HEAD と配布元の `main` が同じ SHA で、作業ツリーに未コミット変更がないことを確認してから B1〜B7 を順に進めます。毎回新しい backup と migrate rehearsal を作り、キャッシュは削除せず別名へ移します。配布後は OpenCode のガイドを配置し、doctor と intake の確認を行い、5 つの root の top-level entry 数を配布前後で表示します。既存セッションを閉じる操作は行いません。OpenCode の出力先は対象 HOME の `.config/opencode/AGENTS.md` に固定されており、継承した `APM_OPENCODE_OUTPUT` は使いません。配置前には親ディレクトリの symlink とガイドの symlink・hard link を拒否します。
+通常の更新は、push 済みの checkout で `mise run native:sync` を実行します。local HEAD と配布元の `main` が同じ SHA で、作業ツリーに未コミット変更がないことを確認してから B1〜B6 を順に進めます。毎回新しい backup と migrate rehearsal を作り、キャッシュは削除せず別名へ移します。migration 後に MCP を配布し、OpenCode のガイドを配置してから、doctor と intake の確認を行い、5 つの root の top-level entry 数を配布前後で表示します。既存セッションを閉じる操作は行いません。OpenCode の出力先は対象 HOME の `.config/opencode/AGENTS.md` に固定されており、継承した `APM_OPENCODE_OUTPUT` は使いません。配置前には親ディレクトリの symlink とガイドの symlink・hard link を拒否します。
 
 rehearsal に `dropped.txt` や `skipped.txt` の entry がある場合は、実 HOME を書き換える前に停止します。表示されたレポートを読み、意図した削除だけを `--allow-drop <root>/<entry>`、内容の異なる同名 entry の置き換えだけを `--allow-skip <root>/<entry>` で指定して再実行します。どちらのオプションも繰り返し指定でき、実際の一覧と完全に一致する場合だけ続行します（余分な指定は拒否します）。
 
@@ -264,7 +268,7 @@ GitHub の SSH URL を HTTPS へ向けたいときは `mise run native:sync -- -
 
 backup・rehearsal・各段階のログは checkout の `tmp/native-sync/<UTC>.<suffix>/` に残ります。失敗した段階で停止し、migration が出力した stamp と対応する record を一意に確認できた場合だけ、`bash scripts/native.sh migrate-rollback --real-home --stamp <UTC>` の形で直接の rollback command を表示します。stamp を確認できない場合は、ログを調べてから復旧します。cache の退避先もあわせて表示されます。
 
-sync が実行する B1〜B7 は次のとおりです。これらは 1 回の `mise run native:sync` の中で動く内部 stage であり、個別の task としては公開していません。
+B1〜B6 は 1 回の `mise run native:sync` の中で実行します。各段階は内部 stage であり、個別の task としては公開していません。B7 は問題がある場合の手動復旧です。
 
 - B1. merge 済み SHA の manifest と手順を plan log に出します。
 - B2. 非秘密の対象の新しい backup を作ります。
@@ -274,6 +278,7 @@ sync が実行する B1〜B7 は次のとおりです。これらは 1 回の `m
   - キャッシュのため、install が作り直します。
   - 戻し方: 作り直された `~/.cache/apm` を別名（`apm.native-regen-<UTC>` など）へ移し、退避した `apm.native-aside-<UTC>` を `~/.cache/apm` に戻します。どちらも消しません。
 - B5. 同じ SHA と B3 の rehearsal で migration を実行し、stamp を記録します。
+- B5a. `mcp-distribution` で、対象の既存設定のうち symlink ではない通常ファイルを `<ファイル>.pre-apm-mcp-<UTC>` に退避します。続けて `apm install -g --only mcp --trust-bin` で対象 HOME に MCP を配布します。出力は `mcp-distribution.log` に残ります。
 - B6. OpenCode のガイドを配置し、doctor と intake を実行して配布前後の entry 数を表示します。手書きの OpenCode `AGENTS.md` は上書きしません。
 - B7. 問題があれば sync が表示した直接の rollback command を実行します。移したあとの root は `<root>.native-<UTC>` に残ります。問題がなければ、`<root>.bak-<UTC>` と `<root>.native-<UTC>` は手動で消すまで残ります。
 
