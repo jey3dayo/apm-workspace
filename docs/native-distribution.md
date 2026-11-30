@@ -78,6 +78,8 @@ apm は空の環境に必要な値だけを渡して起動します。渡すの�
 | Cursor の `~/.cursor/mcp.json`                               | 手動（APM 非対応） | これまでどおり手動で管理します                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | ソース                                                                                                                                                                    |
 | この repo の `.apm/skills`、`optional-skills/`               | first cut の外     | 配布対象ではありません（作業用の bridge と、使う repo が導入する skill）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | -                                                                                                                                                                         |
 
+表にある MCP 設定ファイルの退避条件は B5a を参照してください。
+
 手動の項目のために新しい同期処理は追加しません。
 
 ### ルールの更新
@@ -211,7 +213,7 @@ lock は `scripts/lock-hashes.py` が YAML として読み込みます（`depend
 
 rollback（自動実行も、sync が表示する直接コマンドも）が戻すのは 5 つの root だけで、今の root は `<root>.native-<UTC>` に残ります。`<HOME>/.apm/apm.yml`・`apm.lock.yaml`・`deployment-receipts`、rules、compile が書いた root は native が書いたまま残ります。これらを元に戻すには、sync が残した backup と `apm.yml.<UTC>.bak` を使います。どちらも名前が既にあれば何も動かさずに失敗します。
 
-B5a が退避した MCP 設定を戻す場合は、対応する `<ファイル>.pre-apm-mcp-<UTC>` を使います。
+B5a が退避した MCP 設定を戻す場合は、その sync の `mcp-distribution.log` に記録された退避ファイルを使います。退避名の `<UTC>` は B5a の開始時に取得します。
 
 root の移動は record に `moved` を書いてから行い、移し終えたら `done` を足します。rollback は戻した root に `restored` を足すため、途中で止まった rollback は原因を直して同じコマンドをもう一度実行すれば続きから完了できます。`restored` の root は飛ばし、root を戻し終えて `restored` を書く前に止まったときは、`done` があり、`<root>.bak-<UTC>` がなく、root と `<root>.native-<UTC>` がある組を戻し済みとして `restored` を足します。`done` がなく backup もない root は、移す前に止まったものとして触りません。`done` があるのに `<root>.bak-<UTC>` がない（手動で消した）ときは、何も動かさずに停止します。
 
@@ -276,7 +278,7 @@ B1〜B6 は 1 回の `mise run native:sync` の中で実行します。各段階
   - キャッシュのため、install が作り直します。
   - 戻し方: 作り直された `~/.cache/apm` を別名（`apm.native-regen-<UTC>` など）へ移し、退避した `apm.native-aside-<UTC>` を `~/.cache/apm` に戻します。どちらも消しません。
 - B5. 同じ SHA と B3 の rehearsal で migration を実行し、stamp を記録します。
-- B5a. `mcp-distribution` で対象の既存設定ファイルを `<ファイル>.pre-apm-mcp-<UTC>` に退避し、`apm install -g --only mcp --trust-bin` で対象 HOME に MCP を配布します。出力は `mcp-distribution.log` に残ります。
+- B5a. `mcp-distribution` で、対象の既存設定のうち symlink ではない通常ファイルを `<ファイル>.pre-apm-mcp-<UTC>` に退避します。続けて `apm install -g --only mcp --trust-bin` で対象 HOME に MCP を配布します。出力は `mcp-distribution.log` に残ります。
 - B6. OpenCode のガイドを配置し、doctor と intake を実行して配布前後の entry 数を表示します。手書きの OpenCode `AGENTS.md` は上書きしません。
 - B7. 問題があれば sync が表示した直接の rollback command を実行します。移したあとの root は `<root>.native-<UTC>` に残ります。問題がなければ、`<root>.bak-<UTC>` と `<root>.native-<UTC>` は手動で消すまで残ります。
 
