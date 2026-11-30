@@ -3,6 +3,7 @@
 # Keep them out of our formatter so their upstream-derived shape is preserved;
 # only our own generated artifacts should be reformatted.
 catalog/.apm/agents/
+catalog/agents/*/.apm/agents/
 manual-skills/.apm/
 
 # Generated / accepted-upstream state, not ours to reformat.

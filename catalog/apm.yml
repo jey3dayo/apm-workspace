@@ -5,6 +5,8 @@ description: Managed catalog package for global APM rollout
 # docs/package-decisions-distribution-and-maintenance.md#codex-の-agents-face-を-opt-out2026-09-24
 targets: [claude, cursor, agent-skills, antigravity]
 dependencies:
-  apm: []
+  apm:
+    - path: ./agents/claude
+    - path: ./agents/cursor
   mcp: []
 scripts: {}

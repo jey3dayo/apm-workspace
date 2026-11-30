@@ -97,6 +97,56 @@ doctor_fixture_env() {
   rm -rf "$doctor_workspace_dir" "$doctor_home" "$doctor_bin"
 }
 
+@test "doctor compares shared and matching target agent packages" {
+  make_doctor_fixture
+  mkdir -p \
+    "$doctor_workspace_dir/catalog/agents/claude/.apm/agents" \
+    "$doctor_workspace_dir/catalog/agents/cursor/.apm/agents"
+  cat >"$doctor_workspace_dir/catalog/.apm/agents/shared.agent.md" <<'EOF'
+---
+name: shared
+tools: Read
+---
+shared
+EOF
+  cat >"$doctor_workspace_dir/catalog/agents/claude/.apm/agents/claude-only.agent.md" <<'EOF'
+---
+name: claude-only
+tools: Agent
+---
+claude
+EOF
+  cat >"$doctor_workspace_dir/catalog/agents/cursor/.apm/agents/cursor-only.agent.md" <<'EOF'
+---
+name: cursor-only
+tools: TASK
+---
+cursor
+EOF
+  cp "$doctor_workspace_dir/catalog/.apm/agents/shared.agent.md" "$doctor_home/.claude/agents/shared.md"
+  cp "$doctor_workspace_dir/catalog/.apm/agents/shared.agent.md" "$doctor_home/.cursor/agents/shared.md"
+  cp "$doctor_workspace_dir/catalog/agents/claude/.apm/agents/claude-only.agent.md" "$doctor_home/.claude/agents/claude-only.md"
+  cp "$doctor_workspace_dir/catalog/agents/cursor/.apm/agents/cursor-only.agent.md" "$doctor_home/.cursor/agents/cursor-only.md"
+
+  run doctor_fixture_env bash "$SCRIPT_UNDER_TEST" doctor
+
+  [ "$status" -eq 0 ]
+  cat >"$doctor_home/.cursor/agents/cursor-only.md" <<'EOF'
+---
+name: cursor-only
+tools: Agent
+---
+cursor
+EOF
+
+  run doctor_fixture_env bash "$SCRIPT_UNDER_TEST" doctor
+
+  [ "$status" -ne 0 ]
+  [[ "$output" == *".cursor/agents/cursor-only.md"* ]]
+  [[ "$output" != *".claude/agents/claude-only.md"* ]]
+  rm -rf "$doctor_workspace_dir" "$doctor_home" "$doctor_bin"
+}
+
 make_holds_fixture() {
   holds_workspace_dir="$(mktemp -d)"
   held_sha="4a712f2aeba8f0b2070f7533b827c7cac78c9fdf"

@@ -10,7 +10,7 @@ This directory contains the managed catalog for the global APM workspace.
   each skill by its direct repository ref.
 - Edit shared guidance in `catalog/.apm/instructions/ai-collaboration.instructions.md` (the global guide) and `catalog/claude/rules/model-policy.md` (manual Claude-only rule). `catalog/AGENTS.md` is gone, and `validate:catalog` stops if it comes back. `catalog/commands/` and `catalog/rules/` currently hold only `.gitkeep`, and native distribution does not deliver them.
 - `catalog/.apm/instructions/claude-md-design.instructions.md` uses `applyTo` for edits to the catalog instructions.
-- Edit agents in `catalog/.apm/agents/<name>.agent.md`; see [`docs/agents-provenance.md`](../docs/agents-provenance.md) for sources and distribution.
+- Edit shared agents in `catalog/.apm/agents/<name>.agent.md` and target-specific agents in `catalog/agents/<target>/.apm/agents/`; see [`docs/agents-provenance.md`](../docs/agents-provenance.md) for sources and distribution.
 - `skills` are authored under `catalog/.apm/skills/**` and staged into the published package at the same path; do not recreate a top-level `catalog/skills/`
 - `catalog/.apm/` holds only `skills/`, `agents/`, `instructions/ai-collaboration.instructions.md` and `instructions/claude-md-design.instructions.md`: regular files inside a skill directory (one holding `SKILL.md`), agents named `agents/<name>.agent.md` directly under `agents/`, and those two instructions. `validate:catalog` stops on anything else there (another primitive, a file outside a skill, another agent name, another instruction, a symlink or special file, or an entry they cannot read)
 - `commands/**` stays top-level because it is shared guidance, not nested skill package content

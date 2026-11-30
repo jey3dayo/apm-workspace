@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 
 // Checks the managed catalog for repository-specific values and references to
-// agents that are not present in catalog/.apm/agents. Only catalog agents,
+// agents that are not present in the managed catalog. Only catalog agents,
 // instructions and skills are in scope; commands and rules deliberately remain untouched.
 //
 // Organization names must not appear anywhere in this public repository, but
@@ -21,7 +21,16 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..");
-const DEFAULT_TARGET_SUBDIRS = ["catalog/.apm/agents", "catalog/.apm/instructions", "catalog/.apm/skills"];
+const DEFAULT_TARGET_SUBDIRS = [
+  "catalog/.apm/agents",
+  "catalog/agents/claude/.apm/agents",
+  "catalog/agents/cursor/.apm/agents",
+  "catalog/.apm/instructions",
+  "catalog/.apm/skills",
+];
+const DEFAULT_AGENT_DIRECTORIES = DEFAULT_TARGET_SUBDIRS.filter((directory) => directory.endsWith("/agents")).map(
+  (directory) => path.join(REPO_ROOT, directory),
+);
 
 const EXCLUDED_AGENTS = new Set([
   "Explore",
@@ -87,9 +96,9 @@ function findAgentDirectory(targetDirs: string[]): string {
   return path.join(REPO_ROOT, "catalog", ".apm", "agents");
 }
 
-function collectAgentNames(agentDirectory: string): Set<string> {
+function collectAgentNames(agentDirectories: string[]): Set<string> {
   return new Set(
-    collectMarkdownFiles([agentDirectory]).map((filePath) => path.basename(filePath).replace(/\.agent\.md$/, "")),
+    collectMarkdownFiles(agentDirectories).map((filePath) => path.basename(filePath).replace(/\.agent\.md$/, "")),
   );
 }
 
@@ -276,7 +285,8 @@ function main() {
   const denylist = loadDenylist();
   const denylistFiles =
     denylist.length === 0 ? [] : args.length > 0 ? collectTextFiles(targetDirs) : collectTrackedFiles();
-  const agentNames = collectAgentNames(findAgentDirectory(targetDirs));
+  const agentDirectories = args.length === 0 ? DEFAULT_AGENT_DIRECTORIES : [findAgentDirectory(targetDirs)];
+  const agentNames = collectAgentNames(agentDirectories);
   const failures: Issue[] = [];
   const warnings: Issue[] = [];
 

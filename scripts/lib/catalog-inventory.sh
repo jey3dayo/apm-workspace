@@ -128,7 +128,12 @@ managed_skill_ids() {
 }
 
 managed_agent_relative_paths() {
-  tracked_catalog_agent_relative_paths
+  {
+    tracked_catalog_agent_relative_paths
+    for target in claude cursor; do
+      relative_file_list "$(tracked_catalog_target_agents_root "$target")"
+    done
+  } | sort -u
 }
 
 tracked_catalog_agent_relative_paths() {
@@ -193,9 +198,8 @@ print_catalog_summary() {
 # sync_opencode_instructions.
 # See docs/package-decisions-distribution-and-maintenance.md#opencode-の-agents-face-を-opt-out2026-09-14
 # A "-" skills override marks a target with no skills face. An "apm" agents face
-# marks a target whose agents/ is filled from an APM render of
-# catalog/.apm/agents: the sync neither writes nor prunes it, and doctor compares
-# its content. A "-" agents face
+# marks a target whose agents/ is filled by APM; doctor compares shared agents
+# and that target's package. A "-" agents face
 # marks one that must not receive the catalog agents at all (any agents/ is
 # removed). OpenCode takes both "-" faces:
 # it reads skills from ~/.claude/skills and ~/.agents/skills already, and it

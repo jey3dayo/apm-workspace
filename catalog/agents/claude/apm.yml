@@ -1,0 +1,8 @@
+name: catalog-claude-agents
+version: 1.0.0
+description: Claude-specific agent definitions
+targets: [claude]
+dependencies:
+  apm: []
+  mcp: []
+scripts: {}
