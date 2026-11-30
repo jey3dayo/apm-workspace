@@ -23,9 +23,10 @@ private skills under `~/.apm/skills/` (see the Private local overrides row).
 
 `apm_modules/`, `~/.claude/`, `~/.codex/`, and `~/.agents/skills/` are cache or
 delivery surfaces. Regenerate them instead of editing them. `apm compile -g`
-writes the guide to `~/.codex/AGENTS.md` and `~/.cursor/AGENTS.md`, and Claude
-reads it as `~/.claude/rules/ai-collaboration.md`. Legacy root copies from the
-old path are covered in the known issues of `docs/native-distribution.md`.
+writes the guide to `~/.codex/AGENTS.md`, `~/.cursor/AGENTS.md`, and
+`~/.gemini/config/AGENTS.md` (Antigravity). `apm install -g` deploys the Claude
+rule at `~/.claude/rules/ai-collaboration.md`. Legacy root copies from the old
+path are covered in the known issues of `docs/native-distribution.md`.
 
 ## Task Tracking
 
