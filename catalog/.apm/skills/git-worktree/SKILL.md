@@ -104,4 +104,4 @@ git worktree list
 - `references/git-wt-commands.md` — `git wt` の正確なフラグ・全コマンドが必要な時に読む
 - `references/configuration.md` — `wt.basedir` / `wt.copy` など repo 設定の詳細が必要な時に読む
 - [references/workflows.md](references/workflows.md) — feature 開発・並列作業などの手順パターンが必要な時に読む
-- `references/troubleshooting.md` — エラー診断・復旧手順が必要な時に読む
+- [Troubleshooting index](references/troubleshooting.md) — エラー診断・復旧手順を症状や目的から探す
