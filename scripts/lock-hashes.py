@@ -101,12 +101,19 @@ def entry_files(path):
     return files
 
 
+def canonical_hash_bytes(raw):
+    if b"\x00" in raw:
+        return raw
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw
+    return text.replace("\r\n", "\n").encode("utf-8")
+
+
 def file_digest(path):
-    digest = hashlib.sha256()
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as handle:
-        for block in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
+        return hashlib.sha256(canonical_hash_bytes(handle.read())).hexdigest()
 
 
 def pristine(lock, home, roots):

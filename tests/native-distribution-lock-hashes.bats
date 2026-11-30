@@ -97,6 +97,10 @@ add_unlisted_file_to_foo() {
   echo "not in the lock" >"$1/.claude/skills/foo/link.md"
 }
 
+rewrite_foo_as_crlf() {
+  printf 'old foo\r\n' >"$1/.claude/skills/foo/SKILL.md"
+}
+
 make_skills_root_an_absolute_link() {
   mv "$1/.claude/skills" "$1/real-skills"
   ln -s "$1/real-skills" "$1/.claude/skills"
@@ -128,6 +132,14 @@ make_claude_directory_a_link() {
   [ "$(cat "$M_HOME/.apm/native-migrate-$stamp.auto-approved-skips.txt")" = ".claude/skills/foo" ]
   [ "$(cat "$M_HOME/.claude/skills/foo/SKILL.md")" = "deployed by apm" ]
   [ "$(cat "$M_HOME/.claude/skills.bak-$stamp/foo/SKILL.md")" = "old foo" ]
+}
+
+@test "an old CRLF entry matches the previous lock's LF hash for approval" {
+  local stub="$FX/stub-apm-relock"
+  write_deploy_and_relock_stub "$stub"
+  prepare_migrate skip-lock-crlf "$stub" "old foo" rewrite_foo_as_crlf
+  [ ! -s "$M_REHEARSAL/skipped.txt" ]
+  [ "$(cat "$M_REHEARSAL/auto-approved-skips.txt")" = ".claude/skills/foo" ]
 }
 
 @test "an old entry edited after the previous lock recorded it is still reported for --allow-skip" {
