@@ -6,7 +6,7 @@ APM CLI は `mise.toml` で指定したバージョンを使います。配布�
 
 Issue [#68](https://github.com/jey3dayo/apm-workspace/issues/68) の対象だった catalog 移行、native への切替、旧 writer の退役、`native:sync` への集約は完了しています。[#136](https://github.com/jey3dayo/apm-workspace/issues/136) の design rule は scoped instruction へ移し、[#137](https://github.com/jey3dayo/apm-workspace/issues/137) の model policy は手動配置を続けます。更新手順は「ルールの更新」を参照してください。
 
-動作テストは `tests/native-distribution.bats`（`mise run test:sh` に含まれます）にあります。この checkout の `catalog/` と `manual-skills/` を fixture の git repo に入れ、実 APM で使い捨ての HOME へ配って検証します。macOS では `sandbox-exec` で通信と fixture 外への書き込みを拒否しており、fixture の置き場所は `APM_NATIVE_FIXTURE_ROOT` で変更できます。
+`mise run test:sh` は、native 配布の [設計](../tests/native-distribution-design.bats)・[ライフサイクル](../tests/native-distribution-lifecycle.bats)・[lock のハッシュ](../tests/native-distribution-lock-hashes.bats) の各テストを実行します。この checkout の `catalog/` と `manual-skills/` を fixture の git repo に入れ、実 APM で使い捨ての HOME へ配って検証します。macOS では `sandbox-exec` で通信と fixture 外への書き込みを拒否しており、fixture の置き場所は `APM_NATIVE_FIXTURE_ROOT` で変更できます。
 
 ## 入口
 
