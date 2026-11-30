@@ -68,7 +68,7 @@ Generate entity-relationship diagrams for data modeling.
 #### Step 3: Load References (Progressive Disclosure)
 
 - **Always load:** `references/xml-structure.md` for XML format basics
-- **For font issues:** `references/font-config.md` for font troubleshooting
+- **For font issues:** [`references/font-export-troubleshooting.md`](references/font-export-troubleshooting.md#troubleshooting) for font troubleshooting
 - **For AWS diagrams:** Use `assets/templates/aws-basic.drawio.xml` as the pattern
 - **For other types:** Use the shape and style examples in `references/xml-structure.md`
 - **For complex layouts:** Follow Step 5 and "Layout Requirements" below
@@ -194,12 +194,12 @@ Load these as needed using progressive disclosure:
 - Before/After examples (10 examples)
 - **Load when:** Creating any diagram (foundation knowledge)
 
-#### `font-config.md`
+#### [`font-config.md`](references/font-config.md)
 
-- Font hierarchy (model-level vs element-level)
-- PNG/SVG export font issues
-- Multi-language support
-- Troubleshooting guide (5 common issues)
+- [Font hierarchy (model-level vs element-level)](references/font-settings.md#font-hierarchy)
+- [PNG/SVG export font issues](references/font-export-troubleshooting.md#pngsvg-export-issues)
+- [Multi-language support](references/font-settings.md#multi-language-support)
+- [Troubleshooting guide (5 common issues)](references/font-export-troubleshooting.md#troubleshooting)
 - **Load when:** Font rendering problems, custom fonts needed
 
 ## Best Practices
