@@ -67,10 +67,10 @@ Generate entity-relationship diagrams for data modeling.
 
 #### Step 3: Load References (Progressive Disclosure)
 
-- **Always load:** `references/xml-structure.md` for XML format basics
+- **Always load:** the [XML reference index](references/xml-structure.md) and [XML fundamentals](references/xml-fundamentals.md) for XML format basics
 - **For font issues:** Start with the [font configuration index](references/font-config.md).
 - **For AWS diagrams:** Use `assets/templates/aws-basic.drawio.xml` as the pattern
-- **For other types:** Use the shape and style examples in `references/xml-structure.md`
+- **For other types:** Use [common shapes](references/xml-fundamentals.md#common-shapes) and [style syntax](references/xml-fundamentals.md#style-syntax)
 - **For complex layouts:** Follow Step 5 and "Layout Requirements" below
 
 #### Step 4: Generate XML
@@ -185,14 +185,21 @@ The template includes:
 
 Load these as needed using progressive disclosure:
 
-**`xml-structure.md`** (ALWAYS LOAD FIRST)
+[XML reference index](references/xml-structure.md) (ALWAYS LOAD FIRST)
+
+- Table of contents, checklist, and quick reference
+
+[XML fundamentals](references/xml-fundamentals.md)
 
 - Draw.io XML format fundamentals
 - mxGraphModel and mxCell structure
 - Style syntax reference
 - Common shapes and styles
-- Before/After examples (10 examples)
 - **Load when:** Creating any diagram (foundation knowledge)
+
+[XML Before/After examples](references/xml-examples.md)
+
+- Before/After examples (10 examples)
 
 #### [Font configuration index](references/font-config.md)
 
@@ -323,7 +330,7 @@ y = Math.round(y / 10) * 10;
 User: "Create an AWS architecture diagram for ECS deployment with ALB and RDS"
 
 Action:
-1. Load xml-structure.md (foundation)
+1. Load xml-structure.md and xml-fundamentals.md
 2. Select aws-basic.drawio.xml template
 3. Customize: ALB → ECS → RDS flow
 4. Apply all font/layout rules
@@ -336,7 +343,7 @@ Action:
 User: "フローチャートを作成して、予約承認プロセス用"
 
 Action:
-1. Load xml-structure.md
+1. Load xml-structure.md and xml-fundamentals.md
 2. Start from the Minimum Template
 3. Add: Start → Request → Decision → Notification → End
 4. Apply Japanese text width (35px/char)
@@ -388,4 +395,4 @@ This skill creates professional draw.io diagrams by:
 
 **Key Success Factor:** Explicit `fontFamily` in every text element ensures consistent rendering across app preview and PNG/SVG export.
 
-Load `references/xml-structure.md` first for every diagram, then load other references as needed based on diagram type and complexity.
+Load the [XML reference index](references/xml-structure.md) and [XML fundamentals](references/xml-fundamentals.md) first for every diagram, then load other references as needed based on diagram type and complexity.
