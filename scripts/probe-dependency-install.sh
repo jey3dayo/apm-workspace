@@ -123,7 +123,18 @@ default_branch_head() {
 # Prints "<ref-label> <sha>" when apm accepts the candidate, nothing when it blocks it.
 accepted_candidate() {
   local repo="$1" label="$2" sha="$3" manifest="$WORK_DIR/hold-manifest.yml" path status=0
-  path="$(awk -F '|' -v repo="$repo" '$3 == "path" && ($1 == repo || index($1, repo "/") == 1) { print $1 }' <(awk -f "$SCRIPT_DIR/lib/manifest-ref-normalize.awk" -f "$SCRIPT_DIR/lib/manifest-sha-pins.awk" "$REPO_ROOT/apm.yml"))"
+  path="$(
+    awk -f "$SCRIPT_DIR/lib/manifest-ref-normalize.awk" -f "$SCRIPT_DIR/lib/manifest-sha-pins.awk" "$REPO_ROOT/apm.yml" |
+      awk -F '|' -v repo="$repo" '
+        BEGIN { sub(/^github\.com\//, "", repo); repo = tolower(repo) }
+        {
+          key = $4
+          sub(/^github\.com\//, "", key)
+          key = tolower(key)
+          if (key == repo || index(key, repo "/") == 1) print $1
+        }
+      '
+  )" || indeterminate "could not read manifest dependencies for $repo"
   [ -n "$path" ] && [[ "$path" != *$'\n'* ]] || indeterminate "expected one manifest dependency for $repo"
   render_probe_manifest "$REPO_ROOT/apm.yml" "$path#$sha" >"$manifest" ||
     indeterminate "could not render a probe manifest from $REPO_ROOT/apm.yml"
