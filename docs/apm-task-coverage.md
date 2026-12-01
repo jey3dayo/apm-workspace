@@ -3,7 +3,7 @@
 ## Operational Contract
 
 - The authoring checkout owns task wiring and catalog sources; the root [`AGENTS.md`](../AGENTS.md) describes path ownership and the consumer state in `~/.apm`.
-- `mise run native:sync` is the sole rollout task. [`native-distribution.md`](native-distribution.md) owns its stages, delivery targets, and rollback. `setup:mcp:host` also writes to HOME.
+- `mise run native:sync` is the sole rollout task. [`native-distribution.md`](native-distribution.md) owns its stages, delivery targets, and rollback. `setup:mcp:host` and `setup:rex:host` also write to HOME.
 - The bold-heading formatter helper is vendored at `scripts/replace-bold-headings.ts`; it is not loaded from `~/.config`.
 
 ## Source Of Truth
@@ -42,3 +42,4 @@ The workspace-local public `mise tasks` list is `check`, `format`, `native:sync`
 - opt-in semantic lint: `jev:dry-run`, `jev:check` (not part of `check`; `jev:check` needs `TYPESAFE_API_KEY`).
 - native operations: `native:sync` is the only native task. See [the rollout procedure](native-distribution.md#実-home-を切り替える手順) for its internal stages.
 - bootstrap hooks: `bootstrap`, `setup:mcp:host`
+- host setup outside bootstrap: `setup:rex:host` (once per account; run by hand)

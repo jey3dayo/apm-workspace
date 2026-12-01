@@ -38,6 +38,7 @@ CATALOG_DIR_NAME="catalog"
 INTAKE_PENDING_WARN_THRESHOLD=10
 
 . "$APM_LIB_DIR/host-mcp.sh"
+. "$APM_LIB_DIR/host-rex.sh"
 . "$APM_LIB_DIR/intake.sh"
 . "$APM_LIB_DIR/catalog-instructions.sh"
 . "$APM_LIB_DIR/catalog-inventory.sh"
@@ -47,6 +48,7 @@ INTAKE_PENDING_WARN_THRESHOLD=10
 if [ "${BASH_SOURCE[0]}" = "${0}" ]; then
   case "$COMMAND" in
     setup:mcp:host) cmd_setup_host_mcp ;;
+    setup:rex:host) cmd_setup_host_rex ;;
     sync:opencode) cmd_sync_opencode ;;
     validate) cmd_validate ;;
     validate:catalog) cmd_validate_catalog ;;
