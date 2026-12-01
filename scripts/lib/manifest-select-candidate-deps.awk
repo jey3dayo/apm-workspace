@@ -19,6 +19,20 @@ function normalized_ref(value, quote, ref) {
 function ref_matches(wanted, actual) {
   return actual == wanted || index(actual, wanted "/") == 1
 }
+function structured_line(line, prefix_length, value, position, colon, key, quote) {
+  value = substr(line, prefix_length + 1)
+  if (!match(value, /^[[:alnum:]_-]+:([[:space:]]+|$)/)) return line
+  position = prefix_length + RLENGTH
+  colon = index(value, ":")
+  key = substr(value, 1, colon - 1)
+  if (key == "git") {
+    entry_key = substr(line, position + 1)
+  } else if (key == "ref") {
+    quote = opening_quote(substr(line, position + 1))
+    line = replace_pin(line, position + length(quote), quote, 1)
+  }
+  return line
+}
 function flush_entry() {
   if (entry_pinned && ref_matches(wanted_repo, normalized_ref(entry_key))) {
     printf "%s", entry
@@ -26,6 +40,7 @@ function flush_entry() {
   entry = ""
   entry_key = ""
   entry_pinned = 0
+  entry_structured = 0
 }
 function replace_pin(line, position, quote, structured, value, suffix, replaced) {
   value = substr(line, position + 1)
@@ -57,12 +72,12 @@ in_dependencies && /^  [^[:space:]#-]/ {
 in_apm && match($0, /^    -[[:space:]]+/) {
   entry_prefix_length = RLENGTH
   flush_entry()
-  entry = $0 "\n"
   value = substr($0, entry_prefix_length + 1)
-  if (value ~ /^git:[[:space:]]+/) {
-    sub(/^git:[[:space:]]+/, "", value)
-    entry_key = value
+  entry_structured = (value ~ /^[[:alnum:]_-]+:([[:space:]]|$)/)
+  if (entry_structured) {
+    entry = structured_line($0, entry_prefix_length) "\n"
   } else {
+    entry = $0 "\n"
     sub(/[[:space:]]+#.*$/, "", value)
     position = index(value, "#")
     if (position) {
@@ -75,10 +90,8 @@ in_apm && match($0, /^    -[[:space:]]+/) {
 }
 in_apm && entry != "" && (/^      / || /^[[:space:]]*$/ || /^[[:space:]]*#/) {
   line = $0
-  if (match(line, /^      ref:[[:space:]]+/)) {
-    position = RLENGTH
-    quote = opening_quote(substr(line, position + 1))
-    line = replace_pin(line, position + length(quote), quote, 1)
+  if (entry_structured && match(line, /^ +/) && RLENGTH == entry_prefix_length) {
+    line = structured_line(line, entry_prefix_length)
   }
   entry = entry line "\n"
   next

@@ -69,6 +69,31 @@ probe_hold() {
   grep -Fxq "        - codex" "$PROBE_MANIFEST"
 }
 
+@test "holds probe sends the candidate SHA for a path-first structured dependency" {
+  local url=https://github.com/fixture-owner/package.git
+  local entry
+  entry="    - path: skills/path#$held
+      git: $url
+      ref: $held"
+  probe_hold fixture-owner/package "$entry"
+  [ "$status" -eq 0 ]
+  grep -Fxq "    - path: skills/path#$held" "$PROBE_MANIFEST"
+  grep -Fxq "      ref: \"$PROBE_CANDIDATE\"" "$PROBE_MANIFEST"
+}
+
+@test "holds probe selects path-first and short dependencies from the same repo" {
+  local url=https://github.com/fixture-owner/package.git
+  local entry
+  entry="    - path: skills/path#$held
+      ref: $held
+      git: $url
+    - fixture-owner/package/skills/short#$held"
+  probe_hold fixture-owner/package "$entry"
+  [ "$status" -eq 0 ]
+  grep -Fxq "      ref: \"$PROBE_CANDIDATE\"" "$PROBE_MANIFEST"
+  grep -Fxq "    - fixture-owner/package/skills/short#$PROBE_CANDIDATE" "$PROBE_MANIFEST"
+}
+
 @test "holds probe sends every matching package and excludes unrelated packages" {
   local url=https://github.com/fixture-owner/package.git
   local entry
