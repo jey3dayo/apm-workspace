@@ -96,9 +96,8 @@ Windows is out of scope.
 - Do not hard-code versioned model IDs in role or tier guidance in skills,
   agent definitions, instructions, or docs. Write in terms of role and tier;
   concrete policy IDs belong in
-  `catalog/.apm/skills/orchestrator-worker/references/models.md`. Runtime helper
-  allowlists and their focused tests are required mirrors and must change with
-  that table. Short aliases in config values (e.g. `model: sonnet`) are allowed.
+  `catalog/.apm/skills/orchestrator-worker/references/models.md`. Short aliases
+  in config values (e.g. `model: sonnet`) are allowed.
 
 ## Cache Recovery
 

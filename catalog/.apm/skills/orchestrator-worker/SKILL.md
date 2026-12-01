@@ -26,7 +26,7 @@ description: >-
 | Reviewer  | SHA 固定 code review / 設計文書 review                                                                                                 | Orchestrator 機能を担う側（Steward または Architect）。spawn 経路と pane 経路の両方可 |
 | Worker    | 実装（設計済みタスク）                                                                                                                 | Orchestrator 機能を担う側                                                             |
 
-**各役割の platform 別モデル対応は [references/models.md](references/models.md) が正本。** モデル更新時はその表と、対応する helper allowlist を揃える。
+**各役割の platform 別モデル対応は [references/models.md](references/models.md) が正本。** モデル更新時に変えるのはその表で、手順は同ファイルの「モデルを更改するとき」に従う。
 
 「Orchestrator」は役ではなく機能。Steward / Architect のうち、後述の許可条件を満たす側が担う。
 
