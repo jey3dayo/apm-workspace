@@ -43,12 +43,55 @@ probe_hold() {
   local url=https://github.com/fixture-owner/package.git
   probe_hold fixture-owner/package "    - git: $url"$'\n'"      ref: $held"
   [ "$status" -eq 0 ]
-  grep -Fxq "    - $url#$PROBE_CANDIDATE" "$PROBE_MANIFEST"
+  grep -Fxq "    - git: $url" "$PROBE_MANIFEST"
+  grep -Fxq "      ref: \"$PROBE_CANDIDATE\"" "$PROBE_MANIFEST"
+  ! grep -Fq "      ref: $held" "$PROBE_MANIFEST"
+}
+
+@test "holds probe preserves structured path metadata while updating only its ref" {
+  local url=https://github.com/fixture-owner/package.git
+  local entry
+  entry="    - git: $url
+      path: skills/second
+      ref: $held # pinned release
+      alias: second-skill
+      skills:
+        - second
+      targets:
+        - codex"
+  probe_hold fixture-owner/package "$entry"
+  [ "$status" -eq 0 ]
+  grep -Fxq "    - git: $url" "$PROBE_MANIFEST"
+  grep -Fxq "      path: skills/second" "$PROBE_MANIFEST"
+  grep -Fxq "      ref: \"$PROBE_CANDIDATE\" # pinned release" "$PROBE_MANIFEST"
+  grep -Fxq "      alias: second-skill" "$PROBE_MANIFEST"
+  grep -Fxq "        - second" "$PROBE_MANIFEST"
+  grep -Fxq "        - codex" "$PROBE_MANIFEST"
+}
+
+@test "holds probe sends every matching package and excludes unrelated packages" {
+  local url=https://github.com/fixture-owner/package.git
+  local entry
+  entry="    - fixture-owner/package/skills/first#$held
+    - fixture-owner/package/skills/second#$held
+    - 'fixture-owner/package/skills/third#$held'
+    - git: $url
+      path: skills/fourth
+      ref: \"$held\"
+    - fixture-owner/unrelated#$held"
+  probe_hold fixture-owner/package "$entry"
+  [ "$status" -eq 0 ]
+  grep -Fxq "    - fixture-owner/package/skills/first#$PROBE_CANDIDATE" "$PROBE_MANIFEST"
+  grep -Fxq "    - fixture-owner/package/skills/second#$PROBE_CANDIDATE" "$PROBE_MANIFEST"
+  grep -Fxq "    - 'fixture-owner/package/skills/third#$PROBE_CANDIDATE'" "$PROBE_MANIFEST"
+  grep -Fxq "      path: skills/fourth" "$PROBE_MANIFEST"
+  grep -Fxq "      ref: \"$PROBE_CANDIDATE\"" "$PROBE_MANIFEST"
+  ! grep -Fq "fixture-owner/unrelated" "$PROBE_MANIFEST"
 }
 
 @test "holds probe rejects a missing dependency before calling APM" {
   probe_hold fixture-owner/missing
   [ "$status" -eq 2 ]
-  [[ "$output" == *"expected one manifest dependency for fixture-owner/missing"* ]]
+  [[ "$output" == *"no SHA-pinned manifest dependency found for fixture-owner/missing"* ]]
   [ ! -e "$PROBE_MANIFEST" ]
 }

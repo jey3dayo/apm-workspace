@@ -32,13 +32,13 @@ resolve_apm() {
 
 # native.sh render resolves the repository from its own location, so it runs from a staged copy holding the manifest.
 render_probe_manifest() {
-  local manifest="$1" only="${2:-}" stage
+  local manifest="$1" candidates="${2:-}" stage
   stage="$(mktemp -d "$WORK_DIR/render.XXXXXX")"
   mkdir -p "$stage/scripts"
   cp -R "$SCRIPT_DIR/." "$stage/scripts/"
   cp "$manifest" "$stage/apm.yml"
   bash "$stage/scripts/native.sh" render --source-ref "$PLACEHOLDER_SHA" |
-    awk -v only="$only" -f "$SCRIPT_DIR/lib/manifest-ref-normalize.awk" -f "$SCRIPT_DIR/lib/manifest-external-deps.awk"
+    awk -v candidates="$candidates" -f "$SCRIPT_DIR/lib/manifest-ref-normalize.awk" -f "$SCRIPT_DIR/lib/manifest-external-deps.awk"
 }
 
 # Returns 0 when apm installs the manifest, 1 when apm blocks it, 2 for any other failure.
@@ -122,21 +122,13 @@ default_branch_head() {
 
 # Prints "<ref-label> <sha>" when apm accepts the candidate, nothing when it blocks it.
 accepted_candidate() {
-  local repo="$1" label="$2" sha="$3" manifest="$WORK_DIR/hold-manifest.yml" path status=0
-  path="$(
-    awk -f "$SCRIPT_DIR/lib/manifest-ref-normalize.awk" -f "$SCRIPT_DIR/lib/manifest-sha-pins.awk" "$REPO_ROOT/apm.yml" |
-      awk -F '|' -v repo="$repo" '
-        BEGIN { sub(/^github\.com\//, "", repo); repo = tolower(repo) }
-        {
-          key = $4
-          sub(/^github\.com\//, "", key)
-          key = tolower(key)
-          if (key == repo || index(key, repo "/") == 1) print $1
-        }
-      '
-  )" || indeterminate "could not read manifest dependencies for $repo"
-  [ -n "$path" ] && [[ "$path" != *$'\n'* ]] || indeterminate "expected one manifest dependency for $repo"
-  render_probe_manifest "$REPO_ROOT/apm.yml" "$path#$sha" >"$manifest" ||
+  local repo="$1" label="$2" sha="$3" manifest="$WORK_DIR/hold-manifest.yml"
+  local candidates="$WORK_DIR/candidate-dependencies.yml" status=0
+  awk -v repo="$repo" -v sha="$sha" -f "$SCRIPT_DIR/lib/manifest-ref-normalize.awk" \
+    -f "$SCRIPT_DIR/lib/manifest-select-candidate-deps.awk" "$REPO_ROOT/apm.yml" >"$candidates" ||
+    indeterminate "could not read manifest dependencies for $repo"
+  [ -s "$candidates" ] || indeterminate "no SHA-pinned manifest dependency found for $repo"
+  render_probe_manifest "$REPO_ROOT/apm.yml" "$candidates" >"$manifest" ||
     indeterminate "could not render a probe manifest from $REPO_ROOT/apm.yml"
   probe_install "$manifest" || status=$?
   case "$status" in

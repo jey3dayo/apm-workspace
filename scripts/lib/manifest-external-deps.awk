@@ -1,9 +1,8 @@
 # Filters a manifest down to what an install probe needs: every top-level key is
-# kept, `dependencies.apm` entries whose repository is jey3dayo/apm-workspace
-# (string or `git:` form; comments and refs are not consulted) are dropped, and
-# the `dependencies.mcp` subtree is dropped. With -v only=<dependency>, the whole
-# `dependencies.apm` list is replaced by that single entry. Invoked as:
-#   awk [-v only=<owner/repo#ref>] -f scripts/lib/manifest-ref-normalize.awk -f scripts/lib/manifest-external-deps.awk <manifest_path>
+# kept, workspace `dependencies.apm` entries are dropped, and `dependencies.mcp`
+# is dropped. With -v candidates=<file>, `dependencies.apm` is replaced by the
+# original declarations in that file. Invoked as:
+#   awk [-v candidates=<file>] -f scripts/lib/manifest-ref-normalize.awk -f scripts/lib/manifest-external-deps.awk <manifest_path>
 function repo_id(value, id) {
   sub(/[[:space:]]+#.*$/, "", value)
   id = canonical_ref(value)
@@ -48,12 +47,19 @@ in_dependencies && /^  [^[:space:]#-]/ {
   if (!in_mcp) {
     print
   }
-  if (in_apm && only != "") {
-    print "    - " only
+  if (in_apm && candidates != "") {
+    while ((candidate_status = getline candidate_line < candidates) > 0) {
+      print candidate_line
+    }
+    candidate_close_status = close(candidates)
+    if (candidate_status < 0 || candidate_close_status != 0) {
+      print "could not read candidate dependency declarations" > "/dev/stderr"
+      exit 2
+    }
   }
   next
 }
-in_mcp || (in_apm && only != "") {
+in_mcp || (in_apm && candidates != "") {
   next
 }
 in_apm && /^    -[[:space:]]/ {
