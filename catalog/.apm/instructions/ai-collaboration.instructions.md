@@ -84,7 +84,7 @@ permission や PreToolUse hook のポリシーで拒否されたコマンドは�
 - 委譲は組み込みサブエージェント（Claude の Agent tool / Codex の `spawn_agent`）を既定にする。選んだ model や必要な強制境界を組み込みで満たせないとき、または別プロセス・別セッションが要るとき（セッション間の引き継ぎを含む）だけ T3 Code（T3 MCP）経由を使う。verdict review の既定は `orchestrator-worker`「Reviewer の tier」の `codex exec -s read-only`。
 - 実行時に read-only を強制できていない経路の reviewer を verdict へ格上げしない
 - Worker のモデル名をユーザーが指定したら（例:「luna で」）、それが platform を跨ぐ明示指示にあたる。既定は同一 platform 内で完結させる
-- pane / workspace を勝手に作らない。ユーザーが「用意して」と指示したときだけ作り、作った実体を読み戻してから報告する。手順は `herdr` スキルが正本（具体コマンドをここに写さない）
+- pane / workspace を勝手に作らない。ユーザーが「用意して」と指示したときだけ作り、作った実体を読み戻してから報告する。手順は使っている端末のスキル（`rex` / `herdr`）が正本（具体コマンドをここに写さない）
 - Worker の `DONE` は未検証の申告として扱う。Orchestrator が実際の比較元を確定し、差分、変更対象、要求との対応を独立に確認する
 - 同一 checkout の並行セッションでは、編集対象が重なりうる／不明なとき実装 Worker を隔離 worktree に置く（互いに素なら同一 worktree 可。詳細は `orchestrator-worker`）。共有ツリーでは他セッションの差分を破棄・一括 stage しない。完了は idle やツリー静止ではなく、相手の明示の完了合図を正とし、成果物の独立確認はそのあと（または作業停止を確認したあと）に行う（手順の詳細は `herdr`）
 - DoD に定める full gate は Orchestrator が実行し、Worker の実行報告では代替しない
