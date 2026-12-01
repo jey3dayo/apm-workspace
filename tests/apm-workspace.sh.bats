@@ -222,7 +222,8 @@ write_holds_fixture_pin() {
 }
 
 @test "setup:rex:host stays out of bootstrap" {
-  run grep -A3 '^\[tasks.bootstrap\]' "$REPO_ROOT/mise.toml"
-  [ "$status" -eq 0 ]
-  [[ "$output" != *"setup:rex:host"* ]]
+  local section
+  section=$(awk '/^\[tasks.bootstrap\]/ {in_section=1; next} /^\[/ {in_section=0} in_section' "$REPO_ROOT/mise.toml")
+  [[ "$section" == *"setup:mcp:host"* ]]
+  [[ "$section" != *"setup:rex:host"* ]]
 }
