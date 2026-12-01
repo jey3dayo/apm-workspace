@@ -56,6 +56,11 @@ description = "Configure host-local MCP servers for Codex and Claude"
 hide = true
 run = "bash ./scripts/apm-workspace.sh setup:mcp:host"
 
+[tasks."setup:rex:host"]
+description = "Install the rex skill and hooks on this host (run once per account)"
+hide = true
+run = "bash ./scripts/apm-workspace.sh setup:rex:host"
+
 [tasks."upgrade:deps"]
 description = "Regenerate apm.lock.yaml after pin updates, listing holds in docs/dependency-holds.txt"
 run = "bash ./scripts/upgrade-deps.sh"

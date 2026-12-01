@@ -203,3 +203,27 @@ write_holds_fixture_pin() {
   [ "$status" -eq 0 ]
   rm -rf "$holds_workspace_dir"
 }
+
+@test "setup:rex:host runs rex skill setup and then reports its status" {
+  local stub_bin="$BATS_TEST_TMPDIR/bin"
+  mkdir -p "$stub_bin"
+  printf '#!/usr/bin/env bash\nprintf "rex %%s\\n" "$*" >>"$REX_CALLS"\n' >"$stub_bin/rex"
+  chmod +x "$stub_bin/rex"
+
+  run env PATH="$stub_bin:$PATH" REX_CALLS="$BATS_TEST_TMPDIR/calls" bash "$SCRIPT_UNDER_TEST" setup:rex:host
+  [ "$status" -eq 0 ]
+  [ "$(cat "$BATS_TEST_TMPDIR/calls")" = $'rex skill setup\nrex skill status' ]
+}
+
+@test "setup:rex:host fails when rex is not installed" {
+  run env PATH="/usr/bin:/bin" bash "$SCRIPT_UNDER_TEST" setup:rex:host
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"rex not found"* ]]
+}
+
+@test "setup:rex:host stays out of bootstrap" {
+  local section
+  section=$(awk '/^\[tasks.bootstrap\]/ {in_section=1; next} /^\[/ {in_section=0} in_section' "$REPO_ROOT/mise.toml")
+  [[ "$section" == *"setup:mcp:host"* ]]
+  [[ "$section" != *"setup:rex:host"* ]]
+}
