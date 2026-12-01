@@ -1,6 +1,6 @@
 lockfile_version: '4'
-generated_at: '2026-11-29T23:06:27.036389+00:00'
-apm_version: 0.39.0
+generated_at: '2026-12-01T18:54:06.055960+00:00'
+apm_version: 0.39.2
 manifest_targets:
 - agent-skills
 - antigravity
@@ -53,8 +53,8 @@ dependencies:
 - repo_url: browser-use/browser-harness
   name: browser-harness
   host: github.com
-  resolved_commit: 76f1459c4d259d3d7a29bc23eee307a2c4895391
-  resolved_ref: 76f1459c4d259d3d7a29bc23eee307a2c4895391
+  resolved_commit: 83bd7548823fd9fee65463014a79c35ff338ec3d
+  resolved_ref: 83bd7548823fd9fee65463014a79c35ff338ec3d
   version: unknown
   virtual_path: skills/browser-harness
   is_virtual: true
@@ -177,8 +177,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: thermo-nuclear-code-quality-review
   host: github.com
-  resolved_commit: 7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9
-  resolved_ref: 7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: cursor-team-kit/skills/thermo-nuclear-code-quality-review
   is_virtual: true
@@ -199,8 +199,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: architect
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/architect
   is_virtual: true
@@ -213,8 +213,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: blast-radius
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/blast-radius
   is_virtual: true
@@ -227,8 +227,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: correct
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/correct
   is_virtual: true
@@ -241,8 +241,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: how
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/how
   is_virtual: true
@@ -255,8 +255,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: no-comments
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/no-comments
   is_virtual: true
@@ -269,8 +269,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: principle-fix-root-causes
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/principle-fix-root-causes
   is_virtual: true
@@ -283,8 +283,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: principle-prove-it-works
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/principle-prove-it-works
   is_virtual: true
@@ -297,8 +297,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: principle-redesign-from-first-principles
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/principle-redesign-from-first-principles
   is_virtual: true
@@ -311,8 +311,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: principle-test-behavior-not-implementation
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/principle-test-behavior-not-implementation
   is_virtual: true
@@ -325,8 +325,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: reframe
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/reframe
   is_virtual: true
@@ -339,8 +339,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: sharpen
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/sharpen
   is_virtual: true
@@ -353,8 +353,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: why
   host: github.com
-  resolved_commit: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
-  resolved_ref: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
   version: unknown
   virtual_path: pstack/skills/why
   is_virtual: true
@@ -369,7 +369,7 @@ dependencies:
   host: github.com
   resolved_commit: 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c
   resolved_ref: 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c
-  version: unknown
+  version: 0.0.0
   package_type: skill_bundle
   deployed_files:
   - .agents/skills/animation-performance
@@ -545,8 +545,8 @@ dependencies:
 - repo_url: ibelick/ui-skills
   name: ui-skills
   host: github.com
-  resolved_commit: 7ef0076fce1dfa39dd2bc43b7dc13add6eda8a41
-  resolved_ref: 7ef0076fce1dfa39dd2bc43b7dc13add6eda8a41
+  resolved_commit: 4d766c65fc3c63c611ecbc375882231152dea8c4
+  resolved_ref: 4d766c65fc3c63c611ecbc375882231152dea8c4
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -577,23 +577,11 @@ dependencies:
     .claude/skills/improve-ui/SKILL.md: sha256:fa2ac808f6d9dab7bb3620880b014d2c18e227e5b006102856038096e573e69a
     .claude/skills/improve-ui/agents/openai.yaml: sha256:933af431364517518cbcfcd4e70eb8e8b390ead920abc48c071a4eedb6747183
     .claude/skills/improve-ui/references/plan-template.md: sha256:8faca7a14659a7f951d3b89fb730a43a4ce99966cc00481bf83d82b90f34b868
-  content_hash: sha256:d899aaf187be6656aa6ed0286612d72d61077e065de4e72970a09927898a100a
+  content_hash: sha256:37986a15f61d0107ae050b4059214b1c3e640b15aafd49ddd0ebb04a24384232
   skill_subset:
   - fixing-accessibility
   carried_licenses:
   - path: skills/baseline-ui/LICENSE
-    source: LICENSE
-    hash: sha256:c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b
-  - path: skills/component-canvas/LICENSE
-    source: LICENSE
-    hash: sha256:c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b
-  - path: skills/create-canvas/LICENSE
-    source: LICENSE
-    hash: sha256:c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b
-  - path: skills/create-design-md/LICENSE
-    source: LICENSE
-    hash: sha256:c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b
-  - path: skills/device-frames/LICENSE
     source: LICENSE
     hash: sha256:c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b
   - path: skills/fixing-accessibility/LICENSE
@@ -603,9 +591,6 @@ dependencies:
     source: LICENSE
     hash: sha256:c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b
   - path: skills/fixing-motion-performance/LICENSE
-    source: LICENSE
-    hash: sha256:c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b
-  - path: skills/improve-ui/LICENSE
     source: LICENSE
     hash: sha256:c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b
   - path: skills/ui-skills-root/LICENSE
@@ -1297,8 +1282,8 @@ dependencies:
 - repo_url: mattpocock/skills
   name: mattpocock-skills
   host: github.com
-  resolved_commit: 255351f0a1d3a3a1b6fcf87200c1110f5e8c5777
-  resolved_ref: 255351f0a1d3a3a1b6fcf87200c1110f5e8c5777
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
   version: 1.3.2
   package_type: marketplace_plugin
   deployed_files:
@@ -1455,7 +1440,7 @@ dependencies:
     .claude/skills/writing-for-agents/SKILL-MECHANICS.md: sha256:c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059
     .claude/skills/writing-for-agents/SKILL.md: sha256:551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
     .claude/skills/writing-for-agents/agents/openai.yaml: sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b
-  content_hash: sha256:314b8a1412db9e7e613c0ac40d7cb76a850673c150407a9df33cd0566c0a357f
+  content_hash: sha256:f514b3018891158d3ad57fb277c4d42d222259050046a99fa52853044181ed56
   skill_subset:
   - codebase-design
   - domain-modeling
@@ -1623,6 +1608,9 @@ dependencies:
   - path: skills/in-progress/loop-me/LICENSE
     source: LICENSE
     hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+  - path: skills/in-progress/perfect-docs/LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
   - path: skills/in-progress/setup-ts-deep-modules/LICENSE
     source: LICENSE
     hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
@@ -1674,8 +1662,8 @@ dependencies:
 - repo_url: millionco/react-doctor
   name: react-doctor
   host: github.com
-  resolved_commit: b6ba66ef427bf81995555e380eeba679f8b5d305
-  resolved_ref: b6ba66ef427bf81995555e380eeba679f8b5d305
+  resolved_commit: 5557d393ab3f919891e1b242a1821804da4d1f61
+  resolved_ref: 5557d393ab3f919891e1b242a1821804da4d1f61
   version: unknown
   virtual_path: skills/react-doctor
   is_virtual: true
@@ -1886,8 +1874,8 @@ dependencies:
 - repo_url: nextlevelbuilder/ui-ux-pro-max-skill
   name: ui-ux-pro-max
   host: github.com
-  resolved_commit: 968fb3156775cd86f2b2be8652fa25971b9ecacd
-  resolved_ref: 968fb3156775cd86f2b2be8652fa25971b9ecacd
+  resolved_commit: b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
+  resolved_ref: b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
   version: 2.15.0
   package_type: marketplace_plugin
   deployed_files:
@@ -2186,7 +2174,7 @@ dependencies:
     .claude/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py: sha256:b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4
     .claude/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py: sha256:74897571398585f27e2c35d09d81b0a531c8c774f4a2967e5e1b1d1b05a483d9
     .claude/skills/ui-ux-pro-max/scripts/validate_data.py: sha256:a599aa256049cf30954d1f164721b99e453eb7e4cb8241bcab2d5573e6cf58b8
-  content_hash: sha256:b669f45588a48987e1551f7371760883feaae6fca28b153e9a8c54a9ba16252f
+  content_hash: sha256:bf267296fa63251442b83c40bfa9c284974a086b7c3adc30cbbb8214611a6b6d
   skill_subset:
   - ui-ux-pro-max
   target_subset:
@@ -3256,8 +3244,8 @@ dependencies:
 - repo_url: vercel-labs/agent-desktop
   name: agent-desktop
   host: github.com
-  resolved_commit: b0b7277bea09b770ef9d1fb45aad667bc432cd57
-  resolved_ref: b0b7277bea09b770ef9d1fb45aad667bc432cd57
+  resolved_commit: 43d839c169979447d3f2773193fc99e41ee7fcde
+  resolved_ref: 43d839c169979447d3f2773193fc99e41ee7fcde
   version: unknown
   virtual_path: skills/agent-desktop
   is_virtual: true
@@ -3288,7 +3276,7 @@ dependencies:
     .claude/skills/agent-desktop/references/commands-observation.md: sha256:983291f1f8272fe3bea0a099d3faaf1aa6694c4e1f1a36c83362d9a1cd58e2f7
     .claude/skills/agent-desktop/references/commands-system.md: sha256:a99042f2cecf66f315f3bc38e4cf265bf36441ff08a4a4e847c718e1b6f2deb4
     .claude/skills/agent-desktop/references/workflows.md: sha256:e78194d24d3963d10a8069833c90a1bdb932f0ab8f6b645df79149d95471645c
-  content_hash: sha256:3796beca0aeb0bed60137ddc34cd4f14e9229eb042c78ebd97e8e8c98e42baf9
+  content_hash: sha256:f565aa18ff425f4a50eeb2ba2b4f4ef9b7eb94020c3dc4044d7cbf5304119477
   carried_licenses:
   - path: LICENSE
     source: LICENSE
