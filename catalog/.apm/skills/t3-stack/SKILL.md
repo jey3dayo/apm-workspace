@@ -161,7 +161,7 @@ T3 の内側では、スレッド同士で読む・送る・文脈を移すこ�
 
 注意：同じプロファイルを通常の Chrome（headed）が掴んでいる間は、chrome-devtools-mcp は `The browser is already running` で起動できない。MCP から使う前に headed のウィンドウを閉じる。
 
-## herdr との併用
+## Rex / herdr との併用
 
-- herdr は人間がふだん使うだけで、bot の開発の連絡と作業はすべて T3 に寄せる。
+- Rex と herdr は人間がふだん使う端末で、bot の開発の連絡と作業はすべて T3 に寄せる。
 - ペインを閉じる前は毎回人間に確認する（review と runner のペインも例外にしない）。
