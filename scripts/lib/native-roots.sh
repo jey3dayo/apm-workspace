@@ -77,6 +77,10 @@ migrate_deployed_record() {
   printf '%s/.apm/native-migrate-%s.deployed.txt\n' "$1" "$2"
 }
 
+migrate_deployed_files_record() {
+  printf '%s/.apm/native-migrate-%s.deployed-files.txt\n' "$1" "$2"
+}
+
 # "<root><TAB><top-level entry>" for each entry of MIGRATE_ROOTS that the previous apm.lock.yaml of this HOME lists in a
 # deployed_files list (the lock a native deployment left; there is none before the first migrate).
 previous_deployed_entries() {
@@ -115,6 +119,7 @@ migrate_roots() {
   done
   mkdir -p "$home/.apm"
   previous_deployed_entries "$home" >"$(migrate_deployed_record "$home" "$stamp")"
+  previous_deployed_files "$home" >"$(migrate_deployed_files_record "$home" "$stamp")"
   for root in $MIGRATE_ROOTS; do
     if [ -e "$home/$root" ] || [ -L "$home/$root" ]; then
       printf 'moved\t%s\n' "$root" >>"$record"
@@ -218,6 +223,14 @@ load_previous_lock_hashes() {
   fi
   PREVIOUS_LOCK_READ=1
 }
+
+# The HOME-relative files the previous apm.lock.yaml of HOME $1 records in deployed_file_hashes, one per line; nothing
+# when it cannot be read strictly. A subshell, so the globals of load_previous_lock_hashes do not leak.
+previous_deployed_files() (
+  load_previous_lock_hashes "$1/.apm/apm.lock.yaml"
+  [ "$PREVIOUS_LOCK_READ" = 1 ] || exit 0
+  printf '%s\n' "$PREVIOUS_LOCK_HASHES" | awk 'length($0) > 66 { print substr($0, 67) }'
+)
 
 assert_design_rule() (
   local home="$1" sha="$2" previous=""
@@ -440,11 +453,56 @@ with open(record, "w", encoding="utf-8") as fh:
 PYEOF
 }
 
+# True when the lock $1 (a plain file) lists the entry $2 or a path below it in a dependency whose executables apm did not
+# withhold: a file of a withheld package may be parked rather than removed upstream. A loose read; it only narrows a rule.
+lock_deploys_entry() {
+  [ -f "$1" ] && [ ! -L "$1" ] && ENTRY="$2" awk '
+    function end_dependency() {
+      if (listed && !withheld) found = 1
+      listed = 0
+      withheld = 0
+    }
+    function read_key(key, value) {
+      if (key !~ /^exec_status:/) return
+      value = key
+      sub(/^exec_status:/, "", value)
+      gsub(/["\047[:space:]]/, "", value)
+      if (value == "gated_pending_approval" || value == "denied") withheld = 1
+    }
+    BEGIN { entry = ENVIRON["ENTRY"] }
+    /^[^[:space:]#-]/ { end_dependency(); in_dependencies = ($0 ~ /^dependencies:[[:space:]]*$/); next }
+    !in_dependencies { next }
+    /^- / { end_dependency(); read_key(substr($0, 3)); next }
+    /^  [^[:space:]-]/ { read_key(substr($0, 3)); next }
+    /^[[:space:]]+- / {
+      line = $0
+      sub(/^[[:space:]]+- /, "", line)
+      gsub(/["\047]/, "", line)
+      if (line == entry || index(line, entry "/") == 1) listed = 1
+    }
+    END { end_dependency(); exit !found }
+  ' "$1"
+}
+
+# True when the files record $1 (migrate_deployed_files_record) holds the path $2 and $3, that path in the moved-aside
+# root, is still a regular file, or holds a path below $2 and $3 is a directory: what replaced either is in no lock.
+deployed_file_recorded() {
+  [ -f "$1" ] && [ ! -L "$3" ] || return 1
+  if [ -f "$3" ]; then
+    grep -qxF -- "$2" "$1"
+    return
+  fi
+  [ -d "$3" ] && RECORDED="$2/" awk 'index($0, ENVIRON["RECORDED"]) == 1 { found = 1; exit } END { exit !found }' "$1"
+}
+
 # The reason a lost path (relative to HOME) is no loss, or nothing. Every entry is a full path under one of MIGRATE_ROOTS,
-# except the .apm-pin basename rule and the entries dropped from the catalog; docs/native-distribution.md lists them.
+# except the .apm-pin basename rule, the entries dropped from the catalog and the files the previous native lock recorded
+# that upstream removed from an entry still deployed; docs/native-distribution.md lists them.
 # Anything else counts as lost. $2 is the HOME the roots are read in, $3 the deployed record of migrate_roots.
 allowed_lost_reason() {
-  local path="$1" home="$2" deployed="$3" root rest name
+  local path="$1" home="$2" deployed="$3" root rest name stamp
+  stamp="${deployed##*/native-migrate-}"
+  stamp="${stamp%.deployed.txt}"
   for root in $MIGRATE_ROOTS; do
     case "$path" in
       "$root/"*)
@@ -453,6 +511,12 @@ allowed_lost_reason() {
         if [ -f "$deployed" ] && [ ! -e "$home/$root/$name" ] && [ ! -L "$home/$root/$name" ] &&
           grep -qxF "$root"$'\t'"$name" "$deployed"; then
           echo "deployed by the previous native lock and not deployed this time"
+          return
+        fi
+        if [ "$rest" != "$name" ] && [ -d "$home/$root/$name" ] && [ ! -L "$home/$root/$name" ] &&
+          lock_deploys_entry "$home/.apm/apm.lock.yaml" "$root/$name" &&
+          deployed_file_recorded "${deployed%.deployed.txt}.deployed-files.txt" "$path" "$home/$root.bak-$stamp/$rest"; then
+          echo "recorded by the previous native lock inside an entry that is deployed this time without it"
           return
         fi
         ;;
