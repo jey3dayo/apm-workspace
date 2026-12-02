@@ -57,7 +57,8 @@ print((now - datetime.timedelta(days=int(sys.argv[2]))).strftime(fmt))' "$1" "$R
 retention_counts_complete() {
   local before="$1/before-counts.txt" after="$1/after-counts.txt" row_pattern=$'^[^\t]+\t[0-9]+$'
   retention_plain_file "$before" && [ -s "$after" ] || return 1
-  [ -z "$(tail -c 1 "$after")" ] || return 1
+  [ "$(tail -c 1 "$after" | od -An -tx1 | tr -d ' \n')" = 0a ] || return 1
+  LC_ALL=C tr -d '\000' <"$after" | cmp -s - "$after" || return 1
   ! grep -qvE "$row_pattern" "$after" || return 1
   [ "$(cut -f1 "$before")" = "$(cut -f1 "$after")" ]
 }

@@ -109,6 +109,7 @@ seed_generation() {
     restored) printf 'restored\t.agents/skills\n' >>"$home/.apm/native-migrate-$stamp.txt" ;;
     short-counts) printf '.agents/skills\t1\n' >"$run/after-counts.txt" ;;
     cut-counts) printf '.agents/skills\t1\n.claude/skills\t1' >"$run/after-counts.txt" ;;
+    nul-counts) printf '.agents/skills\t1\n.claude/skills\t1\0' >"$run/after-counts.txt" ;;
     unfinished-migrate) sed -i.orig '/^migrated /d' "$run/migrate.log" ;;
     *) return 1 ;;
   esac
@@ -290,12 +291,14 @@ plan_fixture() {
   seed_generation short 400 short-counts
   seed_generation unfinished 500 unfinished-migrate
   seed_generation cut 600 cut-counts
+  seed_generation nul 700 nul-counts
   plan_fixture
   [ "$status" -eq 0 ]
   [ "$(grep -c '^prune' <<<"$output")" -eq 1 ]
   grep -q "^prune"$'\t'"$(gen_run old)"$'\t' <<<"$output"
   grep -q "^unjudged"$'\t'"$(gen_run short)"$'\t'"after-counts.txt is incomplete" <<<"$output"
   grep -q "^unjudged"$'\t'"$(gen_run cut)"$'\t'"after-counts.txt is incomplete" <<<"$output"
+  grep -q "^unjudged"$'\t'"$(gen_run nul)"$'\t'"after-counts.txt is incomplete" <<<"$output"
   grep -q "^unjudged"$'\t'"$(gen_run unfinished)"$'\t'"migrate.log does not show the migrate" <<<"$output"
 }
 
