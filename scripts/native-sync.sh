@@ -312,9 +312,11 @@ cmd_sync() (
   sync_stage opencode sync_workspace sync:opencode
   sync_stage doctor sync_workspace doctor
   sync_stage doctor-intake sync_workspace doctor-intake
-  sync_counts "$SYNC_HOME" >"$SYNC_RUN/after-counts.txt"
+  sync_counts "$SYNC_HOME" >"$SYNC_RUN/after-counts.txt.partial"
   awk -F '\t' 'NR == FNR { before[$1] = $2; next } { printf "%s: %d -> %d (%+d)\n", $1, before[$1], $2, $2 - before[$1] }' \
-    "$SYNC_RUN/before-counts.txt" "$SYNC_RUN/after-counts.txt"
+    "$SYNC_RUN/before-counts.txt" "$SYNC_RUN/after-counts.txt.partial"
+  # Retention reads after-counts.txt as the mark of a sync that passed every stage, so it appears only once that is true.
+  mv "$SYNC_RUN/after-counts.txt.partial" "$SYNC_RUN/after-counts.txt"
   log "native:sync completed: $sha (backup and logs: $SYNC_RUN)"
   SYNC_DISTRIBUTED=1
   sync_stage retention sync_retention

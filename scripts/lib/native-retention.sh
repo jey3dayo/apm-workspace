@@ -53,10 +53,11 @@ now = datetime.datetime.strptime(sys.argv[1], fmt)
 print((now - datetime.timedelta(days=int(sys.argv[2]))).strftime(fmt))' "$1" "$RETENTION_KEEP_DAYS"
 }
 
-# sync opens after-counts.txt before it counts, so a run stopped while counting leaves a short file behind.
+# Older syncs opened after-counts.txt before they counted, so one stopped while counting left a short file behind.
 retention_counts_complete() {
   local before="$1/before-counts.txt" after="$1/after-counts.txt" row_pattern=$'^[^\t]+\t[0-9]+$'
   retention_plain_file "$before" && [ -s "$after" ] || return 1
+  [ -z "$(tail -c 1 "$after")" ] || return 1
   ! grep -qvE "$row_pattern" "$after" || return 1
   [ "$(cut -f1 "$before")" = "$(cut -f1 "$after")" ]
 }

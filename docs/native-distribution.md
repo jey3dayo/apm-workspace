@@ -268,7 +268,7 @@ sync が最後まで成功すると、最後の stage（`retention`）が古い�
 
 成功した世代と見なすのは、次の記録がすべてそろうときだけです。
 
-- 実行ディレクトリの `after-counts.txt`（全 stage を通ったあとにだけ書かれます）が `before-counts.txt` と同じ root を件数つきで並べていて、`backup/complete` の `home=` が対象 HOME と一致する
+- 実行ディレクトリの `after-counts.txt`（全 stage を通り、件数の表示まで終えたあとに置かれます）が `before-counts.txt` と同じ root を件数つきで並べていて、`backup/complete` の `home=` が対象 HOME と一致する
 - `migrate.log` に `native-migrate stamp: <UTC>` の行がちょうど 1 つあり、同じ stamp と対象 HOME を記した migrate の完了行（`migrated <HOME>; the previous roots are kept as ...`）がある
 - `<HOME>/.apm/native-migrate-<UTC>.txt` の `moved` と `done` の root が一致して、その `<root>.bak-<UTC>` がある。`.apm` と `<root>.bak-<UTC>` の親ディレクトリは、HOME の中を指すものも含めて symlink を経由しない。`restored` の行、`<root>.native-<UTC>`、`native-migrate-<UTC>.untouched`、空でない `.lost.txt` がある世代は rollback や失敗の痕跡があるため対象外
 - `migrate.log` に `kept the previous manifest as` の行があれば、その退避ファイルがある
