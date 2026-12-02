@@ -3,6 +3,13 @@ isolate_scratch_links() {
   local home="$1" scratch="$2" link target resolved orig
   while IFS= read -r link; do
     target="$(readlink "$link")"
+    # Point at an empty stand-in inside the scratch, never a copy of the app's content.
+    if ego_link_at "$scratch" "$link" && ego_link_target "$home" "$link"; then
+      mkdir -p "$scratch/$EGO_STATE_DIR/rehearsal-stand-in"
+      rm -f "$link"
+      ln -s "$scratch/$EGO_STATE_DIR/rehearsal-stand-in" "$link"
+      continue
+    fi
     case "$target" in
       *)
         if [ ! -e "$link" ] || ! resolved="$(realpath "$link" 2>/dev/null)"; then

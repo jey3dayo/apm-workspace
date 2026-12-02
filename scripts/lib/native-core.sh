@@ -187,8 +187,33 @@ escaping_link_line() {
   fi
   case "$target/" in
     "$home/"*) ;;
-    *) printf '  %s -> %s\n' "$link" "$target" ;;
+    *)
+      if ego_link_at "$home" "$link" && ego_link_target "$home" "$link"; then return; fi
+      printf '  %s -> %s\n' "$link" "$target"
+      ;;
   esac
+}
+
+ego_link_at() {
+  local base="$1" link="$2" root
+  for root in $EGO_LINK_ROOTS; do
+    if [ "$link" = "$base/$root/$EGO_LINK_NAME" ]; then return 0; fi
+  done
+  return 1
+}
+
+# Reads one hop, not realpath: the app's own target names its place; a . or .. component could climb out of it.
+ego_link_target() {
+  local home="$1" link="$2" target
+  [ -L "$link" ] && [ -e "$link" ] || return 1
+  target="$(readlink "$link")"
+  case "/$target/" in
+    */./* | */../*) return 1 ;;
+  esac
+  case "$target" in
+    "$home/$EGO_STATE_DIR/"?* | "$EGO_APP_BUNDLE/"?*) return 0 ;;
+  esac
+  return 1
 }
 
 # migrate --real-home: the paths apm writes (REAL_HOME_WRITE_PATHS), and the tool directories above them only when they

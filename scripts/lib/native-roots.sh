@@ -290,7 +290,8 @@ pristine_has() {
 # the entries the previous native lock listed as deployed (native-migrate-<stamp>.deployed.txt): those were not deployed this
 # time. An entry that exists is left alone; one whose content differs from the old entry is listed in <report>skipped.txt, or in <report>auto-approved-skips.txt when the optional pristine list $4 (pristine_entries) has it. A link that leaves its root is
 # copied, so nothing in the HOME depends on the place it pointed at; a broken link fails the whole step before anything
-# is copied. <report>reinstated.txt lists what was put back.
+# is copied. The app's ego-browser link (ego_link_at, ego_link_target) is put back as the same link (app-link), even
+# when the previous lock listed it. <report>reinstated.txt lists what was put back.
 reinstate_entries() {
   local home="$1" stamp="$2" report="${3:-}" pristine="${4:-}" root bak entry name scope found=0 broken="" plan="" escaping deployed skipped="" approved=""
   deployed="$(migrate_deployed_record "$home" "$stamp")"
@@ -311,6 +312,10 @@ $escaping"
             skipped="$skipped$root/$name"$'\n'
           fi
         fi
+        continue
+      fi
+      if ego_link_at "$home" "$home/$root/$name" && ego_link_target "$home" "$entry"; then
+        plan="$plan$root"$'\t'"$name"$'\t'app-link$'\n'
         continue
       fi
       if [ -f "$deployed" ] && grep -qxF "$root"$'\t'"$name" "$deployed"; then continue; fi

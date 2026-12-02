@@ -35,6 +35,12 @@ MIGRATE_ROOTS=".agents/skills .claude/skills .claude/agents .cursor/agents .gemi
 REAL_HOME_WRITE_PATHS=".agents/skills .claude/skills .claude/agents .cursor/agents .claude/rules .claude/commands .codex/rules .cursor/rules
 .claude/CLAUDE.md .codex/AGENTS.md .cursor/AGENTS.md .gemini/config/skills .gemini/config/AGENTS.md .apm .cache/apm Library/Caches/apm"
 REAL_HOME_TOOL_DIRS=".agents .claude .codex .cursor .gemini .cache Library Library/Caches"
+# ego lite re-creates <root>/ego-browser on every launch with no setting to stop it, so only this link is let through
+# and left as it is (docs/package-decisions-packages-and-mcp.md).
+EGO_LINK_ROOTS=".agents/skills .claude/skills .gemini/config/skills"
+EGO_LINK_NAME="ego-browser"
+EGO_STATE_DIR=".local/share/ego"
+EGO_APP_BUNDLE="/Applications/ego lite.app"
 # Files whose content a migrate must leave byte for byte alone.
 MIGRATE_UNTOUCHED_FILES=".codex/config.toml .claude/settings.json"
 # Non-secret paths migration can change; backup copies them and rehearsal reproduces them in a scratch HOME. Tool configs
