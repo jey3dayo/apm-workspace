@@ -14,7 +14,10 @@ runs doctor, and reports before/after entry counts. Existing native guards remai
 --allow-drop and --allow-skip are repeatable exact paths from the rehearsal reports. Missing or extra approvals stop
 before real migration; review the reports printed on failure, then re-run with the intended paths only.
 --https uses invocation-only Git config to keep GitHub URLs on HTTPS. Original Git config files are unchanged.
-Logs, the backup and rehearsal remain under tmp/native-sync/ in this checkout. Caches are moved, never deleted.
+Logs, the backup and rehearsal go under tmp/native-sync/ in this checkout. A successful sync ends by deleting the older
+successful generations (run directory, <root>.bak-<UTC>, native-migrate-<UTC>.* and the kept apm.yml copy) that are
+neither among the newest 3 nor within the last 7 days. Generations that failed or cannot be matched are never deleted; they
+are listed in retention-report.txt of the run directory. Caches are moved, never deleted.
 Failures after migrate has claimed a stamp print its rollback command; rollback restores only the migrated roots.
 Use the backup and docs/native-distribution.md for the other files and for restoring caches.
 EOF
@@ -193,11 +196,21 @@ sync_migrate_stamp() {
   printf '%s\n' "$lines"
 }
 
+sync_retention() {
+  local plan
+  plan="$(retention_plan "$SYNC_HOME" "$REPO_ROOT/tmp/native-sync" "$SYNC_RUN" "$(date -u +%Y%m%dT%H%M%SZ)")" || return 1
+  retention_apply "$SYNC_HOME" "$REPO_ROOT/tmp/native-sync" "$SYNC_RUN/retention-report.txt" "$plan"
+}
+
 sync_finish() {
   local status=$? stamp="" source destination
   trap - EXIT
   stamp="$(sync_migrate_stamp)" || stamp=""
-  if [ "$status" != 0 ]; then log "native:sync stopped (exit $status); backup and logs: $SYNC_RUN"; fi
+  if [ "$status" != 0 ] && [ "$SYNC_DISTRIBUTED" = 1 ]; then
+    log "the distribution above completed; only pruning the old generations failed (exit $status, log: $SYNC_RUN/retention.log). This failure needs no rollback."
+  elif [ "$status" != 0 ]; then
+    log "native:sync stopped (exit $status); backup and logs: $SYNC_RUN"
+  fi
   if [ "$status" != 0 ] && [ "$SYNC_HTTPS" = 0 ] && grep -qsE 'ssh: connect to host (ssh\.)?github\.com port [0-9]+' "$SYNC_RUN"/*.log; then
     log "GitHub over SSH failed (the rehearsal's disposable HOME may not load your ~/.ssh/config); retry over HTTPS: mise run native:sync -- --https"
   fi
@@ -259,7 +272,7 @@ cmd_sync() (
   done
   HOME_DIR="$home_dir" REAL_HOME="$real_home"
   SYNC_HOME="$(target_home sync)" SYNC_REAL_HOME="$real_home"
-  SYNC_HTTPS="$https"
+  SYNC_HTTPS="$https" SYNC_DISTRIBUTED=0
   assert_not_checkout "$SYNC_HOME"
   if ! native_lock_held "$SYNC_HOME"; then
     native_lock_command "$SYNC_HOME" "${sync_args[@]}"
@@ -303,4 +316,6 @@ cmd_sync() (
   awk -F '\t' 'NR == FNR { before[$1] = $2; next } { printf "%s: %d -> %d (%+d)\n", $1, before[$1], $2, $2 - before[$1] }' \
     "$SYNC_RUN/before-counts.txt" "$SYNC_RUN/after-counts.txt"
   log "native:sync completed: $sha (backup and logs: $SYNC_RUN)"
+  SYNC_DISTRIBUTED=1
+  sync_stage retention sync_retention
 )

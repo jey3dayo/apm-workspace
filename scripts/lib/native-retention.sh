@@ -1,0 +1,289 @@
+# Prunes old native:sync generations: a run directory under tmp/native-sync plus what its migrate left in the HOME.
+# Only a generation that provably finished is removed; anything else is kept and listed (docs/native-distribution.md).
+RETENTION_KEEP_GENERATIONS=3
+RETENTION_KEEP_DAYS=7
+RETENTION_RECORD_SUFFIXES="txt deployed.txt deployed-files.txt dropped.txt skipped.txt auto-approved-skips.txt reinstated.txt lost.txt"
+RETENTION_RUN_PATTERN='^[0-9]{8}T[0-9]{6}Z\.[A-Za-z0-9]{6}$'
+RETENTION_STAMP_PATTERN='^[0-9]{8}T[0-9]{6}Z$'
+RETENTION_MANIFEST_PATTERN='^[0-9]{8}T[0-9]{6}Z(\.[0-9]+)?\.bak$'
+
+retention_plain_file() {
+  [ -f "$1" ] && [ ! -L "$1" ]
+}
+
+retention_plain_dir() {
+  [ -d "$1" ] && [ ! -L "$1" ]
+}
+
+retention_present() {
+  [ -e "$1" ] || [ -L "$1" ]
+}
+
+retention_label() {
+  printf '%s' "$1" | LC_ALL=C tr '\t\n' '??'
+}
+
+retention_inside_home() {
+  local home="$1" physical
+  physical="$(physical_path "$2")" || return 1
+  case "$physical/" in
+    "$home/"*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+retention_known_suffix() {
+  local suffix
+  for suffix in $RETENTION_RECORD_SUFFIXES; do
+    [ "$suffix" = "$1" ] && return 0
+  done
+  return 1
+}
+
+retention_is_migrate_root() {
+  local root
+  for root in $MIGRATE_ROOTS; do
+    [ "$root" = "$1" ] && return 0
+  done
+  return 1
+}
+
+retention_cutoff() {
+  python3 -c 'import datetime, sys
+fmt = "%Y%m%dT%H%M%SZ"
+now = datetime.datetime.strptime(sys.argv[1], fmt)
+print((now - datetime.timedelta(days=int(sys.argv[2]))).strftime(fmt))' "$1" "$RETENTION_KEEP_DAYS"
+}
+
+retention_log_stamps() {
+  sed -n 's/^native-migrate stamp: //p' "$1"
+}
+
+# Reads only. On success sets RETENTION_STAMP, RETENTION_MANIFEST (empty when none was kept) and RETENTION_ROOTS (the
+# migrated roots, space separated); otherwise sets RETENTION_REASON. $1 is the physical HOME, $2 the run directory.
+retention_judge() {
+  local home="$1" entry="$2" apm="$1/.apm" stamps stamp record line kind root name suffix path bak matches manifest rest
+  local moved="" done_roots="" lines=0 row_pattern=$'^(moved|done|absent)\t([^\t]+)$'
+  RETENTION_STAMP="" RETENTION_MANIFEST="" RETENTION_ROOTS="" RETENTION_REASON=""
+
+  retention_plain_file "$entry/after-counts.txt" || { RETENTION_REASON="no after-counts.txt"; return 1; }
+  if ! retention_plain_dir "$entry/backup" || ! retention_plain_file "$entry/backup/complete"; then
+    RETENTION_REASON="no backup/complete"
+    return 1
+  fi
+  grep -qxF "home=$home" "$entry/backup/complete" || { RETENTION_REASON="backup is for another HOME"; return 1; }
+  retention_plain_file "$entry/migrate.log" || { RETENTION_REASON="no migrate.log"; return 1; }
+
+  stamps="$(retention_log_stamps "$entry/migrate.log")" || { RETENTION_REASON="cannot read migrate.log"; return 1; }
+  [ -n "$stamps" ] || { RETENTION_REASON="migrate.log has no stamp line"; return 1; }
+  [ "$(printf '%s\n' "$stamps" | wc -l | tr -d ' ')" = 1 ] || { RETENTION_REASON="migrate.log has several stamp lines"; return 1; }
+  [[ "$stamps" =~ $RETENTION_STAMP_PATTERN ]] || { RETENTION_REASON="migrate.log stamp is malformed"; return 1; }
+  stamp="$stamps"
+
+  retention_inside_home "$home" "$apm" || { RETENTION_REASON=".apm leaves the HOME"; return 1; }
+  record="$apm/native-migrate-$stamp.txt"
+  retention_plain_file "$record" || { RETENTION_REASON="no record native-migrate-$stamp.txt"; return 1; }
+  while IFS= read -r line || [ -n "$line" ]; do
+    lines=$((lines + 1))
+    if [[ "$line" =~ $row_pattern ]]; then
+      kind="${BASH_REMATCH[1]}" root="${BASH_REMATCH[2]}"
+    else
+      case "${line%%$'\t'*}" in
+        restored) RETENTION_REASON="record has restored lines" ;;
+        *) RETENTION_REASON="record has an unrecognized line" ;;
+      esac
+      return 1
+    fi
+    if [ "$kind" != absent ]; then
+      retention_is_migrate_root "$root" || { RETENTION_REASON="record names $root, which is not a migrated root"; return 1; }
+    fi
+    case "$kind" in
+      moved) moved+="$root"$'\n' ;;
+      done) done_roots+="$root"$'\n' ;;
+    esac
+  done <"$record"
+  [ "$lines" -gt 0 ] || { RETENTION_REASON="record is empty"; return 1; }
+  moved="$(printf '%s' "$moved" | LC_ALL=C sort)"
+  done_roots="$(printf '%s' "$done_roots" | LC_ALL=C sort)"
+  [ -z "$(printf '%s' "$moved" | uniq -d)" ] && [ -z "$(printf '%s' "$done_roots" | uniq -d)" ] ||
+    { RETENTION_REASON="record repeats a root"; return 1; }
+  [ "$moved" = "$done_roots" ] || { RETENTION_REASON="record moved and done roots differ"; return 1; }
+
+  for root in $MIGRATE_ROOTS; do
+    bak="$home/$root.bak-$stamp"
+    if printf '%s\n' "$done_roots" | grep -qxF "$root"; then
+      retention_present "$bak" || { RETENTION_REASON="${root##*/}.bak-$stamp missing for $root"; return 1; }
+      retention_plain_dir "$bak" || { RETENTION_REASON="${root##*/}.bak-$stamp is not a plain directory"; return 1; }
+      retention_inside_home "$home" "$(dirname "$bak")" || { RETENTION_REASON="${root##*/}.bak-$stamp is reached through a link that leaves the HOME"; return 1; }
+    else
+      ! retention_present "$bak" || { RETENTION_REASON="${root##*/}.bak-$stamp exists but the record did not move $root"; return 1; }
+    fi
+    ! retention_present "$home/$root.native-$stamp" || { RETENTION_REASON="${root##*/}.native-$stamp exists (rolled back)"; return 1; }
+  done
+  ! retention_present "$apm/native-migrate-$stamp.untouched" || { RETENTION_REASON="untouched copies of $stamp remain (migrate failed)"; return 1; }
+  [ ! -s "$apm/native-migrate-$stamp.lost.txt" ] || { RETENTION_REASON="lost.txt is not empty"; return 1; }
+
+  for path in "$apm"/native-migrate-"$stamp".*; do
+    retention_present "$path" || continue
+    name="${path##*/}"
+    suffix="${name#native-migrate-"$stamp".}"
+    retention_plain_file "$path" || { RETENTION_REASON="$name is not a plain file"; return 1; }
+    retention_known_suffix "$suffix" || { RETENTION_REASON="$name is not a known migrate record"; return 1; }
+  done
+
+  matches="$(grep -F 'kept the previous manifest as ' "$entry/migrate.log" || true)"
+  if [ -n "$matches" ]; then
+    [ "$(printf '%s\n' "$matches" | wc -l | tr -d ' ')" = 1 ] || { RETENTION_REASON="migrate.log has several previous-manifest lines"; return 1; }
+    [[ "$matches" == "kept the previous manifest as $apm/apm.yml."* ]] || { RETENTION_REASON="previous manifest is not under .apm"; return 1; }
+    manifest="${matches#kept the previous manifest as }"
+    rest="${manifest#"$apm"/apm.yml.}"
+    [[ "$rest" =~ $RETENTION_MANIFEST_PATTERN ]] || { RETENTION_REASON="previous manifest name is not an apm.yml backup"; return 1; }
+    retention_plain_file "$manifest" || { RETENTION_REASON="previous manifest copy is missing"; return 1; }
+    RETENTION_MANIFEST="$manifest"
+  fi
+
+  RETENTION_STAMP="$stamp"
+  RETENTION_ROOTS="$(printf '%s' "$done_roots" | tr '\n' ' ')"
+  RETENTION_ROOTS="${RETENTION_ROOTS% }"
+}
+
+# Reads only. $1 HOME, $2 native-sync directory, $3 this run's directory (never pruned), $4 the current UTC stamp.
+# Prints prune<TAB>run<TAB>stamp<TAB>manifest|-<TAB>roots|-, retain<TAB>run<TAB>stamp<TAB>newest|recent, unjudged<TAB>name<TAB>reason.
+retention_plan() {
+  local home dir="$2" current="${3##*/}" now="$4" cutoff entry name named="" gens="" unjudged="" entries=() index=0
+  local stamps stamp suffix label manifest roots root path count home_stamps orphan
+  [[ "$now" =~ $RETENTION_STAMP_PATTERN ]] || fail "the current time must be a UTC stamp such as 20261109T120000Z, got: $now"
+  home="$(physical_path "$1")" || fail "cannot resolve $1"
+  [ -d "$dir" ] || fail "$dir is not a directory"
+  cutoff="$(retention_cutoff "$now")" || fail "cannot compute the retention cutoff"
+
+  for entry in "$dir"/* "$dir"/.[!.]* "$dir"/..?*; do
+    if retention_present "$entry"; then entries+=("$entry"); fi
+  done
+
+  for entry in ${entries[@]+"${entries[@]}"}; do
+    name="${entry##*/}"
+    if ! [[ "$name" =~ $RETENTION_RUN_PATTERN ]] || ! retention_plain_dir "$entry" || ! retention_plain_file "$entry/migrate.log"; then continue; fi
+    while IFS= read -r stamp; do
+      if [[ "$stamp" =~ $RETENTION_STAMP_PATTERN ]]; then named+="$stamp"$'\t'"$name"$'\n'; fi
+    done < <(retention_log_stamps "$entry/migrate.log")
+  done
+
+  for entry in ${entries[@]+"${entries[@]}"}; do
+    name="${entry##*/}"
+    if ! [[ "$name" =~ $RETENTION_RUN_PATTERN ]]; then
+      unjudged+="unjudged"$'\t'"$(retention_label "$name")"$'\t'"not a run directory name"$'\n'
+      continue
+    fi
+    if ! retention_plain_dir "$entry"; then
+      unjudged+="unjudged"$'\t'"$name"$'\t'"not a plain directory"$'\n'
+      continue
+    fi
+    suffix=""
+    stamps="$(printf '%s' "$named" | awk -F '\t' -v n="$name" '$2 == n { print $1 }' | tr '\n' ' ')"
+    [ -z "$stamps" ] || suffix=" (migrate stamp ${stamps% })"
+    if ! retention_judge "$home" "$entry"; then
+      unjudged+="unjudged"$'\t'"$name"$'\t'"$RETENTION_REASON$suffix"$'\n'
+      continue
+    fi
+    count="$(printf '%s' "$named" | awk -F '\t' -v s="$RETENTION_STAMP" '$1 == s' | wc -l | tr -d ' ')"
+    if [ "$count" != 1 ]; then
+      unjudged+="unjudged"$'\t'"$name"$'\t'"another run directory names the same migrate stamp$suffix"$'\n'
+      continue
+    fi
+    manifest="${RETENTION_MANIFEST:--}" roots="${RETENTION_ROOTS:--}"
+    gens+="$name"$'\t'"$RETENTION_STAMP"$'\t'"$manifest"$'\t'"$roots"$'\n'
+  done
+
+  while IFS=$'\t' read -r name stamp manifest roots; do
+    [ -n "$name" ] || continue
+    if [ "$index" -lt "$RETENTION_KEEP_GENERATIONS" ]; then
+      label=newest
+    elif ! [ "${name:0:16}" \< "$cutoff" ] || [ "$name" = "$current" ]; then
+      label=recent
+    else
+      printf 'prune\t%s\t%s\t%s\t%s\n' "$name" "$stamp" "$manifest" "$roots"
+      index=$((index + 1))
+      continue
+    fi
+    printf 'retain\t%s\t%s\t%s\n' "$name" "$stamp" "$label"
+    index=$((index + 1))
+  done < <(printf '%s' "$gens" | LC_ALL=C sort -r)
+  printf '%s' "$unjudged"
+
+  home_stamps=""
+  for path in "$home/.apm"/native-migrate-*; do
+    retention_present "$path" || continue
+    if [[ "${path##*/}" =~ ^native-migrate-([0-9]{8}T[0-9]{6}Z)\. ]]; then home_stamps+="${BASH_REMATCH[1]}"$'\n'; fi
+  done
+  for root in $MIGRATE_ROOTS; do
+    for path in "$home/$root".bak-*; do
+      retention_present "$path" || continue
+      stamp="${path#"$home/$root".bak-}"
+      if [[ "$stamp" =~ $RETENTION_STAMP_PATTERN ]]; then home_stamps+="$stamp"$'\n'; fi
+    done
+  done
+  while IFS= read -r orphan; do
+    [ -n "$orphan" ] || continue
+    printf '%s' "$named" | awk -F '\t' -v s="$orphan" '$1 == s { found = 1 } END { exit !found }' ||
+      printf 'unjudged\tmigrate-%s\tno run directory names this stamp\n' "$orphan"
+  done < <(printf '%s' "$home_stamps" | LC_ALL=C sort -u)
+}
+
+# Removes one planned generation; the run directory goes last because it is what ties the rest to a finished sync.
+# Sets RETENTION_PRUNED_KIB to the space it freed.
+retention_remove_generation() {
+  local home="$1" dir="$2" name="$3" stamp="$4" manifest="$5" roots="$6" root suffix path targets=()
+  [[ "$name" =~ $RETENTION_RUN_PATTERN ]] || fail "refusing to prune $name: not a run directory name"
+  [[ "$stamp" =~ $RETENTION_STAMP_PATTERN ]] || fail "refusing to prune $name: malformed stamp $stamp"
+  if [ "$roots" != - ]; then
+    for root in $roots; do
+      retention_is_migrate_root "$root" || fail "refusing to prune $name: $root is not a migrated root"
+      targets+=("$home/$root.bak-$stamp")
+    done
+  fi
+  for suffix in $RETENTION_RECORD_SUFFIXES; do
+    path="$home/.apm/native-migrate-$stamp.$suffix"
+    if retention_present "$path"; then targets+=("$path"); fi
+  done
+  if [ "$manifest" != - ]; then
+    [[ "${manifest#"$home"/.apm/apm.yml.}" =~ $RETENTION_MANIFEST_PATTERN ]] || fail "refusing to prune $name: $manifest is not an apm.yml backup"
+    targets+=("$manifest")
+  fi
+  targets+=("$dir/$name")
+  RETENTION_PRUNED_KIB="$(du -sk "${targets[@]}" | awk '{ total += $1 } END { print total + 0 }')" || fail "cannot measure $name"
+  for path in "${targets[@]}"; do
+    rm -rf "$path" || fail "cannot remove $path; the generation $name is partly removed"
+  done
+}
+
+# $1 HOME, $2 native-sync directory, $3 report file, $4 the plan retention_plan printed.
+retention_apply() {
+  local home dir="$2" report="$3" plan="$4" kind first second third fourth retained=0 unjudged=0 pruned=0 total=0
+  home="$(physical_path "$1")" || fail "cannot resolve $1"
+  [ -d "$dir" ] || fail "$dir is not a directory"
+  : >"$report" || fail "cannot write $report"
+  while IFS=$'\t' read -r kind first second third; do
+    case "$kind" in
+      retain)
+        printf 'retained\t%s\t%s\t%s\n' "$first" "$second" "$third" >>"$report"
+        retained=$((retained + 1))
+        ;;
+      unjudged)
+        printf 'unjudged\t%s\t%s\n' "$first" "$second" >>"$report"
+        unjudged=$((unjudged + 1))
+        ;;
+      prune | "") ;;
+      *) fail "unknown line in the retention plan: $kind" ;;
+    esac
+  done <<<"$plan"
+  while IFS=$'\t' read -r kind first second third fourth; do
+    [ "$kind" = prune ] || continue
+    retention_remove_generation "$home" "$dir" "$first" "$second" "$third" "$fourth"
+    printf 'pruned\t%s\t%s\t%s\n' "$first" "$second" "$RETENTION_PRUNED_KIB" >>"$report"
+    log "retention: pruned $first (migrate $second): $RETENTION_PRUNED_KIB KiB"
+    pruned=$((pruned + 1))
+    total=$((total + RETENTION_PRUNED_KIB))
+  done <<<"$plan"
+  log "retention: pruned $pruned generations ($total KiB), retained $retained, unjudged $unjudged (list: $report)"
+}
