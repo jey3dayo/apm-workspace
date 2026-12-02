@@ -9,42 +9,17 @@ resolve_source_sha() {
   fi
 }
 
-# Rewrites the two floating workspace refs (catalog#main, manual-skills#main) into SHA pins, and the packages in
-# EXTERNAL_PACKAGE_MAP into the structured form, and converts the root executable
-# approvals for user-scope APM.
+# Rewrites the two floating workspace refs (catalog#main, manual-skills#main) into SHA pins, and validates the root
+# executable approvals for user-scope APM.
 render_manifest() {
   local sha="$1" workspace_only="$2"
   [ -f "$ROOT_MANIFEST" ] || fail "missing $ROOT_MANIFEST"
   printf '# Rendered by scripts/native.sh from apm.yml with this repository pinned at %s. Do not edit; re-render.\n' "$sha"
   printf '# native-render: workspace_only=%s\n' "$workspace_only"
-  awk -v sha="$sha" -v url="$SOURCE_URL" -v only="$workspace_only" -v map="$EXTERNAL_PACKAGE_MAP" '
-    function convert(   i, prefix, rest, pin) {
-      for (i = 1; i <= n; i++) {
-        prefix = "    - " key[i] "#"
-        if (index($0, prefix) != 1) continue
-        rest = substr($0, length(prefix) + 1)
-        pin = substr(rest, 1, 40)
-        if (length(pin) != 40 || pin !~ /^[0-9a-f]+$/) continue
-        if (length(rest) > 40 && substr(rest, 41, 1) != " ") continue
-        printf "    - git: %s\n      ref: %s\n      skills:\n        - %s\n      targets:\n        - codex\n        - cursor\n        - agent-skills\n", repo[i], pin, skill[i]
-        converted[i]++
-        return 1
-      }
-      return 0
-    }
+  awk -v sha="$sha" -v url="$SOURCE_URL" -v only="$workspace_only" '
     BEGIN {
       required["ibelick/ui-skills"] = 1
-      required["mattpocock/skills"] = 1
-      required["nanaism/yomiyasu/skills/yomiyasu"] = 1
-      required["nextlevelbuilder/ui-ux-pro-max-skill"] = 1
       required["tt-a1i/archify/archify"] = 1
-      n = split(map, entries, " ")
-      for (i = 1; i <= n; i++) {
-        split(entries[i], kv, "=")
-        split(kv[2], rs, ":")
-        key[i] = kv[1]; repo[i] = rs[1]; skill[i] = rs[2]
-        map_key[key[i]] = repo[i]
-      }
     }
     /^[^[:space:]#]/ && $0 !~ /^[A-Za-z_][A-Za-z0-9_-]*:/ { invalid = 1 }
     /^executables:/ {
@@ -81,29 +56,26 @@ render_manifest() {
       pinned[pkg]++
       next
     }
-    !only && convert() { next }
     only && section == "dependencies" && group == "mcp:" { next }
     only && section == "dependencies" && group == "apm:" && !/^  apm:/ { next }
     { print }
     END {
       ok = (pinned["catalog"] == 1 && pinned["manual-skills"] == 1 && exec_seen == 1 && allow_seen == 1 && na > 0 && !invalid)
       for (i = 1; i <= na; i++) if (bins[order[i]] != 1 && mcps[order[i]] != 1) ok = 0
-      if (!only) for (i = 1; i <= n; i++) if (converted[i] != 1) ok = 0
       if (!only) for (i = 1; i <= na; i++) if (bins[order[i]] && deps[order[i]] != 1) ok = 0
       if (!only) for (id in required) if (grants[id] != 1) ok = 0
       if (ok && !only) {
         print "executables:"
         print "  allow:"
         for (i = 1; i <= na; i++) {
-          emit_key = (order[i] in map_key) ? map_key[order[i]] : order[i]
-          printf "    %s:\n", emit_key
+          printf "    %s:\n", order[i]
           if (bins[order[i]]) printf "      bin: true\n"
           if (mcps[order[i]]) printf "      mcp: true\n"
         }
       }
       exit !ok
     }
-  ' "$ROOT_MANIFEST" || fail "apm.yml must list the workspace packages and mapped packages exactly once, and contain valid executable approvals (bin or mcp) for listed dependencies"
+  ' "$ROOT_MANIFEST" || fail "apm.yml must list the workspace packages exactly once, and contain valid executable approvals (bin or mcp) for listed dependencies"
 }
 
 # APM reads a root with Python's splitlines(): CRLF and a lone CR both end a line.

@@ -16,15 +16,8 @@ dependencies:
 
     # --- review ---
     - cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    # Plugin-form package: APM 0.37+ would register it as a Claude native plugin and
-    # rewrite ~/.claude/settings.json, so Claude is excluded.
-    # See docs/package-decisions-packages-and-mcp.md#plugin-形式-package-の-claude-配布2026-11-25
-    - git: shadcn/improve
-      ref: cac56e1ebd3c279aa9153616cfeac7b174ab90f9
-      targets:
-        - codex
-        - cursor
-        - agent-skills
+    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    - shadcn/improve/skills/improve#cac56e1ebd3c279aa9153616cfeac7b174ab90f9
     # pstack (v0.15.48): no-comments and the skills it directly references, plus reframe / sharpen, the correct set and how.
     # poteto-mode and arena are intentionally not pinned.
     # docs/package-decisions-distribution-and-maintenance.md#cursorplugins-の-pstack-から-no-comments-一式を採用2026-11-25
@@ -47,23 +40,18 @@ dependencies:
     - git: https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git
       ref: 8f2d57610a73efc97d743c9b0b0ecb1002e09fa4
       alias: japanese-tech-writing
-    - git: mattpocock/skills
-      ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643 # after v1.3.2
-      skills:
-        - codebase-design
-        - domain-modeling
-        - grilling
-        - improve-codebase-architecture
-        - prototype
-        - research
-        - retro
-        - setup-matt-pocock-skills
-        - wayfinder
-        - writing-for-agents
-      targets:
-        - codex
-        - cursor
-        - agent-skills
+    # mattpocock/skills (after v1.3.2); plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    - mattpocock/skills/skills/engineering/codebase-design#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/engineering/domain-modeling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/engineering/improve-codebase-architecture#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/engineering/prototype#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/engineering/research#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/engineering/retro#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/engineering/setup-matt-pocock-skills#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/engineering/wayfinder#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/productivity/grilling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/productivity/writing-for-agents#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - nanaism/yomiyasu/skills/yomiyasu#3979c750b5e1fe9892bd47bb354f0fb51d534ff2 # v3.4.1
     - git: t3dotgg/tstack
       ref: 11e37a74d0a6868c121cd0910ab2b3bd9873b92a
@@ -82,16 +70,14 @@ dependencies:
     - vercel-labs/agent-skills/skills/react-best-practices#5a37a6329fbad3666c3207392a6a7c0110e92efb
 
     # --- design ---
-    - git: emilkowalski/skills
-      ref: 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c
-      skills:
-        - animation-performance
-        - apple-design
-        - break-ui
-        - emil-design-eng
-        - find-animation-opportunities
-        - improve-animations
-        - review-animations
+    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    - emilkowalski/skills/skills/animation-performance#cdc447ac47ade70daa931b5134a56f9ba0b26e95
+    - emilkowalski/skills/skills/apple-design#cdc447ac47ade70daa931b5134a56f9ba0b26e95
+    - emilkowalski/skills/skills/break-ui#cdc447ac47ade70daa931b5134a56f9ba0b26e95
+    - emilkowalski/skills/skills/emil-design-eng#cdc447ac47ade70daa931b5134a56f9ba0b26e95
+    - emilkowalski/skills/skills/find-animation-opportunities#cdc447ac47ade70daa931b5134a56f9ba0b26e95
+    - emilkowalski/skills/skills/improve-animations#cdc447ac47ade70daa931b5134a56f9ba0b26e95
+    - emilkowalski/skills/skills/review-animations#cdc447ac47ade70daa931b5134a56f9ba0b26e95
     - git: heydamir/unslop
       path: skills/unslop
       ref: 620163eedb3529d9cd23a3994ed8d287d06f760d
@@ -101,14 +87,8 @@ dependencies:
       skills:
         - fixing-accessibility
     - Jakubantalik/transitions-dev/skills/transitions-dev#038b0bdc75375c2beed51d1e824c98cdc7b86f8c
-    - git: nextlevelbuilder/ui-ux-pro-max-skill
-      ref: b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
-      skills:
-        - ui-ux-pro-max
-      targets:
-        - codex
-        - cursor
-        - agent-skills
+    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    - nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max#b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
 
     # --- browser / analysis ---
     - browser-use/browser-harness/skills/browser-harness#83bd7548823fd9fee65463014a79c35ff338ec3d
@@ -161,12 +141,6 @@ scripts: {}
 executables:
   allow:
     ibelick/ui-skills:
-      bin: true
-    mattpocock/skills:
-      bin: true
-    nanaism/yomiyasu/skills/yomiyasu:
-      bin: true
-    nextlevelbuilder/ui-ux-pro-max-skill:
       bin: true
     tt-a1i/archify/archify:
       bin: true

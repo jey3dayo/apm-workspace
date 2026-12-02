@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-01T18:54:06.055960+00:00'
+generated_at: '2026-12-02T01:30:30.703002+00:00'
 apm_version: 0.39.2
 manifest_targets:
 - agent-skills
@@ -365,140 +365,101 @@ dependencies:
     source: pstack/LICENSE
     hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
 - repo_url: emilkowalski/skills
-  name: skills
+  name: animation-performance
   host: github.com
-  resolved_commit: 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c
-  resolved_ref: 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c
-  version: 0.0.0
-  package_type: skill_bundle
-  deployed_files:
-  - .agents/skills/animation-performance
-  - .agents/skills/animation-performance/SKILL.md
-  - .agents/skills/apple-design
-  - .agents/skills/apple-design/SKILL.md
-  - .agents/skills/break-ui
-  - .agents/skills/break-ui/CATALOG.md
-  - .agents/skills/break-ui/SKILL.md
-  - .agents/skills/emil-design-eng
-  - .agents/skills/emil-design-eng/SKILL.md
-  - .agents/skills/find-animation-opportunities
-  - .agents/skills/find-animation-opportunities/SKILL.md
-  - .agents/skills/improve-animations
-  - .agents/skills/improve-animations/AUDIT.md
-  - .agents/skills/improve-animations/PLAN-TEMPLATE.md
-  - .agents/skills/improve-animations/SKILL.md
-  - .agents/skills/review-animations
-  - .agents/skills/review-animations/SKILL.md
-  - .agents/skills/review-animations/STANDARDS.md
-  - .claude/skills/animation-performance
-  - .claude/skills/animation-performance/SKILL.md
-  - .claude/skills/apple-design
-  - .claude/skills/apple-design/SKILL.md
-  - .claude/skills/break-ui
-  - .claude/skills/break-ui/CATALOG.md
-  - .claude/skills/break-ui/SKILL.md
-  - .claude/skills/emil-design-eng
-  - .claude/skills/emil-design-eng/SKILL.md
-  - .claude/skills/find-animation-opportunities
-  - .claude/skills/find-animation-opportunities/SKILL.md
-  - .claude/skills/improve-animations
-  - .claude/skills/improve-animations/AUDIT.md
-  - .claude/skills/improve-animations/PLAN-TEMPLATE.md
-  - .claude/skills/improve-animations/SKILL.md
-  - .claude/skills/review-animations
-  - .claude/skills/review-animations/SKILL.md
-  - .claude/skills/review-animations/STANDARDS.md
-  deployed_file_hashes:
-    .agents/skills/animation-performance/SKILL.md: sha256:ceb9dd3fe912615830f725a0120ccf8d012d15a6218001a5cd6c15d38e39a957
-    .agents/skills/apple-design/SKILL.md: sha256:77bb63b7043bb93aca2ff4ab040c249484eef35682bb6ff7163433c31d30adc7
-    .agents/skills/break-ui/CATALOG.md: sha256:7358efcc6bb48e35187be1c064cf60022dcb18c72c18fab58b606dfc5f421f15
-    .agents/skills/break-ui/SKILL.md: sha256:e7eec1d70ac56a04255e9c0dbe98084ea3d544cc04aaad34f32c95d6fa9dff5e
-    .agents/skills/emil-design-eng/SKILL.md: sha256:ffbe68e6007fb42cb8149f089b400a1ca007d59ba23e8948e2be4476f3175939
-    .agents/skills/find-animation-opportunities/SKILL.md: sha256:d52a377819b84a71930f0c822cfe2849f40301605a2d5c7eccbfa3b257700df2
-    .agents/skills/improve-animations/AUDIT.md: sha256:551c8473e20e5f4774680bc24d45e1c68e50992582720905c6b077756b7b5a55
-    .agents/skills/improve-animations/PLAN-TEMPLATE.md: sha256:0a08ac8e23fd2082d7ffb86aeed7b789de77328c3cf874b16f1a755f2ef0a6ad
-    .agents/skills/improve-animations/SKILL.md: sha256:73962447464433476343e2c12cd08ab39cc99a9e5f3c118c5fb54ed897574ef6
-    .agents/skills/review-animations/SKILL.md: sha256:6ff590d29e436766135aa3d137be1fac2a867165c7257fc315b189361f1873af
-    .agents/skills/review-animations/STANDARDS.md: sha256:e7d3605034acda54ca13e43aec9e64d65b53de20f75b11b8d694e373012fbe07
-    .claude/skills/animation-performance/SKILL.md: sha256:ceb9dd3fe912615830f725a0120ccf8d012d15a6218001a5cd6c15d38e39a957
-    .claude/skills/apple-design/SKILL.md: sha256:77bb63b7043bb93aca2ff4ab040c249484eef35682bb6ff7163433c31d30adc7
-    .claude/skills/break-ui/CATALOG.md: sha256:7358efcc6bb48e35187be1c064cf60022dcb18c72c18fab58b606dfc5f421f15
-    .claude/skills/break-ui/SKILL.md: sha256:e7eec1d70ac56a04255e9c0dbe98084ea3d544cc04aaad34f32c95d6fa9dff5e
-    .claude/skills/emil-design-eng/SKILL.md: sha256:ffbe68e6007fb42cb8149f089b400a1ca007d59ba23e8948e2be4476f3175939
-    .claude/skills/find-animation-opportunities/SKILL.md: sha256:d52a377819b84a71930f0c822cfe2849f40301605a2d5c7eccbfa3b257700df2
-    .claude/skills/improve-animations/AUDIT.md: sha256:551c8473e20e5f4774680bc24d45e1c68e50992582720905c6b077756b7b5a55
-    .claude/skills/improve-animations/PLAN-TEMPLATE.md: sha256:0a08ac8e23fd2082d7ffb86aeed7b789de77328c3cf874b16f1a755f2ef0a6ad
-    .claude/skills/improve-animations/SKILL.md: sha256:73962447464433476343e2c12cd08ab39cc99a9e5f3c118c5fb54ed897574ef6
-    .claude/skills/review-animations/SKILL.md: sha256:6ff590d29e436766135aa3d137be1fac2a867165c7257fc315b189361f1873af
-    .claude/skills/review-animations/STANDARDS.md: sha256:e7d3605034acda54ca13e43aec9e64d65b53de20f75b11b8d694e373012fbe07
-  content_hash: sha256:59d8abda3ccdb759a2068a9c3963429c97ecf68382ffcd39676b267334f7db5f
-  skill_subset:
-  - animation-performance
-  - apple-design
-  - break-ui
-  - emil-design-eng
-  - find-animation-opportunities
-  - improve-animations
-  - review-animations
+  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  version: unknown
+  virtual_path: skills/animation-performance
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:9e224c95167bef91c488dc7504a930e3e0768a98ee760b615dc0e3412c24b0ca
   carried_licenses:
-  - path: skills/animate-expo/LICENSE
+  - path: LICENSE
     source: LICENSE
     hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/animate/LICENSE
+- repo_url: emilkowalski/skills
+  name: apple-design
+  host: github.com
+  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  version: unknown
+  virtual_path: skills/apple-design
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:aadc62910451602ac7a6ffbb4c998c8843d2d7daf2742575ed687b17731c8511
+  carried_licenses:
+  - path: LICENSE
     source: LICENSE
     hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/animation-performance/LICENSE
+- repo_url: emilkowalski/skills
+  name: break-ui
+  host: github.com
+  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  version: unknown
+  virtual_path: skills/break-ui
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:d261f744b18851746dc74bf804c0d9feaef1c5d4948d21211f485031c1d2db62
+  carried_licenses:
+  - path: LICENSE
     source: LICENSE
     hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/animation-vocabulary/LICENSE
+- repo_url: emilkowalski/skills
+  name: emil-design-eng
+  host: github.com
+  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  version: unknown
+  virtual_path: skills/emil-design-eng
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:9bf0a1025cc458740ff58599e860c5093a235672d6cb77ac893bff20371afa03
+  carried_licenses:
+  - path: LICENSE
     source: LICENSE
     hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/apple-design/LICENSE
+- repo_url: emilkowalski/skills
+  name: find-animation-opportunities
+  host: github.com
+  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  version: unknown
+  virtual_path: skills/find-animation-opportunities
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:cc612c4d8033e34c31f3eebfbe2746fb096158aa026810eaf74f1cb908f599d4
+  carried_licenses:
+  - path: LICENSE
     source: LICENSE
     hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/ask-emil/LICENSE
+- repo_url: emilkowalski/skills
+  name: improve-animations
+  host: github.com
+  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  version: unknown
+  virtual_path: skills/improve-animations
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:1c8ef11a4089f5204c18beb5300131c4c17efcc562db67e7189ee821be8b0113
+  carried_licenses:
+  - path: LICENSE
     source: LICENSE
     hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/ask-sonner/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/break-ui/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/choreograph/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/emil-design-eng/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/find-animation-opportunities/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/gestures/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/improve-animations/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/learn-taste/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/mobile-native/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/pick-ui-library/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/prototype/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/remove-animations/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/review-animations/LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-  - path: skills/write-swift/LICENSE
+- repo_url: emilkowalski/skills
+  name: review-animations
+  host: github.com
+  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  version: unknown
+  virtual_path: skills/review-animations
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:545600f9197bbbbfcb89e920642bed4a24f81883a3730f14865393f5713f33ab
+  carried_licenses:
+  - path: LICENSE
     source: LICENSE
     hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
 - repo_url: heydamir/unslop
@@ -1280,383 +1241,143 @@ dependencies:
     .claude/skills/japanese-tech-writing/SKILL.md: sha256:ad350e0e6f5630fd94d8ab98a6aee194053b0096fdc944c23e271d6dfa09ee68
   content_hash: sha256:9ab4ebef4f2911953f4edc581369b41f7642c6cf9bac87096c4aacb50aa92fc4
 - repo_url: mattpocock/skills
-  name: mattpocock-skills
+  name: codebase-design
   host: github.com
   resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
   resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  version: 1.3.2
-  package_type: marketplace_plugin
-  deployed_files:
-  - .agents/skills/codebase-design
-  - .agents/skills/codebase-design/DEEPENING.md
-  - .agents/skills/codebase-design/DESIGN-IT-TWICE.md
-  - .agents/skills/codebase-design/SKILL.md
-  - .agents/skills/codebase-design/agents/openai.yaml
-  - .agents/skills/domain-modeling
-  - .agents/skills/domain-modeling/ADR-FORMAT.md
-  - .agents/skills/domain-modeling/GLOSSARY-FORMAT.md
-  - .agents/skills/domain-modeling/SKILL.md
-  - .agents/skills/domain-modeling/agents/openai.yaml
-  - .agents/skills/grilling
-  - .agents/skills/grilling/SKILL.md
-  - .agents/skills/grilling/agents/openai.yaml
-  - .agents/skills/improve-codebase-architecture
-  - .agents/skills/improve-codebase-architecture/HTML-REPORT.md
-  - .agents/skills/improve-codebase-architecture/SKILL.md
-  - .agents/skills/improve-codebase-architecture/agents/openai.yaml
-  - .agents/skills/prototype
-  - .agents/skills/prototype/LOGIC.md
-  - .agents/skills/prototype/SKILL.md
-  - .agents/skills/prototype/UI.md
-  - .agents/skills/prototype/agents/openai.yaml
-  - .agents/skills/research
-  - .agents/skills/research/SKILL.md
-  - .agents/skills/research/agents/openai.yaml
-  - .agents/skills/retro
-  - .agents/skills/retro/SKILL.md
-  - .agents/skills/retro/agents/openai.yaml
-  - .agents/skills/setup-matt-pocock-skills
-  - .agents/skills/setup-matt-pocock-skills/SKILL.md
-  - .agents/skills/setup-matt-pocock-skills/agents/openai.yaml
-  - .agents/skills/setup-matt-pocock-skills/domain.md
-  - .agents/skills/setup-matt-pocock-skills/issue-tracker-github.md
-  - .agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md
-  - .agents/skills/setup-matt-pocock-skills/issue-tracker-local.md
-  - .agents/skills/setup-matt-pocock-skills/triage-labels.md
-  - .agents/skills/wayfinder
-  - .agents/skills/wayfinder/SKILL.md
-  - .agents/skills/wayfinder/agents/openai.yaml
-  - .agents/skills/writing-for-agents
-  - .agents/skills/writing-for-agents/SKILL-MECHANICS.md
-  - .agents/skills/writing-for-agents/SKILL.md
-  - .agents/skills/writing-for-agents/agents/openai.yaml
-  - .claude/skills/codebase-design
-  - .claude/skills/codebase-design/DEEPENING.md
-  - .claude/skills/codebase-design/DESIGN-IT-TWICE.md
-  - .claude/skills/codebase-design/SKILL.md
-  - .claude/skills/codebase-design/agents/openai.yaml
-  - .claude/skills/domain-modeling
-  - .claude/skills/domain-modeling/ADR-FORMAT.md
-  - .claude/skills/domain-modeling/GLOSSARY-FORMAT.md
-  - .claude/skills/domain-modeling/SKILL.md
-  - .claude/skills/domain-modeling/agents/openai.yaml
-  - .claude/skills/grilling
-  - .claude/skills/grilling/SKILL.md
-  - .claude/skills/grilling/agents/openai.yaml
-  - .claude/skills/improve-codebase-architecture
-  - .claude/skills/improve-codebase-architecture/HTML-REPORT.md
-  - .claude/skills/improve-codebase-architecture/SKILL.md
-  - .claude/skills/improve-codebase-architecture/agents/openai.yaml
-  - .claude/skills/prototype
-  - .claude/skills/prototype/LOGIC.md
-  - .claude/skills/prototype/SKILL.md
-  - .claude/skills/prototype/UI.md
-  - .claude/skills/prototype/agents/openai.yaml
-  - .claude/skills/research
-  - .claude/skills/research/SKILL.md
-  - .claude/skills/research/agents/openai.yaml
-  - .claude/skills/retro
-  - .claude/skills/retro/SKILL.md
-  - .claude/skills/retro/agents/openai.yaml
-  - .claude/skills/setup-matt-pocock-skills
-  - .claude/skills/setup-matt-pocock-skills/SKILL.md
-  - .claude/skills/setup-matt-pocock-skills/agents/openai.yaml
-  - .claude/skills/setup-matt-pocock-skills/domain.md
-  - .claude/skills/setup-matt-pocock-skills/issue-tracker-github.md
-  - .claude/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md
-  - .claude/skills/setup-matt-pocock-skills/issue-tracker-local.md
-  - .claude/skills/setup-matt-pocock-skills/triage-labels.md
-  - .claude/skills/wayfinder
-  - .claude/skills/wayfinder/SKILL.md
-  - .claude/skills/wayfinder/agents/openai.yaml
-  - .claude/skills/writing-for-agents
-  - .claude/skills/writing-for-agents/SKILL-MECHANICS.md
-  - .claude/skills/writing-for-agents/SKILL.md
-  - .claude/skills/writing-for-agents/agents/openai.yaml
-  deployed_file_hashes:
-    .agents/skills/codebase-design/DEEPENING.md: sha256:f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1
-    .agents/skills/codebase-design/DESIGN-IT-TWICE.md: sha256:c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a
-    .agents/skills/codebase-design/SKILL.md: sha256:2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2
-    .agents/skills/codebase-design/agents/openai.yaml: sha256:edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f
-    .agents/skills/domain-modeling/ADR-FORMAT.md: sha256:944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0
-    .agents/skills/domain-modeling/GLOSSARY-FORMAT.md: sha256:21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801
-    .agents/skills/domain-modeling/SKILL.md: sha256:7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3
-    .agents/skills/domain-modeling/agents/openai.yaml: sha256:f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b
-    .agents/skills/grilling/SKILL.md: sha256:a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2
-    .agents/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
-    .agents/skills/improve-codebase-architecture/HTML-REPORT.md: sha256:581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528
-    .agents/skills/improve-codebase-architecture/SKILL.md: sha256:35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6
-    .agents/skills/improve-codebase-architecture/agents/openai.yaml: sha256:c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1
-    .agents/skills/prototype/LOGIC.md: sha256:f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9
-    .agents/skills/prototype/SKILL.md: sha256:714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3
-    .agents/skills/prototype/UI.md: sha256:723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3
-    .agents/skills/prototype/agents/openai.yaml: sha256:5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc
-    .agents/skills/research/SKILL.md: sha256:1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33
-    .agents/skills/research/agents/openai.yaml: sha256:9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
-    .agents/skills/retro/SKILL.md: sha256:33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696
-    .agents/skills/retro/agents/openai.yaml: sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
-    .agents/skills/setup-matt-pocock-skills/SKILL.md: sha256:b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed
-    .agents/skills/setup-matt-pocock-skills/agents/openai.yaml: sha256:9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939
-    .agents/skills/setup-matt-pocock-skills/domain.md: sha256:593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9
-    .agents/skills/setup-matt-pocock-skills/issue-tracker-github.md: sha256:6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692
-    .agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md: sha256:947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0
-    .agents/skills/setup-matt-pocock-skills/issue-tracker-local.md: sha256:7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e
-    .agents/skills/setup-matt-pocock-skills/triage-labels.md: sha256:ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa
-    .agents/skills/wayfinder/SKILL.md: sha256:0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f
-    .agents/skills/wayfinder/agents/openai.yaml: sha256:88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073
-    .agents/skills/writing-for-agents/SKILL-MECHANICS.md: sha256:c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059
-    .agents/skills/writing-for-agents/SKILL.md: sha256:551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
-    .agents/skills/writing-for-agents/agents/openai.yaml: sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b
-    .claude/skills/codebase-design/DEEPENING.md: sha256:f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1
-    .claude/skills/codebase-design/DESIGN-IT-TWICE.md: sha256:c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a
-    .claude/skills/codebase-design/SKILL.md: sha256:2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2
-    .claude/skills/codebase-design/agents/openai.yaml: sha256:edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f
-    .claude/skills/domain-modeling/ADR-FORMAT.md: sha256:944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0
-    .claude/skills/domain-modeling/GLOSSARY-FORMAT.md: sha256:21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801
-    .claude/skills/domain-modeling/SKILL.md: sha256:7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3
-    .claude/skills/domain-modeling/agents/openai.yaml: sha256:f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b
-    .claude/skills/grilling/SKILL.md: sha256:a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2
-    .claude/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
-    .claude/skills/improve-codebase-architecture/HTML-REPORT.md: sha256:581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528
-    .claude/skills/improve-codebase-architecture/SKILL.md: sha256:35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6
-    .claude/skills/improve-codebase-architecture/agents/openai.yaml: sha256:c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1
-    .claude/skills/prototype/LOGIC.md: sha256:f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9
-    .claude/skills/prototype/SKILL.md: sha256:714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3
-    .claude/skills/prototype/UI.md: sha256:723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3
-    .claude/skills/prototype/agents/openai.yaml: sha256:5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc
-    .claude/skills/research/SKILL.md: sha256:1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33
-    .claude/skills/research/agents/openai.yaml: sha256:9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
-    .claude/skills/retro/SKILL.md: sha256:33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696
-    .claude/skills/retro/agents/openai.yaml: sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
-    .claude/skills/setup-matt-pocock-skills/SKILL.md: sha256:b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed
-    .claude/skills/setup-matt-pocock-skills/agents/openai.yaml: sha256:9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939
-    .claude/skills/setup-matt-pocock-skills/domain.md: sha256:593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9
-    .claude/skills/setup-matt-pocock-skills/issue-tracker-github.md: sha256:6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692
-    .claude/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md: sha256:947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0
-    .claude/skills/setup-matt-pocock-skills/issue-tracker-local.md: sha256:7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e
-    .claude/skills/setup-matt-pocock-skills/triage-labels.md: sha256:ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa
-    .claude/skills/wayfinder/SKILL.md: sha256:0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f
-    .claude/skills/wayfinder/agents/openai.yaml: sha256:88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073
-    .claude/skills/writing-for-agents/SKILL-MECHANICS.md: sha256:c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059
-    .claude/skills/writing-for-agents/SKILL.md: sha256:551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
-    .claude/skills/writing-for-agents/agents/openai.yaml: sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b
-  content_hash: sha256:f514b3018891158d3ad57fb277c4d42d222259050046a99fa52853044181ed56
-  skill_subset:
-  - codebase-design
-  - domain-modeling
-  - grilling
-  - improve-codebase-architecture
-  - prototype
-  - research
-  - retro
-  - setup-matt-pocock-skills
-  - wayfinder
-  - writing-for-agents
-  target_subset:
-  - agent-skills
-  - codex
-  - cursor
-  declared_license: MIT
+  version: unknown
+  virtual_path: skills/engineering/codebase-design
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:0eece2d6148eede9eebea3989944ea6215b809204352ca82a3a83203b79b78b4
   carried_licenses:
-  - path: .apm/skills/ask-matt/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/code-review/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/codebase-design/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/diagnosing-bugs/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/domain-modeling/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/grill-me/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/grill-with-docs/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/grilling/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/handoff/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/implement-spec/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/implement/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/improve-codebase-architecture/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/pr/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/prototype/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/research/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/retro/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/setup-matt-pocock-skills/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/tdd/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/teach/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/to-questionnaire/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/to-spec/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/to-tickets/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/triage/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/wait-what/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/wayfinder/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/wizard/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: .apm/skills/writing-for-agents/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/ask-matt/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/code-review/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/codebase-design/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/diagnosing-bugs/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/domain-modeling/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/grill-with-docs/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/implement-spec/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/implement/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/improve-codebase-architecture/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/pr/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/prototype/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/research/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/retro/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/setup-matt-pocock-skills/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/tdd/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/to-spec/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/to-tickets/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/triage/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/wayfinder/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/engineering/wizard/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/in-progress/chief-of-staff/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/in-progress/claude-handoff/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/in-progress/loop-me/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/in-progress/perfect-docs/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/in-progress/setup-ts-deep-modules/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/in-progress/software-factory/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/in-progress/writing-beats/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/in-progress/writing-fragments/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/in-progress/writing-shape/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/misc/git-guardrails-claude-code/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/misc/migrate-to-shoehorn/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/misc/scaffold-exercises/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/misc/setup-pre-commit/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/productivity/grill-me/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/productivity/grilling/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/productivity/handoff/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/productivity/teach/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/productivity/to-questionnaire/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/productivity/wait-what/LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-  - path: skills/productivity/writing-for-agents/LICENSE
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- repo_url: mattpocock/skills
+  name: domain-modeling
+  host: github.com
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  version: unknown
+  virtual_path: skills/engineering/domain-modeling
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:e36432074050a633a70ecdf311e17ea21d9fde628f58246b3694ecfe04711e84
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- repo_url: mattpocock/skills
+  name: improve-codebase-architecture
+  host: github.com
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  version: unknown
+  virtual_path: skills/engineering/improve-codebase-architecture
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:3c72a8a3852beda9b28b6a14ce665506ea57a59a76568cf826873ec17d798c5a
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- repo_url: mattpocock/skills
+  name: prototype
+  host: github.com
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  version: unknown
+  virtual_path: skills/engineering/prototype
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:6890ef757ada4b0b571e74c28b69fda697ba2e18f564860f4c9373cbbe50535c
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- repo_url: mattpocock/skills
+  name: research
+  host: github.com
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  version: unknown
+  virtual_path: skills/engineering/research
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:4a52e8e17a984526a0f3f25bc138097b4ca8b5f15e35b7c318fa024c6b04e0fd
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- repo_url: mattpocock/skills
+  name: retro
+  host: github.com
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  version: unknown
+  virtual_path: skills/engineering/retro
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:4d42bb16dc68325fe941153ff3341f8be8f770121479bc41921d477d27a45ad5
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- repo_url: mattpocock/skills
+  name: setup-matt-pocock-skills
+  host: github.com
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  version: unknown
+  virtual_path: skills/engineering/setup-matt-pocock-skills
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:62575ce56502cacdfcb0030933301f2686e8cf6907e6acd02866640982db0297
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- repo_url: mattpocock/skills
+  name: wayfinder
+  host: github.com
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  version: unknown
+  virtual_path: skills/engineering/wayfinder
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:92acbe1ee44d0ecd91e8ff08d09d8d78dabf8f2d5fa56ef3d977db1cb2a5457a
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- repo_url: mattpocock/skills
+  name: grilling
+  host: github.com
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  version: unknown
+  virtual_path: skills/productivity/grilling
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:e0e4918ef2675bf3bc0e48fa83c40446cd961c107afdf435cbc2daa774cb0efe
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- repo_url: mattpocock/skills
+  name: writing-for-agents
+  host: github.com
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  version: unknown
+  virtual_path: skills/productivity/writing-for-agents
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:dfc57c19e0f7a7e9c371966d765700d74ecae7694377c095095ee94f6fd216b3
+  carried_licenses:
+  - path: LICENSE
     source: LICENSE
     hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
 - repo_url: millionco/react-doctor
@@ -1876,362 +1597,13 @@ dependencies:
   host: github.com
   resolved_commit: b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
   resolved_ref: b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
-  version: 2.15.0
-  package_type: marketplace_plugin
-  deployed_files:
-  - .agents/skills/ui-ux-pro-max
-  - .agents/skills/ui-ux-pro-max/SKILL.md
-  - .agents/skills/ui-ux-pro-max/data/app-interface.csv
-  - .agents/skills/ui-ux-pro-max/data/catalog-summary.json
-  - .agents/skills/ui-ux-pro-max/data/charts.csv
-  - .agents/skills/ui-ux-pro-max/data/colors.csv
-  - .agents/skills/ui-ux-pro-max/data/data-provenance.json
-  - .agents/skills/ui-ux-pro-max/data/google-font-licenses.json
-  - .agents/skills/ui-ux-pro-max/data/google-fonts.csv
-  - .agents/skills/ui-ux-pro-max/data/icons.csv
-  - .agents/skills/ui-ux-pro-max/data/landing.csv
-  - .agents/skills/ui-ux-pro-max/data/motion.csv
-  - .agents/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json
-  - .agents/skills/ui-ux-pro-max/data/products.csv
-  - .agents/skills/ui-ux-pro-max/data/react-performance.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/angular.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/astro.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/avalonia.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/flutter.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/javafx.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/laravel.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/nextjs.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/react-native.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/react.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/shadcn.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/svelte.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/swiftui.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/threejs.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/uno.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/uwp.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/vue.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/winui.csv
-  - .agents/skills/ui-ux-pro-max/data/stacks/wpf.csv
-  - .agents/skills/ui-ux-pro-max/data/styles.csv
-  - .agents/skills/ui-ux-pro-max/data/typography.csv
-  - .agents/skills/ui-ux-pro-max/data/ui-reasoning.csv
-  - .agents/skills/ui-ux-pro-max/data/ux-guidelines.csv
-  - .agents/skills/ui-ux-pro-max/references/pro-rules.md
-  - .agents/skills/ui-ux-pro-max/references/quick-reference.md
-  - .agents/skills/ui-ux-pro-max/scripts/core.py
-  - .agents/skills/ui-ux-pro-max/scripts/design_system.py
-  - .agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py
-  - .agents/skills/ui-ux-pro-max/scripts/search.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_core.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py
-  - .agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py
-  - .agents/skills/ui-ux-pro-max/scripts/validate_data.py
-  - .claude/skills/ui-ux-pro-max
-  - .claude/skills/ui-ux-pro-max/SKILL.md
-  - .claude/skills/ui-ux-pro-max/data/app-interface.csv
-  - .claude/skills/ui-ux-pro-max/data/catalog-summary.json
-  - .claude/skills/ui-ux-pro-max/data/charts.csv
-  - .claude/skills/ui-ux-pro-max/data/colors.csv
-  - .claude/skills/ui-ux-pro-max/data/data-provenance.json
-  - .claude/skills/ui-ux-pro-max/data/google-font-licenses.json
-  - .claude/skills/ui-ux-pro-max/data/google-fonts.csv
-  - .claude/skills/ui-ux-pro-max/data/icons.csv
-  - .claude/skills/ui-ux-pro-max/data/landing.csv
-  - .claude/skills/ui-ux-pro-max/data/motion.csv
-  - .claude/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json
-  - .claude/skills/ui-ux-pro-max/data/products.csv
-  - .claude/skills/ui-ux-pro-max/data/react-performance.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/angular.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/astro.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/avalonia.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/flutter.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/javafx.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/laravel.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/nextjs.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/react-native.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/react.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/shadcn.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/svelte.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/swiftui.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/threejs.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/uno.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/uwp.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/vue.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/winui.csv
-  - .claude/skills/ui-ux-pro-max/data/stacks/wpf.csv
-  - .claude/skills/ui-ux-pro-max/data/styles.csv
-  - .claude/skills/ui-ux-pro-max/data/typography.csv
-  - .claude/skills/ui-ux-pro-max/data/ui-reasoning.csv
-  - .claude/skills/ui-ux-pro-max/data/ux-guidelines.csv
-  - .claude/skills/ui-ux-pro-max/references/pro-rules.md
-  - .claude/skills/ui-ux-pro-max/references/quick-reference.md
-  - .claude/skills/ui-ux-pro-max/scripts/core.py
-  - .claude/skills/ui-ux-pro-max/scripts/design_system.py
-  - .claude/skills/ui-ux-pro-max/scripts/reasoning_contract.py
-  - .claude/skills/ui-ux-pro-max/scripts/search.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_core.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py
-  - .claude/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py
-  - .claude/skills/ui-ux-pro-max/scripts/validate_data.py
-  deployed_file_hashes:
-    .agents/skills/ui-ux-pro-max/SKILL.md: sha256:ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9
-    .agents/skills/ui-ux-pro-max/data/app-interface.csv: sha256:331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08
-    .agents/skills/ui-ux-pro-max/data/catalog-summary.json: sha256:6638da97231c07fb5cef3cd9d3ce483ca7b2f9748980f8c27490eb03968d8894
-    .agents/skills/ui-ux-pro-max/data/charts.csv: sha256:4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a
-    .agents/skills/ui-ux-pro-max/data/colors.csv: sha256:8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c
-    .agents/skills/ui-ux-pro-max/data/data-provenance.json: sha256:e82fb33ed49375a300e93d9c11ccd1c1493c999e84ee7ee295e527634786e2e0
-    .agents/skills/ui-ux-pro-max/data/google-font-licenses.json: sha256:35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a
-    .agents/skills/ui-ux-pro-max/data/google-fonts.csv: sha256:1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03
-    .agents/skills/ui-ux-pro-max/data/icons.csv: sha256:50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc
-    .agents/skills/ui-ux-pro-max/data/landing.csv: sha256:9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0
-    .agents/skills/ui-ux-pro-max/data/motion.csv: sha256:381affe8df8ea1f66fbbda2598827f9f54299107bbe6a1b4e9b68f6b62091ceb
-    .agents/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json: sha256:2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236
-    .agents/skills/ui-ux-pro-max/data/products.csv: sha256:42473f75e8dde5987bdf89ce55d8c168091b80a356cae691dd60247d80720b70
-    .agents/skills/ui-ux-pro-max/data/react-performance.csv: sha256:3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734
-    .agents/skills/ui-ux-pro-max/data/stacks/angular.csv: sha256:704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553
-    .agents/skills/ui-ux-pro-max/data/stacks/astro.csv: sha256:2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6
-    .agents/skills/ui-ux-pro-max/data/stacks/avalonia.csv: sha256:442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258
-    .agents/skills/ui-ux-pro-max/data/stacks/flutter.csv: sha256:64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0
-    .agents/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv: sha256:d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee
-    .agents/skills/ui-ux-pro-max/data/stacks/javafx.csv: sha256:2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869
-    .agents/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv: sha256:699de218b286948eaec7d15767b6e1350ee299167e49bf476d82e3ff58724e0a
-    .agents/skills/ui-ux-pro-max/data/stacks/laravel.csv: sha256:854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9
-    .agents/skills/ui-ux-pro-max/data/stacks/nextjs.csv: sha256:ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4
-    .agents/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv: sha256:fce682a338cfcdbf35d318d20e5befbe7b5d81b05abc37f87677a6d9cde84dc6
-    .agents/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv: sha256:3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176
-    .agents/skills/ui-ux-pro-max/data/stacks/react-native.csv: sha256:ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5
-    .agents/skills/ui-ux-pro-max/data/stacks/react.csv: sha256:4dd176a9787e5c6306b5df94158d75955adcdc6edab41ce5286641a5842303c1
-    .agents/skills/ui-ux-pro-max/data/stacks/shadcn.csv: sha256:e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51
-    .agents/skills/ui-ux-pro-max/data/stacks/svelte.csv: sha256:f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db
-    .agents/skills/ui-ux-pro-max/data/stacks/swiftui.csv: sha256:bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623
-    .agents/skills/ui-ux-pro-max/data/stacks/threejs.csv: sha256:155d583b9c64da0df4b6c6cb060c02eab222505e0734d6353da02c9e2b5d982b
-    .agents/skills/ui-ux-pro-max/data/stacks/uno.csv: sha256:a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48
-    .agents/skills/ui-ux-pro-max/data/stacks/uwp.csv: sha256:c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c
-    .agents/skills/ui-ux-pro-max/data/stacks/vue.csv: sha256:b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95
-    .agents/skills/ui-ux-pro-max/data/stacks/winui.csv: sha256:e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85
-    .agents/skills/ui-ux-pro-max/data/stacks/wpf.csv: sha256:9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7
-    .agents/skills/ui-ux-pro-max/data/styles.csv: sha256:a93a4d9d7025856575d7b7583bda020be9043013432c5af7c58af9dbdfb206b7
-    .agents/skills/ui-ux-pro-max/data/typography.csv: sha256:321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8
-    .agents/skills/ui-ux-pro-max/data/ui-reasoning.csv: sha256:f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a
-    .agents/skills/ui-ux-pro-max/data/ux-guidelines.csv: sha256:ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5
-    .agents/skills/ui-ux-pro-max/references/pro-rules.md: sha256:d28442d61c310b49c054a4ea736f89fb3008beebdbbc38c4b3a540b8f7fadf23
-    .agents/skills/ui-ux-pro-max/references/quick-reference.md: sha256:0609bc7c89dacb40472465d8fc14257b56b2c43439660fc8d6fa3b8c022e1876
-    .agents/skills/ui-ux-pro-max/scripts/core.py: sha256:c3be4b23e7150e6b45095213158cfa3c8ad96502f01dde3f6ffff9de64a4f481
-    .agents/skills/ui-ux-pro-max/scripts/design_system.py: sha256:e7d1c94c4b2eada17c5551157668362659ccf9626d34dbd58e68142410f90103
-    .agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py: sha256:b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913
-    .agents/skills/ui-ux-pro-max/scripts/search.py: sha256:d54e648fe0ec2932cac66684220cc17be4bd4b4eba1d23d3195d509d398db374
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json: sha256:22d8dc81a7d6827b7e8b64b53e7d184210fb9759e8e294e0d5133c81cc460176
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json: sha256:c608ad5c4084ebc50a4bbbfb69ea2456c01fd5519c457e18410fffd250ae948f
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv: sha256:4e0761b839dc6b2187a370e82eddc0aed8a7ff10c09e28dd814bb3656dac595b
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json: sha256:30bffc29ae348416a2de2f9c6c418e768e4578f136b0f4bac5d2f70124f2e9ba
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json: sha256:6243a48a4619986768c4628e2d0c98ff195beba71ba9be5df8f0c52fc6d90c0b
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv: sha256:68362c9a700c13b96f000784a0198c1c7e117a7088a01c85744e44233038fe9d
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json: sha256:ae4d0bb076240824e1b643c2270d1f8cc0952a69502ec1e622b7dedd85b930bb
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json: sha256:500588c757d6de03e3d7e69b27a8b8b1f88ccf6bb0333e4c1e9b0d6a4f112475
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json: sha256:d79f2ee0afdbc2f87776733e145df3538a16a25d7c2fba0056bb48295dad0ded
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json: sha256:1c57a1d76bcc0cdd3632d4c18b9c0e79576b4591df39831c9607e5d0eb4f2cec
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json: sha256:0df200fc54c1cb97a52d6775e7f501509163cea8f8b73fd7268429bc1f835afe
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json: sha256:e77d36eebbf6ddc2860946a02cdb659351da6c09f2688f1ed30939a418099646
-    .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json: sha256:1fbe8623fe3e49c8d828139bca9df69043746e488e8bf09d93dfb9cbc31f5cef
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py: sha256:3e2ca5d12702318f641ae62d0c14f22a3bcc84d84e79b863c0e947d475604adb
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py: sha256:fa6ff09f0ec2c99013588c77397f5082dddebe8f467e94c5f8378ec9595f4989
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_core.py: sha256:3527fe2f4b852f69f07c17ddc0d615d9a6e025c924e45a33985579a94a8d2118
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py: sha256:3ffc6b4905c9ea26d7ac4527ab154d153584231aee71b2ae4bd017977fa09cc5
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py: sha256:0360d6e10080c0bca214f2b0bbad582ba50702a542ce21013351aca54938df3a
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py: sha256:95ad2c154349f7021f55a558f8dcdd71df1a24fcf531a4364a8e49526a0865ef
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py: sha256:83d09ffe8cfbf7b265f362129f061dfe8e5e167ce5db43adaead197cabc9ca38
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py: sha256:3942845712b9a829323cd3568511483135f2a8c7cd79ccf61679da4b0f624dbb
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py: sha256:2fe56a4d6fe5fff15ff592274b0eeaba925146cefea6c0fa29d8f1b77c9aca1f
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py: sha256:7cec24b94be771bc60bc84f8993e614bb16d4047930e1dd3d3bed91628311d44
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py: sha256:cd14d0092e8a454d213aa104b53e4e70ba698491fa00fde9fdec5ca8a3d70011
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py: sha256:b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4
-    .agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py: sha256:74897571398585f27e2c35d09d81b0a531c8c774f4a2967e5e1b1d1b05a483d9
-    .agents/skills/ui-ux-pro-max/scripts/validate_data.py: sha256:a599aa256049cf30954d1f164721b99e453eb7e4cb8241bcab2d5573e6cf58b8
-    .claude/skills/ui-ux-pro-max/SKILL.md: sha256:ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9
-    .claude/skills/ui-ux-pro-max/data/app-interface.csv: sha256:331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08
-    .claude/skills/ui-ux-pro-max/data/catalog-summary.json: sha256:6638da97231c07fb5cef3cd9d3ce483ca7b2f9748980f8c27490eb03968d8894
-    .claude/skills/ui-ux-pro-max/data/charts.csv: sha256:4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a
-    .claude/skills/ui-ux-pro-max/data/colors.csv: sha256:8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c
-    .claude/skills/ui-ux-pro-max/data/data-provenance.json: sha256:e82fb33ed49375a300e93d9c11ccd1c1493c999e84ee7ee295e527634786e2e0
-    .claude/skills/ui-ux-pro-max/data/google-font-licenses.json: sha256:35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a
-    .claude/skills/ui-ux-pro-max/data/google-fonts.csv: sha256:1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03
-    .claude/skills/ui-ux-pro-max/data/icons.csv: sha256:50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc
-    .claude/skills/ui-ux-pro-max/data/landing.csv: sha256:9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0
-    .claude/skills/ui-ux-pro-max/data/motion.csv: sha256:381affe8df8ea1f66fbbda2598827f9f54299107bbe6a1b4e9b68f6b62091ceb
-    .claude/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json: sha256:2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236
-    .claude/skills/ui-ux-pro-max/data/products.csv: sha256:42473f75e8dde5987bdf89ce55d8c168091b80a356cae691dd60247d80720b70
-    .claude/skills/ui-ux-pro-max/data/react-performance.csv: sha256:3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734
-    .claude/skills/ui-ux-pro-max/data/stacks/angular.csv: sha256:704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553
-    .claude/skills/ui-ux-pro-max/data/stacks/astro.csv: sha256:2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6
-    .claude/skills/ui-ux-pro-max/data/stacks/avalonia.csv: sha256:442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258
-    .claude/skills/ui-ux-pro-max/data/stacks/flutter.csv: sha256:64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0
-    .claude/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv: sha256:d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee
-    .claude/skills/ui-ux-pro-max/data/stacks/javafx.csv: sha256:2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869
-    .claude/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv: sha256:699de218b286948eaec7d15767b6e1350ee299167e49bf476d82e3ff58724e0a
-    .claude/skills/ui-ux-pro-max/data/stacks/laravel.csv: sha256:854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9
-    .claude/skills/ui-ux-pro-max/data/stacks/nextjs.csv: sha256:ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4
-    .claude/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv: sha256:fce682a338cfcdbf35d318d20e5befbe7b5d81b05abc37f87677a6d9cde84dc6
-    .claude/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv: sha256:3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176
-    .claude/skills/ui-ux-pro-max/data/stacks/react-native.csv: sha256:ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5
-    .claude/skills/ui-ux-pro-max/data/stacks/react.csv: sha256:4dd176a9787e5c6306b5df94158d75955adcdc6edab41ce5286641a5842303c1
-    .claude/skills/ui-ux-pro-max/data/stacks/shadcn.csv: sha256:e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51
-    .claude/skills/ui-ux-pro-max/data/stacks/svelte.csv: sha256:f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db
-    .claude/skills/ui-ux-pro-max/data/stacks/swiftui.csv: sha256:bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623
-    .claude/skills/ui-ux-pro-max/data/stacks/threejs.csv: sha256:155d583b9c64da0df4b6c6cb060c02eab222505e0734d6353da02c9e2b5d982b
-    .claude/skills/ui-ux-pro-max/data/stacks/uno.csv: sha256:a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48
-    .claude/skills/ui-ux-pro-max/data/stacks/uwp.csv: sha256:c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c
-    .claude/skills/ui-ux-pro-max/data/stacks/vue.csv: sha256:b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95
-    .claude/skills/ui-ux-pro-max/data/stacks/winui.csv: sha256:e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85
-    .claude/skills/ui-ux-pro-max/data/stacks/wpf.csv: sha256:9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7
-    .claude/skills/ui-ux-pro-max/data/styles.csv: sha256:a93a4d9d7025856575d7b7583bda020be9043013432c5af7c58af9dbdfb206b7
-    .claude/skills/ui-ux-pro-max/data/typography.csv: sha256:321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8
-    .claude/skills/ui-ux-pro-max/data/ui-reasoning.csv: sha256:f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a
-    .claude/skills/ui-ux-pro-max/data/ux-guidelines.csv: sha256:ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5
-    .claude/skills/ui-ux-pro-max/references/pro-rules.md: sha256:d28442d61c310b49c054a4ea736f89fb3008beebdbbc38c4b3a540b8f7fadf23
-    .claude/skills/ui-ux-pro-max/references/quick-reference.md: sha256:0609bc7c89dacb40472465d8fc14257b56b2c43439660fc8d6fa3b8c022e1876
-    .claude/skills/ui-ux-pro-max/scripts/core.py: sha256:c3be4b23e7150e6b45095213158cfa3c8ad96502f01dde3f6ffff9de64a4f481
-    .claude/skills/ui-ux-pro-max/scripts/design_system.py: sha256:e7d1c94c4b2eada17c5551157668362659ccf9626d34dbd58e68142410f90103
-    .claude/skills/ui-ux-pro-max/scripts/reasoning_contract.py: sha256:b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913
-    .claude/skills/ui-ux-pro-max/scripts/search.py: sha256:d54e648fe0ec2932cac66684220cc17be4bd4b4eba1d23d3195d509d398db374
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json: sha256:22d8dc81a7d6827b7e8b64b53e7d184210fb9759e8e294e0d5133c81cc460176
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json: sha256:c608ad5c4084ebc50a4bbbfb69ea2456c01fd5519c457e18410fffd250ae948f
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv: sha256:4e0761b839dc6b2187a370e82eddc0aed8a7ff10c09e28dd814bb3656dac595b
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json: sha256:30bffc29ae348416a2de2f9c6c418e768e4578f136b0f4bac5d2f70124f2e9ba
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json: sha256:6243a48a4619986768c4628e2d0c98ff195beba71ba9be5df8f0c52fc6d90c0b
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv: sha256:68362c9a700c13b96f000784a0198c1c7e117a7088a01c85744e44233038fe9d
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json: sha256:ae4d0bb076240824e1b643c2270d1f8cc0952a69502ec1e622b7dedd85b930bb
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json: sha256:500588c757d6de03e3d7e69b27a8b8b1f88ccf6bb0333e4c1e9b0d6a4f112475
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json: sha256:d79f2ee0afdbc2f87776733e145df3538a16a25d7c2fba0056bb48295dad0ded
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json: sha256:1c57a1d76bcc0cdd3632d4c18b9c0e79576b4591df39831c9607e5d0eb4f2cec
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json: sha256:0df200fc54c1cb97a52d6775e7f501509163cea8f8b73fd7268429bc1f835afe
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json: sha256:e77d36eebbf6ddc2860946a02cdb659351da6c09f2688f1ed30939a418099646
-    .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json: sha256:1fbe8623fe3e49c8d828139bca9df69043746e488e8bf09d93dfb9cbc31f5cef
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py: sha256:3e2ca5d12702318f641ae62d0c14f22a3bcc84d84e79b863c0e947d475604adb
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py: sha256:fa6ff09f0ec2c99013588c77397f5082dddebe8f467e94c5f8378ec9595f4989
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_core.py: sha256:3527fe2f4b852f69f07c17ddc0d615d9a6e025c924e45a33985579a94a8d2118
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py: sha256:3ffc6b4905c9ea26d7ac4527ab154d153584231aee71b2ae4bd017977fa09cc5
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py: sha256:0360d6e10080c0bca214f2b0bbad582ba50702a542ce21013351aca54938df3a
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py: sha256:95ad2c154349f7021f55a558f8dcdd71df1a24fcf531a4364a8e49526a0865ef
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py: sha256:83d09ffe8cfbf7b265f362129f061dfe8e5e167ce5db43adaead197cabc9ca38
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py: sha256:3942845712b9a829323cd3568511483135f2a8c7cd79ccf61679da4b0f624dbb
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py: sha256:2fe56a4d6fe5fff15ff592274b0eeaba925146cefea6c0fa29d8f1b77c9aca1f
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py: sha256:7cec24b94be771bc60bc84f8993e614bb16d4047930e1dd3d3bed91628311d44
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py: sha256:cd14d0092e8a454d213aa104b53e4e70ba698491fa00fde9fdec5ca8a3d70011
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py: sha256:b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4
-    .claude/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py: sha256:74897571398585f27e2c35d09d81b0a531c8c774f4a2967e5e1b1d1b05a483d9
-    .claude/skills/ui-ux-pro-max/scripts/validate_data.py: sha256:a599aa256049cf30954d1f164721b99e453eb7e4cb8241bcab2d5573e6cf58b8
-  content_hash: sha256:bf267296fa63251442b83c40bfa9c284974a086b7c3adc30cbbb8214611a6b6d
-  skill_subset:
-  - ui-ux-pro-max
-  target_subset:
-  - agent-skills
-  - codex
-  - cursor
-  declared_license: MIT
+  version: unknown
+  virtual_path: .claude/skills/ui-ux-pro-max
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:3d95006839cbbffebb19d737d8619ca4dd9178bcf3809ffe353f3e67bcda0f7b
   carried_licenses:
-  - path: .apm/skills/banner-design/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .apm/skills/brand/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .apm/skills/design-system/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .apm/skills/design/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .apm/skills/slides/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .apm/skills/ui-ux-pro-max/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .claude/skills/banner-design/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .claude/skills/brand/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .claude/skills/design-system/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .claude/skills/design/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .claude/skills/slides/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: .claude/skills/ui-ux-pro-max/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: cli/assets/skills/banner-design/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: cli/assets/skills/brand/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: cli/assets/skills/design-system/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: cli/assets/skills/design/LICENSE
-    source: LICENSE
-    hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
-  - path: cli/assets/skills/slides/LICENSE
+  - path: LICENSE
     source: LICENSE
     hash: sha256:738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014
 - repo_url: openai/skills
@@ -2297,39 +1669,13 @@ dependencies:
   host: github.com
   resolved_commit: cac56e1ebd3c279aa9153616cfeac7b174ab90f9
   resolved_ref: cac56e1ebd3c279aa9153616cfeac7b174ab90f9
-  version: 1.0.0
-  package_type: marketplace_plugin
-  deployed_files:
-  - .agents/skills/improve
-  - .agents/skills/improve/SKILL.md
-  - .agents/skills/improve/references/audit-playbook.md
-  - .agents/skills/improve/references/closing-the-loop.md
-  - .agents/skills/improve/references/plan-template.md
-  - .claude/skills/improve
-  - .claude/skills/improve/SKILL.md
-  - .claude/skills/improve/references/audit-playbook.md
-  - .claude/skills/improve/references/closing-the-loop.md
-  - .claude/skills/improve/references/plan-template.md
-  deployed_file_hashes:
-    .agents/skills/improve/SKILL.md: sha256:1599aa29e9b16424cb767779efac53fa56e3f38be92dff4ac587393a1ad5070a
-    .agents/skills/improve/references/audit-playbook.md: sha256:587c1b927070f3c28139ad95ac34cc21a7da32618cfeb966cb774e58a865d4c8
-    .agents/skills/improve/references/closing-the-loop.md: sha256:5d526bb378e1783bbeb68d7af527776cbe98cde27a1aeccbd13e818e5b73b454
-    .agents/skills/improve/references/plan-template.md: sha256:7be76dd3c29442288fa7cee4432fc6e95c2fdbf748c9b356344bf647c5f8722e
-    .claude/skills/improve/SKILL.md: sha256:1599aa29e9b16424cb767779efac53fa56e3f38be92dff4ac587393a1ad5070a
-    .claude/skills/improve/references/audit-playbook.md: sha256:587c1b927070f3c28139ad95ac34cc21a7da32618cfeb966cb774e58a865d4c8
-    .claude/skills/improve/references/closing-the-loop.md: sha256:5d526bb378e1783bbeb68d7af527776cbe98cde27a1aeccbd13e818e5b73b454
-    .claude/skills/improve/references/plan-template.md: sha256:7be76dd3c29442288fa7cee4432fc6e95c2fdbf748c9b356344bf647c5f8722e
-  content_hash: sha256:823757aa7312db7ee0f41b78188eabb1032955568247f9b4a52a306ea7eab22f
-  target_subset:
-  - agent-skills
-  - codex
-  - cursor
-  declared_license: MIT
+  version: unknown
+  virtual_path: skills/improve
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:cbe34548fca9b7af82d09ad4e4991c63d51eff5717abd089c31b6c27b0fc3d33
   carried_licenses:
-  - path: .apm/skills/improve/LICENSE.md
-    source: LICENSE.md
-    hash: sha256:00ff8408e93e2ecc4d90c0edeabdf434100c3aff50acc5d330e17eccd4a3faa5
-  - path: skills/improve/LICENSE.md
+  - path: LICENSE.md
     source: LICENSE.md
     hash: sha256:00ff8408e93e2ecc4d90c0edeabdf434100c3aff50acc5d330e17eccd4a3faa5
 - repo_url: t3dotgg/tstack
@@ -3692,24 +3038,6 @@ deployments:
   content_hash: sha256:e78194d24d3963d10a8069833c90a1bdb932f0ab8f6b645df79149d95471645c
 - kind: project-relative
   target: claude
-  value: .claude/skills/animation-performance
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/animation-performance/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:ceb9dd3fe912615830f725a0120ccf8d012d15a6218001a5cd6c15d38e39a957
-- kind: project-relative
-  target: claude
   value: .claude/skills/apm-deploy-verify
   runtime: null
   scope: project
@@ -3807,24 +3135,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:e95936a616cb45ba6df81e748baacf6121d7aae519c9bc81f1e8e40d38b08fa1
-- kind: project-relative
-  target: claude
-  value: .claude/skills/apple-design
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/apple-design/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:77bb63b7043bb93aca2ff4ab040c249484eef35682bb6ff7163433c31d30adc7
 - kind: project-relative
   target: claude
   value: .claude/skills/archify
@@ -5681,33 +4991,6 @@ deployments:
   content_hash: sha256:c4a926a1d6c56a6ed8c0d42760d639cc5cd74a799871c311c8ff7f0c372be560
 - kind: project-relative
   target: claude
-  value: .claude/skills/break-ui
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/break-ui/CATALOG.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:7358efcc6bb48e35187be1c064cf60022dcb18c72c18fab58b606dfc5f421f15
-- kind: project-relative
-  target: claude
-  value: .claude/skills/break-ui/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:e7eec1d70ac56a04255e9c0dbe98084ea3d544cc04aaad34f32c95d6fa9dff5e
-- kind: project-relative
-  target: claude
   value: .claude/skills/browser-harness
   runtime: null
   scope: project
@@ -5787,51 +5070,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:9809cb8891a6abc29e06cfdf8a530e69c1f217f3318bb9ab6a8ab777c2d76ea9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/codebase-design
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/codebase-design/DEEPENING.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1
-- kind: project-relative
-  target: claude
-  value: .claude/skills/codebase-design/DESIGN-IT-TWICE.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/codebase-design/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2
-- kind: project-relative
-  target: claude
-  value: .claude/skills/codebase-design/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f
 - kind: project-relative
   target: claude
   value: .claude/skills/council
@@ -6059,51 +5297,6 @@ deployments:
   content_hash: sha256:505226b173b1637449d2ec1df8199b1c7c46365b865dcf20dde2f3d80e7404e0
 - kind: project-relative
   target: claude
-  value: .claude/skills/domain-modeling
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/domain-modeling/ADR-FORMAT.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/domain-modeling/GLOSSARY-FORMAT.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801
-- kind: project-relative
-  target: claude
-  value: .claude/skills/domain-modeling/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3
-- kind: project-relative
-  target: claude
-  value: .claude/skills/domain-modeling/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b
-- kind: project-relative
-  target: claude
   value: .claude/skills/dotenvx
   runtime: null
   scope: project
@@ -6140,24 +5333,6 @@ deployments:
   content_hash: sha256:47fee6c0266f51fdc8413cba893dba016517a971fa69a89a4872a28cee0f01ae
 - kind: project-relative
   target: claude
-  value: .claude/skills/emil-design-eng
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/emil-design-eng/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:ffbe68e6007fb42cb8149f089b400a1ca007d59ba23e8948e2be4476f3175939
-- kind: project-relative
-  target: claude
   value: .claude/skills/explain-before-shorten
   runtime: null
   scope: project
@@ -6192,24 +5367,6 @@ deployments:
   - t3dotgg/tstack
   active_owner: t3dotgg/tstack
   content_hash: sha256:174a7ae52e3b9d17f2bd0eaf0a11a89d744d1249164ecbdb0e642359eee75b1b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/find-animation-opportunities
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/find-animation-opportunities/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:d52a377819b84a71930f0c822cfe2849f40301605a2d5c7eccbfa3b257700df2
 - kind: project-relative
   target: claude
   value: .claude/skills/fixing-accessibility
@@ -6536,33 +5693,6 @@ deployments:
   content_hash: sha256:6ef5050c930b48674c71c441e9dfbc6e543161f6acd78aaa34184296785d3c78
 - kind: project-relative
   target: claude
-  value: .claude/skills/grilling
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/grilling/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2
-- kind: project-relative
-  target: claude
-  value: .claude/skills/grilling/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
-- kind: project-relative
-  target: claude
   value: .claude/skills/herdr
   runtime: null
   scope: project
@@ -6617,87 +5747,6 @@ deployments:
   content_hash: sha256:c6f54db7a13f6253818ab25b0056e6c1f13737487c16d277dee0264a730260a0
 - kind: project-relative
   target: claude
-  value: .claude/skills/improve
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve-animations
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve-animations/AUDIT.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:551c8473e20e5f4774680bc24d45e1c68e50992582720905c6b077756b7b5a55
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve-animations/PLAN-TEMPLATE.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:0a08ac8e23fd2082d7ffb86aeed7b789de77328c3cf874b16f1a755f2ef0a6ad
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve-animations/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:73962447464433476343e2c12cd08ab39cc99a9e5f3c118c5fb54ed897574ef6
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve-codebase-architecture
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve-codebase-architecture/HTML-REPORT.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve-codebase-architecture/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve-codebase-architecture/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1
-- kind: project-relative
-  target: claude
   value: .claude/skills/improve-ui
   runtime: null
   scope: project
@@ -6732,42 +5781,6 @@ deployments:
   - ibelick/ui-skills
   active_owner: ibelick/ui-skills
   content_hash: sha256:8faca7a14659a7f951d3b89fb730a43a4ce99966cc00481bf83d82b90f34b868
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: sha256:1599aa29e9b16424cb767779efac53fa56e3f38be92dff4ac587393a1ad5070a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve/references/audit-playbook.md
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: sha256:587c1b927070f3c28139ad95ac34cc21a7da32618cfeb966cb774e58a865d4c8
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve/references/closing-the-loop.md
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: sha256:5d526bb378e1783bbeb68d7af527776cbe98cde27a1aeccbd13e818e5b73b454
-- kind: project-relative
-  target: claude
-  value: .claude/skills/improve/references/plan-template.md
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: sha256:7be76dd3c29442288fa7cee4432fc6e95c2fdbf748c9b356344bf647c5f8722e
 - kind: project-relative
   target: claude
   value: .claude/skills/japanese-tech-writing
@@ -7290,51 +6303,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:870d31c398ceb1c485a64b3a5e694942f055e85983718a61434b117bca5cefbc
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prototype
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prototype/LOGIC.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prototype/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prototype/UI.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prototype/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc
 - kind: project-relative
   target: claude
   value: .claude/skills/pwa-layout
@@ -8192,87 +7160,6 @@ deployments:
   content_hash: sha256:4588d7ac3e700bc72f0b54a78537a0d248684e5924f3b9aa45f0e573a8adab49
 - kind: project-relative
   target: claude
-  value: .claude/skills/research
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/research/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33
-- kind: project-relative
-  target: claude
-  value: .claude/skills/research/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
-- kind: project-relative
-  target: claude
-  value: .claude/skills/retro
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/retro/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696
-- kind: project-relative
-  target: claude
-  value: .claude/skills/retro/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
-- kind: project-relative
-  target: claude
-  value: .claude/skills/review-animations
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/review-animations/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:6ff590d29e436766135aa3d137be1fac2a867165c7257fc315b189361f1873af
-- kind: project-relative
-  target: claude
-  value: .claude/skills/review-animations/STANDARDS.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:e7d3605034acda54ca13e43aec9e64d65b53de20f75b11b8d694e373012fbe07
-- kind: project-relative
-  target: claude
   value: .claude/skills/screenshot
   runtime: null
   scope: project
@@ -8379,78 +7266,6 @@ deployments:
   - openai/skills/skills/.curated/screenshot
   active_owner: openai/skills/skills/.curated/screenshot
   content_hash: sha256:56eeabe2dac5d23915b9a0fb57a07431fad2d310c5444f60f71f09299899232b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/setup-matt-pocock-skills
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/setup-matt-pocock-skills/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed
-- kind: project-relative
-  target: claude
-  value: .claude/skills/setup-matt-pocock-skills/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939
-- kind: project-relative
-  target: claude
-  value: .claude/skills/setup-matt-pocock-skills/domain.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/setup-matt-pocock-skills/issue-tracker-github.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692
-- kind: project-relative
-  target: claude
-  value: .claude/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/setup-matt-pocock-skills/issue-tracker-local.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e
-- kind: project-relative
-  target: claude
-  value: .claude/skills/setup-matt-pocock-skills/triage-labels.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa
 - kind: project-relative
   target: claude
   value: .claude/skills/show-me
@@ -8831,699 +7646,6 @@ deployments:
   content_hash: sha256:13278531ebad1f152047aaebc247eacbfd69f75ba1887e3a611627c94a31f684
 - kind: project-relative
   target: claude
-  value: .claude/skills/ui-ux-pro-max
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/app-interface.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/catalog-summary.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:6638da97231c07fb5cef3cd9d3ce483ca7b2f9748980f8c27490eb03968d8894
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/charts.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/colors.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/data-provenance.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e82fb33ed49375a300e93d9c11ccd1c1493c999e84ee7ee295e527634786e2e0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/google-font-licenses.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/google-fonts.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/icons.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/landing.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/motion.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:381affe8df8ea1f66fbbda2598827f9f54299107bbe6a1b4e9b68f6b62091ceb
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/products.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:42473f75e8dde5987bdf89ce55d8c168091b80a356cae691dd60247d80720b70
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/react-performance.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/angular.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/astro.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/avalonia.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/flutter.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/javafx.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:699de218b286948eaec7d15767b6e1350ee299167e49bf476d82e3ff58724e0a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/laravel.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/nextjs.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:fce682a338cfcdbf35d318d20e5befbe7b5d81b05abc37f87677a6d9cde84dc6
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/react-native.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/react.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:4dd176a9787e5c6306b5df94158d75955adcdc6edab41ce5286641a5842303c1
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/shadcn.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/svelte.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/swiftui.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/threejs.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:155d583b9c64da0df4b6c6cb060c02eab222505e0734d6353da02c9e2b5d982b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/uno.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/uwp.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/vue.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/winui.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/stacks/wpf.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/styles.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:a93a4d9d7025856575d7b7583bda020be9043013432c5af7c58af9dbdfb206b7
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/typography.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/ui-reasoning.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/data/ux-guidelines.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/references/pro-rules.md
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:d28442d61c310b49c054a4ea736f89fb3008beebdbbc38c4b3a540b8f7fadf23
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/references/quick-reference.md
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:0609bc7c89dacb40472465d8fc14257b56b2c43439660fc8d6fa3b8c022e1876
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/core.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:c3be4b23e7150e6b45095213158cfa3c8ad96502f01dde3f6ffff9de64a4f481
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/design_system.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e7d1c94c4b2eada17c5551157668362659ccf9626d34dbd58e68142410f90103
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/reasoning_contract.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/search.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:d54e648fe0ec2932cac66684220cc17be4bd4b4eba1d23d3195d509d398db374
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:22d8dc81a7d6827b7e8b64b53e7d184210fb9759e8e294e0d5133c81cc460176
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:c608ad5c4084ebc50a4bbbfb69ea2456c01fd5519c457e18410fffd250ae948f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:4e0761b839dc6b2187a370e82eddc0aed8a7ff10c09e28dd814bb3656dac595b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:30bffc29ae348416a2de2f9c6c418e768e4578f136b0f4bac5d2f70124f2e9ba
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:6243a48a4619986768c4628e2d0c98ff195beba71ba9be5df8f0c52fc6d90c0b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:68362c9a700c13b96f000784a0198c1c7e117a7088a01c85744e44233038fe9d
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ae4d0bb076240824e1b643c2270d1f8cc0952a69502ec1e622b7dedd85b930bb
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:500588c757d6de03e3d7e69b27a8b8b1f88ccf6bb0333e4c1e9b0d6a4f112475
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:d79f2ee0afdbc2f87776733e145df3538a16a25d7c2fba0056bb48295dad0ded
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:1c57a1d76bcc0cdd3632d4c18b9c0e79576b4591df39831c9607e5d0eb4f2cec
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:0df200fc54c1cb97a52d6775e7f501509163cea8f8b73fd7268429bc1f835afe
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e77d36eebbf6ddc2860946a02cdb659351da6c09f2688f1ed30939a418099646
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:1fbe8623fe3e49c8d828139bca9df69043746e488e8bf09d93dfb9cbc31f5cef
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3e2ca5d12702318f641ae62d0c14f22a3bcc84d84e79b863c0e947d475604adb
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:fa6ff09f0ec2c99013588c77397f5082dddebe8f467e94c5f8378ec9595f4989
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_core.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3527fe2f4b852f69f07c17ddc0d615d9a6e025c924e45a33985579a94a8d2118
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3ffc6b4905c9ea26d7ac4527ab154d153584231aee71b2ae4bd017977fa09cc5
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:0360d6e10080c0bca214f2b0bbad582ba50702a542ce21013351aca54938df3a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:95ad2c154349f7021f55a558f8dcdd71df1a24fcf531a4364a8e49526a0865ef
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:83d09ffe8cfbf7b265f362129f061dfe8e5e167ce5db43adaead197cabc9ca38
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3942845712b9a829323cd3568511483135f2a8c7cd79ccf61679da4b0f624dbb
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:2fe56a4d6fe5fff15ff592274b0eeaba925146cefea6c0fa29d8f1b77c9aca1f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:7cec24b94be771bc60bc84f8993e614bb16d4047930e1dd3d3bed91628311d44
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:cd14d0092e8a454d213aa104b53e4e70ba698491fa00fde9fdec5ca8a3d70011
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:74897571398585f27e2c35d09d81b0a531c8c774f4a2967e5e1b1d1b05a483d9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/ui-ux-pro-max/scripts/validate_data.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:a599aa256049cf30954d1f164721b99e453eb7e4cb8241bcab2d5573e6cf58b8
-- kind: project-relative
-  target: claude
-  value: .claude/skills/wayfinder
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/wayfinder/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/wayfinder/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073
-- kind: project-relative
-  target: claude
   value: .claude/skills/web-research
   runtime: null
   scope: project
@@ -9558,42 +7680,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:6f2c23afcf1d63fa02b4d00d448423a85488887b59bc929b8b8df24b162f9b6f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/writing-for-agents
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/writing-for-agents/SKILL-MECHANICS.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059
-- kind: project-relative
-  target: claude
-  value: .claude/skills/writing-for-agents/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/writing-for-agents/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b
 - kind: project-relative
   target: claude
   value: .claude/skills/yomiyasu
@@ -10019,24 +8105,6 @@ deployments:
   content_hash: sha256:56222c8ee4e46134079a90d2fbb86a4cfb5944fdb6c854a696be15d251c00681
 - kind: project-relative
   target: codex
-  value: .agents/skills/animation-performance
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/animation-performance/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:ceb9dd3fe912615830f725a0120ccf8d012d15a6218001a5cd6c15d38e39a957
-- kind: project-relative
-  target: codex
   value: .agents/skills/apm-deploy-verify
   runtime: null
   scope: project
@@ -10134,24 +8202,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:e95936a616cb45ba6df81e748baacf6121d7aae519c9bc81f1e8e40d38b08fa1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/apple-design
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/apple-design/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:77bb63b7043bb93aca2ff4ab040c249484eef35682bb6ff7163433c31d30adc7
 - kind: project-relative
   target: codex
   value: .agents/skills/archify
@@ -12008,33 +10058,6 @@ deployments:
   content_hash: sha256:c4a926a1d6c56a6ed8c0d42760d639cc5cd74a799871c311c8ff7f0c372be560
 - kind: project-relative
   target: codex
-  value: .agents/skills/break-ui
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/break-ui/CATALOG.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:7358efcc6bb48e35187be1c064cf60022dcb18c72c18fab58b606dfc5f421f15
-- kind: project-relative
-  target: codex
-  value: .agents/skills/break-ui/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:e7eec1d70ac56a04255e9c0dbe98084ea3d544cc04aaad34f32c95d6fa9dff5e
-- kind: project-relative
-  target: codex
   value: .agents/skills/browser-harness
   runtime: null
   scope: project
@@ -12114,51 +10137,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:9809cb8891a6abc29e06cfdf8a530e69c1f217f3318bb9ab6a8ab777c2d76ea9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/codebase-design
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/codebase-design/DEEPENING.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/codebase-design/DESIGN-IT-TWICE.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/codebase-design/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2
-- kind: project-relative
-  target: codex
-  value: .agents/skills/codebase-design/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f
 - kind: project-relative
   target: codex
   value: .agents/skills/council
@@ -12386,51 +10364,6 @@ deployments:
   content_hash: sha256:505226b173b1637449d2ec1df8199b1c7c46365b865dcf20dde2f3d80e7404e0
 - kind: project-relative
   target: codex
-  value: .agents/skills/domain-modeling
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/domain-modeling/ADR-FORMAT.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/domain-modeling/GLOSSARY-FORMAT.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801
-- kind: project-relative
-  target: codex
-  value: .agents/skills/domain-modeling/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3
-- kind: project-relative
-  target: codex
-  value: .agents/skills/domain-modeling/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b
-- kind: project-relative
-  target: codex
   value: .agents/skills/dotenvx
   runtime: null
   scope: project
@@ -12467,24 +10400,6 @@ deployments:
   content_hash: sha256:47fee6c0266f51fdc8413cba893dba016517a971fa69a89a4872a28cee0f01ae
 - kind: project-relative
   target: codex
-  value: .agents/skills/emil-design-eng
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/emil-design-eng/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:ffbe68e6007fb42cb8149f089b400a1ca007d59ba23e8948e2be4476f3175939
-- kind: project-relative
-  target: codex
   value: .agents/skills/explain-before-shorten
   runtime: null
   scope: project
@@ -12519,24 +10434,6 @@ deployments:
   - t3dotgg/tstack
   active_owner: t3dotgg/tstack
   content_hash: sha256:174a7ae52e3b9d17f2bd0eaf0a11a89d744d1249164ecbdb0e642359eee75b1b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/find-animation-opportunities
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/find-animation-opportunities/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:d52a377819b84a71930f0c822cfe2849f40301605a2d5c7eccbfa3b257700df2
 - kind: project-relative
   target: codex
   value: .agents/skills/fixing-accessibility
@@ -12863,33 +10760,6 @@ deployments:
   content_hash: sha256:6ef5050c930b48674c71c441e9dfbc6e543161f6acd78aaa34184296785d3c78
 - kind: project-relative
   target: codex
-  value: .agents/skills/grilling
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/grilling/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2
-- kind: project-relative
-  target: codex
-  value: .agents/skills/grilling/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
-- kind: project-relative
-  target: codex
   value: .agents/skills/herdr
   runtime: null
   scope: project
@@ -12944,87 +10814,6 @@ deployments:
   content_hash: sha256:c6f54db7a13f6253818ab25b0056e6c1f13737487c16d277dee0264a730260a0
 - kind: project-relative
   target: codex
-  value: .agents/skills/improve
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve-animations
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve-animations/AUDIT.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:551c8473e20e5f4774680bc24d45e1c68e50992582720905c6b077756b7b5a55
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve-animations/PLAN-TEMPLATE.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:0a08ac8e23fd2082d7ffb86aeed7b789de77328c3cf874b16f1a755f2ef0a6ad
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve-animations/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:73962447464433476343e2c12cd08ab39cc99a9e5f3c118c5fb54ed897574ef6
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve-codebase-architecture
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve-codebase-architecture/HTML-REPORT.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve-codebase-architecture/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve-codebase-architecture/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1
-- kind: project-relative
-  target: codex
   value: .agents/skills/improve-ui
   runtime: null
   scope: project
@@ -13059,42 +10848,6 @@ deployments:
   - ibelick/ui-skills
   active_owner: ibelick/ui-skills
   content_hash: sha256:8faca7a14659a7f951d3b89fb730a43a4ce99966cc00481bf83d82b90f34b868
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: sha256:1599aa29e9b16424cb767779efac53fa56e3f38be92dff4ac587393a1ad5070a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve/references/audit-playbook.md
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: sha256:587c1b927070f3c28139ad95ac34cc21a7da32618cfeb966cb774e58a865d4c8
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve/references/closing-the-loop.md
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: sha256:5d526bb378e1783bbeb68d7af527776cbe98cde27a1aeccbd13e818e5b73b454
-- kind: project-relative
-  target: codex
-  value: .agents/skills/improve/references/plan-template.md
-  runtime: null
-  scope: project
-  owners:
-  - shadcn/improve
-  active_owner: shadcn/improve
-  content_hash: sha256:7be76dd3c29442288fa7cee4432fc6e95c2fdbf748c9b356344bf647c5f8722e
 - kind: project-relative
   target: codex
   value: .agents/skills/japanese-tech-writing
@@ -13617,51 +11370,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:870d31c398ceb1c485a64b3a5e694942f055e85983718a61434b117bca5cefbc
-- kind: project-relative
-  target: codex
-  value: .agents/skills/prototype
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/prototype/LOGIC.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/prototype/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3
-- kind: project-relative
-  target: codex
-  value: .agents/skills/prototype/UI.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3
-- kind: project-relative
-  target: codex
-  value: .agents/skills/prototype/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc
 - kind: project-relative
   target: codex
   value: .agents/skills/pwa-layout
@@ -14519,87 +12227,6 @@ deployments:
   content_hash: sha256:4588d7ac3e700bc72f0b54a78537a0d248684e5924f3b9aa45f0e573a8adab49
 - kind: project-relative
   target: codex
-  value: .agents/skills/research
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/research/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33
-- kind: project-relative
-  target: codex
-  value: .agents/skills/research/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/retro
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/retro/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696
-- kind: project-relative
-  target: codex
-  value: .agents/skills/retro/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/review-animations
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/review-animations/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:6ff590d29e436766135aa3d137be1fac2a867165c7257fc315b189361f1873af
-- kind: project-relative
-  target: codex
-  value: .agents/skills/review-animations/STANDARDS.md
-  runtime: null
-  scope: project
-  owners:
-  - emilkowalski/skills
-  active_owner: emilkowalski/skills
-  content_hash: sha256:e7d3605034acda54ca13e43aec9e64d65b53de20f75b11b8d694e373012fbe07
-- kind: project-relative
-  target: codex
   value: .agents/skills/screenshot
   runtime: null
   scope: project
@@ -14706,78 +12333,6 @@ deployments:
   - openai/skills/skills/.curated/screenshot
   active_owner: openai/skills/skills/.curated/screenshot
   content_hash: sha256:56eeabe2dac5d23915b9a0fb57a07431fad2d310c5444f60f71f09299899232b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/setup-matt-pocock-skills
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/setup-matt-pocock-skills/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed
-- kind: project-relative
-  target: codex
-  value: .agents/skills/setup-matt-pocock-skills/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939
-- kind: project-relative
-  target: codex
-  value: .agents/skills/setup-matt-pocock-skills/domain.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/setup-matt-pocock-skills/issue-tracker-github.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692
-- kind: project-relative
-  target: codex
-  value: .agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/setup-matt-pocock-skills/issue-tracker-local.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/setup-matt-pocock-skills/triage-labels.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa
 - kind: project-relative
   target: codex
   value: .agents/skills/show-me
@@ -15158,699 +12713,6 @@ deployments:
   content_hash: sha256:13278531ebad1f152047aaebc247eacbfd69f75ba1887e3a611627c94a31f684
 - kind: project-relative
   target: codex
-  value: .agents/skills/ui-ux-pro-max
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/app-interface.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/catalog-summary.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:6638da97231c07fb5cef3cd9d3ce483ca7b2f9748980f8c27490eb03968d8894
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/charts.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/colors.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/data-provenance.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e82fb33ed49375a300e93d9c11ccd1c1493c999e84ee7ee295e527634786e2e0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/google-font-licenses.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/google-fonts.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/icons.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/landing.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/motion.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:381affe8df8ea1f66fbbda2598827f9f54299107bbe6a1b4e9b68f6b62091ceb
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/products.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:42473f75e8dde5987bdf89ce55d8c168091b80a356cae691dd60247d80720b70
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/react-performance.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/angular.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/astro.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/avalonia.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/flutter.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/javafx.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:699de218b286948eaec7d15767b6e1350ee299167e49bf476d82e3ff58724e0a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/laravel.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/nextjs.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:fce682a338cfcdbf35d318d20e5befbe7b5d81b05abc37f87677a6d9cde84dc6
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/react-native.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/react.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:4dd176a9787e5c6306b5df94158d75955adcdc6edab41ce5286641a5842303c1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/shadcn.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/svelte.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/swiftui.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/threejs.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:155d583b9c64da0df4b6c6cb060c02eab222505e0734d6353da02c9e2b5d982b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/uno.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/uwp.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/vue.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/winui.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/stacks/wpf.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/styles.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:a93a4d9d7025856575d7b7583bda020be9043013432c5af7c58af9dbdfb206b7
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/typography.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/ui-reasoning.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/data/ux-guidelines.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/references/pro-rules.md
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:d28442d61c310b49c054a4ea736f89fb3008beebdbbc38c4b3a540b8f7fadf23
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/references/quick-reference.md
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:0609bc7c89dacb40472465d8fc14257b56b2c43439660fc8d6fa3b8c022e1876
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/core.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:c3be4b23e7150e6b45095213158cfa3c8ad96502f01dde3f6ffff9de64a4f481
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/design_system.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e7d1c94c4b2eada17c5551157668362659ccf9626d34dbd58e68142410f90103
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/search.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:d54e648fe0ec2932cac66684220cc17be4bd4b4eba1d23d3195d509d398db374
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:22d8dc81a7d6827b7e8b64b53e7d184210fb9759e8e294e0d5133c81cc460176
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:c608ad5c4084ebc50a4bbbfb69ea2456c01fd5519c457e18410fffd250ae948f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:4e0761b839dc6b2187a370e82eddc0aed8a7ff10c09e28dd814bb3656dac595b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:30bffc29ae348416a2de2f9c6c418e768e4578f136b0f4bac5d2f70124f2e9ba
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:6243a48a4619986768c4628e2d0c98ff195beba71ba9be5df8f0c52fc6d90c0b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:68362c9a700c13b96f000784a0198c1c7e117a7088a01c85744e44233038fe9d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:ae4d0bb076240824e1b643c2270d1f8cc0952a69502ec1e622b7dedd85b930bb
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:500588c757d6de03e3d7e69b27a8b8b1f88ccf6bb0333e4c1e9b0d6a4f112475
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:d79f2ee0afdbc2f87776733e145df3538a16a25d7c2fba0056bb48295dad0ded
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:1c57a1d76bcc0cdd3632d4c18b9c0e79576b4591df39831c9607e5d0eb4f2cec
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:0df200fc54c1cb97a52d6775e7f501509163cea8f8b73fd7268429bc1f835afe
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:e77d36eebbf6ddc2860946a02cdb659351da6c09f2688f1ed30939a418099646
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:1fbe8623fe3e49c8d828139bca9df69043746e488e8bf09d93dfb9cbc31f5cef
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3e2ca5d12702318f641ae62d0c14f22a3bcc84d84e79b863c0e947d475604adb
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:fa6ff09f0ec2c99013588c77397f5082dddebe8f467e94c5f8378ec9595f4989
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_core.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3527fe2f4b852f69f07c17ddc0d615d9a6e025c924e45a33985579a94a8d2118
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3ffc6b4905c9ea26d7ac4527ab154d153584231aee71b2ae4bd017977fa09cc5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:0360d6e10080c0bca214f2b0bbad582ba50702a542ce21013351aca54938df3a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:95ad2c154349f7021f55a558f8dcdd71df1a24fcf531a4364a8e49526a0865ef
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:83d09ffe8cfbf7b265f362129f061dfe8e5e167ce5db43adaead197cabc9ca38
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:3942845712b9a829323cd3568511483135f2a8c7cd79ccf61679da4b0f624dbb
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:2fe56a4d6fe5fff15ff592274b0eeaba925146cefea6c0fa29d8f1b77c9aca1f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:7cec24b94be771bc60bc84f8993e614bb16d4047930e1dd3d3bed91628311d44
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:cd14d0092e8a454d213aa104b53e4e70ba698491fa00fde9fdec5ca8a3d70011
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:74897571398585f27e2c35d09d81b0a531c8c774f4a2967e5e1b1d1b05a483d9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/ui-ux-pro-max/scripts/validate_data.py
-  runtime: null
-  scope: project
-  owners:
-  - nextlevelbuilder/ui-ux-pro-max-skill
-  active_owner: nextlevelbuilder/ui-ux-pro-max-skill
-  content_hash: sha256:a599aa256049cf30954d1f164721b99e453eb7e4cb8241bcab2d5573e6cf58b8
-- kind: project-relative
-  target: codex
-  value: .agents/skills/wayfinder
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/wayfinder/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/wayfinder/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073
-- kind: project-relative
-  target: codex
   value: .agents/skills/web-research
   runtime: null
   scope: project
@@ -15885,42 +12747,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:6f2c23afcf1d63fa02b4d00d448423a85488887b59bc929b8b8df24b162f9b6f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/writing-for-agents
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/writing-for-agents/SKILL-MECHANICS.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059
-- kind: project-relative
-  target: codex
-  value: .agents/skills/writing-for-agents/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/writing-for-agents/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills
-  active_owner: mattpocock/skills
-  content_hash: sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu
