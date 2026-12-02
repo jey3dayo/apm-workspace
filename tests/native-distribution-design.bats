@@ -117,6 +117,7 @@ EOF
   done
   # APM 0.36 deploys user-scope instructions to Cursor as glob-scoped rules.
   [ -f "$home/.cursor/rules/claude-md-design.mdc" ]
+  grep -q '^globs:' "$home/.cursor/rules/claude-md-design.mdc"
   grep -q SCOPED_INSTRUCTION_MARKER "$home/.cursor/rules/claude-md-design.mdc"
 }
 
