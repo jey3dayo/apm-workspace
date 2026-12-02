@@ -2,8 +2,22 @@
 
 [Back to index](package-decisions.md)
 
+## ego-browser の pin を外しアプリの管理へ戻す（2026-12-02）
+
+- Status: 採用（ユーザー判断、[#263](https://github.com/jey3dayo/apm-workspace/issues/263)）。下の「ego-browser (citrolabs/ego-lite)」で決めた「root `apm.yml` の外部依存として global に配る」を置き換える。共通 instructions の「ブラウザ操作の選択」に書いた選択基準と境界は変えない
+- 内容: `citrolabs/ego-lite/skills/ego-browser` の pin を root `apm.yml` から外した。スキルは、ego lite が起動のたびに 3 つの root（`.agents/skills`・`.claude/skills`・`.gemini/config/skills`）へ張る `ego-browser` のリンクに任せる。あわせて、`native:sync` がこのリンクだけを停止せずに通し、同じリンクのまま残すようにした
+- 理由: pin を配ったあとに ego lite を再起動すると、3 本のリンクがすべて張り直され、APM が配ったディレクトリはリンクに置き換わった。APM が配った状態が続くのは sync の直後だけで、次の `native:sync` はリンクを退避しないと rehearse で止まる。`ego-browser` CLI の help、plist、`ego_config.json`、`Local State` を調べたが、スキルの配置を止める設定は無かった。設定が無いならアプリの挙動を受け入れる、というユーザーの判断に従った
+- 通すリンクの範囲: 名前が `ego-browser` で、上の 3 つの root の直下にあり、リンクが直接指すパスが `<HOME>/.local/share/ego/` の下か `/Applications/ego lite.app/` の下にあるものに限る。直接の指し先だけで判定し、その先は辿らない。名前が同じでも指し先が範囲の外なら停止し、壊れたリンクも停止する。この範囲を環境変数で広げる手段は置いていない
+- 通したリンクの扱い: sync はリンク先を複製せず、中身のコピーにも置き換えない。root を退避して apm が配り終えたあと、同じ指し先のリンクとして root へ戻す。更新前の lock が `ego-browser` を配布済みと記録していても戻すので、リンクに `--allow-drop` は要らない。rehearsal の複製では、リンクを複製の中の空のディレクトリへ向け直す
+- 実測したリンクの連鎖: 2026-12-02 に ego lite 0.6.4.23 で確かめた。root の `ego-browser` は `~/.local/share/ego/ego-skills` を指し、そこから `~/.local/share/ego/active_version_dir` を経て `/Applications/ego lite.app/` の中へ出る。root からアプリの中を直接指すリンクは見ていない。それも範囲に含めたのは #263 の決定による
+- lock の扱い: `apm lock`（APM 0.39.2）で再生成した。差分は `ego-browser` の 1 エントリの削除と `generated_at` だけだった
+- 最初の配布での注意: pin を外したあと最初の `native:sync` の時点で、root にあるのがリンクではなく APM の配ったディレクトリ（ego lite を再起動する前の状態）で、更新前の lock がそれを配布済みと記録しているなら、ほかの package を外したときと同じく dropped として報告され、3 つの root それぞれに `--allow-drop` が要る
+- 確認していないこと: リンクを残したまま実 HOME で行う `native:sync`。Bats は同じ連鎖を fixture で確かめる。配布のときに、リンクを退避せずに rehearse が通ることを受け入れの確認とする
+- 再検討するなら: ego lite にスキルの配置を止める設定が入ったら、pin を戻すかを決め直す。pin を戻すと、apm が配る `ego-browser` とアプリのリンクが同じ名前でぶつかるので、この許可も同時に見直す。アプリがリンクの置き場所や指し先を変えると `native:sync` は停止するので、実測し直して範囲を直す
+
 ## ego-browser (citrolabs/ego-lite)
 
+- Superseded: [ego-browser の pin を外しアプリの管理へ戻す（2026-12-02）](#ego-browser-の-pin-を外しアプリの管理へ戻す2026-12-02) で置き換えた。以下は当時の記録
 - Status: 採用・global（2026-12-02、ユーザー判断、[#263](https://github.com/jey3dayo/apm-workspace/issues/263)）。同じ日に [`native-distribution.md`](native-distribution.md#native-と手動の境界) へ書いた「スキルは APM に載せない」を置き換える。制約は先に固めず、運用で問題が出たら #263 に記録して是正する
 - 正本: `citrolabs/ego-lite/skills/ego-browser`（v2.2.1 の後の commit `56589ea8b98fd3b17a5d2316bfd8ff7b803d3293` に pin）。ego lite 本体と `ego-browser` CLI は APM の外で、DMG から手動で入れる
 - 理由: 本人のログイン状態を ego lite で共有し、本人のサインインが必要なページをエージェントが扱えるようにする。どの作業で選ぶかと会社の Mac での境界は、共通 instructions の「ブラウザ操作の選択」で決める。スキルの description は他のブラウザより ego lite を優先するよう書くため、選択をスキルに任せない

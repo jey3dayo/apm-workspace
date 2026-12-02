@@ -214,3 +214,187 @@ EOF
   # report it is an implementation detail, so one or more lines is enough.
   [ "$(printf '%s\n' "$output" | grep -cF ".gemini/config -> ")" -ge 1 ]
 }
+
+ego_sync_fixture() {
+  local root skills
+  root="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." && pwd)"
+  cp "$root/apm.yml" "$FX/repo/apm.yml"
+  mkdir -p "$FX/app/ego-browser" "$FX/home/.local/share/ego"
+  printf 'app skill\n' >"$FX/app/ego-browser/SKILL.md"
+  ln -s "$FX/app/ego-browser" "$FX/home/.local/share/ego/ego-skills"
+  for skills in .agents/skills .claude/skills .gemini/config/skills; do
+    mkdir -p "$FX/home/$skills"
+    ln -s "$FX/home/.local/share/ego/ego-skills" "$FX/home/$skills/ego-browser"
+  done
+  cat >"$FX/apm-stub" <<'STUB'
+#!/usr/bin/env bash
+set -euo pipefail
+if [ "$1" = install ]; then
+  mkdir -p "$HOME/.apm"
+  printf 'lockfile_version: 1\n' >"$HOME/.apm/apm.lock.yaml"
+fi
+STUB
+  cat >"$FX/repo/scripts/apm-workspace.sh" <<'STUB'
+#!/usr/bin/env bash
+set -euo pipefail
+case "$1" in
+  sync:opencode)
+    mkdir -p "$HOME/.config/opencode"
+    printf 'fixture guide\n' >"$HOME/.config/opencode/AGENTS.md"
+    ;;
+esac
+STUB
+  chmod +x "$FX/apm-stub"
+  git -C "$FX/repo" add apm.yml scripts/apm-workspace.sh
+  git -C "$FX/repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -q -m ego
+  git -C "$FX/repo" push -q "$FX/remote.git" HEAD:refs/heads/main
+}
+
+# The lock a native deployment left while the catalog still pinned ego-browser.
+seed_ego_previous_lock() {
+  local skills digest
+  digest="$(printf 'app skill\n' | shasum -a 256 | awk '{print $1}')"
+  mkdir -p "$FX/home/.apm"
+  {
+    printf "lockfile_version: '1'\ndependencies:\n- repo_url: fixture/ego-browser\n  name: ego-browser\n  deployed_files:\n"
+    for skills in .agents/skills .claude/skills .gemini/config/skills; do
+      printf '  - %s/ego-browser\n  - %s/ego-browser/SKILL.md\n' "$skills" "$skills"
+    done
+    printf '  deployed_file_hashes:\n'
+    for skills in .agents/skills .claude/skills .gemini/config/skills; do
+      printf '    %s/ego-browser/SKILL.md: sha256:%s\n' "$skills" "$digest"
+    done
+  } >"$FX/home/.apm/apm.lock.yaml"
+}
+
+ego_app_state() {
+  (cd "$FX/app" && find . | LC_ALL=C sort && find . -type f -exec shasum -a 256 {} + | LC_ALL=C sort)
+}
+
+assert_ego_links_kept() {
+  local skills
+  for skills in .agents/skills .claude/skills .gemini/config/skills; do
+    [ -L "$FX/home/$skills/ego-browser" ]
+    [ "$(readlink "$FX/home/$skills/ego-browser")" = "$FX/home/.local/share/ego/ego-skills" ]
+  done
+  [ "$(readlink "$FX/home/.local/share/ego/ego-skills")" = "$FX/app/ego-browser" ]
+  [ -d "$FX/repo/tmp/native-sync" ]
+  [ -z "$(find "$FX/repo/tmp/native-sync" -path '*ego-browser*' -name SKILL.md)" ]
+}
+
+@test "sync lets the app's ego-browser links through without approval and leaves them and their content as they are" {
+  ego_sync_fixture
+  local before
+  before="$(ego_app_state)"
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
+  [ "$status" -eq 0 ]
+  assert_ego_links_kept
+  [ "$(ego_app_state)" = "$before" ]
+}
+
+@test "sync keeps the app's ego-browser links without approval when the previous lock lists them as deployed" {
+  ego_sync_fixture
+  seed_ego_previous_lock
+  local before
+  before="$(ego_app_state)"
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
+  [ "$status" -eq 0 ]
+  assert_ego_links_kept
+  [ "$(ego_app_state)" = "$before" ]
+}
+
+assert_sync_refuses_link() {
+  local link="$1" target="$2"
+  ego_sync_fixture
+  rm -f "$FX/home/$link"
+  ln -s "$target" "$FX/home/$link"
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"$FX/home/$link -> "* ]]
+  [ "$(readlink "$FX/home/$link")" = "$target" ]
+  [ -z "$(find "$FX/home" -name '*.bak-*')" ]
+}
+
+@test "sync stops on a link of another name that points where the app's ego-browser link points" {
+  assert_sync_refuses_link .claude/skills/other-skill "$FX/home/.local/share/ego/ego-skills"
+}
+
+@test "sync stops on an ego-browser link in a skill root whose target is outside the app's state directory and bundle" {
+  assert_sync_refuses_link .claude/skills/ego-browser "$FX/app/ego-browser"
+}
+
+ego_link_guards() {
+  run bash -c '
+    . "$1/scripts/native.sh"
+    EGO_APP_BUNDLE="$3"
+    root_escaping_links "$2"
+  ' _ "$FX/repo" "$FX/home" "$FX/ego lite.app"
+}
+
+@test "the link guards flag ego-browser links outside a skill root, climbing out with .., or broken" {
+  mkdir -p "$FX/app/ego-browser" "$FX/home/.local/share/ego" "$FX/home/.claude/agents" "$FX/home/.claude/skills" "$FX/home/.agents/skills"
+  ln -s "$FX/app/ego-browser" "$FX/home/.local/share/ego/ego-skills"
+  ln -s "$FX/home/.local/share/ego/ego-skills" "$FX/home/.claude/agents/ego-browser"
+  ln -s "$FX/home/.local/share/ego/../../../../app/ego-browser" "$FX/home/.claude/skills/ego-browser"
+  ln -s "$FX/home/.local/share/ego/missing" "$FX/home/.agents/skills/ego-browser"
+  ego_link_guards
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"$FX/home/.claude/agents/ego-browser -> "* ]]
+  [[ "$output" == *"$FX/home/.claude/skills/ego-browser -> "* ]]
+  [[ "$output" == *"$FX/home/.agents/skills/ego-browser (broken)"* ]]
+}
+
+@test "the link guards let an ego-browser link into the app bundle through" {
+  mkdir -p "$FX/ego lite.app/skills/ego-browser" "$FX/home/.gemini/config/skills"
+  ln -s "$FX/ego lite.app/skills/ego-browser" "$FX/home/.gemini/config/skills/ego-browser"
+  ego_link_guards
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+}
+
+@test "the link guards flag an ego-browser link that names the app's state directory itself" {
+  mkdir -p "$FX/app" "$FX/home/.local/share" "$FX/home/.claude/skills"
+  ln -s "$FX/app" "$FX/home/.local/share/ego"
+  ln -s "$FX/home/.local/share/ego//" "$FX/home/.claude/skills/ego-browser"
+  ego_link_guards
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"$FX/home/.claude/skills/ego-browser -> "* ]]
+}
+
+# Runs reinstate_entries for an ego-browser link kept in a moved-aside root, with the app starting (and re-creating
+# the link) just before reinstate's call of the command $1.
+reinstate_while_app_restarts() {
+  local before bak="$FX/home/.claude/skills.bak-20260101T000000Z"
+  mkdir -p "$FX/app/ego-browser" "$FX/home/.local/share/ego" "$bak"
+  printf 'app skill\n' >"$FX/app/ego-browser/SKILL.md"
+  ln -s "$FX/app/ego-browser" "$FX/home/.local/share/ego/ego-skills"
+  ln -s "$FX/home/.local/share/ego/ego-skills" "$bak/ego-browser"
+  before="$(ego_app_state)"
+  run bash -c '
+    . "$1/scripts/native.sh"
+    fixture_home="$2"
+    app_restarts() {
+      [ ! -L "$fixture_home/.claude/skills/ego-browser" ] || return 0
+      command mkdir -p "$fixture_home/.claude/skills"
+      command ln -s "$fixture_home/.local/share/ego/ego-skills" "$fixture_home/.claude/skills/ego-browser"
+      : >"$fixture_home/app-restarted"
+    }
+    case "$3" in
+      mkdir) mkdir() { app_restarts && command mkdir "$@"; } ;;
+      ln) ln() { app_restarts && command ln "$@"; } ;;
+    esac
+    reinstate_entries "$fixture_home" 20260101T000000Z
+  ' _ "$FX/repo" "$FX/home" "$1"
+  [ "$status" -eq 0 ]
+  [ -f "$FX/home/app-restarted" ]
+  [ "$(readlink "$FX/home/.claude/skills/ego-browser")" = "$FX/home/.local/share/ego/ego-skills" ]
+  [ "$(ego_app_state)" = "$before" ]
+}
+
+@test "putting the app's link back writes nothing through a link the app re-created in the meantime" {
+  reinstate_while_app_restarts mkdir
+}
+
+@test "putting the app's link back accepts the same link when the app creates it at the last moment" {
+  reinstate_while_app_restarts ln
+}

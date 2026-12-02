@@ -290,9 +290,10 @@ pristine_has() {
 # the entries the previous native lock listed as deployed (native-migrate-<stamp>.deployed.txt): those were not deployed this
 # time. An entry that exists is left alone; one whose content differs from the old entry is listed in <report>skipped.txt, or in <report>auto-approved-skips.txt when the optional pristine list $4 (pristine_entries) has it. A link that leaves its root is
 # copied, so nothing in the HOME depends on the place it pointed at; a broken link fails the whole step before anything
-# is copied. <report>reinstated.txt lists what was put back.
+# is copied. The app's ego-browser link (ego_link_at, ego_link_target) is put back as the same link (app-link), even
+# when the previous lock listed it. <report>reinstated.txt lists what was put back.
 reinstate_entries() {
-  local home="$1" stamp="$2" report="${3:-}" pristine="${4:-}" root bak entry name scope found=0 broken="" plan="" escaping deployed skipped="" approved=""
+  local home="$1" stamp="$2" report="${3:-}" pristine="${4:-}" root bak entry name scope found=0 broken="" plan="" escaping deployed skipped="" approved="" target
   deployed="$(migrate_deployed_record "$home" "$stamp")"
   escaping="$(reinstate_escaping_links "$home" "$stamp")"
   [ -z "$escaping" ] || fail "these links of $home lead outside it or are broken, so copying into the roots would write outside the HOME; nothing was copied:
@@ -311,6 +312,10 @@ $escaping"
             skipped="$skipped$root/$name"$'\n'
           fi
         fi
+        continue
+      fi
+      if ego_link_at "$home" "$home/$root/$name" && ego_link_target "$home" "$entry"; then
+        plan="$plan$root"$'\t'"$name"$'\t'app-link$'\n'
         continue
       fi
       if [ -f "$deployed" ] && grep -qxF "$root"$'\t'"$name" "$deployed"; then continue; fi
@@ -342,6 +347,14 @@ $broken"
         rm -rf "${home:?}/$root/$name"
         cp -pRL "$bak/$name" "$home/$root/$name" || fail "cannot copy $bak/$name"
       }
+    elif [ "$scope" = app-link ]; then
+      # The app may re-create the link at any moment; cp would follow it and write into the app's directory.
+      target="$(readlink "$bak/$name")"
+      if [ ! -e "$home/$root/$name" ] && [ ! -L "$home/$root/$name" ]; then
+        ln -sn "$target" "$home/$root/$name" 2>/dev/null || true
+      fi
+      [ "$(readlink "$home/$root/$name" 2>/dev/null)" = "$target" ] ||
+        fail "cannot put the link $home/$root/$name back; what is there now was left as it is"
     else
       clone_copy "$bak/$name" "$home/$root/$name" || fail "cannot copy $bak/$name"
     fi
