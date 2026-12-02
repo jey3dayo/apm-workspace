@@ -5,7 +5,7 @@ bats_require_minimum_version 1.5.0
 load 'native-distribution-helpers'
 
 prepare_scoped_runtime() {
-  cp -R "$SOURCE_REPO" "$FX/runtime"
+  cp -R "${1:-$SOURCE_REPO}" "$FX/runtime"
   # shellcheck source=tests/native-test-helpers.bash
   . "$REPO_ROOT/tests/native-test-helpers.bash"
   copy_native_runtime "${NATIVE_SCOPED_SOURCE:-$REPO_ROOT}" "$FX/runtime"
@@ -18,11 +18,28 @@ scoped_native() {
   fixture_exec "$home" /usr/bin/env APM_NATIVE_ACCOUNT_HOME="$home" /bin/bash "$FX/runtime/scripts/native.sh" "$@"
 }
 
+build_marked_source() {
+  local repo="$FX/marked-src/apm-workspace" instructions
+  instructions="$repo/catalog/.apm/instructions"
+  mkdir -p "$FX/marked-src" "$FX/empty-git-template"
+  cp -R "$SOURCE_REPO" "$repo"
+  printf '\nCOMMON_INSTRUCTION_MARKER\n' >>"$instructions/ai-collaboration.instructions.md"
+  printf '\nSCOPED_INSTRUCTION_MARKER\n' >>"$instructions/claude-md-design.instructions.md"
+  fixture_exec "$(new_home author)" /usr/bin/env GIT_TEMPLATE_DIR="$FX/empty-git-template" \
+    GIT_AUTHOR_DATE='2026-01-02T00:00:00Z' GIT_COMMITTER_DATE='2026-01-02T00:00:00Z' /bin/sh -c '
+    cd "$1" && git add catalog &&
+      git -c user.name=fixture -c user.email=fixture@example.invalid commit -q -m marked' sh "$repo"
+  MARKED_REPO="$repo"
+  MARKED_SHA="$(git -C "$repo" rev-parse HEAD)"
+  printf '[url "file://%s"]\n\tinsteadOf = %s\n[protocol "file"]\n\tallow = always\n' "$repo" "$FIXTURE_URL" >"$FX/gitconfig"
+}
+
 seed_design_rule() {
+  local source_repo="${2:-$SOURCE_REPO}"
   mkdir -p "$1/.claude/rules"
   printf -- '---\npaths:\n  - "**/catalog/.apm/instructions/*.instructions.md"\n---\n\n' >"$1/.claude/rules/claude-md-design.md"
   awk 'BEGIN { frontmatter = 1 } NR == 1 { next } frontmatter && $0 == "---" { frontmatter = 0; next } !frontmatter { if (!started && $0 == "") next; started = 1; print }' \
-    "$SOURCE_REPO/catalog/.apm/instructions/claude-md-design.instructions.md" >>"$1/.claude/rules/claude-md-design.md"
+    "$source_repo/catalog/.apm/instructions/claude-md-design.instructions.md" >>"$1/.claude/rules/claude-md-design.md"
 }
 
 @test "native updates a previous generated design body from the lock baseline and refuses edits or an invalid lock" {
@@ -31,6 +48,7 @@ seed_design_rule() {
   home="$(new_home previous-design)"
   seed_sentinels "$home"
   seed_design_rule "$home"
+  seed_design_rule "$FX/expected-home"
   printf 'PREVIOUS_GENERATED_BODY\n' >>"$home/.claude/rules/claude-md-design.md"
   cp "$home/.claude/rules/claude-md-design.md" "$FX/previous-design.md"
   old_hash="$(git hash-object "$FX/previous-design.md")"
@@ -71,31 +89,35 @@ EOF
   rehearsal="$(dirname "$(compgen -G "$backup/rehearsal-*/result.txt")")"
   scoped_native "$home" migrate --real-home --source-ref "$SOURCE_SHA" --workspace-only --rehearsal "$rehearsal"
   [ "$(git hash-object "$home/.claude/rules/claude-md-design.md")" != "$old_hash" ]
-  grep -q 'CLAUDE.md Design Principles' "$home/.claude/rules/claude-md-design.md"
-  ! grep -q PREVIOUS_GENERATED_BODY "$home/.claude/rules/claude-md-design.md"
+  diff "$FX/expected-home/.claude/rules/claude-md-design.md" "$home/.claude/rules/claude-md-design.md"
+  run ! grep -q PREVIOUS_GENERATED_BODY "$home/.claude/rules/claude-md-design.md"
 }
 
 @test "native scoped design instruction preserves its paths and manual policy, entering Cursor only as a glob-scoped rule" {
   local home backup="$FX/backup" rehearsal expected
-  prepare_scoped_runtime
+  build_marked_source
+  prepare_scoped_runtime "$MARKED_REPO"
   home="$(new_home scoped-design)"
   seed_sentinels "$home"
-  seed_design_rule "$home"
+  seed_design_rule "$home" "$MARKED_REPO"
   expected="$(git hash-object "$home/.claude/rules/claude-md-design.md")"
   printf 'PRIVATE_MODEL_POLICY_MARKER\n' >"$home/.claude/rules/model-policy.md"
   scoped_native "$home" backup --real-home --backup-dir "$backup"
-  scoped_native "$home" rehearse --real-home --backup-dir "$backup" --source-ref "$SOURCE_SHA" --workspace-only --migrate
+  scoped_native "$home" rehearse --real-home --backup-dir "$backup" --source-ref "$MARKED_SHA" --workspace-only --migrate
   rehearsal="$(dirname "$(compgen -G "$backup/rehearsal-*/result.txt")")"
-  scoped_native "$home" migrate --real-home --source-ref "$SOURCE_SHA" --workspace-only --rehearsal "$rehearsal"
+  scoped_native "$home" migrate --real-home --source-ref "$MARKED_SHA" --workspace-only --rehearsal "$rehearsal"
   [ "$(git hash-object "$home/.claude/rules/claude-md-design.md")" = "$expected" ]
   [ "$(cat "$home/.claude/rules/model-policy.md")" = PRIVATE_MODEL_POLICY_MARKER ]
   grep -q '^paths:' "$home/.claude/rules/claude-md-design.md"
+  grep -q SCOPED_INSTRUCTION_MARKER "$home/.claude/rules/claude-md-design.md"
+  run ! grep -q COMMON_INSTRUCTION_MARKER "$home/.claude/rules/claude-md-design.md"
   for root in .codex/AGENTS.md .cursor/AGENTS.md; do
-    grep -q 'AI 開発協働ガイド' "$home/$root"
-    ! grep -q 'CLAUDE.md Design Principles\|PRIVATE_MODEL_POLICY_MARKER\|Claude Code のモデル運用' "$home/$root"
+    grep -q COMMON_INSTRUCTION_MARKER "$home/$root"
+    run ! grep -q 'SCOPED_INSTRUCTION_MARKER\|PRIVATE_MODEL_POLICY_MARKER' "$home/$root"
   done
   # APM 0.36 deploys user-scope instructions to Cursor as glob-scoped rules.
   [ -f "$home/.cursor/rules/claude-md-design.mdc" ]
+  grep -q SCOPED_INSTRUCTION_MARKER "$home/.cursor/rules/claude-md-design.mdc"
 }
 
 @test "native refuses an edited design rule before rehearsal and rechecks after a clean rehearsal" {
