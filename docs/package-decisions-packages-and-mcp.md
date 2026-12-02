@@ -2,11 +2,12 @@
 
 [Back to index](package-decisions.md)
 
-## chrome-devtools の global 配布をやめ ego lite へ段階的に寄せる（2026-12-02）
+## chrome-devtools から ego lite へ段階的に寄せる（2026-12-02）
 
-- Status: 採用（ユーザー判断、2026-12-02）。Mac のブラウザ操作の本線を ego lite にし、`chrome-devtools` は使わない方向へ寄せる。ego lite を実際に使ったうえで、`chrome-devtools` は要らないと本人が判断した
-- 方針と着手順: 一括では撤去せず、少しずつ寄せる。dotfiles と apm-workspace から始める。apm-workspace では、root `apm.yml` の MCP 宣言 `chrome-devtools` と `executables.allow` の承認を外し、共通 instructions の「ブラウザ操作の選択」を ego lite が既定になるよう書き換えた。製品別プロファイルを repo-local に宣言しているリポの分は移行期の例外として残し、後続の波で扱う。`chrome-devtools-profiles` スキルと `t3-stack` のブラウザ節も、その波まで変えない
-- ego lite で代替できないもの: Lighthouse 監査、パフォーマンストレース、ヒープスナップショットといった DevTools 固有の分析には、ego lite に専用の機能が無い（2026-12-02 に ego lite 0.6.4.23 の `ego-browser skill` の出力で確認。raw CDP を呼ぶ `page.cdp()` はある）。この分析が要るリポは `chrome-devtools` を repo-local に宣言して使う
+- Status: 採用（ユーザー判断、2026-12-02）。Mac のブラウザ操作の本線を ego lite にし、`chrome-devtools` は使わない方向へ寄せる。ego lite を実際に使ったうえで、`chrome-devtools` は要らないと本人が判断した。決め手は共通 instructions の「ブラウザ操作の選択」に書いてある
+- 方針と着手順: 一括では撤去せず、少しずつ寄せる。dotfiles と apm-workspace から始める。製品別プロファイルを repo-local に宣言しているリポの分は移行期の例外として残し、後続の波で扱う。`chrome-devtools-profiles` スキルと `t3-stack` のブラウザ節も、その波まで変えない
+- apm-workspace での 2 段: 手順 1 は前提の書き換えで、共通 instructions の「ブラウザ操作の選択」と `apm-usage` の references を ego lite が既定になるよう直す。この時点では root `apm.yml` の MCP 宣言 `chrome-devtools` を残すので、global 配布は続く。手順 2 は root 宣言の撤去で、手順 1 をマージしたあとに別の PR で MCP 宣言と `executables.allow` の承認を外す
+- 代替の無い機能と割り切り: Lighthouse 監査、パフォーマンストレース、ヒープスナップショットといった DevTools 固有の分析には、ego lite に専用の機能が無い（2026-12-02 に ego lite 0.6.4.23 の `ego-browser skill` の出力で確認。raw CDP を呼ぶ `page.cdp()` はある）。代替の無い機能があることを認めたうえで、割り切って撤去すると本人が判断した。実際に困るフローが出たら、その時点で戻す。巻き戻しは、撤去の PR を revert して配布し直すだけで済む
 - 保留: `~/.cache/chrome-devtools-mcp/` にあるプロファイルの実体を破棄するかは、別に判断する。この決定では消さない
 
 ## ego-browser の pin を外しアプリの管理へ戻す（2026-12-02）
@@ -168,7 +169,7 @@
 - 配布方式: `mise run native:sync` の migrate 後に `apm install -g --only mcp` で配布
 - 例外: 1Password MCP は `scripts/lib/host-mcp.sh` で個別管理（OS 依存のコマンドパスのため）
 - 出典: https://github.com/microsoft/apm/blob/v0.35.1/docs/src/content/docs/producer/author-primitives/mcp-as-primitive.md
-- 現在配布中: context7 (stdio), parallel (HTTP), linear (HTTP), aqua-voice (HTTP/OAuth), sentry (HTTP/OAuth)
+- 現在配布中: context7 (stdio), chrome-devtools (stdio), parallel (HTTP), linear (HTTP), aqua-voice (HTTP/OAuth)
 - 公式 (aqua-voice): https://aquavoice.com/mcp
 
 ## Jina Reader MCP
