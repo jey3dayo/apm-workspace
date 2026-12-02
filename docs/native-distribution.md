@@ -262,7 +262,25 @@ rehearsal に `dropped.txt` や `skipped.txt` の entry がある場合は、実
 
 GitHub の SSH URL を HTTPS へ向けたいときは `mise run native:sync -- --https` を使います。既存の Git 設定ファイルは変更せず、実行専用の config に HTTPS 用の URL ルールを先に置いて既存の system・global 設定を include します。config は checkout の `tmp/native-https/` に残し、参照する環境変数をこの実行と子プロセスだけへ渡します。配布元 URL が HTTPS へ解決されることも実通信前に確認します。SHA を明示する場合は `--source-ref <SHA>` を指定します。指定した SHA も local HEAD と配布元の `main` の両方に一致する必要があります。
 
-backup・rehearsal・各段階のログは checkout の `tmp/native-sync/<UTC>.<suffix>/` に残ります。失敗した段階で停止し、migration が出力した stamp と対応する record を一意に確認できた場合だけ、`bash scripts/native.sh migrate-rollback --real-home --stamp <UTC>` の形で直接の rollback command を表示します。stamp を確認できない場合は、ログを調べてから復旧します。cache の退避先もあわせて表示されます。
+backup・rehearsal・各段階のログは checkout の `tmp/native-sync/<UTC>.<suffix>/` に作られます。失敗した段階で停止し、migration が出力した stamp と対応する record を一意に確認できた場合だけ、`bash scripts/native.sh migrate-rollback --real-home --stamp <UTC>` の形で直接の rollback command を表示します。stamp を確認できない場合は、ログを調べてから復旧します。cache の退避先もあわせて表示されます。
+
+sync が最後まで成功すると、最後の stage（`retention`）が古い世代を削除します。世代とは、実行ディレクトリ `tmp/native-sync/<UTC>.<suffix>/` と、その migrate が HOME に残した `<root>.bak-<UTC>`、`<HOME>/.apm/native-migrate-<UTC>.*`、前の manifest の退避 `<HOME>/.apm/apm.yml.<UTC>.bak` の組です。成功した世代のうち、直近 3 世代にも直近 7 日以内にも入らないものだけを削除します。日付は実行ディレクトリ名の UTC で数え、今回の実行は常に残ります。保持する数と日数は `scripts/lib/native-retention.sh` の定数です。
+
+成功した世代と見なすのは、次の記録がすべてそろうときだけです。
+
+- 実行ディレクトリの `after-counts.txt`（全 stage を通り、件数の表示まで終えたあとに置かれます）が `before-counts.txt` と同じ root を件数つきで並べていて、`backup/complete` の `home=` が対象 HOME と一致する
+- `migrate.log` に `native-migrate stamp: <UTC>` の行がちょうど 1 つあり、同じ stamp と対象 HOME を記した migrate の完了行（`migrated <HOME>; the previous roots are kept as ...`）がある
+- `<HOME>/.apm/native-migrate-<UTC>.txt` の `moved` と `done` の root が一致して、その `<root>.bak-<UTC>` がある。`.apm` と `<root>.bak-<UTC>` の親ディレクトリは、HOME の中を指すものも含めて symlink を経由しない。`restored` の行、`<root>.native-<UTC>`、`native-migrate-<UTC>.untouched`、空でない `.lost.txt` がある世代は rollback や失敗の痕跡があるため対象外
+- `migrate.log` に `kept the previous manifest as` の行があれば、その退避ファイルがある
+- 同じ stamp を名指しする実行ディレクトリが他にない
+
+1 つでも確かめられない世代と、どの世代にも対応付けられない stamp は削除せず、理由をつけてレポートに残します。cache の退避（`*.native-aside-<UTC>.<suffix>`）、`*.pre-apm-mcp-<UTC>`、`tmp/native-https`、実行ディレクトリ以外の entry は対象外です。レポートは今回の実行ディレクトリの `retention-report.txt` で、1 行が 1 件です。
+
+- `pruned`: 削除した世代の実行ディレクトリ名、migrate の stamp、容量（KiB）
+- `retained`: 残した世代の実行ディレクトリ名、migrate の stamp、残した理由（直近 3 世代なら `newest`、7 日以内だけで残るなら `recent`）
+- `unjudged`: 成功と判定できなかった entry の名前と、その理由
+
+retention が失敗すると、sync は 0 以外で終了し、配布は完了していて失敗したのは古い世代の削除だけであることを表示します。この失敗に rollback は要りません。削除の途中で止まった世代は記録が欠けるため、次回からは `unjudged` に載ります。
 
 B1〜B6 は 1 回の `mise run native:sync` の中で実行します。各段階は内部 stage であり、個別の task としては公開していません。B7 は問題がある場合の手動復旧です。
 
@@ -276,7 +294,7 @@ B1〜B6 は 1 回の `mise run native:sync` の中で実行します。各段階
 - B5. 同じ SHA と B3 の rehearsal で migration を実行し、stamp を記録します。
 - B5a. `mcp-distribution` で、対象の既存設定のうち symlink ではない通常ファイルを `<ファイル>.pre-apm-mcp-<UTC>` に退避します。続けて `apm install -g --only mcp --trust-bin` で対象 HOME に MCP を配布します。出力は `mcp-distribution.log` に残ります。
 - B6. OpenCode のガイドを配置し、doctor と intake を実行して配布前後の entry 数を表示します。手書きの OpenCode `AGENTS.md` は上書きしません。
-- B7. 問題があれば sync が表示した直接の rollback command を実行します。移したあとの root は `<root>.native-<UTC>` に残ります。問題がなければ、`<root>.bak-<UTC>` と `<root>.native-<UTC>` は手動で消すまで残ります。
+- B7. 問題があれば sync が表示した直接の rollback command を実行します。移したあとの root は `<root>.native-<UTC>` に残ります。問題がなければ、`<root>.bak-<UTC>` は上の保持方針に従い、のちの sync が古い成功世代として削除するまで残ります。`<root>.native-<UTC>` は手動で消すまで残り、これがある世代は rollback したものとして削除の対象外です。
 
 ### 切り替えたあとの更新
 
