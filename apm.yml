@@ -92,6 +92,7 @@ dependencies:
 
     # --- browser / analysis ---
     - browser-use/browser-harness/skills/browser-harness#83bd7548823fd9fee65463014a79c35ff338ec3d
+    - citrolabs/ego-lite/skills/ego-browser#56589ea8b98fd3b17a5d2316bfd8ff7b803d3293 # after v2.2.1
     - jackwener/opencli/skills/opencli-usage#9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8 # v2.0.3
     - jackwener/opencli/skills/opencli-browser#9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8 # v2.0.3
     - openai/skills/skills/.curated/screenshot#49f948faa9258a0c61caceaf225e179651397431

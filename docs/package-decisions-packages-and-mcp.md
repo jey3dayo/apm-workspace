@@ -2,6 +2,19 @@
 
 [Back to index](package-decisions.md)
 
+## ego-browser (citrolabs/ego-lite)
+
+- Status: 採用・global（2026-12-02、ユーザー判断、[#263](https://github.com/jey3dayo/apm-workspace/issues/263)）。同じ日に [`native-distribution.md`](native-distribution.md#native-と手動の境界) へ書いた「スキルは APM に載せない」を置き換える。制約は先に固めず、運用で問題が出たら #263 に記録して是正する
+- 正本: `citrolabs/ego-lite/skills/ego-browser`（v2.2.1 の後の commit `56589ea8b98fd3b17a5d2316bfd8ff7b803d3293` に pin）。ego lite 本体と `ego-browser` CLI は APM の外で、DMG から手動で入れる
+- 理由: 本人のログイン状態を ego lite で共有し、本人のサインインが必要なページをエージェントが扱えるようにする。どの作業で選ぶかと会社の Mac での境界は、共通 instructions の「ブラウザ操作の選択」で決める。スキルの description は他のブラウザより ego lite を優先するよう書くため、選択をスキルに任せない
+- pin とガイドの版: `SKILL.md` は入口だけを持ち（`metadata.bootstrap: "true"`）、使い方は実行時に `ego-browser skill` が出力する。出力されるのは入っている ego lite の版のガイドなので、pin を上げなくてもガイドは古くならない。2026-12-02 に ego lite 0.6.4.23 で、出力が `usage guide v2.2.1 (macos)` で始まり終端行で終わることを確かめた。pin した commit の `skills/ego-browser` は、この版のアプリが同梱するスキルとファイルの構成も内容も同じだった
+- 内容の確認: 2026-12-02 に pin した commit の `skills/ego-browser` を全ファイル読んだ。認証情報を読むコードと、外部へデータを送るコードは無い。`learnings/` のスクリプトは GitHub・Google・X のページを開いて DOM を読むだけである。`scripts/install.sh` は `cdn.ego.app` から DMG を取得して `/Applications` へ置き、quarantine 属性を外し、権限が足りなければ sudo を使う。取得した DMG の checksum は検証しない。このスクリプトは `ego-browser` が見つからないときにスキルが案内するもので、APM は実行しない
+- 配布の確認: 2026-12-02 に APM 0.39.2 で、この pin だけを使い捨て HOME へ `apm install -g --only apm` で入れた。`.agents/skills`・`.claude/skills`・`.gemini/config/skills` に通常のディレクトリとして入り、内容はアプリ同梱のスキルに `LICENSE` が 1 つ加わったものだった。`hooks/` と `bin/` は無く、`executables.allow` に承認を足さなくても保留は出なかった
+- 動く範囲: ego lite を入れた Mac でしか動かない。入れていない Mac にもスキルは配られ、そこでは install の案内だけを出す
+- アプリが置くリンクとの同居: ego lite は APM が配るのと同じ 3 つの root に `ego-browser` のシンボリックリンクを置く。リンク先はアプリの中（HOME の外）にあり、`native:sync` は rehearse でこの 3 本を名前つきで拒否して止まる。これは pin の有無に関係なく起きる。配布の前にリンクを root の外へ退避する。中身のコピーへ置き換えると、APM が配る内容と `LICENSE` の分だけ違うため、3 つの root それぞれに `--allow-skip` が要る
+- lock の扱い: `apm lock`（APM 0.39.2）で再生成した。増えたのは `ego-browser` の 1 エントリ（`package_type: claude_skill`）で、`deployed_files` の記録は持たない
+- 再検討するなら: ego lite が起動や更新のたびにリンクを張り直すかは確かめていない。張り直すなら `native:sync` が毎回止まるので、スキルを APM から外して「手動」へ戻すことを検討する。pin を上げる前には、`skills/ego-browser` に `.claude-plugin`・`.codex-plugin`・`hooks/`・`bin/` が増えていないかと、`scripts/install.sh` の差分を確かめる
+
 ## plugin 形式 package を subdirectory pin へ移行（2026-12-02）
 
 - Status: 採用（ユーザー判断）。下の「plugin 形式 package の Claude 配布（2026-11-25）」で決めた「Claude だけ対象から外す」を置き換える。対象は `emilkowalski/skills`、`mattpocock/skills`、`nanaism/yomiyasu`、`nextlevelbuilder/ui-ux-pro-max-skill`、`shadcn/improve`
