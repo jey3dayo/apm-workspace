@@ -278,6 +278,7 @@ assert_ego_links_kept() {
     [ "$(readlink "$FX/home/$skills/ego-browser")" = "$FX/home/.local/share/ego/ego-skills" ]
   done
   [ "$(readlink "$FX/home/.local/share/ego/ego-skills")" = "$FX/app/ego-browser" ]
+  [ -d "$FX/repo/tmp/native-sync" ]
   [ -z "$(find "$FX/repo/tmp/native-sync" -path '*ego-browser*' -name SKILL.md)" ]
 }
 
@@ -360,28 +361,40 @@ ego_link_guards() {
   [[ "$output" == *"$FX/home/.claude/skills/ego-browser -> "* ]]
 }
 
-@test "putting the app's link back writes nothing through a link the app re-created in the meantime" {
+# Runs reinstate_entries for an ego-browser link kept in a moved-aside root, with the app starting (and re-creating
+# the link) just before reinstate's call of the command $1.
+reinstate_while_app_restarts() {
   local before bak="$FX/home/.claude/skills.bak-20260101T000000Z"
   mkdir -p "$FX/app/ego-browser" "$FX/home/.local/share/ego" "$bak"
   printf 'app skill\n' >"$FX/app/ego-browser/SKILL.md"
   ln -s "$FX/app/ego-browser" "$FX/home/.local/share/ego/ego-skills"
   ln -s "$FX/home/.local/share/ego/ego-skills" "$bak/ego-browser"
   before="$(ego_app_state)"
-  # mkdir stands in for the app starting after reinstate planned the entry and before it puts it back.
   run bash -c '
     . "$1/scripts/native.sh"
     fixture_home="$2"
-    mkdir() {
-      command mkdir "$@"
-      if [ ! -L "$fixture_home/.claude/skills/ego-browser" ]; then
-        ln -s "$fixture_home/.local/share/ego/ego-skills" "$fixture_home/.claude/skills/ego-browser"
-        : >"$fixture_home/app-restarted"
-      fi
+    app_restarts() {
+      [ ! -L "$fixture_home/.claude/skills/ego-browser" ] || return 0
+      command mkdir -p "$fixture_home/.claude/skills"
+      command ln -s "$fixture_home/.local/share/ego/ego-skills" "$fixture_home/.claude/skills/ego-browser"
+      : >"$fixture_home/app-restarted"
     }
+    case "$3" in
+      mkdir) mkdir() { app_restarts && command mkdir "$@"; } ;;
+      ln) ln() { app_restarts && command ln "$@"; } ;;
+    esac
     reinstate_entries "$fixture_home" 20260101T000000Z
-  ' _ "$FX/repo" "$FX/home"
+  ' _ "$FX/repo" "$FX/home" "$1"
   [ "$status" -eq 0 ]
   [ -f "$FX/home/app-restarted" ]
   [ "$(readlink "$FX/home/.claude/skills/ego-browser")" = "$FX/home/.local/share/ego/ego-skills" ]
   [ "$(ego_app_state)" = "$before" ]
+}
+
+@test "putting the app's link back writes nothing through a link the app re-created in the meantime" {
+  reinstate_while_app_restarts mkdir
+}
+
+@test "putting the app's link back accepts the same link when the app creates it at the last moment" {
+  reinstate_while_app_restarts ln
 }

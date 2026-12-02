@@ -348,13 +348,13 @@ $broken"
         cp -pRL "$bak/$name" "$home/$root/$name" || fail "cannot copy $bak/$name"
       }
     elif [ "$scope" = app-link ]; then
-      # The app may have re-created the link since the plan; cp would follow it and write into the app's directory.
+      # The app may re-create the link at any moment; cp would follow it and write into the app's directory.
       target="$(readlink "$bak/$name")"
-      if [ -e "$home/$root/$name" ] || [ -L "$home/$root/$name" ]; then
-        [ "$(readlink "$home/$root/$name" 2>/dev/null)" = "$target" ] || fail "$home/$root/$name appeared while the entries were put back; it was left as it is"
-      else
-        ln -sn "$target" "$home/$root/$name" || fail "cannot put the link $home/$root/$name back"
+      if [ ! -e "$home/$root/$name" ] && [ ! -L "$home/$root/$name" ]; then
+        ln -sn "$target" "$home/$root/$name" 2>/dev/null || true
       fi
+      [ "$(readlink "$home/$root/$name" 2>/dev/null)" = "$target" ] ||
+        fail "cannot put the link $home/$root/$name back; what is there now was left as it is"
     else
       clone_copy "$bak/$name" "$home/$root/$name" || fail "cannot copy $bak/$name"
     fi
