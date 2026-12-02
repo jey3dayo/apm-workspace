@@ -189,12 +189,21 @@
 
 ## Cursor user-scope MCP (`~/.cursor/mcp.json`)
 
-- Status: 手書き維持（2026-07-25）
+- Status: MCP は APM が管理する（2026-12-02 改訂）。下の「手書き維持」は 2026-07-25 の判断で、履歴として残す。
+- 旧 Status: 手書き維持（2026-07-25）
 - 理由: APM の `apm install -g` は Cursor を user-scope 対象外にする（project の
   `.cursor/mcp.json` のみ）。更新頻度も低いため、同期スクリプトや host-local レーンは作らない。
-- 現在の配置: `~/.cursor/mcp.json` を手編集。`apm.yml` の `mcp:` と内容が重なっても APM は
+- 当時の配置: `~/.cursor/mcp.json` を手編集。`apm.yml` の `mcp:` と内容が重なっても APM は
   ここを再生成しない。
 - 再検討するなら: APM が `~/.cursor/mcp.json` への user-scope 書き込みを正式サポートした時点。
+
+### 2026-12-02 改訂: MCP は APM が管理するものとして扱う
+
+- 実測: 2026-12-02 の `native:sync`（PR #270 で `chrome-devtools` を root `apm.yml` の `dependencies.mcp` から外したあとの配布）で、MCP stage（`apm install -g --only mcp`）が `~/.cursor/mcp.json` から stale な `chrome-devtools` を除去した。その sync の `mcp-distribution.log` に `Targets: claude, codex, cursor, antigravity` と `Removed stale MCP server 'chrome-devtools' from Cursor MCP config` が残っている。旧判断の「APM はここを再生成しない」は、現在の APM と root `apm.yml` の `targets`（`cursor` を含む）では成り立たない。
+- 決定: 現状を受け入れ、`~/.cursor/mcp.json` の MCP は APM が管理するものとして扱う。Cursor に配る global MCP は root `apm.yml` の `dependencies.mcp` で宣言し、このファイルの手編集を前提にしない。配布の仕組みは変えない。
+- 運用上の注意: MCP stage は書く前に `~/.codex/config.toml`・`~/.claude.json`・`~/.gemini/config/mcp_config.json` を `<ファイル>.pre-apm-mcp-<UTC>` へ退避するが、`~/.cursor/mcp.json` は退避の対象に入っていない（`scripts/lib/native-core.sh` の `run_apm_mcp_distribution`）。Cursor から除去された entry は退避ファイルから戻せないため、必要なら root `apm.yml` の `dependencies.mcp` に宣言し直して配り直す。
+- 未確認: root `apm.yml` に無い entry を `~/.cursor/mcp.json` へ手で足した場合に、MCP stage がそれを残すかどうか。
+- 再検討するなら: 手で足した entry が消えて困ったとき、または Cursor 面にも退避が必要になったとき。
 
 ## emilkowalski/skills (emil-design-eng ほか)
 

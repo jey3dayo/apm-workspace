@@ -20,7 +20,7 @@
 
 global の外部スキルと MCP は root `apm.yml`（`dependencies.apm` / `dependencies.mcp`）と `apm.lock.yaml` で、自作 catalog スキルは `catalog/.apm/skills/` で直接確認します。このファイルには名前を転記しません。
 
-Cursor の user-scope MCP（`~/.cursor/mcp.json`）は APM 管理外です。詳細は「[Cursor user-scope MCP (`~/.cursor/mcp.json`)](package-decisions-packages-and-mcp.md#cursor-user-scope-mcp-cursormcpjson)」を参照してください。
+Cursor の user-scope MCP（`~/.cursor/mcp.json`）も root `apm.yml` の `dependencies.mcp` から `native:sync` が配ります。手編集は前提にしません。経緯と注意点は「[Cursor user-scope MCP (`~/.cursor/mcp.json`)](package-decisions-packages-and-mcp.md#cursor-user-scope-mcp-cursormcpjson)」を参照してください。
 
 ## workspace 専用（`.apm/skills/`）
 
