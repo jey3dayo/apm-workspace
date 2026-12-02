@@ -160,7 +160,7 @@ Separator follows `tag_separator` in the project config (default `", "`):
 
 ### Minimum Requirements
 
-Unless the config sets `metadata_profile: "none"`, all projects require at minimum:
+All projects require at minimum:
 
 - 1 `category/` tag
 - 1 `audience/` tag
