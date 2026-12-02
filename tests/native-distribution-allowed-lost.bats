@@ -4,7 +4,16 @@ bats_require_minimum_version 1.5.0
 
 load 'native-distribution-helpers'
 
-UPSTREAM_REMOVED_REASON="recorded by the previous native lock inside an entry that is deployed this time without it"
+# Contract: the exact paths, one <path><TAB><non-empty reason> line each; reason wording and line order are free.
+assert_allowed_lost() {
+  local file="$1" actual expected
+  shift
+  [ "$(awk 'END { print NR }' "$file")" -eq "$#" ] || return 1
+  awk -F'\t' 'NF != 2 || $1 == "" || $2 == "" { bad = 1 } END { exit bad }' "$file" || return 1
+  actual="$(cut -f1 "$file" | LC_ALL=C sort)" || return 1
+  expected="$(printf '%s\n' "$@" | LC_ALL=C sort)" || return 1
+  [ "$actual" = "$expected" ] || return 1
+}
 
 # Like apm install: deploys foo/SKILL.md only and replaces the lock with one that lists it. $2 adds an exec_status line
 # to foo's dependency; $2 = unlisted writes a lock that lists nothing.
@@ -97,8 +106,7 @@ run_rehearsal() {
   grep -qxF lost=0 "$M_REHEARSAL/result.txt"
   grep -qxF allowed_lost=2 "$M_REHEARSAL/result.txt"
   [ ! -s "$M_REHEARSAL/lost.txt" ]
-  [ "$(cat "$M_REHEARSAL/allowed-lost.txt")" = ".claude/skills/foo/references	$UPSTREAM_REMOVED_REASON
-.claude/skills/foo/references/a.md	$UPSTREAM_REMOVED_REASON" ]
+  assert_allowed_lost "$M_REHEARSAL/allowed-lost.txt" .claude/skills/foo/references .claude/skills/foo/references/a.md
 
   run real_native_with_stub "$M_HOME" "$stub" migrate --real-home --source-ref "$SOURCE_SHA" --workspace-only --rehearsal "$M_REHEARSAL"
   [ "$status" -eq 0 ]
@@ -113,8 +121,7 @@ run_rehearsal() {
   run_rehearsal entry-dropped "$stub" seed_foo_and_bar
   [ "$status" -eq 0 ]
   grep -qxF lost=0 "$M_REHEARSAL/result.txt"
-  [ "$(cat "$M_REHEARSAL/allowed-lost.txt")" = ".claude/skills/bar	deployed by the previous native lock and not deployed this time
-.claude/skills/bar/SKILL.md	deployed by the previous native lock and not deployed this time" ]
+  assert_allowed_lost "$M_REHEARSAL/allowed-lost.txt" .claude/skills/bar .claude/skills/bar/SKILL.md
   [ "$(cat "$M_REHEARSAL/dropped.txt")" = ".claude/skills/bar" ]
 }
 
@@ -125,8 +132,7 @@ run_rehearsal() {
   [ "$status" -ne 0 ]
   [ "$(cat "$M_REHEARSAL/lost.txt")" = ".claude/skills/foo/notes.md
 .claude/skills/foo/references/mine.md" ]
-  [ "$(cut -f1 "$M_REHEARSAL/allowed-lost.txt")" = ".claude/skills/foo/references
-.claude/skills/foo/references/a.md" ]
+  assert_allowed_lost "$M_REHEARSAL/allowed-lost.txt" .claude/skills/foo/references .claude/skills/foo/references/a.md
 }
 
 @test "a file that replaced a directory the previous lock deployed into stops the rehearsal" {
