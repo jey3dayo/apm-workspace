@@ -43,13 +43,13 @@ dependencies:
     # mattpocock/skills (after v1.3.2); plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - mattpocock/skills/skills/engineering/codebase-design#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/domain-modeling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
-    - mattpocock/skills/skills/productivity/grilling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/improve-codebase-architecture#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/prototype#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/research#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/retro#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/setup-matt-pocock-skills#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/wayfinder#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    - mattpocock/skills/skills/productivity/grilling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/productivity/writing-for-agents#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - nanaism/yomiyasu/skills/yomiyasu#3979c750b5e1fe9892bd47bb354f0fb51d534ff2 # v3.4.1
