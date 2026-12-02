@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-02T03:41:11.801058+00:00'
+generated_at: '2026-12-02T06:37:50.927592+00:00'
 apm_version: 0.39.2
 manifest_targets:
 - agent-skills
@@ -76,20 +76,6 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:5afa3d97bf1e6f998d587fa101e3fe0d0c416840b7fe77bcd6ae97690a334631
-- repo_url: citrolabs/ego-lite
-  name: ego-browser
-  host: github.com
-  resolved_commit: 56589ea8b98fd3b17a5d2316bfd8ff7b803d3293
-  resolved_ref: 56589ea8b98fd3b17a5d2316bfd8ff7b803d3293
-  version: unknown
-  virtual_path: skills/ego-browser
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:5a251cd302b753dad9d6724844823781454aebde8fe1e6686c68323f100221a8
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:325b6f26ca9452fcfb81cc6f52e3889573a7c141e9d07ab35f678b7d95d48e52
 - repo_url: coji/natural-japanese
   name: natural-japanese
   host: github.com
