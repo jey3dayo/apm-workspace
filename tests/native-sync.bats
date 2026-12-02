@@ -278,6 +278,7 @@ assert_ego_links_kept() {
     [ "$(readlink "$FX/home/$skills/ego-browser")" = "$FX/home/.local/share/ego/ego-skills" ]
   done
   [ "$(readlink "$FX/home/.local/share/ego/ego-skills")" = "$FX/app/ego-browser" ]
+  [ -z "$(find "$FX/repo/tmp/native-sync" -path '*ego-browser*' -name SKILL.md)" ]
 }
 
 @test "sync lets the app's ego-browser links through without approval and leaves them and their content as they are" {
@@ -323,15 +324,10 @@ assert_sync_refuses_link() {
 
 ego_link_guards() {
   run bash -c '
-    MIGRATE_ROOTS=".agents/skills .claude/skills .claude/agents .cursor/agents .gemini/config/skills"
-    EGO_LINK_ROOTS=".agents/skills .claude/skills .gemini/config/skills"
-    EGO_LINK_NAME="ego-browser"
-    EGO_STATE_DIR=".local/share/ego"
+    . "$1/scripts/native.sh"
     EGO_APP_BUNDLE="$3"
-    . "$1/scripts/lib/native-core.sh"
-    . "$1/scripts/lib/native-roots.sh"
     root_escaping_links "$2"
-  ' _ "$FX/repo" "$FX/home" "$FX/bundle"
+  ' _ "$FX/repo" "$FX/home" "$FX/ego lite.app"
 }
 
 @test "the link guards flag ego-browser links outside a skill root, climbing out with .., or broken" {
@@ -348,9 +344,44 @@ ego_link_guards() {
 }
 
 @test "the link guards let an ego-browser link into the app bundle through" {
-  mkdir -p "$FX/bundle/skills/ego-browser" "$FX/home/.gemini/config/skills"
-  ln -s "$FX/bundle/skills/ego-browser" "$FX/home/.gemini/config/skills/ego-browser"
+  mkdir -p "$FX/ego lite.app/skills/ego-browser" "$FX/home/.gemini/config/skills"
+  ln -s "$FX/ego lite.app/skills/ego-browser" "$FX/home/.gemini/config/skills/ego-browser"
   ego_link_guards
   [ "$status" -eq 0 ]
   [ -z "$output" ]
+}
+
+@test "the link guards flag an ego-browser link that names the app's state directory itself" {
+  mkdir -p "$FX/app" "$FX/home/.local/share" "$FX/home/.claude/skills"
+  ln -s "$FX/app" "$FX/home/.local/share/ego"
+  ln -s "$FX/home/.local/share/ego//" "$FX/home/.claude/skills/ego-browser"
+  ego_link_guards
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"$FX/home/.claude/skills/ego-browser -> "* ]]
+}
+
+@test "putting the app's link back writes nothing through a link the app re-created in the meantime" {
+  local before bak="$FX/home/.claude/skills.bak-20260101T000000Z"
+  mkdir -p "$FX/app/ego-browser" "$FX/home/.local/share/ego" "$bak"
+  printf 'app skill\n' >"$FX/app/ego-browser/SKILL.md"
+  ln -s "$FX/app/ego-browser" "$FX/home/.local/share/ego/ego-skills"
+  ln -s "$FX/home/.local/share/ego/ego-skills" "$bak/ego-browser"
+  before="$(ego_app_state)"
+  # mkdir stands in for the app starting after reinstate planned the entry and before it puts it back.
+  run bash -c '
+    . "$1/scripts/native.sh"
+    fixture_home="$2"
+    mkdir() {
+      command mkdir "$@"
+      if [ ! -L "$fixture_home/.claude/skills/ego-browser" ]; then
+        ln -s "$fixture_home/.local/share/ego/ego-skills" "$fixture_home/.claude/skills/ego-browser"
+        : >"$fixture_home/app-restarted"
+      fi
+    }
+    reinstate_entries "$fixture_home" 20260101T000000Z
+  ' _ "$FX/repo" "$FX/home"
+  [ "$status" -eq 0 ]
+  [ -f "$FX/home/app-restarted" ]
+  [ "$(readlink "$FX/home/.claude/skills/ego-browser")" = "$FX/home/.local/share/ego/ego-skills" ]
+  [ "$(ego_app_state)" = "$before" ]
 }

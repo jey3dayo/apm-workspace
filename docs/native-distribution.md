@@ -222,6 +222,7 @@ rollback で旧経路の状態へ戻した HOME は、この branch にない旧
 
 - install が root を作る前に失敗した場合、その root には `<root>.native-<UTC>` がありません。このとき `migrate-rollback` が backup を戻してから `restored` の行を書くまでの間に中断すると、再実行では backup がないと判定して「`<root>.bak-<UTC>` is missing」で止まり、続きから再開できません（`restored_but_unrecorded` は `<root>.native-<UTC>` があることを条件にしているためです）。root は元の場所に戻っているため、実 HOME の状態を確認したうえで手動で `restored` の行を足します。
 - `rehearse` は backup に含まれない `~/.apm/apm_modules` を実 HOME から直接複製します（backup からは複製しません）。そのため、backup を取ったあとに実 HOME の `apm_modules` が変わると、rehearsal の複製は backup と同じ時点の状態になりません。
+- ego lite の `ego-browser` のリンクを同じリンクのまま残すことを確かめたのは、skill root とその上のディレクトリがどれもリンクでない場合だけです。root がリンクだと、`rehearse` は root ごと中身を複製するため、`ego-browser` のリンク先も複製に入ります。実 HOME の root はどれもディレクトリです（2026-12-02 に確認）。
 
 ### 実 HOME の checkout の移設（手動）
 

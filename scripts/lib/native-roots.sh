@@ -293,7 +293,7 @@ pristine_has() {
 # is copied. The app's ego-browser link (ego_link_at, ego_link_target) is put back as the same link (app-link), even
 # when the previous lock listed it. <report>reinstated.txt lists what was put back.
 reinstate_entries() {
-  local home="$1" stamp="$2" report="${3:-}" pristine="${4:-}" root bak entry name scope found=0 broken="" plan="" escaping deployed skipped="" approved=""
+  local home="$1" stamp="$2" report="${3:-}" pristine="${4:-}" root bak entry name scope found=0 broken="" plan="" escaping deployed skipped="" approved="" target
   deployed="$(migrate_deployed_record "$home" "$stamp")"
   escaping="$(reinstate_escaping_links "$home" "$stamp")"
   [ -z "$escaping" ] || fail "these links of $home lead outside it or are broken, so copying into the roots would write outside the HOME; nothing was copied:
@@ -347,6 +347,14 @@ $broken"
         rm -rf "${home:?}/$root/$name"
         cp -pRL "$bak/$name" "$home/$root/$name" || fail "cannot copy $bak/$name"
       }
+    elif [ "$scope" = app-link ]; then
+      # The app may have re-created the link since the plan; cp would follow it and write into the app's directory.
+      target="$(readlink "$bak/$name")"
+      if [ -e "$home/$root/$name" ] || [ -L "$home/$root/$name" ]; then
+        [ "$(readlink "$home/$root/$name" 2>/dev/null)" = "$target" ] || fail "$home/$root/$name appeared while the entries were put back; it was left as it is"
+      else
+        ln -sn "$target" "$home/$root/$name" || fail "cannot put the link $home/$root/$name back"
+      fi
     else
       clone_copy "$bak/$name" "$home/$root/$name" || fail "cannot copy $bak/$name"
     fi

@@ -202,13 +202,13 @@ ego_link_at() {
   return 1
 }
 
-# Reads one hop, not realpath: the app's own target names its place; a . or .. component could climb out of it.
+# Reads one hop, not realpath: the app's own target names its place; an empty, . or .. component could leave it.
 ego_link_target() {
   local home="$1" link="$2" target
   [ -L "$link" ] && [ -e "$link" ] || return 1
   target="$(readlink "$link")"
-  case "/$target/" in
-    */./* | */../*) return 1 ;;
+  case "$target" in
+    *//* | */./* | */../* | */. | */..) return 1 ;;
   esac
   case "$target" in
     "$home/$EGO_STATE_DIR/"?* | "$EGO_APP_BUNDLE/"?*) return 0 ;;
