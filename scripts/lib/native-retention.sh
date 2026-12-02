@@ -23,13 +23,11 @@ retention_label() {
   printf '%s' "$1" | LC_ALL=C tr '\t\n' '??'
 }
 
-retention_inside_home() {
-  local home="$1" physical
-  physical="$(physical_path "$2")" || return 1
-  case "$physical/" in
-    "$home/"*) return 0 ;;
-    *) return 1 ;;
-  esac
+# True when no component of $1 is a link: a link inside the HOME could lead to the copies of another HOME kept there.
+retention_unlinked() {
+  local physical
+  physical="$(physical_path "$1")" || return 1
+  [ "$physical" = "$1" ]
 }
 
 retention_known_suffix() {
@@ -55,6 +53,14 @@ now = datetime.datetime.strptime(sys.argv[1], fmt)
 print((now - datetime.timedelta(days=int(sys.argv[2]))).strftime(fmt))' "$1" "$RETENTION_KEEP_DAYS"
 }
 
+# sync opens after-counts.txt before it counts, so a run stopped while counting leaves a short file behind.
+retention_counts_complete() {
+  local before="$1/before-counts.txt" after="$1/after-counts.txt" row_pattern=$'^[^\t]+\t[0-9]+$'
+  retention_plain_file "$before" && [ -s "$after" ] || return 1
+  ! grep -qvE "$row_pattern" "$after" || return 1
+  [ "$(cut -f1 "$before")" = "$(cut -f1 "$after")" ]
+}
+
 retention_log_stamps() {
   sed -n 's/^native-migrate stamp: //p' "$1"
 }
@@ -67,6 +73,7 @@ retention_judge() {
   RETENTION_STAMP="" RETENTION_MANIFEST="" RETENTION_ROOTS="" RETENTION_REASON=""
 
   retention_plain_file "$entry/after-counts.txt" || { RETENTION_REASON="no after-counts.txt"; return 1; }
+  retention_counts_complete "$entry" || { RETENTION_REASON="after-counts.txt is incomplete"; return 1; }
   if ! retention_plain_dir "$entry/backup" || ! retention_plain_file "$entry/backup/complete"; then
     RETENTION_REASON="no backup/complete"
     return 1
@@ -79,8 +86,10 @@ retention_judge() {
   [ "$(printf '%s\n' "$stamps" | wc -l | tr -d ' ')" = 1 ] || { RETENTION_REASON="migrate.log has several stamp lines"; return 1; }
   [[ "$stamps" =~ $RETENTION_STAMP_PATTERN ]] || { RETENTION_REASON="migrate.log stamp is malformed"; return 1; }
   stamp="$stamps"
+  grep -qxF "migrated $home; the previous roots are kept as <root>.bak-$stamp (record: $(migrate_record "$home" "$stamp"))" "$entry/migrate.log" ||
+    { RETENTION_REASON="migrate.log does not show the migrate of $stamp finishing for this HOME"; return 1; }
 
-  retention_inside_home "$home" "$apm" || { RETENTION_REASON=".apm leaves the HOME"; return 1; }
+  retention_unlinked "$apm" || { RETENTION_REASON=".apm is reached through a link"; return 1; }
   record="$apm/native-migrate-$stamp.txt"
   retention_plain_file "$record" || { RETENTION_REASON="no record native-migrate-$stamp.txt"; return 1; }
   while IFS= read -r line || [ -n "$line" ]; do
@@ -114,7 +123,7 @@ retention_judge() {
     if printf '%s\n' "$done_roots" | grep -qxF "$root"; then
       retention_present "$bak" || { RETENTION_REASON="${root##*/}.bak-$stamp missing for $root"; return 1; }
       retention_plain_dir "$bak" || { RETENTION_REASON="${root##*/}.bak-$stamp is not a plain directory"; return 1; }
-      retention_inside_home "$home" "$(dirname "$bak")" || { RETENTION_REASON="${root##*/}.bak-$stamp is reached through a link that leaves the HOME"; return 1; }
+      retention_unlinked "$(dirname "$bak")" || { RETENTION_REASON="${root##*/}.bak-$stamp is reached through a link"; return 1; }
     else
       ! retention_present "$bak" || { RETENTION_REASON="${root##*/}.bak-$stamp exists but the record did not move $root"; return 1; }
     fi
@@ -151,7 +160,7 @@ retention_judge() {
 # Prints prune<TAB>run<TAB>stamp<TAB>manifest|-<TAB>roots|-, retain<TAB>run<TAB>stamp<TAB>newest|recent, unjudged<TAB>name<TAB>reason.
 retention_plan() {
   local home dir="$2" current="${3##*/}" now="$4" cutoff entry name named="" gens="" unjudged="" entries=() index=0
-  local stamps stamp suffix label manifest roots root path count home_stamps orphan
+  local stamps stamp suffix label manifest roots root path count home_stamps orphan sorted
   [[ "$now" =~ $RETENTION_STAMP_PATTERN ]] || fail "the current time must be a UTC stamp such as 20261109T120000Z, got: $now"
   home="$(physical_path "$1")" || fail "cannot resolve $1"
   [ -d "$dir" ] || fail "$dir is not a directory"
@@ -183,7 +192,7 @@ retention_plan() {
     stamps="$(printf '%s' "$named" | awk -F '\t' -v n="$name" '$2 == n { print $1 }' | tr '\n' ' ')"
     [ -z "$stamps" ] || suffix=" (migrate stamp ${stamps% })"
     if ! retention_judge "$home" "$entry"; then
-      unjudged+="unjudged"$'\t'"$name"$'\t'"$RETENTION_REASON$suffix"$'\n'
+      unjudged+="unjudged"$'\t'"$name"$'\t'"$(retention_label "$RETENTION_REASON$suffix")"$'\n'
       continue
     fi
     count="$(printf '%s' "$named" | awk -F '\t' -v s="$RETENTION_STAMP" '$1 == s' | wc -l | tr -d ' ')"
@@ -195,6 +204,7 @@ retention_plan() {
     gens+="$name"$'\t'"$RETENTION_STAMP"$'\t'"$manifest"$'\t'"$roots"$'\n'
   done
 
+  sorted="$(printf '%s' "$gens" | LC_ALL=C sort -r)" || fail "cannot order the generations"
   while IFS=$'\t' read -r name stamp manifest roots; do
     [ -n "$name" ] || continue
     if [ "$index" -lt "$RETENTION_KEEP_GENERATIONS" ]; then
@@ -208,7 +218,7 @@ retention_plan() {
     fi
     printf 'retain\t%s\t%s\t%s\n' "$name" "$stamp" "$label"
     index=$((index + 1))
-  done < <(printf '%s' "$gens" | LC_ALL=C sort -r)
+  done <<<"$sorted"
   printf '%s' "$unjudged"
 
   home_stamps=""
@@ -223,18 +233,20 @@ retention_plan() {
       if [[ "$stamp" =~ $RETENTION_STAMP_PATTERN ]]; then home_stamps+="$stamp"$'\n'; fi
     done
   done
+  sorted="$(printf '%s' "$home_stamps" | LC_ALL=C sort -u)" || fail "cannot order the migrate stamps"
   while IFS= read -r orphan; do
     [ -n "$orphan" ] || continue
     printf '%s' "$named" | awk -F '\t' -v s="$orphan" '$1 == s { found = 1 } END { exit !found }' ||
       printf 'unjudged\tmigrate-%s\tno run directory names this stamp\n' "$orphan"
-  done < <(printf '%s' "$home_stamps" | LC_ALL=C sort -u)
+  done <<<"$sorted"
 }
 
 # Removes one planned generation; the run directory goes last because it is what ties the rest to a finished sync.
-# Sets RETENTION_PRUNED_KIB to the space it freed.
+# Sets RETENTION_PRUNED_KIB to the space it freed. $7 is this run's directory name.
 retention_remove_generation() {
-  local home="$1" dir="$2" name="$3" stamp="$4" manifest="$5" roots="$6" root suffix path targets=()
+  local home="$1" dir="$2" name="$3" stamp="$4" manifest="$5" roots="$6" current="$7" root suffix path targets=()
   [[ "$name" =~ $RETENTION_RUN_PATTERN ]] || fail "refusing to prune $name: not a run directory name"
+  [ "$name" != "$current" ] || fail "refusing to prune $name: it is this run"
   [[ "$stamp" =~ $RETENTION_STAMP_PATTERN ]] || fail "refusing to prune $name: malformed stamp $stamp"
   if [ "$roots" != - ]; then
     for root in $roots; do
@@ -257,9 +269,9 @@ retention_remove_generation() {
   done
 }
 
-# $1 HOME, $2 native-sync directory, $3 report file, $4 the plan retention_plan printed.
+# $1 HOME, $2 native-sync directory, $3 this run's directory, $4 report file, $5 the plan retention_plan printed.
 retention_apply() {
-  local home dir="$2" report="$3" plan="$4" kind first second third fourth retained=0 unjudged=0 pruned=0 total=0
+  local home dir="$2" current="${3##*/}" report="$4" plan="$5" kind first second third fourth retained=0 unjudged=0 pruned=0 total=0
   home="$(physical_path "$1")" || fail "cannot resolve $1"
   [ -d "$dir" ] || fail "$dir is not a directory"
   : >"$report" || fail "cannot write $report"
@@ -279,7 +291,7 @@ retention_apply() {
   done <<<"$plan"
   while IFS=$'\t' read -r kind first second third fourth; do
     [ "$kind" = prune ] || continue
-    retention_remove_generation "$home" "$dir" "$first" "$second" "$third" "$fourth"
+    retention_remove_generation "$home" "$dir" "$first" "$second" "$third" "$fourth" "$current"
     printf 'pruned\t%s\t%s\t%s\n' "$first" "$second" "$RETENTION_PRUNED_KIB" >>"$report"
     log "retention: pruned $first (migrate $second): $RETENTION_PRUNED_KIB KiB"
     pruned=$((pruned + 1))

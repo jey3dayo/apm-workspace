@@ -199,7 +199,7 @@ sync_migrate_stamp() {
 sync_retention() {
   local plan
   plan="$(retention_plan "$SYNC_HOME" "$REPO_ROOT/tmp/native-sync" "$SYNC_RUN" "$(date -u +%Y%m%dT%H%M%SZ)")" || return 1
-  retention_apply "$SYNC_HOME" "$REPO_ROOT/tmp/native-sync" "$SYNC_RUN/retention-report.txt" "$plan"
+  retention_apply "$SYNC_HOME" "$REPO_ROOT/tmp/native-sync" "$SYNC_RUN" "$SYNC_RUN/retention-report.txt" "$plan"
 }
 
 sync_finish() {

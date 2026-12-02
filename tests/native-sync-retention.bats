@@ -87,7 +87,9 @@ seed_generation() {
   mkdir -p "$run/backup/home" "$home/.apm" "$home/.claude" "$home/.agents"
   printf 'home=%s\ncreated=fixture\n' "$home" >"$run/backup/complete"
   printf 'native-migrate stamp: %s\nkept the previous manifest as %s/.apm/apm.yml.%s.bak\n' "$stamp" "$home" "$stamp" >"$run/migrate.log"
-  printf '.agents/skills\t1\n' >"$run/after-counts.txt"
+  printf 'migrated %s; the previous roots are kept as <root>.bak-%s (record: %s/.apm/native-migrate-%s.txt)\n' "$home" "$stamp" "$home" "$stamp" >>"$run/migrate.log"
+  printf '.agents/skills\t1\n.claude/skills\t1\n' >"$run/before-counts.txt"
+  printf '.agents/skills\t1\n.claude/skills\t1\n' >"$run/after-counts.txt"
   printf 'previous manifest\n' >"$home/.apm/apm.yml.$stamp.bak"
   printf 'moved\t.agents/skills\ndone\t.agents/skills\nmoved\t.claude/skills\ndone\t.claude/skills\nabsent\t.claude/agents\nabsent\t.cursor/agents\nabsent\t.gemini/config/skills\n' >"$home/.apm/native-migrate-$stamp.txt"
   mkdir -p "$home/.agents/skills.bak-$stamp/old" "$home/.claude/skills.bak-$stamp/old"
@@ -105,6 +107,8 @@ seed_generation() {
     other-home) printf 'home=%s/elsewhere\ncreated=fixture\n' "$FX" >"$run/backup/complete" ;;
     missing-bak) rm -r "$home/.claude/skills.bak-$stamp" ;;
     restored) printf 'restored\t.agents/skills\n' >>"$home/.apm/native-migrate-$stamp.txt" ;;
+    short-counts) printf '.agents/skills\t1\n' >"$run/after-counts.txt" ;;
+    unfinished-migrate) sed -i.orig '/^migrated /d' "$run/migrate.log" ;;
     *) return 1 ;;
   esac
 }
@@ -146,6 +150,12 @@ load_report() {
   local reports=("$FX"/repo/tmp/native-sync/*/retention-report.txt)
   [ "${#reports[@]}" -eq 1 ] && [ -f "${reports[0]}" ]
   cp "${reports[0]}" "$FX/report.txt"
+}
+
+# The plan alone, as of now, for states a whole sync would refuse to run in.
+plan_fixture() {
+  run bash -c '. "$1/scripts/native.sh"; retention_plan "$2" "$1/tmp/native-sync" "$1/tmp/native-sync/none" "$3"' \
+    _ "$FX/repo" "$FX/home" "$(stamp_ago 0 0)"
 }
 
 @test "retention keeps the newest three and anything within seven days, and prunes older successful generations" {
@@ -269,4 +279,44 @@ load_report() {
   [[ "$output" == *"the distribution above completed; only pruning the old generations failed"* ]]
   [ -d "$FX/repo/tmp/native-sync/$(gen_run d)" ]
   assert_generation_kept a
+}
+
+@test "the plan leaves a generation alone when its counts are short or its migrate did not report finishing" {
+  seed_generation a 2
+  seed_generation b 3
+  seed_generation c 4
+  seed_generation old 300
+  seed_generation short 400 short-counts
+  seed_generation unfinished 500 unfinished-migrate
+  plan_fixture
+  [ "$status" -eq 0 ]
+  [ "$(grep -c '^prune' <<<"$output")" -eq 1 ]
+  grep -q "^prune"$'\t'"$(gen_run old)"$'\t' <<<"$output"
+  grep -q "^unjudged"$'\t'"$(gen_run short)"$'\t'"after-counts.txt is incomplete" <<<"$output"
+  grep -q "^unjudged"$'\t'"$(gen_run unfinished)"$'\t'"migrate.log does not show the migrate" <<<"$output"
+}
+
+@test "the plan leaves every generation alone whose copies sit behind a link, even one that stays inside the HOME" {
+  seed_generation a 2
+  seed_generation b 3
+  seed_generation c 4
+  seed_generation old 300
+  mv "$FX/home/.claude" "$FX/home/elsewhere"
+  ln -s elsewhere "$FX/home/.claude"
+  plan_fixture
+  [ "$status" -eq 0 ]
+  [ "$(grep -c '^prune' <<<"$output")" -eq 0 ]
+  grep -q "^unjudged"$'\t'"$(gen_run old)"$'\t'"skills.bak-$(gen_stamp old) is reached through a link" <<<"$output"
+}
+
+@test "a record file name cannot add lines to the plan" {
+  seed_generation a 2
+  seed_generation b 3
+  seed_generation c 4
+  seed_generation old 300
+  : >"$FX/home/.apm/native-migrate-$(gen_stamp old).x"$'\n'"prune"$'\t'"$(gen_run a)"$'\t'"$(gen_stamp a)"$'\t'"-"$'\t'".agents"
+  plan_fixture
+  [ "$status" -eq 0 ]
+  [ "$(grep -c '^prune' <<<"$output")" -eq 0 ]
+  [ "$(grep -c "^unjudged"$'\t'"$(gen_run old)"$'\t' <<<"$output")" -eq 1 ]
 }
