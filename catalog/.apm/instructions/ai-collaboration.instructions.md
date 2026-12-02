@@ -132,7 +132,7 @@ permission や PreToolUse hook のポリシーで拒否されたコマンドは�
 
 ego lite（`ego-browser`）の決まり:
 
-- `/ego-browser` の後にタスクを書く形と、依頼文で「ego browser で」と書く形は、どちらも ego lite の指定として扱う。指定があれば、優先度 1 に当たる検証でも ego lite を使う。指定が無ければ優先度と表のとおりに選び、エージェントの判断で ego lite へ切り替えない
+- `/ego-browser` の後にタスクを書く形と、依頼文で「ego browser で」と書く形は、どちらも ego lite の指定として扱う。指定があれば、優先度 1 に当たる検証でも ego lite を使う。指定が無ければ優先度と表のとおりに選ぶ。優先度 1 に当たる検証を、エージェントの判断で ego lite へ切り替えない
 - `ego-browser` スキルの description は他のブラウザより ego lite を優先するよう書くが、優先順位はこの節が決める
 - 会社の Mac では、普段使う Chrome プロファイルを丸ごとインポートしない（オンボーディングの取り込みと `ego-browser import` の両方）
 - 新規サインインは本人が ego lite 上で行い、エージェントは確立済みのセッションだけを使う。パスワード・Cookie・トークンを入力せず、プロンプトやスクリプトへも転記しない
