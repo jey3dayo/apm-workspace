@@ -16,8 +16,7 @@ dependencies:
 
     # --- review ---
     - cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    # Pinned by skill directory: the repo root is plugin-form (keep off `git:` + `skills:`).
-    # docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - shadcn/improve/skills/improve#cac56e1ebd3c279aa9153616cfeac7b174ab90f9
     # pstack (v0.15.48): no-comments and the skills it directly references, plus reframe / sharpen, the correct set and how.
     # poteto-mode and arena are intentionally not pinned.
@@ -41,9 +40,7 @@ dependencies:
     - git: https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git
       ref: 8f2d57610a73efc97d743c9b0b0ecb1002e09fa4
       alias: japanese-tech-writing
-    # mattpocock/skills (after v1.3.2)
-    # Pinned by skill directory: the repo root is plugin-form (keep off `git:` + `skills:`).
-    # docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    # mattpocock/skills (after v1.3.2); plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - mattpocock/skills/skills/engineering/codebase-design#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/domain-modeling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/productivity/grilling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
@@ -54,8 +51,7 @@ dependencies:
     - mattpocock/skills/skills/engineering/setup-matt-pocock-skills#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/wayfinder#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/productivity/writing-for-agents#fe3b143d813e0d9f0b22531e4e4c5f239745d643
-    # Pinned by skill directory: the repo root is plugin-form (keep off `git:` + `skills:`).
-    # docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - nanaism/yomiyasu/skills/yomiyasu#3979c750b5e1fe9892bd47bb354f0fb51d534ff2 # v3.4.1
     - git: t3dotgg/tstack
       ref: 11e37a74d0a6868c121cd0910ab2b3bd9873b92a
@@ -74,8 +70,7 @@ dependencies:
     - vercel-labs/agent-skills/skills/react-best-practices#5a37a6329fbad3666c3207392a6a7c0110e92efb
 
     # --- design ---
-    # Pinned by skill directory: the repo root is plugin-form (keep off `git:` + `skills:`).
-    # docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - emilkowalski/skills/skills/animation-performance#cdc447ac47ade70daa931b5134a56f9ba0b26e95
     - emilkowalski/skills/skills/apple-design#cdc447ac47ade70daa931b5134a56f9ba0b26e95
     - emilkowalski/skills/skills/break-ui#cdc447ac47ade70daa931b5134a56f9ba0b26e95
@@ -92,8 +87,7 @@ dependencies:
       skills:
         - fixing-accessibility
     - Jakubantalik/transitions-dev/skills/transitions-dev#038b0bdc75375c2beed51d1e824c98cdc7b86f8c
-    # Pinned by skill directory: the repo root is plugin-form (keep off `git:` + `skills:`).
-    # docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max#b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
 
     # --- browser / analysis ---
