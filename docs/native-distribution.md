@@ -130,8 +130,6 @@ executables:
       bin: true
     aqua-voice:
       mcp: true
-    chrome-devtools:
-      mcp: true
     context7:
       mcp: true
     linear:
