@@ -40,10 +40,6 @@ pre-commit:
       run: mise run format:markdown:bold-headings
       stage_fixed: true
 
-    - name: workspace-scripts
-      glob: "scripts/apm-workspace.sh"
-      run: bash -n scripts/apm-workspace.sh
-
     - name: jactionlint
       glob: ".github/workflows/*.{yml,yaml}"
       run: mise exec -- jactionlint {staged_files}
@@ -56,4 +52,4 @@ pre-commit:
 
     - name: shell-syntax
       glob: "scripts/*.sh"
-      run: bash -n {staged_files}
+      run: status=0; for f in {staged_files}; do bash -n "$f" || status=1; done; exit $status

@@ -117,6 +117,21 @@ make_claude_directory_a_link() {
   ln -s real-claude "$1/.claude"
 }
 
+run_pristine_with_seeded_foo() {
+  local name="$1" seed="${2:-}" home python
+  home="$(new_home "$name")"
+  python="$(APM_BIN="$APM_BIN" /bin/bash -c '. "$1/scripts/native.sh"; lock_python' _ "$REPO_ROOT")"
+  mkdir -p "$home/.claude/skills/foo"
+  printf 'old foo\n' >"$home/.claude/skills/foo/SKILL.md"
+  seed_previous_lock "$home" "old foo"
+  [ -z "$seed" ] || "$seed" "$home"
+  run --separate-stderr env -i "$python" -I "$REPO_ROOT/scripts/lock-hashes.py" pristine "$home/.apm/apm.lock.yaml" "$home" .claude/skills
+}
+
+pristine_foo_lines() {
+  printf '%s\n' "$output" | awk -F '\t' '$1 == ".claude/skills/foo"'
+}
+
 @test "an old entry that still matches the previous lock's hashes is replaced without an --allow-skip approval" {
   local stub="$FX/stub-apm-relock" stamp
   write_deploy_and_relock_stub "$stub"
@@ -150,10 +165,10 @@ make_claude_directory_a_link() {
   [ ! -s "$M_REHEARSAL/auto-approved-skips.txt" ]
 }
 
-@test "the lock is read as YAML: a record of a file the old entry no longer has blocks the approval however it is spelled" {
+@test "a record of a file the old entry no longer has blocks the approval, in a valid lock and in a malformed one" {
   local stub="$FX/stub-apm-relock" form
   write_deploy_and_relock_stub "$stub"
-  for form in quoted explicit-key comment-between nul-path dot-segment double-slash pycache-dotdot duplicate-key bad-hash; do
+  for form in quoted pycache-dotdot; do
     prepare_migrate "skip-lock-$form" "$stub" "old foo" "add_${form//-/_}_lock_record_of_missing_file"
     [ "$(cat "$M_REHEARSAL/skipped.txt")" = ".claude/skills/foo" ]
     [ ! -s "$M_REHEARSAL/auto-approved-skips.txt" ]
@@ -299,4 +314,29 @@ make_claude_directory_a_link() {
   [ "$status" -eq 0 ]
   [ -z "$output" ]
   [[ "$stderr" == *"could not be read as expected"* ]]
+}
+
+@test "lock-hashes pristine reads a record of a missing file in either valid spelling as leaving foo unlisted" {
+  local form
+  run_pristine_with_seeded_foo pristine-control
+  [ "$status" -eq 0 ]
+  [ -n "$(pristine_foo_lines)" ]
+  for form in explicit-key comment-between; do
+    run_pristine_with_seeded_foo "pristine-$form" "add_${form//-/_}_lock_record_of_missing_file"
+    [ "$status" -eq 0 ]
+    [ -z "$(pristine_foo_lines)" ]
+  done
+}
+
+@test "lock-hashes pristine rejects a lock with a malformed path, a duplicate key or a bad hash without listing anything" {
+  local form
+  run_pristine_with_seeded_foo pristine-control
+  [ "$status" -eq 0 ]
+  [ -n "$(pristine_foo_lines)" ]
+  for form in nul-path dot-segment double-slash duplicate-key bad-hash; do
+    run_pristine_with_seeded_foo "pristine-$form" "add_${form//-/_}_lock_record_of_missing_file"
+    [ "$status" -eq 1 ]
+    [ -z "$output" ]
+    grep -q '^lock-hashes:' <<<"$stderr"
+  done
 }
