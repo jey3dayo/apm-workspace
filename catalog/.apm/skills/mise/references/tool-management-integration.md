@@ -289,7 +289,7 @@ source "${MISE_CACHE}"
 ### Version Control
 
 - [ ] Commit `mise.toml` or `mise/config.toml` to git
-- [ ] Add `.mise.lock` if using experimental lockfile feature
+- [ ] Add `mise.lock` if using experimental lockfile feature
 - [ ] Update `.gitignore` to exclude `node_modules/`, `venv/`, etc.
 - [ ] Document tool requirements in project README
 

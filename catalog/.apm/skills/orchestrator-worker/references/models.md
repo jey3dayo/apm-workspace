@@ -48,7 +48,7 @@ T3 Code 経由のレビューは本表の既定より `t3-stack` の指定（Cla
 
 ## モデルを更改するとき
 
-版付きモデル ID を変える場所はこのファイルだけである。他のスキル・agent・`catalog/claude/rules/model-policy.md` は `sonnet` / `opus` 等のエイリアスで書く決まり（リポの AGENTS.md）なので、版が上がっても触らない。ランタイム側に helper の allowlist がある場合は、この表と揃えるのが mirror 側の作業になる。
+版付きモデル ID を変える場所はこのファイルだけである。他のスキル・agent・`catalog/claude/rules/model-policy.md` は `sonnet` / `opus` 等のエイリアスで書く決まり（リポの AGENTS.md）なので、版が上がっても触らない。
 
 照合先は provider ごとに決まっている。汎用の検索結果や他 provider の一覧で代用しない。
 

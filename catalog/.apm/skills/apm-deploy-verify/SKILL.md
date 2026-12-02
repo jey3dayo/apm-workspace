@@ -17,7 +17,7 @@ catalog 変更後の検証は判断を含まない機械作業なので、Orches
 
 検証対象は呼び出し元の cwd によらず常に APM workspace の authoring checkout（`~/src/github.com/jey3dayo/apm-workspace`。以下 `<checkout>`）である。他の repo から呼ばれても、以下のコマンドはすべて `cd <checkout>` したシェルで実行する（`<catalog>` は `<checkout>/catalog`）。
 
-実 HOME は native（`~/.apm/apm.yml` の 1 行目が `# Rendered by scripts/native.sh`）で、旧経路の `deploy` 系 task は 2026-11-10 に退役した。本スキルは配布を実行しない。配布は呼び出し元が `docs/native-distribution.md` の B で行い、手順 3 の配布一致は、その B6 のあとに見る。
+実 HOME は native（`~/.apm/apm.yml` の 1 行目が `# Rendered by scripts/native.sh`）である。本スキルは配布を実行しない。配布は呼び出し元が `docs/native-distribution.md` の B で行い、手順 3 の配布一致は、その B6 のあとに見る。
 
 fork 実行では会話履歴は見えない。検証対象（変更した skill）は ARGUMENTS があればそれ、無ければ `git -C <checkout> status --short` / `git -C <checkout> diff` から決める。
 
@@ -65,7 +65,7 @@ fork 実行では会話履歴は見えない。検証対象（変更した skill
    ! grep -qx '  - opencode' apm.yml
    ```
 
-対象外: `mise -C <checkout> run doctor` が担う診断（workspace と配布状態の読み取り専用チェック）は本手順に含めない。doctor の実行と結果の扱いは `apm-usage` の管轄とする。旧 `agmsg-delegation` 向けの roster link 確認と runtime asset の smoke も、agmsg 依存の撤去で対象スキル自体が無くなったため含めない。
+対象外: `mise -C <checkout> run doctor` が担う診断（workspace と配布状態の読み取り専用チェック）は本手順に含めない。doctor の実行と結果の扱いは `apm-usage` の管轄とする。
 
 ## 報告
 

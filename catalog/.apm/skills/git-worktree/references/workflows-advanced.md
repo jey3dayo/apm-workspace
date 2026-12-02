@@ -273,9 +273,7 @@ git add src/file.ts
 git commit -m "fix: address review comments"
 git push origin pr-456-fixes
 
-# Clean up after merge
-cd /path/to/repo
-git wt -d pr-456-fixes
+# After the PR is merged, plan and run the cleanup with the git-branch-cleanup skill
 ```
 
 ## Performance Optimization
