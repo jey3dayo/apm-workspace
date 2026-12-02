@@ -2,8 +2,28 @@
 
 [Back to index](package-decisions.md)
 
+## plugin 形式 package を subdirectory pin へ移行（2026-12-02）
+
+- Status: 採用（ユーザー判断）。下の「plugin 形式 package の Claude 配布（2026-11-25）」で決めた「Claude だけ対象から外す」を置き換える。対象は `emilkowalski/skills`、`mattpocock/skills`、`nanaism/yomiyasu`、`nextlevelbuilder/ui-ux-pro-max-skill`、`shadcn/improve`
+- 内容: この 5 つは repo 単位（`git:` + `skills:`）で pin せず、skill のディレクトリごとに `owner/repo/<path>#<SHA>` の形で pin する。依存ごとの `targets:` は外し、Claude にも配る。配る skill の名前と内容は変えない。あわせて次の 3 つを変えた
+  - `emilkowalski/skills` の pin を `cdc447a` へ上げた。前の pin は plugin 形式ではなく、Claude にも配っていた。`cdc447a` は上流が plugin 形式になった後の commit なので、ほかの 4 つと同じ形にそろえた。配っている skill の内容は前の pin と同じ
+  - render から yomiyasu 向けの変換（構造化した形への書き換えと `targets:` の付与）を外した
+  - `mattpocock/skills`、`nanaism/yomiyasu`、`nextlevelbuilder/ui-ux-pro-max-skill` の `bin` 承認を `executables.allow` から外した。pin している版の skill のディレクトリに `bin/` は無い。`mattpocock/skills` と `nextlevelbuilder/ui-ux-pro-max-skill` は repo 単位のキーが subdirectory pin の依存と一致しなくなり、残すと render が失敗する
+- 理由: APM が Claude native plugin として扱うのは、依存のルートに `.claude-plugin` がある package である。skill のディレクトリを依存のルートにすると通常の skill（lock の `package_type: claude_skill`）になり、parked も `~/.claude/settings.json` への plugin 登録も起きない。2026-11-25 に見送った案 A（whole plugin として登録する）と案 C（manual-skills へ複写する）と違い、配る skill の絞り込みと週次の pin 更新を両方保てる
+- 確認: 2026-12-02 に APM 0.39.2 で、移行前の形と移行後の形をそれぞれ使い捨て HOME へ `apm install -g --only apm` で入れて比べた
+  - `.agents/skills` に入る対象 skill のファイルは、移行の前後で内容も mode も同じだった
+  - 移行後は `.claude/skills` にも同じ内容が入った
+  - `~/.claude/settings.json` と plugin の置き場（`.agents/plugins`）は作られなかった
+  - `executables.allow` に承認を書かなくても、保留されるファイルはなかった
+  - root の `apm lock` でも対象の全エントリが `claude_skill` になった
+- yomiyasu の変換を外せる根拠: 変換を入れたのは、`skills/yomiyasu/.codex-plugin` を持つ版（v2.5.0）を subdirectory の形で入れると Codex native plugin として扱われ、移行が止まったためである。上流はこの目印を削除しており、pin している v3.4.1 には無い
+- ui-ux-pro-max の subdirectory pin: 以前は subdir install だと `scripts/` などの相対参照が壊れるとして避けていた（[ui-ux-pro-max（managed skill 化）](package-decisions-skill-reorganization.md#ui-ux-pro-maxmanaged-skill-化)）。pin している版では `.claude/skills/ui-ux-pro-max` の `scripts/` と `data/` が実ファイルで、subdirectory の形でも移行前と同じ内容が配られる
+- 代償: 同じ SHA を共有する行が `apm.yml` に並ぶ（`cursor/plugins` の pstack と同じ形）。上流が skill のディレクトリを移すと、pin 更新のときにその行の path も直す必要がある。lock の対象エントリは作り直しになり、`deployed_files` の記録を持たない（後から足したほかの subdirectory pin と同じ）
+- 再検討するなら: 上流が skill のディレクトリの中に `.claude-plugin` か `.codex-plugin` を置いたら、その skill は plugin として扱われうるので、pin を上げる前に使い捨て HOME で確かめる。`bin/` を持つ版へ上げて配布が保留されたら、`owner/repo/<path>` のキーで `executables.allow` に承認を足す
+
 ## plugin 形式 package の Claude 配布（2026-11-25）
 
+- Superseded: [plugin 形式 package を subdirectory pin へ移行（2026-12-02）](#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02) で置き換えた。以下は当時の記録
 - Status: 採用（APM 0.38.1 更新に伴うユーザー判断）。対象は `mattpocock/skills`、`nanaism/yomiyasu`、`nextlevelbuilder/ui-ux-pro-max-skill`、`shadcn/improve` の 4 package
 - 内容: この 4 つは依存ごとに `targets: [codex, cursor, agent-skills]` を付け、Claude へは配らない。Codex / Cursor / `.agents/skills` には従来どおり配る（yomiyasu は render の構造化変換側で targets を付ける）
 - 理由: APM 0.37+ は plugin 形式の package を user scope で Claude native plugin として扱う。`skills:` の絞り込みがある 3 つは parked されて Claude に一切届かず、絞り込みのない `shadcn/improve` は `~/.claude/settings.json` へ plugin 登録を書き込む。後者は native 配布が settings.json を「変更されたら失敗させる」対象にしていることと衝突する。代替案は、(A) 絞り込みを外して whole plugin として登録する（mattpocock の 10 件への絞り込みが崩れる）、(C) manual-skills へ複写して loose skill のまま配る（週次 pin 更新の自動化から外れる）。2026-11-25 に使い捨て HOME で 0.38.1 の挙動（parked・settings.json 書込み・`--legacy-skill-paths` で回避できないこと・依存ごとの `targets:` で Claude だけ外せること）を実測したうえで、ユーザーが B（Claude だけ対象から外す）を選んだ

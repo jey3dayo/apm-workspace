@@ -35,10 +35,6 @@ MIGRATE_ROOTS=".agents/skills .claude/skills .claude/agents .cursor/agents .gemi
 REAL_HOME_WRITE_PATHS=".agents/skills .claude/skills .claude/agents .cursor/agents .claude/rules .claude/commands .codex/rules .cursor/rules
 .claude/CLAUDE.md .codex/AGENTS.md .cursor/AGENTS.md .gemini/config/skills .gemini/config/AGENTS.md .apm .cache/apm Library/Caches/apm"
 REAL_HOME_TOOL_DIRS=".agents .claude .codex .cursor .gemini .cache Library Library/Caches"
-# External dependencies that APM only accepts in the structured form (a Codex native plugin bundle is otherwise
-# attempted): <manifest path>=<git repository>:<skill>. render turns `- <manifest path>#<40-hex SHA>` into
-# `- git: <repository> / ref: <SHA> / skills: [<skill>]`.
-EXTERNAL_PACKAGE_MAP="nanaism/yomiyasu/skills/yomiyasu=nanaism/yomiyasu:yomiyasu"
 # Files whose content a migrate must leave byte for byte alone.
 MIGRATE_UNTOUCHED_FILES=".codex/config.toml .claude/settings.json"
 # Non-secret paths migration can change; backup copies them and rehearsal reproduces them in a scratch HOME. Tool configs
