@@ -128,6 +128,16 @@ permission や PreToolUse hook のポリシーで拒否されたコマンドは�
 | エージェント側で完結するヘッドレス自動化・スクレイピング・反復検証                                                               | `browser-harness`                                                                                                                                                                                                                                                                                                       |
 | Lighthouse・パフォーマンストレース・ヒープスナップショットなど DevTools 固有分析・自分の開発中 repo をログイン済み Chrome で検証 | `chrome-devtools`（global 配布、MCP が専用プロファイルで拡張有効の Chrome を起動。T3 から無人で操作でき、パスワード管理拡張も使える。専用プロファイル `~/.cache/chrome-devtools-mcp/chrome-profile` を掴んだ Chrome が開いていると `The browser is already running` になる。`chrome://extensions` は MCP から開けない） |
 | ログイン済みサイトの読み取り・API 証拠の採取（アダプタがある／無いページ）                                                       | `opencli-usage` → `opencli-browser`                                                                                                                                                                                                                                                                                     |
+| 本人のログイン状態が必要な作業（社内 SSO など、本人のサインインを経ないと開けないページ）                                        | `ego-browser`（ego lite を入れた Mac だけ。使い方はスキルが `ego-browser skill` で読み込む）                                                                                                                                                                                                                            |
+
+ego lite（`ego-browser`）の決まり:
+
+- `/ego-browser` の後にタスクを書く形と、依頼文で「ego browser で」と書く形は、どちらも ego lite の指定として扱う。指定があれば、優先度 1 に当たる検証でも ego lite を使う。指定が無ければ優先度と表のとおりに選び、エージェントの判断で ego lite へ切り替えない
+- `ego-browser` スキルの description は他のブラウザより ego lite を優先するよう書くが、優先順位はこの節が決める
+- 会社の Mac では、普段使う Chrome プロファイルを丸ごとインポートしない（オンボーディングの取り込みと `ego-browser import` の両方）
+- 新規サインインは本人が ego lite 上で行い、エージェントは確立済みのセッションだけを使う。パスワード・Cookie・トークンを入力せず、プロンプトやスクリプトへも転記しない
+- 成果物（スクリーンショット、抽出結果など）は絶対パスで渡す
+- 完了後に一覧へ残ったタスクスペースは自動削除しない
 
 ## ファイル操作原則
 
