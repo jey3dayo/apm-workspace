@@ -19,4 +19,4 @@ The checker resolves dependency links against the fixture's real path. It reject
 
 If the repository formatter discovers a nested `biome.json` inside the scratch copy, keep that config out of the repository-level format scan. In the disposable copy, rename it to `.fixture-disabled` or run the formatter only against the intended repository files with the repository config. Do not change the tracked config to make a fixture pass.
 
-The fixture checker accepts independent dependency directories and links whose real paths remain under the fixture root. Its Bats contract is `tests/regression-fixture-isolation.bats`.
+The fixture checker accepts independent dependency directories and links whose real paths remain under the fixture root.
