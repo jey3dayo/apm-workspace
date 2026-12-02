@@ -109,14 +109,6 @@ dependencies:
       args:
         - -y
         - "@upstash/context7-mcp@latest"
-    - name: chrome-devtools
-      registry: false
-      transport: stdio
-      command: npx
-      args:
-        - -y
-        - "chrome-devtools-mcp@latest"
-        - "--ignoreDefaultChromeArg=--disable-extensions"
     # Web search, fetch, and research for general verification and up-to-date information (Context7 covers library docs)
     - name: parallel
       registry: false
@@ -145,8 +137,6 @@ executables:
     tt-a1i/archify/archify:
       bin: true
     aqua-voice:
-      mcp: true
-    chrome-devtools:
       mcp: true
     context7:
       mcp: true
