@@ -4,7 +4,7 @@
 
 ## chrome-devtools から ego lite へ段階的に寄せる（2026-12-02）
 
-- Status: 採用（ユーザー判断、2026-12-02）。Mac のブラウザ操作の本線を ego lite にし、`chrome-devtools` は使わない方向へ寄せる。ego lite を実際に使ったうえで、`chrome-devtools` は要らないと本人が判断した。決め手は共通 instructions の「ブラウザ操作の選択」に書いてある
+- Status: 採用（ユーザー判断、2026-12-02）。Mac のブラウザ操作の本線を ego lite にし、`chrome-devtools` は使わない方向へ寄せる。ego lite を実際に使ったうえで、`chrome-devtools` は要らないと本人が判断した。決め手は、本人のログイン状態を共有できて認証済みページをそのまま扱えること、操作が速いこと、プロファイル管理の摩擦がないこと
 - 方針と着手順: 一括では撤去せず、少しずつ寄せる。dotfiles と apm-workspace から始める。製品別プロファイルを repo-local に宣言しているリポの分は移行期の例外として残し、後続の波で扱う。`chrome-devtools-profiles` スキルと `t3-stack` のブラウザ節も、その波まで変えない
 - apm-workspace での 2 段: 手順 1 は前提の書き換えで、共通 instructions の「ブラウザ操作の選択」と `apm-usage` の references を ego lite が既定になるよう直す。この時点では root `apm.yml` の MCP 宣言 `chrome-devtools` を残すので、global 配布は続く。手順 2 は root 宣言の撤去で、手順 1 をマージしたあとに別の PR で MCP 宣言と `executables.allow` の承認を外す
 - 手順 2 の実施（2026-12-02、[#270](https://github.com/jey3dayo/apm-workspace/pull/270)）: root `apm.yml` から MCP 宣言 `chrome-devtools` と `executables.allow` の承認を外した。global 配布はこれで終わる。Mac の user scope に残る登録の除去と、`chrome-devtools-profiles` スキルの退役は、この PR では扱っていない
@@ -43,7 +43,7 @@
 - Status: 採用（ユーザー判断、2026-12-04）。ブラウザデバッグは ego lite へ寄せ、`chrome-devtools-mcp` は新規で使わない。`catalog/.apm/skills/chrome-devtools-profiles/` と、その検証 `tests/chrome-devtools-profiles.bats` を catalog から外した。上の「chrome-devtools から ego lite へ段階的に寄せる」で後続の波に回していた分にあたる
 - 開始条件: 本人の決定（2026-12-04）と、会社リポ側の repo-local 宣言の撤去完了。宣言を持っていたリポの撤去 PR はすべてマージ済みで、残りのリポには宣言がない。APM 配布側の宣言と登録は #268 と #270 で撤去済み
 - 合わせて直したもの: `apm-usage` の SKILL.md と references（`recommendations.md`、`repo-local-mcp.md`、`repo-manifest.md`）、`t3-steward` の検証節から、移行期の例外と `chrome-devtools` 固有の記述を外した。`repo-local-mcp.md` の並列セッション節は、特定の MCP に依らないブラウザ MCP の注意として残した。単一プロファイルのロック、`claude-in-chrome` が常駐運用の仕組みにならないこと、資格情報の扱いである
-- 残したもの: `t3-stack` のブラウザ節は別途調整中のため、この PR では変えていない。共通 instructions の「移行期の例外」の書き換えも、別経路で進行中の圧縮と競合するため見送った。どちらも後続で最終形へ揃える
+- 残したもの: `t3-stack` のブラウザ節は別途調整中のため、この PR では変えていない。共通 instructions の「移行期の例外」は後続の [#277](https://github.com/jey3dayo/apm-workspace/pull/277) で撤去し、並列セッションのブラウザ MCP 制約は `apm-usage` の `references/repo-local-mcp.md` を参照する形へ揃えた
 - 保留（変更なし）: `~/.cache/chrome-devtools-mcp/` のプロファイル実体は Mac 側に残っている。破棄するかは [#273](https://github.com/jey3dayo/apm-workspace/issues/273) で別に判断する。この決定では消さない
 - 巻き戻し: この退役 PR を revert して配布し直す。スキルの scripts も git 履歴に残る
 

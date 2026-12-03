@@ -18,14 +18,11 @@ description: AI collaboration guide shared by every repository
 
 ### 検証粒度
 
-| タイミング                                           | 実行する確認                                                |
-| ---------------------------------------------------- | ----------------------------------------------------------- |
-| 実装中・小さな修正後                                 | touched file の format、変更箇所の関連テスト                |
-| 型・lint・テストに影響する変更後                     | 該当領域の focused check（typecheck / lint / unit test）    |
-| 共通基盤・依存・設定・生成物・永続データ構造の変更後 | 早めに full gate へ昇格                                     |
-| commit 前                                            | `git diff --check`、staged files の format / lint           |
-| push / PR / deploy 前                                | full gate（repo 定義の `check` / `test` / `ci` / `verify`） |
-
+- 実装中・小さな修正後: touched file の format、変更箇所の関連テスト
+- 型・lint・テストに影響する変更後: 該当領域の focused check（typecheck / lint / unit test）
+- 共通基盤・依存・設定・生成物・永続データ構造の変更後: 早めに full gate へ昇格
+- commit 前: `git diff --check`、staged files の format / lint
+- push / PR / deploy 前: full gate（repo 定義の `check` / `test` / `ci` / `verify`）
 - lefthook を設定しているリポジトリでは pre-commit / pre-push フックを full gate とみなす。pre-push は `git push` 時に走るので、push 前に確認したいなら `lefthook run pre-push` を手動実行する
 - full gate を実行しないなら、実行した軽い確認と省略理由を報告に短く書く
 - 非軽微な変更は外部共有前に、通常のコードレビュー観点で独立レビューする（指摘対応は最大3回。reviewer の model は `orchestrator-worker`）。実作業の変更が仕上がったら `full-stop`（マージまでなら `full-send`）で出荷する
@@ -115,32 +112,27 @@ permission や PreToolUse hook のポリシーで拒否されたコマンドは�
 
 コマンド仕様は各スキル / ツール側が正本。ただし選択の優先度はスキル任せにせず、ここ（常時読み込まれる指示）で決める。
 
-ブラウザ操作・検証の本線（既定）は ego lite（`ego-browser`）。決め手は、本人のログイン状態を共有できて認証済みページをそのまま扱えること、操作が速いこと、プロファイル管理の摩擦がないこと。`chrome-devtools`（chrome-devtools-mcp）の global 配布は終えており、残るのは下の移行期の例外だけ。習慣で MCP へ戻らず、次の優先度で選ぶ（上から順に、最初に当たったものを使う）。
+ブラウザ操作・検証の本線（既定）は ego lite（`ego-browser`）。`chrome-devtools`（chrome-devtools-mcp）の配布と移行期の例外は終了しており、習慣で MCP へ戻らず、次の優先度で選ぶ（上から順に、最初に当たったものを使う）。
 
 1. ego lite を入れた Mac の上で動くエージェントのブラウザ操作・検証 → ego lite。通常のページ操作とログイン済みページの読み取り・検証は、下の一覧のほかの行に当てはまっても ego lite を使う。ほかの行のツールを使うのは、ターミナルペインへの表示やヘッドレスで完結する自動化・スクレイピングのように、目的がその行にはっきり当たるときだけ
 2. それ以外（ego lite を使えない環境を含む）→ 下の一覧
 
-移行期の例外: 製品別プロファイルの `chrome-devtools`（`~/.cache/chrome-devtools-mcp/profiles/<product>`）を repo-local に宣言しているリポでは、宣言が残っている間、T3 の steward／ワーカーが認証付きページを検証するときに製品別プロファイルを使い続けてよい。扱いは Claude／Codex どちらのセッションでも同じで、実行ランタイム側の Chrome 連携（Claude の `claude-in-chrome`、Codex の Chrome アドオン）の有無で置き換えない。ログイン済みページを開く・リロードする・コンソール／ネットワーク／ログを確認するのは検証であり、エージェント自身が MCP で行う。プロファイル内のパスワード管理拡張の autofill／パスキー操作はエージェントが行ってよく、資格情報の入力には当たらない。人間に頼めるのは、そのプロファイルと origin の組み合わせで未ログインのとき（初回とセッション期限切れの両方）に、拡張でも通過できない場合のサインインだけであり、人間が普段使う Chrome でページを開く操作は代替にならない。詳細は `t3-stack` のブラウザ節
-
 用途別の一覧（目的 → 推奨）:
 
 - 通常のブラウザ操作・検証（ページ操作、ログイン済みページの読み取り・検証、社内 SSO など本人のサインインを経ないと開けないページ）→ `ego-browser`（既定。ego lite を入れた Mac だけ。使い方はスキルが `ego-browser skill` で読み込む）
-- ユーザーの画面を共有しながらの操作（クリック・フォーム入力・スクショ・コンソール確認）→ `claude-in-chrome` または Codex Chrome アドオン
+- ユーザーの画面を共有しながらの操作、または ego lite を使えない環境で用途を満たす通常の操作・検証（クリック・フォーム入力・スクショ・コンソール確認）→ `claude-in-chrome` または Codex Chrome アドオン
 - 成果物やページをターミナルペインでユーザーの隣に出す・そのまま触ってもらう → `terminal-browser`（kitty graphics 対応ターミナル必須）
 - エージェント側で完結するヘッドレス自動化・スクレイピング・反復検証 → `browser-harness`
-- 移行期間中だけ: Lighthouse・パフォーマンストレース・ヒープスナップショットなど DevTools 固有分析・ego lite を使えない環境で、自分の開発中 repo をログイン済み Chrome で検証 → `chrome-devtools`（repo-local に宣言しているリポでだけ使える。本線ではない。DevTools 固有分析は ego lite に代替が無いが、それを理由に本線へ戻さない。MCP が専用プロファイルで拡張有効の Chrome を起動する。T3 から無人で操作でき、パスワード管理拡張も使える。同じプロファイルを掴んだ Chrome が開いていると `The browser is already running` になる。`chrome://extensions` は MCP から開けない）
 - ログイン済みサイトの読み取り・API 証拠の採取（アダプタがある／無いページ）→ `opencli-usage` → `opencli-browser`
 
 ego lite（`ego-browser`）の決まり:
 
-- `/ego-browser` の後にタスクを書く形と、依頼文で「ego browser で」と書く形は、どちらも ego lite の指定として扱う。指定があれば、移行期の例外や一覧のほかの行に当たる作業でも ego lite を使う。指定が無ければ優先度と一覧のとおりに選ぶ
+- `/ego-browser` の後にタスクを書く形と、依頼文で「ego browser で」と書く形は、どちらも ego lite の指定として扱う。指定があれば、一覧のほかの行に当たる作業でも ego lite を使う。指定が無ければ優先度と一覧のとおりに選ぶ
 - `ego-browser` スキルの description は他のブラウザより ego lite を優先するよう書くが、優先順位はこの節が決める
 - ego lite を操作できるのは、ego lite を入れた Mac の上で動くエージェントだけ。VM 上のエージェントからは直接操作できない
 - 会社の Mac では、普段使う Chrome プロファイルを丸ごとインポートしない（オンボーディングの取り込みと `ego-browser import` の両方）
 - 新規サインインは本人が ego lite 上で行い、エージェントは確立済みのセッションだけを使う。パスワード・Cookie・トークンを入力せず、プロンプトやスクリプトへも転記しない
-- 基本の流れは、タスクスペースを作る → `goto` → `snapshot` で ref を取る → ref を指定して `click` → `screenshot`。操作は軽い（実測で `goto` は約 0.8 秒、`snapshot`／`click`／`screenshot` は 0.1 秒前後）
-- スクリプトは cwd と環境変数を引き継がないため、成果物（スクリーンショット、抽出結果など）の保存先は絶対パスで指定し、渡すときも絶対パスで渡す
-- `finish({ keep: [] })` で終えても、ユーザーが作ったタブや由来不明のタブが残っているタスクスペースは閉じない（アプリの仕様）。完了後に一覧へ残ったタスクスペースは、この仕様で残ったものも含めて、エージェントが自動削除しない
+- 完了後に一覧へ残ったタスクスペースは、ユーザー作成タブ等で閉じなかったものも含めてエージェントが自動削除しない。成果物を渡すときも絶対パスで渡す（基本フロー・スクリプト内の絶対パス・`finish` の仕様は `ego-browser skill` が正本）
 
 ## ファイル操作原則
 
@@ -159,7 +151,7 @@ ego lite（`ego-browser`）の決まり:
 global MCP はリポジトリをまたいで常時使う基盤だけに限定し、それ以外は repo-local または on-demand にする。global の実体は root `apm.yml` の `mcp:` が source of truth で、固定リストはどこにも持たない。
 
 - MCP 設定を永続変更する前に `apm-usage` の MCP ownership gate を通す。SaaS 接続の優先順（アプリ側コネクタ > `apm.yml` > skill）と理由は APM workspace の checkout の `docs/saas-connectors.md` が正本
-- ブラウザ系 MCP は global では配布しない。`chrome-devtools` が残る移行期の例外と使い分けは上の「ブラウザ操作の選択」を参照。デスクトップ / OS レベルのスクリーンショットは `screenshot` スキル
+- ブラウザ系 MCP は global では配布しない（ego lite には DevTools 固有分析の専用機能がないが、その不足を理由に global 配布を再開しない。使い分けは上の「ブラウザ操作の選択」、並列セッションでのブラウザ MCP 制約は `apm-usage` の `references/repo-local-mcp.md` を参照）。デスクトップ / OS レベルのスクリーンショットは `screenshot` スキル
 
 ## Git コミット規約
 
@@ -199,7 +191,7 @@ global MCP はリポジトリをまたいで常時使う基盤だけに限定し
 - 確認や小さな判断は、`y/n`・番号・短い語句だけで返答できる聞き方にする
 - 選択肢を出すときは推奨を1つ明示する。依頼範囲内で停止条件に当たらない判断は、聞かずに推奨で進めて報告に採った案を書く。読み取りの依頼を実装へ広げる根拠にはしない
 - 委譲・長時間作業の進捗報告と完了報告は、`dev-progress-report` スキルが正本の固定形式で書く（先頭の STATUS 行で状態と決めることを示し、本文は判断に必要な分だけにする）。短い質疑応答や通常の会話返信には使わない
-- herdr の pane（環境変数 `HERDR_ENV=1`）でユーザーと対話するトップレベルのセッションは、ターンを終えるとき最終行に `STATUS: <段階> | <一言>` を 1 行出す。herdr の外では出さない。subagent・`codex exec`・headless worker など、そのセッションから起動された子プロセスでも出さない（`HERDR_ENV=1` は子にも引き継がれ、最終行の形式を決める VERDICT などの別の契約とぶつかるため）。段階は次の 5 つに固定する: `判断待ち`＝ユーザーの返答がないと進めない、`CI待ち`＝CI・デプロイなど外部処理の完了待ち、`作業中`＝ターンを終えても裏で処理が続いている、`完了`＝依頼が終わり残作業なし、`停止`＝失敗や制約で進めず原因を報告済み。一言は次に要るもの・結果を短く書く（例: `STATUS: 判断待ち | PR #968 のマージ指示`）。集計は herdr スキルの `scripts/herd-status.sh` が行う
+- herdr の pane（`HERDR_ENV=1`）でユーザーと対話するトップレベルのセッションは、ターン末尾に `STATUS: <段階> | <一言>` を 1 行出す（段階は `判断待ち` / `CI待ち` / `作業中` / `完了` / `停止` の 5 語固定）。herdr の外、および subagent・`codex exec`・headless worker 等の子プロセスでは出さない（各段階の定義・記載例・除外理由・集計は `herdr` スキル参照）
 
 ## 禁止事項
 
