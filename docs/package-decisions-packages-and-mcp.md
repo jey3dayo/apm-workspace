@@ -38,6 +38,15 @@
 - lock の扱い: `apm lock`（APM 0.39.2）で再生成した。増えたのは `ego-browser` の 1 エントリ（`package_type: claude_skill`）で、`deployed_files` の記録は持たない
 - 再検討するなら: ego lite が起動や更新のたびにリンクを張り直すかは確かめていない。張り直すなら `native:sync` が毎回止まるので、スキルを APM から外して「手動」へ戻すことを検討する。pin を上げる前には、`skills/ego-browser` に `.claude-plugin`・`.codex-plugin`・`hooks/`・`bin/` が増えていないかと、`scripts/install.sh` の差分を確かめる
 
+## chrome-devtools-profiles スキルを退役する（2026-12-04）
+
+- Status: 採用（ユーザー判断、2026-12-04）。ブラウザデバッグは ego lite へ寄せ、`chrome-devtools-mcp` は新規で使わない。`catalog/.apm/skills/chrome-devtools-profiles/` と、その検証 `tests/chrome-devtools-profiles.bats` を catalog から外した。上の「chrome-devtools から ego lite へ段階的に寄せる」で後続の波に回していた分にあたる
+- 開始条件: 本人の決定（2026-12-04）と、会社リポ側の repo-local 宣言の撤去完了。宣言を持っていたリポの撤去 PR はすべてマージ済みで、残りのリポには宣言がない。APM 配布側の宣言と登録は #268 と #270 で撤去済み
+- 合わせて直したもの: `apm-usage` の SKILL.md と references（`recommendations.md`、`repo-local-mcp.md`、`repo-manifest.md`）、`t3-steward` の検証節から、移行期の例外と `chrome-devtools` 固有の記述を外した。`repo-local-mcp.md` の並列セッション節は、特定の MCP に依らないブラウザ MCP の注意として残した。単一プロファイルのロック、`claude-in-chrome` が常駐運用の仕組みにならないこと、資格情報の扱いである
+- 残したもの: `t3-stack` のブラウザ節は別途調整中のため、この PR では変えていない。共通 instructions の「移行期の例外」の書き換えも、別経路で進行中の圧縮と競合するため見送った。どちらも後続で最終形へ揃える
+- 保留（変更なし）: `~/.cache/chrome-devtools-mcp/` のプロファイル実体は Mac 側に残っている。破棄するかは [#273](https://github.com/jey3dayo/apm-workspace/issues/273) で別に判断する。この決定では消さない
+- 巻き戻し: この退役 PR を revert して配布し直す。スキルの scripts も git 履歴に残る
+
 ## plugin 形式 package を subdirectory pin へ移行（2026-12-02）
 
 - Status: 採用（ユーザー判断）。下の「plugin 形式 package の Claude 配布（2026-11-25）」で決めた「Claude だけ対象から外す」を置き換える。対象は `emilkowalski/skills`、`mattpocock/skills`、`nanaism/yomiyasu`、`nextlevelbuilder/ui-ux-pro-max-skill`、`shadcn/improve`

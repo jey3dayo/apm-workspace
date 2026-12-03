@@ -10,10 +10,8 @@ skill for the APM workspace's root `apm.yml`, global lockfiles, and global deplo
 - Keep web/common coding skills global when they match the user's normal day-to-day work.
   - Do not add React, Next.js, TypeScript, UI review, or general frontend best-practice skills to repo-local `apm.yml` by default.
 - Treat browser MCPs separately from web skills.
-  - `chrome-devtools` is no longer distributed globally. It is being migrated to ego lite in stages and is not the main line for browser operation.
   - On a Mac that has ego lite, use `ego-browser` first for ordinary browser operation and authenticated verification; otherwise prefer `claude-in-chrome` or the Codex Chrome addon (click, form input, screenshot, console check) when available and sufficient.
-  - DevTools-specific depth (Lighthouse audit, performance trace, heap snapshot) has no dedicated ego lite feature. Do not treat that depth as a reason to bring `chrome-devtools` back globally.
-  - Transitional exception: repositories operated by parallel T3 stewards that still declare repo-local `chrome-devtools` with a per-product profile may keep using it for authenticated verification while the declaration remains, regardless of runtime Chrome-integration availability (`claude-in-chrome` in Claude sessions, the Codex Chrome addon in Codex sessions). The priority is stated in the always-loaded `ai-collaboration` instructions; the parallel-session details are in `repo-local-mcp.md`.
+  - DevTools-specific depth (Lighthouse audit, performance trace, heap snapshot) has no dedicated ego lite feature. Do not treat that depth as a reason to distribute a browser MCP globally.
 - Prefer repo-local dependencies for narrower, runtime-specific, infra-specific, presentation-specific, or credential-scoped tools.
   - Terraform skills belong near repositories that actually own Terraform modules, environments, or `.tftest.hcl` tests.
   - Tauri tools belong near repositories that actually own `src-tauri`.
@@ -33,7 +31,7 @@ Read `preinstall-checklist.md` before a repository's first `apm install`, to che
    - Search signals with `rg --files`, including `package.json`, `next.config.*`, `vite.config.*`, `src-tauri/**`, `terraform/**/*.tf`, `**/*.tftest.hcl`, `wrangler.toml`, `*.md`, and presentation sources.
 2. Decide dependency scope.
    - Keep global-common web skills out of repo-local manifests unless the user explicitly asks to localize web skills too.
-   - Treat MCPs separately from skills; `chrome-devtools` is a browser runtime tool, not a lightweight web skill.
+   - Treat MCPs separately from skills; a browser MCP is a runtime tool, not a lightweight web skill.
    - Add repo-local skill package refs only when a repository signal matches the recommendation table.
    - Add repo-local MCPs only when the tool depends on that repository's runtime, credentials, browser/session state, or local service state.
 3. Create or update `apm.yml`.

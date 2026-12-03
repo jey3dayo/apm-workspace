@@ -188,7 +188,7 @@ A one-time gate does not stop the copy from rotting again once it lives repo-loc
 
 ## Repo-Local MCP Recommendations
 
-Prefer project-local APM installs for MCPs that depend on a specific app runtime, browser session, UI workflow, or repository credential context; keep global APM limited to cross-repo foundations (lightweight notifications, current docs lookup, public research/readers, core agent bridges). Concrete tool-by-signal recommendations and the chrome-devtools exception-documentation rule are in `references/repo-local-mcp.md` — read it when deciding placement.
+Prefer project-local APM installs for MCPs that depend on a specific app runtime, browser session, UI workflow, or repository credential context; keep global APM limited to cross-repo foundations (lightweight notifications, current docs lookup, public research/readers, core agent bridges). Concrete tool-by-signal recommendations and the repo-local exception-documentation rule are in `references/repo-local-mcp.md` — read it when deciding placement.
 
 ## Self-Referencing Repo-Local Skills
 
