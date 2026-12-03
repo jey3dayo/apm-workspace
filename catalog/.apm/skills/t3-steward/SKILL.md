@@ -74,7 +74,7 @@ steward は自分自身を完了や区切りで settle しない（`t3-stack` �
 
 ## 5. 検証・受け入れ
 
-- steward 自身はブラウザを操作しない。chrome-devtools は最初に掴んだプロファイルをセッション中保持するので、常駐 steward が一度開くとロックが外れず、子が使えなくなる。実際の操作は Verifier に切り、steward は保存された証拠を読んで判定だけする。
+- steward 自身はブラウザを操作しない。ブラウザ MCP は最初に掴んだプロファイルをセッション中保持するので、常駐 steward が一度開くとロックが外れず、子が使えなくなる。実際の操作は Verifier に切り、steward は保存された証拠を読んで判定だけする。
 - Verifier は役ではなく、`report_contract: DONE` で起動した Worker。証拠収集だけをさせ、合否は steward が判定する（作者でない steward が判定するので self-review の禁止を満たす）。
 - 枠の管理: 検証が終わった子は、証拠のパスを受け取ったあと steward が settle する。settle するまでブラウザの枠は空かない（idle ではロックが外れない。実測は `t3-stack` のブラウザ節）。掴めなかった子は `BLOCKED(browser busy)` で返す。待機・再試行・既定プロファイルや `--isolated` への切り替えはさせない。待機している子はブラウザを握らずにターンを閉じ、枠が空いたら steward が同じスレッドへ追送して再開させる。
 - 受け入れ確認の環境は product ごとに台帳へ書く。localhost／プレビュー／stg のどれか、origin も含める。develop から stg へ流れる product ではマージ前に stg を確認できない。localhost は別途ログインが要り、dev server のポートも競合しうる。production での確認は読み取りだけを must にする。
