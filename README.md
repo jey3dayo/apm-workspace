@@ -1,80 +1,31 @@
 # apm-workspace
 
-Operational workspace for the global APM skill rollout. This checkout
-(`~/src/github.com/jey3dayo/apm-workspace`)—not `~/.config`, deployed runtime
-directories, or the APM consumer state in `~/.apm`—is the daily authoring
-surface. The `apm` CLI is pinned by `mise`.
+Operational authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`) for the global APM skill rollout (`apm` pinned in `mise.toml`). Never edit `~/.apm` (consumer state), `apm_modules/`, or deployed targets (`~/.claude/`, `~/.codex/`, `~/.agents/skills/`).
 
-## Start Here
+## Documentation Map
 
-- [`AGENTS.md`](AGENTS.md): operational rules, ownership, recovery, and
-  verification requirements.
-- [`todo.txt`](todo.txt): unfinished work managed with tuxedo; [`done.txt`](done.txt)
-  archives completed internal tasks.
-- [`docs/skill-inventory.md`](docs/skill-inventory.md): skill lanes and placement.
-- [`docs/skill-overlaps.md`](docs/skill-overlaps.md): overlapping skill roles and
-  combinations under evaluation.
-- [`docs/apm-task-coverage.md`](docs/apm-task-coverage.md): task responsibilities
-  and visibility.
-- [`docs/native-distribution.md`](docs/native-distribution.md): rollout, manual
-  boundaries, and recovery.
-- [`docs/saas-connectors.md`](docs/saas-connectors.md): SaaS connection placement.
-- [`docs/agents-provenance.md`](docs/agents-provenance.md): curated agent sources
-  and distribution.
-- [`docs/package-decisions.md`](docs/package-decisions.md): package and lane
-  decision history.
-- [`docs/learning-ledger.md`](docs/learning-ledger.md): learning outcomes and
-  follow-up measurements.
-
-## Skill Lanes
-
-Keep this short index here; the inventory above owns the detailed list.
-
-| Need                                            | Authoring surface                  | Delivery                             |
-| ----------------------------------------------- | ---------------------------------- | ------------------------------------ |
-| Global personal skill                           | `catalog/.apm/skills/<id>/`        | normal rollout                       |
-| Selected repositories only                      | `optional-skills/<id>/`            | consuming repo installs its ref      |
-| Workspace-only operation                        | `.apm/skills/<id>/`                | tracked runtime bridges              |
-| Machine-local override                          | `private-skills/.apm/skills/<id>/` | not delivered by native distribution |
-| Upstream skill that cannot use the managed lane | `manual-skills/.apm/skills/<id>/`  | manual-skills package                |
-
-External global skills and MCP declarations belong in `apm.yml`; their accepted
-resolution is `apm.lock.yaml`. `apm_modules/` and deployed targets (including
-`~/.agents/skills` and `~/.codex/`) are generated/cache state, never edit them
-directly.
+- [`AGENTS.md`](AGENTS.md): ownership table, guardrails, rollout/verification rules (primary contract).
+- [`todo.txt`](todo.txt) / [`done.txt`](done.txt): open tasks (tuxedo) and completed archive.
+- [`docs/native-distribution.md`](docs/native-distribution.md): `native:sync` rollout, manual boundaries, and rollback.
+- [`docs/apm-task-coverage.md`](docs/apm-task-coverage.md): `mise` task contract and visibility.
+- [`docs/skill-inventory.md`](docs/skill-inventory.md) / [`docs/skill-overlaps.md`](docs/skill-overlaps.md): skill lanes and role boundaries.
+- [`docs/saas-connectors.md`](docs/saas-connectors.md) / [`docs/agents-provenance.md`](docs/agents-provenance.md): SaaS connector priority and curated agent sources.
+- [`docs/package-decisions.md`](docs/package-decisions.md) / [`docs/learning-ledger.md`](docs/learning-ledger.md): decision history and intake outcomes.
 
 ## Common Commands
 
 ```sh
 cd ~/src/github.com/jey3dayo/apm-workspace
-mise bootstrap       # first machine setup
+mise bootstrap              # first machine setup
+mise run check              # validate without rollout
+mise run format             # format workspace files
+mise run native:sync        # roll out merged main (-- --https without SSH)
+mise run doctor             # hidden: deployed-state and intake diagnostics
 ```
 
-| Intent                   | Command                                                                   |
-| ------------------------ | ------------------------------------------------------------------------- |
-| Validate without rollout | `mise run check`                                                          |
-| Format workspace files   | `mise run format`                                                         |
-| Roll out a merged commit | `mise run native:sync` (or `mise run native:sync -- --https` without SSH) |
+## External Dependency Updates
 
-For deployed-state and intake diagnostics, run the hidden `mise run doctor` task.
-
-The real HOME is native. See [`docs/native-distribution.md`](docs/native-distribution.md)
-for rollout and recovery details. Verify a Codex skill rollout by checking
-`~/.agents/skills/<id>/SKILL.md`.
-
-## External Checkout Changes
-
-1. Edit, verify, commit, and push the upstream checkout.
-2. Check `docs/dependency-holds.txt`, update the SHA pin in `apm.yml`, and run
-   `mise run upgrade:deps` to regenerate `apm.lock.yaml`. The task lists holds;
-   it does not select or exclude packages. Use `mise run upgrade:deps -- --dry-run`
-   to preview the command without regenerating the lock.
-3. Review the lock diff and run `mise run validate:workspace` to check pins and
-   holds. Lock regeneration can also change unrelated version metadata; see the
-   open `upgrade:deps` item in [`todo.txt`](todo.txt).
-4. Verify, commit, and push the change through a PR. After merge, roll out with
-   `mise run native:sync` and verify the deployed skill. See
-   [`docs/native-distribution.md`](docs/native-distribution.md) for details and rollback.
-
-When adding or removing an external dependency, use the
-[decision index](docs/package-decisions.md) to find where to record the decision.
+1. Edit, verify, commit, and push upstream.
+2. Check `docs/dependency-holds.txt`, update the SHA pin in `apm.yml`, and run `mise run upgrade:deps` (`-- --dry-run` previews).
+3. Review `git diff apm.lock.yaml` (see `todo.txt` for known metadata churn) and run `mise run validate:workspace`.
+4. Open a PR; after merge, roll out with `mise run native:sync` and verify `~/.agents/skills/<id>/SKILL.md`. Record add/remove decisions via [`docs/package-decisions.md`](docs/package-decisions.md).
