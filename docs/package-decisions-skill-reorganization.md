@@ -43,6 +43,7 @@
 - 正本: `nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max`
 - 理由: subdir install だと `scripts/` などの相対参照が壊れるため、
   通常の subdir ref ではなく managed skill 化で扱う。
+- 追記（2026-12-04）: managed skill 化は置き換え済み。現行は「plugin 形式 package を subdirectory pin へ移行（2026-12-02）」（[`package-decisions-packages-and-mcp.md`](package-decisions-packages-and-mcp.md)）により、`apm.yml` で `nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max` を subdirectory pin している
 
 ### google-forms-survey-builder
 
@@ -68,6 +69,7 @@
 - 理由: draw.io 図を扱うリポジトリに限定され、global rollout に含める必要がないため。
 - 導入: 利用リポジトリで
   `jey3dayo/apm-workspace/optional-skills/drawio#main` を追加する。
+- 追記（2026-12-04）: `drawio` は撤去済み（下記「`docs-manager` 降格・`terminal-browser` / `drawio` 撤去・`cccc` 復元（2026-12-04）」）。`optional-skills/drawio/` は現存しない
 
 ### premortem
 
@@ -79,6 +81,7 @@
 ### predictive-analysis
 
 - Status: global catalog 撤去を commit（2026-07-21、rollout 待ち）
+- 追記（2026-12-04）: rollout は完了済み（2026-11-10 の native 切替以降、`native:sync` で配布）。「rollout 待ち」は解消
 - 旧正本: `catalog/skills/predictive-analysis/`
 - 理由: 全リポジトリへ常時配布する対象から外す判断。後継配置や利用リポジトリは未確定のため、別レーンへ複製せず catalog source を削除する。push 後の catalog install で lock と global target から撤去する。
 - 再検討するなら: 実利用するリポジトリを特定してから、optional または repo-local のどちらが適切かを決め、git history から復元する。
@@ -230,6 +233,7 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
   `work-bff`、`ultra-rss-reader`）。
   - 追記（2026-09-23）: `benjitaylor/agentation/skills/{agentation,agentation-self-driving}` は
     現在は root `apm.yml` に SHA pin で存在し、global dependency として配布されている。
+  - 追記（2026-12-04）: 上の 2026-09-23 の追記は置き換え済み。`agentation` / `agentation-self-driving` は 2026-11-03 に global から撤去した（[`package-decisions-distribution-and-maintenance.md`](package-decisions-distribution-and-maintenance.md) の「`last30days` を撤去（2026-10-29）」の追記）。現行の `apm.yml` に pin は無い
 
 現状の役割マップとレビュー系の使い分けは [`docs/skill-overlaps.md`](skill-overlaps.md)、
 repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に置く。
@@ -303,7 +307,7 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
   組み込み plan mode と重複し、起動実績が乏しかった
 - 残した判断: `review-fix-loop`（backlog 管理つき反復ループ）は独自導線ありとして検証継続。
   `review-board`（レーン振り分けハブ）は 2026-09-16 に `optional-skills` へ移動した
-  （詳細は「`review-board` を optional-skills へ移動（2026-09-16）」）。
+  （詳細は [`package-decisions-distribution-and-maintenance.md`](package-decisions-distribution-and-maintenance.md) の「`review-board` を optional-skills へ移動（2026-09-16）」）。
   `docs-review` / `quiet-command-auditor` はドメイン特化で組み込みに代替なし。
   `design-system-review` は 2026-09-02 に撤去し（`review-board` lane 1 で代替）、
   `scheduled-audit-ops` は 2026-09-02 に `optional-skills` へ移動した

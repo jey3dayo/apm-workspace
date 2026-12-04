@@ -8,6 +8,7 @@
 - 方針と着手順: 一括では撤去せず、少しずつ寄せる。dotfiles と apm-workspace から始める。製品別プロファイルを repo-local に宣言しているリポの分は移行期の例外として残し、後続の波で扱う。`chrome-devtools-profiles` スキルと `t3-stack` のブラウザ節も、その波まで変えない
 - apm-workspace での 2 段: 手順 1 は前提の書き換えで、共通 instructions の「ブラウザ操作の選択」と `apm-usage` の references を ego lite が既定になるよう直す。この時点では root `apm.yml` の MCP 宣言 `chrome-devtools` を残すので、global 配布は続く。手順 2 は root 宣言の撤去で、手順 1 をマージしたあとに別の PR で MCP 宣言と `executables.allow` の承認を外す
 - 手順 2 の実施（2026-12-02、[#270](https://github.com/jey3dayo/apm-workspace/pull/270)）: root `apm.yml` から MCP 宣言 `chrome-devtools` と `executables.allow` の承認を外した。global 配布はこれで終わる。Mac の user scope に残る登録の除去と、`chrome-devtools-profiles` スキルの退役は、この PR では扱っていない
+- 追記（2026-12-04）: `chrome-devtools-profiles` スキルの退役は、後続の「chrome-devtools-profiles スキルを退役する（2026-12-04）」で完了した
 - 代替の無い機能と割り切り: Lighthouse 監査、パフォーマンストレース、ヒープスナップショットといった DevTools 固有の分析には、ego lite に専用の機能が無い（2026-12-02 に ego lite 0.6.4.23 の `ego-browser skill` の出力で確認。raw CDP を呼ぶ `page.cdp()` はある）。代替の無い機能があることを認めたうえで、割り切って撤去すると本人が判断した。実際に困るフローが出たら、その時点で戻す。巻き戻しは、撤去の PR を revert して配布し直すだけで済む
 - 保留: `~/.cache/chrome-devtools-mcp/` にあるプロファイルの実体を破棄するかは、別に判断する。この決定では消さない
 
@@ -180,6 +181,7 @@
 - 例外: 1Password MCP は `scripts/lib/host-mcp.sh` で個別管理（OS 依存のコマンドパスのため）
 - 出典: https://github.com/microsoft/apm/blob/v0.35.1/docs/src/content/docs/producer/author-primitives/mcp-as-primitive.md
 - 現在配布中: context7 (stdio), parallel (HTTP), linear (HTTP), aqua-voice (HTTP/OAuth)
+- 追記（2026-12-04）: 上の一覧は 2026-11-16 時点のもの。`sentry`（HTTP）は後日「sentry MCP（復活）」（[`package-decisions-skill-reorganization.md`](package-decisions-skill-reorganization.md)）で復活し、現行の `apm.yml` の `dependencies.mcp` に含まれる
 - 公式 (aqua-voice): https://aquavoice.com/mcp
 
 ## Jina Reader MCP
@@ -289,7 +291,7 @@
 
 ## make-interfaces-feel-better (jakubkrehel)
 
-- Status: 撤去（2026-07-23、下記「skill 監査に基づく撤去」参照）
+- Status: 撤去（2026-07-23、[`package-decisions-skill-reorganization.md`](package-decisions-skill-reorganization.md) の「skill 監査に基づく撤去（2026-07-23）」参照）
 - 旧 Status: 採用・global（2026-07-16）
 - 正本: `jakubkrehel/make-interfaces-feel-better/skills/make-interfaces-feel-better`
 - 理由: UI Skills ディレクトリ精査で選定。マイクロインタラクション・タイポグラフィ・
@@ -300,7 +302,7 @@
 ## japanese-tech-writing (k16shikano の gist)
 
 - Status: alias 付き外部依存（2026-09-08）。2026-07-03 から catalog に vendored していたが、
-  adapter の alias 対応（commit `9d820b3`）が入ったので「第三者 skill の既定レーン（2026-09-08）」の
+  adapter の alias 対応（commit `9d820b3`）が入ったので [`package-decisions-distribution-and-maintenance.md`](package-decisions-distribution-and-maintenance.md) の「第三者 skill の既定レーン（2026-09-08）」の
   既定へ移した。`catalog/skills/japanese-tech-writing/SKILL.md` は削除済み。
 - 正本: 上流 gist。`apm.yml` の object form の依存宣言が参照を持つ。
   `git: https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git`

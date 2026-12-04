@@ -92,6 +92,7 @@
 - 前提: `scripts/apm-workspace.sh` / `.ps1` が `alias` を無視して `repo_url` から配布名を
   決める間は、外部依存にすると gist ID 名で配置される。この adapter 修正が入るまでは
   既存 vendor をそのまま維持する（`todo.txt` に起票済み）。
+- 追記（2026-12-04）: adapter 修正は同日（2026-09-08）に実装済み（commit `9d820b3`、`done.txt` に完了記録）。「修正が入るまでは vendor を維持する」は解消し、`japanese-tech-writing` は alias 付き外部依存へ移行済み
 
 ## opencode の agents face を opt-out（2026-09-14）
 
@@ -326,6 +327,7 @@
 - 撤去：`fixing-metadata`（ibelick）。直近60日の Claude transcript と Codex セッションで、`Skill` 起動・`SKILL.md` 読み込みとも 0 回（棚卸し時の監査読みを除く）。
 - 残す：`wayfinder` も利用 0 回だったが、使いたいのでユーザー判断で残す（2026-11-03）。`wayfinder` が呼ぶ `prototype`・`setup-matt-pocock-skills`・`domain-modeling` も合わせて残す。`fixing-motion-performance` と `transitions-dev` は 2026-10-31 に手で呼べるよう残すと決めたばかりなので、次の棚卸しで判断する。
 - `refactoring` の委譲表から `/improve-codebase-architecture` を勧める行を削除した。
+- 追記（2026-12-04）: 上の「次の棚卸しで判断する」は決着済み。`fixing-motion-performance` は 2026-11-10 に撤去（下記「2026-11-10 ibelick/ui-skills の重複スキルを外した」）、`transitions-dev` は 2026-12-04 に撤去（[`package-decisions-packages-and-mcp.md`](package-decisions-packages-and-mcp.md) の「外部スキル 7 本の撤去（2026-12-04）」）
 - ibelick/ui-skills の ref を `main` から lock 済みの `4907a526b07943b3a338177558d42fae4fdf0a86` に固定した（上流 main の追従は ref 更新で行う）。
 - 再導入：ibelick/ui-skills（`4907a526`）の `skills:` に `fixing-metadata` を戻す。
 
@@ -369,6 +371,7 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
 - 保留は `docs/dependency-holds.txt` で強制する（pin が変わると `validate:workspace` が落ちる）。解除するときは同じ PR でその行を消す。
 - `--force` を使わない理由: install 全体の critical 判定を外すことになるため。
 - 再検討するなら: 上流で該当 JS が外れるか、apm がパッケージ単位で例外を許せるようになったとき。
+- 追記（2026-12-04）: `agmsg` は依存ごと撤去済み（PR #150）。現行の `apm.yml` と `docs/dependency-holds.txt` のどちらにも残っておらず、本エントリの保留は解消
 
 ## `t3dotgg/tstack` を追加し、レビュー・出荷まわりを整理（2026-11-19）
 
@@ -378,6 +381,7 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
 - 撤去: `mattpocock/skills` の subset から `wait-what` を外した。手動起動のみで開発動線に組み込まれておらず、伝わらなかった説明の言い直しはスキルなしで足りる。
 - `ship` のエイリアス化: 名前とトリガーだけ互換で残し、中身は `ship` / `ship pr` → `full-stop`、`ship merge` → `full-send` への委譲にした。本体に残す上書きは4点だけ: 出荷前の `polish` 前段（過剰なコードコメントの圧縮を含む）、マージ gate は `t3-stack` の厳しい方を優先、コメントは取得が `gh-address-comments` で返信・resolve が `pr-followup`、レビューは `sol-loop`（heavy 時は `council`）。旧来の commit / push だけの終点は落とし、受け皿は `atomic-commit`。慣れたら `ship` 自体を廃止する方向。あわせて `pr-followup` の `ship` の工程への参照を、委譲先（`full-stop` / `full-send`）への参照に付け替えた。
 - 残す: `retro` は今回触らない（残すか `learning-intake` に絞るかは別途判断）。
+- 追記（2026-12-04）: 上の「慣れたら `ship` 自体を廃止する方向」は実施済み。`ship` は 2026-11-27 に廃止した（下記「catalog skill `ship` を廃止（2026-11-27）」）
 
 ## 2026-11-23 archify を after v3.2.0 に保留した
 
@@ -396,6 +400,7 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
 - 制約として残るもの: 制約コメント（`do not remove` 等）を型・テスト・lint へ encode する提案は `no-comments` 手順5の対話承認が前提。この workspace では従来どおり判断は利用者側に残る。
 - 再検討するなら: `poteto-mode` 式の作動様式を採りたくなったとき（その場合は衝突する既存方針の棚卸しとセット）、または上流が `comment-sicko` を APM で配れる形にしたとき。
 - 再検討の記録（2026-11-27）: relay ルール（`reframe` → `sharpen`）の導入を機に、作動様式としての採用を再検討した。一次資料（`SKILL.md` 全文、`worker.md`、playbooks）と `orchestrator-worker` を対照した結果、衝突は委譲の既定（fresh subagent 既定 vs Worker 再利用）、自律の範囲（人に質問を見せない主義 vs 質問スペース集約・リリースゲート）、返信様式、`worker.md` の伝播規則に及ぶことを確認した。あわせて frontmatter の `disable-model-invocation: true` によりエージェントからは起動できないため、「呼び出して空振りしたら入れる」式の運用は成立しないことも確認した。結論は見送り維持で確定し、再検討条件は従来どおりとする。
+- 追記（2026-12-04）: 本エントリで `catalog/.apm/agents/comment-sicko.agent.md` とした配置先は、その後の target 別配布への変更で `catalog/agents/{claude,cursor}/.apm/agents/comment-sicko.agent.md` へ移っている
 
 ## `cursor/plugins` の pstack から `reframe` / `sharpen` を追加採用（2026-11-25）
 
@@ -439,6 +444,7 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
   - 大型自作スキル（`mise`、`docs-manager`、`git-worktree`、`design-md-workflow`、`linear-task-ops`）から、対象外の Windows 向けリファレンス（`windows-shells.md`）、完了済み移行メモ（`asana-to-linear-mapping.md`）、汎用ボイラープレート・重複サンプル群を削除・統合した。
 - 残したもの: 現役参照のある `terminal-browser`、PR #278 で境界整理済みの `docs-manager`（大幅圧縮）、直近保守中の `.apm/skills/skill-auditor` は維持した。
 - 配布上の注意: マージ後に `native:sync` を実行すると、`cccc` と `pwa-layout` が `dropped.txt` に現れるため、`--allow-drop` で意図した削除として承認して反映する。
+- 追記（2026-12-04）: 本エントリの `cccc` 撤去・`terminal-browser` 維持・`docs-manager` 維持は、同日の後続判断で置き換え済み。現行は `cccc` 復元、`terminal-browser` 撤去、`docs-manager` の `optional-skills` 降格（[`package-decisions-skill-reorganization.md`](package-decisions-skill-reorganization.md) の「`docs-manager` 降格・`terminal-browser` / `drawio` 撤去・`cccc` 復元（2026-12-04）」）
 
 ## `upgrade:deps` の lock 揺れは解消済みとして閉じる（2026-12-04）
 
