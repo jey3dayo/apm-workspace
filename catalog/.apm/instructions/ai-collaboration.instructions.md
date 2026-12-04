@@ -9,7 +9,7 @@ description: AI collaboration guide shared by every repository
 ## 正本スキル
 
 - 実装・修正・リファクタ・テスト追加・移行は着手前に `orchestrator-worker` を読み、高級モデルが自実装しない（Worker 起動時は対象外）。検証粒度（DoD）・独立レビュー・出荷・並行セッションも同スキルが正本
-- 開発原則（diff の整え方）は `polish`、commit は `atomic-commit`、PR は `pr-followup`、worktree は `git-worktree`、MCP・スキル配置は `apm-usage`
+- 開発原則（diff の整え方）は `polish`、commit は `atomic-commit`、PR 作成は `file-pr`、PR の指摘対応・マージ前確認は `pr-followup`、他者 PR のレビュー提出は `pr-review-submit`、worktree は `git-worktree`、MCP・スキル配置は `apm-usage`
 
 ## 停止・確認ポリシー
 
