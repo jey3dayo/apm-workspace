@@ -430,3 +430,12 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
 - 上書きの移設: `ship` §2 の (a)〜(d) は、すべて `orchestrator-worker` の「出荷（full-stop / full-send）時の上書き」へ移した。(a) `polish` を前段で呼ぶ、(b) マージ gate は `t3-stack` の厳しい方、(c) PR コメントの取得は `gh-address-comments`・返信と resolve は `pr-followup`（担い手は両スキル自身で、`leaving-pr-comments` の読み替えだけを移設）、(d) レビューは `sol-loop`・heavy は `council`（既存の言及は反復運用の文脈だったので、出荷の文脈を補った）。
 - 触らないもの: 過去エントリ、`docs/learning-ledger.md`、`done.txt` の `ship` の言及は履歴として残す。
 - 配布上の注意: root は catalog を `jey3dayo/apm-workspace/catalog#main` のリモート依存として消費しているため、`apm.lock.yaml` の配布ファイル一覧から `ship` が消えるのはマージ後に main で lock を再生成した時点になる（本 PR では lock は無変更）。
+
+## catalog skill `cccc` / `pwa-layout` と `llms.txt`・冗長リファレンスを整理（2026-12-04）
+
+- 理由:
+  - `cccc`（`moznion/cccc` 複雑度計測）と `pwa-layout`（PWA safe-area レイアウト）は、リポジトリ内からの参照が無く、全リポジトリへ常時配布する global catalog に置くには用途が限定的だったため撤去した（履歴は git に残る。必要になれば個別リポジトリまたは optional として再導入する）。
+  - `llms.txt` は `README.md` と `AGENTS.md` の重複縮小版であり、SSoT でもスクリプト・テスト参照対象でもないため削除した。
+  - 大型自作スキル（`mise`、`docs-manager`、`git-worktree`、`design-md-workflow`、`linear-task-ops`）から、対象外の Windows 向けリファレンス（`windows-shells.md`）、完了済み移行メモ（`asana-to-linear-mapping.md`）、汎用ボイラープレート・重複サンプル群を削除・統合した。
+- 残したもの: 現役参照のある `terminal-browser`、PR #278 で境界整理済みの `docs-manager`（大幅圧縮）、直近保守中の `.apm/skills/skill-auditor` は維持した。
+- 配布上の注意: マージ後に `native:sync` を実行すると、`cccc` と `pwa-layout` が `dropped.txt` に現れるため、`--allow-drop` で意図した削除として承認して反映する。

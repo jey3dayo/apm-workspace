@@ -24,7 +24,7 @@ Paths are relative to the checkout.
 - `optional-skills/<id>/**`: independently installable repo-scoped skills (collection root has no manifest; never add to root `apm.yml`).
 - `manual-skills/.apm/skills/**` + `manual-skills/upstreams/**`: upstream skills that fail the normal managed lane (symlinks, packaging quirks, missing files, incompatible layout). Promote to `catalog/.apm/skills/<id>/` once tuned over time.
 - Root `apm.yml` + `apm.lock.yaml`: external global dependencies and accepted resolutions. For a user-specified upstream checkout, edit/commit/push upstream first, then bump the pin here.
-- `README.md`, `llms.txt`, `docs/**`: workspace prose only (do not restage catalog unless `catalog/**` changed).
+- `README.md`, `docs/**`: workspace prose only (do not restage catalog unless `catalog/**` changed).
 - `apm_modules/` and deployed targets (`~/.claude/`, `~/.codex/`, `~/.agents/skills/`): generated/cache state — never hand-edit.
 
 ## MCP Ownership Gate
