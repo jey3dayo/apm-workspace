@@ -3,40 +3,21 @@ description: Keep the global collaboration guide generic and maintainable
 applyTo: "**/catalog/.apm/instructions/*.instructions.md"
 ---
 
-# CLAUDE.md Design Principles
+# Global Guide Design Principles
 
-## 目的
+全リポジトリへ常時ロードされる `catalog/.apm/instructions/ai-collaboration.instructions.md`（配布先: `~/.claude/rules/ai-collaboration.md`、Codex / Cursor / Antigravity の `AGENTS.md`）を汎用的かつ軽量に保つための設計原則。各 repo 固有の `AGENTS.md` / `CLAUDE.md` には適用しない。
 
-global 共有ガイド（`catalog/.apm/instructions/ai-collaboration.instructions.md`、配布先は `~/.claude/rules/ai-collaboration.md`、`~/.codex/AGENTS.md`、`~/.cursor/AGENTS.md`）を汎用的かつ保守しやすく保つための設計原則。各 repo 固有の AGENTS.md / CLAUDE.md には適用しない
+## 責務の分離
 
-## 設計原則
+- 共通ガイド: 全プロジェクト共通の姿勢・安全境界・選択規則・発火トリガー・正本ポインタのみ
+- スキル: ツールや機能固有の詳細手順・コマンド一覧・変動しやすい対応表
+- 各 repo の AGENTS.md / steering: プロジェクト固有の規約
 
-### 1. 責任の分離
+## 置かないもの
 
-- CLAUDE.md: 汎用的なガイドラインのみ
-- スキル: 機能固有の詳細（コマンド、ワークフロー等）
-- steering: プロジェクト固有のルール
+- スキルが正本を持つ詳細手順・コマンド一覧・変動しやすい一覧（スキル数・モデル ID 等）
+- 特定プロジェクトや特定ツール内部の実装詳細（ただし「どのツールを選ぶか」の優先規則は常時ロードに置いてよい）
 
-### 2. 削除すべき情報
+## 維持するもの
 
-- スキル固有の詳細（コマンド一覧、ワークフロー等）
-  - 理由: スキル自体が詳細を持っているため重複
-- 動的に変わる情報（スキル一覧・件数など）
-  - 理由: 最新性を保つのが困難、使用時にスキルを参照すべき
-- スキルが正本を持つツール/フレームワークの詳細（使い方、コマンド一覧）
-  - 理由: スキルまたはsteeringに委譲する。どのツールを選ぶかの選択規則（コマンド選択表）は汎用ルールとして global に置いてよい
-
-### 3. 維持すべき情報
-
-- プロジェクト固有ルールの置き場（各 repo の AGENTS.md / steering）への案内
-  - 理由: 固有ルールを global に写さないため
-- 汎用的な開発ルール
-  - 理由: すべてのプロジェクトに適用可能
-- 言語設定
-  - 理由: ユーザー体験の基本設定
-
-### 4. 汎用的なルールの特徴
-
-- プロジェクト/ツールに依存しない
-- 開発の基本姿勢を示す
-- 自律性と効率性を促進
+- 各 repo 固有ルールの置き場案内、安全・停止境界、検証・事実確認の基本姿勢、言語・コミュニケーションの基本設定、正本スキルへの転記禁止の但し書き
