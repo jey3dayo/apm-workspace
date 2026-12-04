@@ -1,38 +1,29 @@
-# Repo-Local MCP Recommendations
+# Repo-Local APM & MCP Recommendations
 
-Use this as a routing aid for choosing repository-local MCPs and skills. It is not a complete inventory or enforcement list.
-
-Before changing deployment, inspect the target repository's current `apm.yml`, runtime docs, and actual source tree. Update this memo only when it improves future routing.
+Routing policy for choosing global vs. repo-local skills and MCPs. Not a complete inventory; inspect the repository's `apm.yml` and source tree before editing.
 
 ## Placement Heuristics
 
-Prefer repo-local configuration for tools that depend on a specific app runtime, browser session, UI workflow, repository credential context, or local service state.
+- Global: cross-repo coding/web skills (React, Next.js, TypeScript, UI review) and lightweight cross-repo MCP foundations (notifications, docs lookup, public readers, core agent bridges).
+- Repo-local: tools tied to a specific app runtime, browser/session state, UI workflow, infra/presentation toolchain, or repository credential context.
 
-Keep global APM limited to cross-repo foundations such as lightweight notifications, current docs lookup, public research/readers, and core agent bridges.
+## Recommended Placement by Signal
 
-If a tool is useful in many repositories and does not depend on repo-local runtime state, keeping it global is usually more practical than scattering identical repo-local manifests.
-
-## Recommended Tools By Signal
-
-| Repository signal                                                        | Recommended repo-local tools                                                                                                                                                                                                                                                                                  |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Next.js, React, Vite, or another browser-served frontend                 | Keep common web skills global. Prefer ego lite (`ego-browser`) first on a Mac that has it, otherwise `claude-in-chrome`/Codex Chrome addon. DevTools-specific depth (Lighthouse, performance trace, heap snapshot) has no dedicated ego lite feature, and that gap is not a reason to add a browser MCP back. |
-| Tauri app with `src-tauri`                                               | `tauri-mcp-server`; use ego lite or `claude-in-chrome`/Codex Chrome addon for browser work                                                                                                                                                                                                                    |
-| App already using the Agentation toolbar                                 | `agentation-mcp`                                                                                                                                                                                                                                                                                              |
-| Terraform modules, environments, or `.tftest.hcl` tests                  | `terraform-style-guide`, `terraform-test`                                                                                                                                                                                                                                                                     |
-| Project-specific database, SaaS, observability, or private API workflows | project-specific MCPs                                                                                                                                                                                                                                                                                         |
-| One-off visual inspection or desktop automation                          | Screen automation MCPs on demand; OS-level screenshots use the `screenshot` skill                                                                                                                                                                                                                             |
+- Next.js / React / Vite / TypeScript / general frontend (global): keep common web skills global. For browser operation and authenticated verification, use ego lite (`ego-browser`) first on a Mac that has it, otherwise `claude-in-chrome` or Codex Chrome addon. DevTools-specific depth (Lighthouse, performance trace, heap snapshot) has no dedicated ego lite feature, and that gap is not a reason to restore a browser MCP globally.
+- Tauri app (`src-tauri`) (repo-local): `tauri-mcp-server`; add browser tooling only if the repo's workflow requires it locally.
+- Agentation toolbar (repo-local): `agentation-mcp`.
+- **Terraform (`terraform/**/*.tf`, `**/*.tftest.hcl`)** (repo-local): `hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide`, `hashicorp/agent-skills/plugins/terraform/skills/terraform-test`.
+- Marp / slides / presentation sources (repo-local): presentation or Marp skills used by that repository.
+- Project-specific DB / SaaS / observability / private API (repo-local): project-specific MCPs scoped to that repository's credentials.
+- One-off visual inspection or desktop automation (on-demand): screen automation MCPs only when needed; OS-level screenshots use `screenshot`.
 
 ## Repo-Local Exception Documentation
 
-When a repository keeps a tool as an exception to the global default, record the concrete reason in that repository's own `apm.yml`/`AGENTS.md` (e.g. "uses Lighthouse audits for perf regression checks"), not just "this is a web app". Central APM workspace guidance states the default; repo-local docs state the exception and why it does not fit the default.
+When a repository keeps a tool as an exception to the global default, record the concrete reason in that repository's `apm.yml` or `AGENTS.md` (e.g., "uses Lighthouse audits for perf regression checks"), not just "this is a web app".
 
 ## Browser MCPs in Parallel Sessions (T3 Headless Stewards)
 
-Chromium allows only one browser process per user data directory (SingletonLock), so parallel sessions that share a profile cannot use Chrome at the same time. This is by design, not a defect. A browser MCP used by parallel long-lived agents needs its own persistent profile per repository.
-
-`claude-in-chrome` is not the fleet mechanism for headless T3 sessions: it is documented for the interactive CLI and VS Code, stays off under API-key / `setup-token` authentication, and has no multi-session isolation (concurrent sessions compete for the same browser). The same applies to the Codex Chrome addon in Codex sessions: it is the interactive counterpart, not a fleet mechanism, and Codex workers must not be given `claude-in-chrome`-based procedures.
-
-- A temporary-profile mode (e.g. `--isolated`) is not a substitute for authenticated work: its profile is deleted when the browser closes, so logins never persist. Reserve it for unauthenticated checks.
-- Agents do not enter credentials (they never learn or type credential values). Operating the profile's password-manager extension (autofill, passkey) is allowed and is not credential entry. A human performs the sign-in, headed, only when a profile is not signed in for an origin — both the first time and after a session expires — and the extension cannot get through. The unit is per profile × origin.
-- Once signed in, opening or reloading an authenticated page, triggering SSR, and checking console, network, or logs is verification, not credential entry: the agent does it itself in its own session. Asking a human to open a page in their everyday Chrome is not a substitute. The selection priority lives in the always-loaded `ai-collaboration` instructions (Browser selection).
+- SingletonLock: Chromium allows one browser process per user data directory, so parallel long-lived sessions sharing a browser MCP profile contend on the lock. Any browser MCP kept for parallel agents requires a dedicated persistent profile per repository.
+- Interactive Chrome addons are not fleet mechanisms: `claude-in-chrome` (interactive CLI / VS Code; inactive under API-key / `setup-token` auth) and the Codex Chrome addon lack multi-session isolation. Never assume them for headless T3 workers or pass `claude-in-chrome` steps to Codex workers.
+- Temporary profiles (`--isolated`): discarded on close, so logins never persist; reserve for unauthenticated checks only.
+- Auth & verification boundary: agents never learn or type credential values. Operating a profile's password-manager extension (autofill / passkey) is allowed and is not credential entry. Ask a human for headed sign-in only per `profile × origin` when not signed in (initial or expired) and the extension cannot complete it. Once signed in, opening/reloading pages, triggering SSR, and reading console/network/logs is verification the agent runs itself — never substitute by asking a human to open their everyday Chrome. Selection priority lives in `ai-collaboration` ("ブラウザ操作の選択").

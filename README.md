@@ -21,8 +21,6 @@ surface. The `apm` CLI is pinned by `mise`.
 - [`docs/saas-connectors.md`](docs/saas-connectors.md): SaaS connection placement.
 - [`docs/agents-provenance.md`](docs/agents-provenance.md): curated agent sources
   and distribution.
-- [`docs/diagrams/agent-delegation.md`](docs/diagrams/agent-delegation.md):
-  delegation diagrams and their verification status.
 - [`docs/package-decisions.md`](docs/package-decisions.md): package and lane
   decision history.
 - [`docs/learning-ledger.md`](docs/learning-ledger.md): learning outcomes and

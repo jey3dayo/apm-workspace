@@ -13,7 +13,6 @@ It owns the global manifest (`apm.yml`), the lockfile (`apm.lock.yaml`), the cac
 - `docs/skill-overlaps.md`: which of several similar skills to use
 - `docs/saas-connectors.md`: SaaS connection placement priority
 - `docs/agents-provenance.md`: curated agent sources and distribution
-- `docs/diagrams/agent-delegation.md`: delegation flow diagrams and verification status
 - `docs/package-decisions.md`: why each package was added, kept, or removed
 - `docs/learning-ledger.md`: changes applied by `intake`, graded on whether they worked
 - `catalog/.apm/skills/apm-usage/SKILL.md`: operating guidance for agents
