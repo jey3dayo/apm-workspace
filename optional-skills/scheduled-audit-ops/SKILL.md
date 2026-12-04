@@ -6,7 +6,8 @@ description: >-
   GitHub Issues. Use when creating or updating scheduled repository audits, validating audit prompt
   configuration, reflecting prompt changes into Codex schedules, executing a configured audit,
   reconciling prior audit findings with Issues, or running report jobs that write only allowlisted
-  report files and open at most one pull request.
+  report files and open at most one pull request. Use it for recurring audits; a one-off inventory
+  report with no schedule or Issue publication is project-inventory.
 ---
 
 # Scheduled Audit Ops

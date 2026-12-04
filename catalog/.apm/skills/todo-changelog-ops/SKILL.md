@@ -5,7 +5,8 @@ description: >-
   repository's TODO.md and CHANGELOG.md: add, close or prune TODO entries, move
   landed work (from TODO.md, todo.txt, issues or PRs) into CHANGELOG, and set up
   tracking in a repo with none. Release version sections belong to the release
-  workflow.
+  workflow. For CHANGELOG.md, this skill owns maintenance; see the owner
+  table in the body for validation (docs-manager) and drift detection (docs-review).
 ---
 
 # TODO / CHANGELOG Ops
@@ -39,6 +40,16 @@ todo.txt のタスクが設計判断を要するほど育ったら issue へ昇�
 判断理由や計測結果が本体になる項目は散文で残す。要約すると次に読む人が調べ直すことになる。
 
 検証手段が無い懸念は起票しない。既存項目と重なるものは新規追加せず、該当項目の検証条件へ統合する。
+
+## CHANGELOG の担当
+
+`CHANGELOG.md` に関わるスキルは 3 つあり、担当が分かれる。このスキルはエントリの保守を持つ。
+
+| やりたいこと                                         | 使うスキル                         |
+| ---------------------------------------------------- | ---------------------------------- |
+| エントリの追加・移動・整理（保守）                   | `todo-changelog-ops`（このスキル） |
+| 書式・リンク・frontmatter が規則に合っているかの検証 | `docs-manager`                     |
+| 変更のあとに CHANGELOG が古くなっていないかの検出    | `docs-review`                      |
 
 ## CHANGELOG の 2 モード
 

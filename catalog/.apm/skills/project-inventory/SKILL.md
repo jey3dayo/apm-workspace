@@ -5,6 +5,7 @@ description: >-
   「プロジェクトの棚卸し」「コードベースの総点検」と言われたときに使う。
   監査トラックは Vox の6プロンプト集から、対象と依頼内容を見て、良いと思ったものを選んで呼ぶ（全部は回さない）。
   棚卸し自体は報告までで、修正・実装はしない。
+  1回きりの報告に使う。定期実行する監査や Issue 化は `scheduled-audit-ops`（その repo に入れている場合）。
 context: fork
 agent: researcher
 background: false
