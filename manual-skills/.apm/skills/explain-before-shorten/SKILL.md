@@ -9,6 +9,8 @@ description: >
   専門用語や重要な条件を保ち、異なる話は文を分けて説明する。
   単純な誤字修正、コードの短縮、逐語訳そのものを求める依頼、
   ファイルの表示・書き出しだけの依頼は対象外。
+  本スキルは、説明文を口頭で伝わる形にしてから短くする用途に限る。文書全体の構成や冗長さの見直しは natural-japanese、
+  技術文書の段落構成や論証の厳密さは japanese-tech-writing（いずれも外部スキル）の担当。
 ---
 
 # Explain Before Shorten
@@ -105,6 +107,7 @@ description: >
 
 ## 関連スキルとの分担
 
+- 本スキルは、説明文を口頭で伝わる形にしてから短く整える用途に限る。文章全体の構成や冗長さの見直しは `natural-japanese`、技術文書の段落構成や論証の厳密さは `japanese-tech-writing` が担当する。通常の推敲は本スキルのあとに `yomiyasu`、構成から清書するときは `natural-japanese` → `japanese-tech-writing` → `yomiyasu` の順に使う。
 - メールや文書の専用スキルがある場合は、その形式・承認・保存のルールに従い、本スキルは説明の整え方にだけ適用する。
 
 ## Post-Run Reflection

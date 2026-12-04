@@ -6,12 +6,17 @@ description: >-
   GitHub Issues. Use when creating or updating scheduled repository audits, validating audit prompt
   configuration, reflecting prompt changes into Codex schedules, executing a configured audit,
   reconciling prior audit findings with Issues, or running report jobs that write only allowlisted
-  report files and open at most one pull request.
+  report files and open at most one pull request. Use it for recurring audits; a one-off inventory
+  report with no schedule or Issue publication is project-inventory.
 ---
 
 # Scheduled Audit Ops
 
 Treat repository files as desired state, Codex automations as generated state, and GitHub Issues as the actionable finding store.
+
+## Boundary with project-inventory
+
+This skill runs repeatable audits defined in `docs/prompts` and publishes findings as deduplicated Issues. A single, unscheduled inventory report of a project (`project-inventory`, when installed) is a different job: it reports only and creates no Issues or schedules. Hand a one-off survey request to `project-inventory`; use this skill once the audit should recur or its findings should become Issues.
 
 ## Trust boundary
 

@@ -1,6 +1,6 @@
 ---
 name: docs-review
-description: Review which project entrypoint documents (AGENTS.md, CLAUDE.md, llms.txt, TODO.md, DESIGN*.md, README.md, CHANGELOG.md, docs/**) drifted after a change and propose update candidates before editing. Use when the user asks to check docs drift or to update docs after a change. Writing DESIGN.md rules themselves is design-md-workflow.
+description: Review which project entrypoint documents (AGENTS.md, CLAUDE.md, llms.txt, TODO.md, DESIGN*.md, README.md, CHANGELOG.md, docs/**) drifted after a change and propose update candidates before editing. Use when the user asks to check docs drift or to update docs after a change. Writing DESIGN.md rules themselves is design-md-workflow. For CHANGELOG.md, this skill only detects drift; entry maintenance is todo-changelog-ops and format/link validation is docs-manager.
 ---
 
 # Docs Entrypoint Review
@@ -42,7 +42,8 @@ Route each piece of knowledge to its owner document:
 Hand off instead of routing here when:
 
 - `DESIGN.md` / `DESIGN_REVIEW.md` split details are the subject → `design-md-workflow`
-- broad documentation creation, repair, metadata, tags, size, or link quality → `docs-manager`
+- broad documentation creation, repair, metadata, tags, size, or link quality → `docs-manager` (this includes format and link validation of `CHANGELOG.md`)
+- adding, moving, or pruning `CHANGELOG.md` entries → `todo-changelog-ops`; this skill reports that the changelog drifted and leaves the entry itself to it
 
 ### 4. Recommend Before Editing
 
