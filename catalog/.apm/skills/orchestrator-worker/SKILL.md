@@ -99,7 +99,7 @@ approval gate は作者と別 identity・別 session / 別 context の Reviewer 
 
 ### Worker の昇格
 
-昇格条件（3 点限定）: 再現困難・原因未特定デバッグ / セキュリティ境界・セキュリティレビュー / 複数案トレードオフ判断。昇格先・理由は [references/models.md](references/models.md) が正本（`opencode` / `cursor` 送出は経路差し替えとして起動前・最終報告で明示。価格確認は[公式 rate card](https://help.openai.com/en/articles/20001106-codex-rate-card)）。昇格先が親と同モデルでも自実装せず別 identity・別 session で起動（不可なら `BLOCKED` → Architect へ handoff）。
+Opus への格上げは深刻なバグや本当に難しい問題で詰まったときだけの例外（実装の既定は Sonnet high）。昇格条件（3 点限定）: 再現困難・原因未特定デバッグ / セキュリティ境界・セキュリティレビュー / 複数案トレードオフ判断。昇格先・理由は [references/models.md](references/models.md) が正本（`opencode` / `cursor` 送出は経路差し替えとして起動前・最終報告で明示。価格確認は[公式 rate card](https://help.openai.com/en/articles/20001106-codex-rate-card)）。昇格先が親と同モデルでも自実装せず別 identity・別 session で起動（不可なら `BLOCKED` → Architect へ handoff）。
 
 ### 起動後の扱い
 
