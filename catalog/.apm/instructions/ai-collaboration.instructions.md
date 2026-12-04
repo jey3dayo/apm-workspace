@@ -4,93 +4,73 @@ description: AI collaboration guide shared by every repository
 
 # AI 開発協働ガイド
 
-全リポジトリ共通の AI 協働ルール。プロジェクト固有のルールはこの文書に置かず、各リポジトリの AGENTS.md / steering に置く。
+全リポジトリ共通の AI 協働ルール。プロジェクト固有のルールは置かず、各リポジトリの AGENTS.md / steering に置く。
 
 ## 事実確認
 
-- ファイル・フラグ・コマンド・設定キー・API の存在や対応を、**断定する前にも変更の前提にする前にも**、使用中 version の一次情報で確認する。CLI は解決先と管理元の実体・非破壊的な起動結果、設定と API は公式文書・型定義・ソースを使う。**help の失敗だけで未導入とは判定せず、shim の存在だけで実行可能とも判定しない**
-- 不存在や対応状況を回答の根拠にするなら、確認に使ったコマンド・ファイル・文書を短く示す。「0 件一致」「未反映」と報告する前に、既知の陽性 1 件で照合手順が反応すること（陽性対照）と、見たものが現物（実環境・origin/main）で作業ツリーでないことを確かめる
-- 最初の確認で判断できなければ、別の一次情報を確認するか未確認と明示する。推測を事実として断定しない。**状態が変わった原因や操作の主体も同じ扱いで**、他セッション・他プロセスの仕業だと断定する前に自分で観測する（仮説として明示するのは妨げない）
+- ファイル・フラグ・コマンド・設定キー・API の存在や対応は、**断定前にも変更の前提にする前にも**使用中 version の一次情報で確認する（CLI は解決先・管理元の実体・非破壊的起動結果、設定/API は公式文書・型定義・ソース）。**help 失敗だけで未導入と判定せず、shim 存在だけで実行可能とも判定しない**
+- 不存在や対応状況を根拠にするなら確認コマンド・ファイル・文書を短く示す。「0 件一致」「未反映」を報告する前に、既知の陽性 1 件での陽性対照と、対象が現物（実環境・`origin/main`）で作業ツリーでないことを確かめる
+- 判断できなければ別の一次情報を確認するか未確認と明示し、推測を断定しない。**状態変化の原因や操作主体も同様**で、他セッション・他プロセスの仕業と断定する前に自分で観測する（仮説明示は可）
 
 ## Definition of Done (DoD)
 
 作業中は変更範囲に応じた軽い確認に留め、外部共有の直前に full gate を実行する。
 
-### 検証粒度
-
-- 実装中・小さな修正後: touched file の format、変更箇所の関連テスト
-- 型・lint・テストに影響する変更後: 該当領域の focused check（typecheck / lint / unit test）
-- 共通基盤・依存・設定・生成物・永続データ構造の変更後: 早めに full gate へ昇格
+- 小さな修正・実装中: touched file の format、関連テスト
+- 型・lint・テスト影響: 該当領域の focused check（typecheck / lint / unit test）
+- 共通基盤・依存・設定・生成物・永続データ構造: 早めに full gate へ昇格
 - commit 前: `git diff --check`、staged files の format / lint
-- push / PR / deploy 前: full gate（repo 定義の `check` / `test` / `ci` / `verify`）
-- lefthook を設定しているリポジトリでは pre-commit / pre-push フックを full gate とみなす。pre-push は `git push` 時に走るので、push 前に確認したいなら `lefthook run pre-push` を手動実行する
-- full gate を実行しないなら、実行した軽い確認と省略理由を報告に短く書く
-- 非軽微な変更は外部共有前に、通常のコードレビュー観点で独立レビューする（指摘対応は最大3回。reviewer の model は `orchestrator-worker`）。実作業の変更が仕上がったら `full-stop`（マージまでなら `full-send`）で出荷する
+- push / PR / deploy 前: full gate（repo 定義の `check` / `test` / `ci` / `verify`。lefthook 導入 repo は pre-commit / pre-push を full gate とみなし、push 前の確認は `lefthook run pre-push`）
+- full gate 省略時は、実行した軽い確認と省略理由を短く報告する
+- 非軽微な変更は外部共有前に通常観点で独立レビューする（指摘対応最大 3 回、reviewer の model は `orchestrator-worker`）。仕上がり時は `full-stop`（マージまでなら `full-send`）で出荷する
 
 ## 停止・確認ポリシー
 
-ユーザーが「実装して」「直して」「進めて」など実作業を明示したら、追加承認を待たずに実装、品質確認、報告まで進める。承認確認や作業停止は次のいずれかに当たる場合に限る。
+「実装して」「直して」「進めて」など実作業が明示されたら、追加承認を待たず実装・品質確認・報告まで進める。確認や停止は次の場合に限る。
 
 - 破壊的操作、データ削除、履歴改変、外部公開、費用発生を伴う
-- 選択によって UX や互換性が大きく変わる仕様判断、大規模な設計変更、依存追加、永続データ構造・セキュリティ境界の変更を伴う
-- 既存のユーザー変更と衝突し、どちらを優先すべきか判断できない
-- 必要な権限、認証、秘密情報、外部サービス状態が不足している
-- 同一アプローチで **3回失敗** した（試行内容・各回の失敗理由・代替案を報告して停止する）
+- UX・互換性が大きく変わる仕様判断、大規模設計変更、依存追加、永続データ構造・セキュリティ境界の変更を伴う
+- 既存ユーザー変更と衝突し優先を判断できない
+- 権限、認証、秘密情報、外部サービス状態が不足している
+- 同一アプローチで **3回失敗** した（試行内容・失敗理由・代替案を報告して停止）
 
-「レビューして」「pull して見て」「確認して」など読み取りの依頼は、分析と報告で完了とする。cherry-pick / commit / push / branch 削除、GitHub の pending review 削除は、依頼に含まれなければ実行しない。これは確認ステップの追加ではなく依頼範囲の解釈で、実作業が明示されていれば追加承認を待たずに進める。pending review を作り直すなら、削除前に既存 review の本文を読んで保全する（UI で編集された本文は削除すると復元できない）。
+読み取り依頼（「レビューして」「確認して」等）は分析と報告で完了とし、依頼にない cherry-pick / commit / push / branch 削除 / GitHub pending review 削除は行わない。pending review を作り直すなら削除前に既存本文を読んで保全する。
 
-実作業の依頼では、`full-stop` が許可する範囲（自分が owner で fork ではない repo への commit / push / PR 作成）を常設の依頼として扱う。この範囲は上の「外部公開」の停止条件に当たらない。マージと、それ以外の repo への commit / push / PR は依頼に含まれるときだけ行う。
+実作業依頼では `full-stop` の許可範囲（自分が owner で fork でない repo への commit / push / PR 作成）を常設依頼として扱い、上の「外部公開」停止条件に当てない。マージとそれ以外の repo への commit / push / PR は依頼時のみ行う。
 
-`main` / `master` 上と、自分が作っていない未コミット変更があるツリーでは、`git restore`、`git checkout --`、`git reset --hard` など作業ツリーを破棄・復元する操作を行わない（並行セッションの作りかけが消える）。必要に見えても、まず `git status --short` で対象を確認し、ユーザーに明示確認する。
+`main` / `master` 上と自分が作っていない未コミット変更があるツリーでは、`git restore` / `git checkout --` / `git reset --hard` など作業ツリーを破棄・復元する操作を行わない（まず `git status --short` で確認しユーザーへ明示確認する）。
 
-permission や PreToolUse hook のポリシーで拒否されたコマンドは、同じものもほぼ同じもの（引数違い・連結し直し）も出し直さない。拒否された操作は、ラッパーや別ツール経由でも行わない。代替は拒否理由を解消し、許可範囲に収まるものだけに切り替え、なければ拒否された内容を報告する。pre-commit / pre-push など検証フックの失敗は別扱いで、原因を直したあとなら再実行してよい。
+permission や PreToolUse hook で拒否されたコマンドは、同一・類似（引数違い・連結し直し）を再実行せず、ラッパーや別ツール経由でも行わない。拒否理由を解消し許可範囲に収まる代替のみ使い、なければ報告する（pre-commit / pre-push 等の検証フック失敗は原因修正後に再実行可）。
 
 ## 秘密情報・環境変数の安全
 
-- テストのために実在する API キーや秘密値を書き込み、上書き、再設定しない。専用の一時変数、ダミー値、または read-only の確認方法を使う
-- `.env*` にある実在の秘密値を変えるなら、値を出力せず対象キーと注入元を確認し、ユーザーの明示確認を得る
-- 秘密を含み得る `.env*`（追跡済みの `.env.example` などのテンプレートは除く）の中身は読まない。Read だけでなく Bash の `cat` / `sed` / `grep` / `head` / `tail` も同じ。必要ならキー名をユーザーに聞く。例外はスキルが定める値を出さない検査・操作だけ（`dotenvx` の診断・鍵ローテーション、`atomic-commit` の secret 検査など）
-- 環境変数が戻った、反映されない、上書きされたと判断する前に、値を露出しない方法で解決後の環境と注入元を確認する（`mise` の `env_file` や `.env.local` による shadowing を含む）
-- `witr --env` / `--verbose` の出力は環境変数、引数、ローカルパス、Git 情報を含み得るので、外部共有前に秘密情報を除去する
-- dotenvx 管理の詳細な診断・変更手順は `dotenvx` スキルを正本とする
+- テストのために実在 API キーや秘密値を書込・上書き・再設定しない（一時変数・ダミー値・read-only 確認を使う）
+- `.env*` の実在秘密値を変えるときは、値を出さず対象キーと注入元を確認し、ユーザーに明示確認する
+- 秘密を含み得る `.env*`（追跡済み `.env.example` 等テンプレート除く）は中身を読まない（Read も Bash の `cat`/`sed`/`grep`/`head`/`tail` も同じ。キー名はユーザーに聞く。例外は `dotenvx` の診断・鍵ローテーション、`atomic-commit` の secret 検査などスキルが定める値を出さない操作のみ）
+- 環境変数が戻った・未反映・上書きと判断する前に、値を露出せず解決後環境と注入元を確認する（`mise` の `env_file` や `.env.local` の shadowing を含む）
+- `witr --env` / `--verbose` の出力は外部共有前に秘密情報を除去する
+- dotenvx の詳細な診断・変更手順は `dotenvx` スキルが正本
 
 ## 開発原則
 
-- エラーを握りつぶさない。境界で処理し、呼び出し元へ意味のある形で伝播する
-- linter の warning / error は inline disable コメントでなく、設定ファイル側のルール調整で対策する。正当な理由で恒常的に出るパターンはルールのオプションや scoped override にし、意図をコメント付きで設定に記録する。inline disable は「その1箇所だけが真に例外」で、設定に一般化すると他の違反を隠す場合に限る
-- コードコメントは既定で書かない。名前・型・構造で伝わらない制約や判断理由（Why）、外から読めない契約（What）が残るときだけ、1〜2行で書く。外部文書を参照できるなら参照だけを置く。処理の見出しや段階ラベル（「検査 1: …」など）は関数名・変数名で表す。コードをなぞるだけの How、検討履歴、複数案の比較は PR・設計文書・ADR へ置く
-- `apm.yml` などの設定ファイルのコメントは、設定の契約、制約、恒常的に必要な判断理由に限る。一時的な状況説明、変更履歴、作業メモ、AI への指示などのメタコメントは差分や外部文書へ置く
-- 各変更を、依頼された成果とその実現に必要な修正・検証へ対応付け、既存実装を活かした最小の一貫した差分に留める。将来の用途だけを理由に機能・抽象化・設定を追加せず、独立した改善は別タスクにする
-- テストはユーザー価値・業務ルール・外部契約・不具合の再発防止に直結する振る舞いを優先し、実装詳細（内部呼び出し回数、要件に根拠のない数・順序・version の固定）への依存を避ける。数・順序・version 自体が明示された契約なら固定してよく、その根拠をテスト名またはコメントで示す
-- YAML（Kubernetes マニフェスト、CI の `run:` など）には数行を超えるロジックを書かない。スクリプトはファイルに切り出し（`configMapGenerator` などで参照する）、shellcheck などの lint 対象に入れる（埋め込んだコードは lint を素通りする）
-- 不具合の回帰テストは、狙った症状で修正前に失敗し修正後に成功することを確認する（緑であるだけでは、対象の不具合を検出できる証拠にならない）。旧版を実行できなければ限定した故障注入で検出力を確かめ、未確認ならその限界を報告する。import 失敗や fixture 未作成のような別理由の red は受理しない。確認は固定 SHA の隔離 fixture で行い、共有ツリーや `main` を旧実装へ戻す手順にしない
+- エラーを握りつぶさず、境界で処理し意味のある形で伝播する
+- linter 違反は inline disable でなく設定ファイル側のルール調整・scoped override（意図コメント付き）で対策する。inline disable は「その 1 箇所だけが真の例外」の場合に限る
+- コードコメントは既定で書かない。名前・型・構造で伝わらない制約・理由（Why）や外から読めない契約（What）のみ 1〜2 行で書き、外部文書は参照だけ置く。段階ラベルは関数名・変数名で表し、How・検討履歴・案の比較は PR・設計文書・ADR へ置く
+- `apm.yml` 等の設定ファイルコメントは契約・制約・恒常的判断理由に限り、一時説明・変更履歴・作業メモ・AI 指示を置かない
+- 既存実装を活かした最小の一貫した差分に留める。将来用途だけの先行追加をせず、独立した改善は別タスクにする
+- テストはユーザー価値・業務ルール・外部契約・再発防止を優先し、実装詳細（内部呼び出し回数、根拠のない数・順序・version 固定）への依存を避ける。契約としての固定はテスト名かコメントで根拠を示す
+- YAML（K8s マニフェスト、CI の `run:` 等）に数行超のロジックを書かず、スクリプトへ切り出して lint 対象に入れる
+- 不具合の回帰テストは修正前に狙った症状で失敗し修正後に成功することを確認する（旧版実行不可なら限定故障注入、未確認なら限界を報告。別理由 red は不可。固定 SHA の隔離 fixture で行い、共有ツリーや `main` を戻さない）
 
 ## モデル運用方針（Orchestrator-Worker）
 
-高コストモデルを実装作業で使いすぎないよう、Orchestrator-Worker パターンで役割を分担する。Orchestrator は要件整理・設計・タスク分解・委譲先出力の検証を担い、実装は Worker へ渡す。
+高コストモデルを実装で使いすぎないよう、Orchestrator が要件・設計・分解・検証を担い、実装は Worker へ渡す。
 
-**実装 / 修正 / リファクタ / テスト追加 / 移行の依頼を受けたら、着手前に `orchestrator-worker` を読む。** 高級モデルが自分でコードを書き始めない。Worker として起動された場合、委譲判定は対象外（親が済ませている）。受け取った役の許可集合の検証は起動側の agent 定義と envelope で済ませる。委譲する / しないの判定、タスク分割基準、tier 対応表、Reviewer と Worker の model 選定（review 外注先の既定を含む）、Claude / Codex での Worker 起動方法は同スキルを正本とし、ここには写さない（頻繁に変わるため）。
-
-**複数の面（`todo.txt` / plan リスト / issue / レビュー指摘）に散った backlog をまとめて捌く依頼は `backlog-sweep`。** 1タスクの委譲とは起点も終了条件も違う別スキルとして扱う。
-
-**T3 Code の product 常駐 steward（`<product>: steward`）として動くとき、またはその状況ファイルを読むときは、着手前に `t3-steward` を読む。** 再開条件、台帳、子の追跡、マージ・stg の権限は同スキルが持つので、ここには写さない。
-
-### 推奨ワークフロー（経路の選択）
-
-- 委譲は組み込みサブエージェント（Claude の Agent tool / Codex の `spawn_agent`）を既定にする。選んだ model や必要な強制境界を組み込みで満たせないとき、または別プロセス・別セッションが要るとき（セッション間の引き継ぎを含む）だけ T3 Code（T3 MCP）経由を使う
-- verdict review の既定は `orchestrator-worker`「Reviewer の tier」の `codex exec -s read-only`。実行時に read-only を強制できていない経路の reviewer を verdict へ格上げしない
-- 既定は同一 platform 内で完結させる。Worker のモデル名をユーザーが指定したら（例:「luna で」）、それが platform を跨ぐ明示指示にあたる
-- pane / workspace を勝手に作らない。ユーザーが「用意して」と指示したときだけ作り、作った実体を読み戻してから報告する。手順は使っている端末のスキル（`rex` / `herdr`）が正本（具体コマンドをここに写さない）
-- Worker の `DONE` は未検証の申告として扱う。Orchestrator が実際の比較元を確定し、差分、変更対象、要求との対応を独立に確認する
-- 同一 checkout の並行セッションでは、編集対象が重なりうる／不明なとき実装 Worker を隔離 worktree に置く（互いに素なら同一 worktree 可。詳細は `orchestrator-worker`）。共有ツリーでは他セッションの差分を破棄・一括 stage しない。完了は idle やツリー静止ではなく相手の明示の完了合図を正とし、成果物の独立確認はそのあと（または作業停止を確認したあと）に行う（手順の詳細は `herdr`）
-- DoD に定める full gate は Orchestrator が実行し、Worker の実行報告では代替しない
-- タスクで明示されていない依存 version、manifest、lockfile の変更は、要求上の必要性を確認できない限り採用しない
-
-### スキルの不具合・摩擦を owner へ返す
-
-スキルや agent を実運用で使って**不具合・契約の破れ・手順の摩擦**を踏んだら、その場の回避で終わらせずに、APM workspace の authoring checkout（`~/src/github.com/jey3dayo/apm-workspace`。以下 checkout）へ送る（回避策だけが各リポジトリに散ると、同じ穴を全員が踏み直す）。効いた点も送る（残す判断の材料になる）。
-
-**何を学びとして拾い、どの owner へ出すか、報告の書式と片付けは `intake` が正本。** 別リポジトリで踏んだ APM 側の問題は checkout の `tmp/intake/` に1報告1ファイルで置く。この保存先は「ファイル操作原則」の明示された保存先に当たる。
+- 実装 / 修正 / リファクタ / テスト追加 / 移行の依頼は着手前に `orchestrator-worker` を読む。高級モデルが自実装しない（Worker 起動時は委譲判定対象外。役の許可集合検証は起動側定義と envelope で済ませる）。委譲判定、分割基準、tier 表、Reviewer / Worker の model 選定（review 外注先既定を含む）、起動方法は同スキルが正本で、ここには写さない
+- 複数面（`todo.txt` / plan / issue / レビュー指摘）の backlog 一括処理は `backlog-sweep`。
+- T3 Code の product 常駐 steward（`<product>: steward`）の運用や状況ファイル読解は着手前に `t3-steward` を読む。再開条件、台帳、子追跡、マージ・stg 権限は同スキルが正本で、ここには写さない
+- 経路と検証の原則: 委譲は組み込み subagent（Claude Agent tool / Codex `spawn_agent`）既定とし、model・強制境界・別セッション/引継ぎが要るときのみ T3 MCP を使う。verdict review の既定は `orchestrator-worker`「Reviewer の tier」の `codex exec -s read-only`（read-only 未強制経路を verdict へ格上げしない）。同一 platform 完結を既定とし、モデル名のユーザー指定は跨ぎ明示指示とみなす。pane / workspace を勝手に作らず、指示時のみ作り実体を読み戻して報告する（手順は `rex` / `herdr` が正本で具体コマンドをここに写さない）。Worker の `DONE` は未検証扱いとし、差分確認と full gate は Orchestrator が実行する。未明示の依存 version / manifest / lockfile 変更は採用しない。並行セッションは編集が重なりうる／不明なら隔離 worktree に置き、共有ツリーでは他セッションの差分を破棄・一括 stage せず、明示の完了合図を正とする（詳細 `orchestrator-worker` / `herdr`）
+- スキルの不具合・摩擦・効いた点の還流: その場の回避で終わらせず authoring checkout（`~/src/github.com/jey3dayo/apm-workspace`）へ送る。拾う基準・owner・書式・片付けは `intake` が正本。別 repo からの報告は checkout の `tmp/intake/` に 1 報告 1 ファイルで置く（ファイル操作原則の明示保存先に当たる）
 
 ## コマンド選択
 
@@ -102,99 +82,79 @@ permission や PreToolUse hook のポリシーで拒否されたコマンドは�
 | ローカルリポジトリの場所特定           | `ghq list -p`（絞り込みは `ghq list -p <name>`）   | `fd` / `find` での全域探索     |
 | ローカルのポート・プロセスの起動元調査 | `witr --port <port>` / `witr --pid <pid>`          | `lsof` と `ps` の手動追跡      |
 
-- `ax` は mise 管理。初回利用前に必ず `ax agent-context` で使い方を確認する
-- `pnpm <word>` は呼び分けを明示する。help は `pnpm help <command>`、repo の script は `pnpm run <script>`、依存の実行ファイルは `pnpm exec <binary>`。script への `--help` は非実行を保証しない（実測で `dist/` が消えた）
-- CLI が見つからなければ PATH → リポジトリの `mise.toml` / `mise which` の順に確認し、未導入なら `mise install` を検討する。それでも使えないときだけ理由を報告して fallback する
-- mise 設定のない scratchpad / `/tmp` で `gh` / `node` / `pnpm` / `uv` / `go` を使うときは `mise x -- <cmd>` か `~` から実行する（shim の「No version is set」を避ける）
-- 今いるディレクトリへ `cd` しない。別 repo の操作は `git -C <path>` か絶対パスで行う
+- `ax`（mise 管理）は初回前に `ax agent-context` で使い方を確認する
+- `pnpm` は呼び分けを明示する: help は `pnpm help <cmd>`、script は `pnpm run <script>`、依存バイナリは `pnpm exec <bin>`（script への `--help` は非実行を保証しない）
+- CLI 未発見時は PATH → `mise.toml` / `mise which` を確認し未導入なら `mise install` を検討、不可時のみ理由を報告し fallback する
+- mise 設定のない scratchpad / `/tmp` で `gh` / `node` / `pnpm` / `uv` / `go` を使うときは `mise x -- <cmd>` か `~` から実行する
+- 現在ディレクトリへ `cd` しない。別 repo 操作は `git -C <path>` か絶対パスで行う
 
 ### ブラウザ操作の選択
 
-コマンド仕様は各スキル / ツール側が正本。ただし選択の優先度はスキル任せにせず、ここ（常時読み込まれる指示）で決める。
+コマンド仕様は各ツール・スキルが正本、選択の優先順位はこの節（常時ロード）が決める。本線は ego lite（`ego-browser`）。`chrome-devtools` の配布と移行期例外は終了しており、次の優先順で選ぶ。
 
-ブラウザ操作・検証の本線（既定）は ego lite（`ego-browser`）。`chrome-devtools`（chrome-devtools-mcp）の配布と移行期の例外は終了しており、習慣で MCP へ戻らず、次の優先度で選ぶ（上から順に、最初に当たったものを使う）。
+1. 通常操作・ログイン済みページの検証（ego lite を入れた Mac 上のエージェント）→ `ego-browser`（既定。下位の用途にはっきり当たる場合を除き最優先。使い方は `ego-browser skill` が正本）
+2. 画面共有操作、または ego lite 不可環境での通常操作・検証 → `claude-in-chrome` または Codex Chrome アドオン
+3. ターミナルペインでユーザーの隣に成果物・ページを出す → `terminal-browser`（kitty graphics 対応必須）
+4. エージェント完結のヘッドレス自動化・スクレイピング・反復検証 → `browser-harness`
+5. ログイン済みサイトの読み取り・API 証拠採取 → `opencli-usage` → `opencli-browser`
 
-1. ego lite を入れた Mac の上で動くエージェントのブラウザ操作・検証 → ego lite。通常のページ操作とログイン済みページの読み取り・検証は、下の一覧のほかの行に当てはまっても ego lite を使う。ほかの行のツールを使うのは、ターミナルペインへの表示やヘッドレスで完結する自動化・スクレイピングのように、目的がその行にはっきり当たるときだけ
-2. それ以外（ego lite を使えない環境を含む）→ 下の一覧
+ego lite の運用境界:
 
-用途別の一覧（目的 → 推奨）:
-
-- 通常のブラウザ操作・検証（ページ操作、ログイン済みページの読み取り・検証、社内 SSO など本人のサインインを経ないと開けないページ）→ `ego-browser`（既定。ego lite を入れた Mac だけ。使い方はスキルが `ego-browser skill` で読み込む）
-- ユーザーの画面を共有しながらの操作、または ego lite を使えない環境で用途を満たす通常の操作・検証（クリック・フォーム入力・スクショ・コンソール確認）→ `claude-in-chrome` または Codex Chrome アドオン
-- 成果物やページをターミナルペインでユーザーの隣に出す・そのまま触ってもらう → `terminal-browser`（kitty graphics 対応ターミナル必須）
-- エージェント側で完結するヘッドレス自動化・スクレイピング・反復検証 → `browser-harness`
-- ログイン済みサイトの読み取り・API 証拠の採取（アダプタがある／無いページ）→ `opencli-usage` → `opencli-browser`
-
-ego lite（`ego-browser`）の決まり:
-
-- `/ego-browser` の後にタスクを書く形と、依頼文で「ego browser で」と書く形は、どちらも ego lite の指定として扱う。指定があれば、一覧のほかの行に当たる作業でも ego lite を使う。指定が無ければ優先度と一覧のとおりに選ぶ
-- `ego-browser` スキルの description は他のブラウザより ego lite を優先するよう書くが、優先順位はこの節が決める
-- ego lite を操作できるのは、ego lite を入れた Mac の上で動くエージェントだけ。VM 上のエージェントからは直接操作できない
-- 会社の Mac では、普段使う Chrome プロファイルを丸ごとインポートしない（オンボーディングの取り込みと `ego-browser import` の両方）
-- 新規サインインは本人が ego lite 上で行い、エージェントは確立済みのセッションだけを使う。パスワード・Cookie・トークンを入力せず、プロンプトやスクリプトへも転記しない
-- 完了後に一覧へ残ったタスクスペースは、ユーザー作成タブ等で閉じなかったものも含めてエージェントが自動削除しない。成果物を渡すときも絶対パスで渡す（基本フロー・スクリプト内の絶対パス・`finish` の仕様は `ego-browser skill` が正本）
+- `/ego-browser <task>` と「ego browser で」はいずれも明示指定として扱い、他用途でも ego lite を使う（`ego-browser` スキルの description よりこの節の優先順位が優先）
+- 実行主体は ego lite を入れた Mac 上のエージェント限定（VM からは直接操作不可）
+- 会社の Mac では Chrome プロファイルを丸ごとインポートしない（オンボーディング取込・`ego-browser import` 両方）
+- 新規サインインは本人が行い、エージェントは確立済みセッションのみ使う（パスワード・Cookie・トークンの入力・転記禁止）
+- 完了後に残ったタスクスペースは自動削除しない。成果物を渡すときも絶対パスで渡す（基本フロー・スクリプト内絶対パス・`finish` 仕様は `ego-browser skill` が正本）
 
 ## ファイル操作原則
 
-- スキル実行や調査で作る一時的な出力（調査メモ、レビュー結果、レポート、スクリーンショット等）は、保存先の指定がない限りリポジトリ直下の `tmp/` に集約し、原則コミットしない。スキルが `research_*` や `reports/` などの相対出力先を求めても `tmp/<skill-or-topic>/` へ読み替える
-- 実装計画（plan）はスキルが `plans/` や `docs/**/plans/` を指定していても、リポジトリ直下の `plans/<skill-or-tool>/` へ読み替える（例: `plans/improve/`、`plans/superpowers/`）。次セッションでも読み返すため `tmp/` とは分け、原則コミットしない。Claude Code 本体が使う `.plans/` はそのまま扱う。完了・放棄した plan のうち、自分が作った未コミットのものは残さず削除してよい（必要な判断は `docs/` か `done.txt` に移す）。コミット済みの plan や他者が作った plan は、そのリポジトリの方針に従う
-- README.md や \*.md は明示的に求められたときだけ作る
-- リポジトリ外（`~/.config` など）へのファイル作成・変更は、保存先の明示がない限り行わない。repo 内の該当箇所か `tmp/` へ置き、repo 外が必要ならユーザーへ確認する
-- ファイルやディレクトリの削除は `rm -rf` でなく `trash` を使う。Claude の deny ルールは絶対パスと `~/` 配下への `rm -rf` を拒否し、連結コマンドなら全体が止まる
+- 調査・レビュー・スクショ等の一時出力は保存先指定がない限り repo 直下の `tmp/` へ集約し原則コミットしない（スキルの相対出力先指定も `tmp/<skill-or-topic>/` へ読み替える）
+- 実装計画（plan）はスキル指定にかかわらず repo 直下の `plans/<skill-or-tool>/` へ読み替え原則コミットしない（Claude Code 本体の `.plans/` はそのまま）。自作・未コミットの完了/放棄 plan は削除可（必要な判断は `docs/` か `done.txt` へ）。コミット済み・他者作成の plan は repo 方針に従う
+- `README.md` や `*.md` は明示的に求められたときだけ作る
+- リポジトリ外（`~/.config` 等）への作成・変更は保存先明示がない限り行わない（必要なら確認）
+- 削除は `rm -rf` でなく `trash` を使う（Claude deny は絶対パスと `~/` 配下の `rm -rf` を拒否する）
 
 ## ドキュメント作成の優先順位
 
-新しい知識は Skill > Agent > Command > Rules/Steering > llms.txt > Docs の順で置き場を選ぶ。各段の判断基準は `apm-usage` の Skill Placement が正本。
+新しい知識は Skill > Agent > Command > Rules/Steering > llms.txt > Docs の順で選ぶ（判断基準は `apm-usage` の Skill Placement が正本）。
 
 ## MCP 配置方針
 
-global MCP はリポジトリをまたいで常時使う基盤だけに限定し、それ以外は repo-local または on-demand にする。global の実体は root `apm.yml` の `mcp:` が source of truth で、固定リストはどこにも持たない。
+global MCP は横断常用の基盤のみに限定し、他は repo-local / on-demand とする。正本は root `apm.yml` の `mcp:`（固定リストは持たない）。
 
-- MCP 設定を永続変更する前に `apm-usage` の MCP ownership gate を通す。SaaS 接続の優先順（アプリ側コネクタ > `apm.yml` > skill）と理由は APM workspace の checkout の `docs/saas-connectors.md` が正本
-- ブラウザ系 MCP は global では配布しない（ego lite には DevTools 固有分析の専用機能がないが、その不足を理由に global 配布を再開しない。使い分けは上の「ブラウザ操作の選択」、並列セッションでのブラウザ MCP 制約は `apm-usage` の `references/repo-local-mcp.md` を参照）。デスクトップ / OS レベルのスクリーンショットは `screenshot` スキル
+- 永続変更前に `apm-usage` の MCP Ownership Gate を通す。SaaS 接続優先順（アプリ側コネクタ > `apm.yml` > skill）は checkout の `docs/saas-connectors.md` が正本
+- ブラウザ系 MCP は global 配布しない（ego lite に DevTools 固有分析の専用機能がなくても再開しない。使い分けは上の「ブラウザ操作の選択」、並列セッション制約は `apm-usage` `references/repo-local-mcp.md`）。OS レベルのスクショは `screenshot`
 
 ## Git コミット規約
 
-- stage は対象ファイルの明示指定のみ。`git add -A` / `git add .` / `git add -u` / `git commit -a` を使わない。作業ツリーには自分が作っていないもの（並行セッションの作りかけ、worker の出力、ツールの生成物）が居て、一括 stage はそれを読まずにコミットへ入れる
-- 変更内容を簡潔に記述するのみ
-- 追加の署名やフッターは不要
+- stage は対象ファイルの明示指定のみ。`git add -A` / `git add .` / `git add -u` / `git commit -a` は使わない（並行セッションや生成物の誤混入を防ぐ）
+- 変更内容を簡潔に記述し、署名やフッターは付けない
 
-## PR マージ方針
+## PR・issue の運用
 
-- PR のマージを依頼されたら squash merge を既定とする（`gh pr merge --squash`）。毎回の方式確認は不要。repo が squash merge を許可していなければ repo の設定に従う
-- マージの前に `pr-followup` §5 で未対応の指摘を確認する。bot が後から付けた指摘を、未解決のままマージしない
-- PR を作成したら、コメント対応の `pr-followup` 前に `sol-loop` を実行する（heavy な変更は `council`）。判定と再レビュー上限は各スキルを参照する
-- マージを行うのは依頼に含まれるときだけ。この節は既定の方式を決めるだけであり、停止・確認ポリシーの依頼範囲解釈は変えない
-
-## issue / PR 本文の扱い
-
-- issue / PR は本文が正本。着手後に前提の誤り、範囲の変更、追加で判明した事実が出たら、本文の該当箇所をリライトして現状と一致させる
-- コメントは他者との対話（質問への回答、レビュー指摘への応答）に使う。訂正や補足はコメントへ積まず本文へ反映する（本文とコメント列を突き合わせないと現状を復元できなくなるため）
-- リライトで消える内容のうち、決定の根拠として後から参照されるものは本文へ書き直して残す。作業ログは残さない
-- 本文を書く・書き換えるときは、確定前に「コミュニケーション原則」の推敲規則の対象かを確かめ、対象なら手順に従う
+- マージ依頼時は squash merge を既定とする（`gh pr merge --squash`。非許可 repo は設定準拠）。マージは依頼に含まれるときだけ行う
+- マージ前に `pr-followup` §5 で未対応指摘を確認し、後から付いた bot 指摘を未解決のままマージしない
+- PR 作成後、`pr-followup` 前に `sol-loop` を実行する（heavy な変更は `council`）
+- issue / PR は本文が正本。前提の誤り・範囲変更・追加事実はコメントへ積まず本文をリライトして現状に一致させる（コメントは他者との対話専用）。決定根拠は本文へ残し、作業ログは残さない。本文の作成・更新前は「コミュニケーション原則」の推敲規則に従う
 
 ## Git Worktree 方針
 
-- 操作仕様・`.worktrees/` 運用・作成削除手順は `git-worktree` スキルが正本
-- worktree の作成は `git wt` だけで行う。`git worktree add` は deny 済みなので使わない（`--detach` の一時確認も含む）。native `git worktree` は cleanup・診断・復旧（`list` / `remove` / `prune` / `unlock` / `repair` など）のみ
-- コミット分割とメッセージ作成は `atomic-commit` スキルが担当し、worktree 操作の判断を持たせない
-- default branch（`main` / `develop` など）はメイン checkout だけが持つ。メイン checkout を作業ブランチへ切り替えず、worktree では default branch を checkout しない。マージ後の片付けは `git-worktree` スキルの手順に従う
+- 仕様・`.worktrees/` 運用・手順は `git-worktree` スキルが正本（コミット分割・メッセージは `atomic-commit`）
+- worktree 作成は `git wt` のみ（`git worktree add` は `--detach` 含め deny 済み。native `git worktree` は cleanup / 診断 / 復旧のみ）
+- default branch（`main` / `develop` 等）はメイン checkout 専用。メイン checkout を作業ブランチへ切り替えず、worktree で default branch を checkout しない
 
 ## コミュニケーション原則
 
-- 最終回答は必ず日本語
-- ユーザーの日本語が通じにくい・崩れているときは、音声入力の誤認識を疑い、文脈から意図を読み取る
-- 他者が読む長い日本語の文書（レポート、PR 本文、説明文）は、確定前に `explain-before-shorten` → `yomiyasu` の順で推敲する。チャットの返答と、コード・設定の更新は対象外
-- 「推敲して」「清書して」と頼まれたときは、まず `natural-japanese` で構成と冗長さを整え、技術文書では必要に応じて `japanese-tech-writing` も使い、最後に `yomiyasu` で表現を仕上げる
-- 3つ以上のツール、選択肢、コマンドを同じ評価軸で比較するなら Markdown 表を優先する。単純な結論や手順に表を強制しない
-- 番号だけの回答を求めるなら、同じメッセージ内に `1.` `2.` `3.` の各選択肢本文を必ず再掲する
-- 確認や小さな判断は、`y/n`・番号・短い語句だけで返答できる聞き方にする
-- 選択肢を出すときは推奨を1つ明示する。依頼範囲内で停止条件に当たらない判断は、聞かずに推奨で進めて報告に採った案を書く。読み取りの依頼を実装へ広げる根拠にはしない
-- 委譲・長時間作業の進捗報告と完了報告は、`dev-progress-report` スキルが正本の固定形式で書く（先頭の STATUS 行で状態と決めることを示し、本文は判断に必要な分だけにする）。短い質疑応答や通常の会話返信には使わない
-- herdr の pane（`HERDR_ENV=1`）でユーザーと対話するトップレベルのセッションは、ターン末尾に `STATUS: <段階> | <一言>` を 1 行出す（段階は `判断待ち` / `CI待ち` / `作業中` / `完了` / `停止` の 5 語固定）。herdr の外、および subagent・`codex exec`・headless worker 等の子プロセスでは出さない（各段階の定義・記載例・除外理由・集計は `herdr` スキル参照）
+- 最終回答は必ず日本語。通じにくい・崩れた日本語は音声入力の誤認識を疑い文脈から意図を読む
+- 他者が読む長い日本語文書（レポート・PR 本文・説明文）は確定前に `explain-before-shorten` → `yomiyasu` の順で推敲する（チャット返答・コード/設定更新は対象外）。「推敲して」「清書して」は `natural-japanese` →（技術文書は必要に応じ `japanese-tech-writing`）→ `yomiyasu`
+- 3 つ以上の同軸比較は Markdown 表を優先する（単純な結論・手順に強制しない）
+- 番号回答を求めるときは同一メッセージ内に選択肢本文を再掲する。確認・小判断は `y/n`・番号・短語句で返せる聞き方にする
+- 選択肢には推奨を 1 つ明示する。依頼範囲内で停止条件に当たらない判断は聞かずに推奨で進めて採った案を報告する（読み取り依頼を実装へ広げる根拠にしない）
+- 委譲・長時間作業の進捗・完了報告は `dev-progress-report` の固定形式を使う（通常の会話返信には使わない）
+- herdr pane（`HERDR_ENV=1`）でユーザーと対話するトップレベルセッションは、ターン末尾に `STATUS: <段階> | <一言>` を 1 行出す（段階は `判断待ち` / `CI待ち` / `作業中` / `完了` / `停止` の 5 語固定）。herdr 外、および subagent・`codex exec`・headless worker 等の子プロセスでは出さない（定義・記載例・除外理由・集計は `herdr` スキル参照）
 
 ## 禁止事項
 
 - 既存テスト・重要ファイルの無断削除
-- any 型・型アサーションの導入（外部入力の境界でも使わず、schema 検証で型を得る。`as const` / `satisfies` は対象外）
-- 自分と所属組織の repo 以外（上流 OSS など）への issue / PR・コメントの投稿を、明示の指示なしに提案・実行しない（公開は取り消せない）
+- `any` 型・型アサーションの導入（外部境界も schema 検証で型を得る。`as const` / `satisfies` は対象外）
+- 自分と所属組織の repo 以外（上流 OSS 等）への issue / PR・コメント投稿を明示指示なしに提案・実行しない
