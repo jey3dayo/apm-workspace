@@ -68,7 +68,7 @@ pane=$("$HOME/.agents/skills/herdr/scripts/find-agent.sh" -q --kind claude --tit
 ### House rules
 
 - 外部チャネル（inbox 等）送信後は必ず `find-agent.sh` で name/pane を読み直し `herdr agent prompt <name> "..." --wait` で起こす（送信成功 ≠ 到達）
-- 同一 checkout 並行作業は共通ガイド・`orchestrator-worker` 準拠（重なり得る・不明なら隔離 worktree、共有ツリーで他セッション差分を消さない、完了は idle でなく明示合図 `DONE` 等が正）
+- 同一 checkout 並行作業は `orchestrator-worker` 準拠（重なり得る・不明なら隔離 worktree、共有ツリーで他セッション差分を消さない、完了は idle でなく明示合図 `DONE` 等が正）
 - server を勝手に再起動・stop・kill しない（互換エラー時も `herdr status` と失敗コマンドを報告して確認）
 - 自作以外の workspace / tab / pane / session を閉じない。明示なしに新 workspace / tab / worktree / cwd を作らない（「ペインを作って」は `herdr pane split --current`）
 - 背景作業は `--no-focus`。ID は JSON レスポンスから読む

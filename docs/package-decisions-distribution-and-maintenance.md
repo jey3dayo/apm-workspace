@@ -450,3 +450,11 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
 
 - 実測: APM 0.39.2（現行 pin）で、隔離コピーに pin 変更なしで `apm lock` を実行すると、`generated_at` を除いて差分 0 件だった。`version` の書き換えも `carried_licenses` の追加も再現しない。
 - 結論: 0.35 / 0.36 系で見えた揺れは現行 APM では出ないため、`scripts/upgrade-deps.sh` への書き戻し処理は足さない。再発したら lock の確認は `resolved_commit` を見る。
+
+## 常時ロード文書 2 件を最小ハーネスへ縮めた（2026-12-05）
+
+- 決めたこと: 常時ロードに残すのは、忘れると実害が出る停止条件・ハードな環境事実・正本へのポインタだけにする。`catalog/.apm/instructions/ai-collaboration.instructions.md` は 16,262 bytes から 6,869 bytes、ルートの `AGENTS.md` は 7,057 bytes から 1,474 bytes になった。
+- 削除: 「事実確認」（`principle-prove-it-works` と重複）、「コマンド選択」（CLI 選好表）、`chrome-devtools` 配布の完了済み履歴。
+- 移管: 検証粒度（DoD）・独立レビュー・並行セッション・依存変更の規約は `orchestrator-worker` へ、YAML 内ロジック・設定コメント・回帰テストの観点は `polish` へ最小限だけ追記した。それ以外（開発原則・MCP 配置・Git 規約・ownership 表・rollout）は既存の `apm-usage` / `atomic-commit` / `pr-followup` / `git-worktree` / `docs/native-distribution.md` を正本とし、本文へ写していない。
+- 矛盾の解消: 推敲は `explain-before-shorten` → `yomiyasu` の 1 本にし、`natural-japanese` は名前で呼ばれたときだけにした（2026-11-06 の決定に合わせた）。削除済みの `llms.txt` を知識レイヤー優先順（`apm-usage`）から外した。コメントは「書かない」側に寄せ、`polish` へ移した設定コメントの契約だけを残した。
+- 未解決: `AGENTS.md` の `~/.config/mise/config.dev.toml` と、本ファイルの `~/.config/mise/config.workstation.toml` は名前が食い違う。repo 内では実ファイル名を確定できなかったため、`AGENTS.md` の表記は変えていない。
