@@ -3,149 +3,44 @@ name: mise
 description: >-
   mise.toml task design (run vs depends DAG, [task_config].includes, global vs
   repo-local task placement), tool and npm:/pipx: version pinning, `mise upgrade`
-  and minimum_release_age, Windows run_windows, and `mise bootstrap` /
-  `[dotfiles]` / Brewfile migration. For APM workspace rollout use apm-usage.
+  and minimum_release_age, and `mise bootstrap` / `[dotfiles]` / Brewfile
+  migration. For APM workspace rollout use apm-usage.
 ---
 
-# mise - Task Runner Configuration
+# mise — Task Runner & Tool Configuration
 
-Design, review, and fix `mise.toml` configurations: task dependency graphs, tool/package management, and workflow automation.
+Design, review, and fix `mise.toml` configurations: task dependency graphs, tool/package pinning, and declarative machine bootstrap.
 
-## First Response Checklist
+## Mode & Overrides
 
-Classify the request into one mode and answer from that mode only:
+Classify first and answer from that mode only:
 
-1. Project-local repository mode — the user is editing a repository-owned `mise.toml`.
-   - Prefer a single root `mise.toml` for small or medium task sets
-   - For large repos, use `[task_config].includes` only when task families have clear owners (DB, env/dotenvx, secrets, infra, deploy, tools) — see `references/task-family-splitting.md`
-   - Treat the repo's existing task names, workflow semantics, and source-of-truth rules as authoritative
-2. User-global / dotfiles mode — the user is managing `~/.config/mise` or personal toolchains.
-   - Split layouts are valid here: settings-only `config.toml`, `MISE_CONFIG_FILE` entry points such as `entry.workstation-unix.toml`, `entry.ci.toml`, and `entry.workstation-windows.toml`, plus `MISE_ENV` overlays such as `config.shared.toml` and `config.workstation.toml`; see `references/task-config-includes.md`
-   - Treat `~/.config/mise/tasks/` as an explicit opt-in surface for tasks intentionally available from any directory; keep dotfiles maintenance in a separate directory such as `~/.config/mise/local-tasks/` by default
-   - `entry.workstation-windows.toml` and `windows_default_*_shell_args` usually belong here unless the repository explicitly vendors its own Windows shell policy
+1. Project-local repository mode (default): single root `mise.toml` for small/medium repos; split via `[task_config].includes` only when task families have clear owners (`references/tasks-and-layout.md`). Always read the repo's `AGENTS.md` and actual `mise.toml` first — existing task names, DAG semantics, and source-of-truth rules override generic defaults.
+2. User-global / dotfiles mode (when mentioning `mise bootstrap`, `[dotfiles]`, `~/.config/mise`, or personal toolchains): split configs via `config.toml` (settings-only), `MISE_ENV` overlays, and `MISE_CONFIG_FILE` entrypoints. Treat `~/.config/mise/tasks/` as explicit opt-in for cross-repo visibility; keep dotfiles maintenance and credential-dependent or destructive tasks in a repo-local directory such as `local-tasks/` (split out only the safe subset if global exposure is needed).
 
-If the request mentions `mise bootstrap`, `[dotfiles]`, personal/global setup, or `~/.config/mise`, treat it as user-global. Otherwise default to project-local.
+## Core Task Rules
 
-## Global vs Repository-Local Tasks
+- `depends`: declarative prerequisites enabling parallel DAG execution; `run`: serial execution of what this task does. Never call `mise <task>` inside `run` strings — use `{ task = "x" }`.
+- Aggregate tasks (`check`, `lint`) coordinate independent prerequisites with `depends`-only. Tasks that mutate the same files must run serially via `run = [{ task = "a" }, { task = "b" }]`.
+- Mark internal DAG sub-tasks `hide = true` rather than inlining them into `run` (preserves parallelism while keeping `mise tasks` clean). Move >3 lines of shell logic into `scripts/` or `mise-tasks/` so TOML stays an interface.
+- Keep routine aggregates (`update`, `check`, `ci`) non-destructive; put reset/clean/prune/deploy/restore behind explicitly named tasks.
+- Section order: `[settings]` → `[env]` → `[tools]` → `[tasks]` (commands → aggregates → meta-tasks). Use lowercase-kebab-case with `description` on every task.
 
-- Determine both operational scope and exposure need from the real `dir`, runner path, data paths, environment and credential dependencies, and intended invocation. Do not infer placement from a family name such as `backup` or from machine-wide data scope alone.
-- Default dotfiles and PC-maintenance tasks to repository-local includes even when they operate machine-wide state. Versioning and operating machine configuration in `~/.config` does not require exposing the commands in unrelated repositories.
-- Use `~/.config/mise/tasks/` only when the user explicitly wants repeated cross-directory invocation and the whole exposed task family is suitable for that visibility.
-- Keep credential-dependent or destructive task families repository-local by default. If only a safe subset truly needs global access, split that subset instead of exposing sibling tasks such as `restore-inplace`, `prune`, or `cleanup`.
-- Keep a project task repository-local when it operates one repository's files, service, environment, credentials, or lifecycle. Define it in that repository's `mise.toml` or repository-local includes.
-- Keep mise task placement separate from Agent skill placement. Task descriptions plus a named helper are often sufficient; add an Agent skill only when reusable, non-obvious operational guidance exceeds the task interface. Coordinate APM placement with `apm-usage` when that is the actual request.
+## Tool Pinning & Bootstrap
 
-## Repository Overrides
+- Declare npm/Python CLIs in `[tools]` as `"npm:<pkg>"` / `"pipx:<pkg>"` (never `npm install -g` / `pip install --user`). Pin concrete versions in committed repo configs; add only tools actually invoked by tasks/setup.
+- pnpm exception: pin only in `package.json` `packageManager`, omit pnpm from `[tools]`, and set `[settings] idiomatic_version_file_enable_tools = ["pnpm"]`. Never use `npm:pnpm` or corepack.
+- Full pinning policy, pipx/age caveats, and macOS `.app` codesign troubleshooting: `references/tool-management.md`.
+- `mise bootstrap` (`[bootstrap.packages]`, `[dotfiles]`, Brewfile migration, `packages prune` safety): `references/bootstrap.md`.
 
-When the request targets a specific repository, read its local guidance and the actual `mise.toml` before falling back to generic advice:
+## Common Pitfalls & Review
 
-- Prefer repo-local `AGENTS.md`, task docs, and current task names as authoritative
-- Derive task meaning from the real `run` / `depends` graph, not from naming alone
-- Repo-documented source-of-truth and generated-output rules override this skill's generic defaults
-- If the repository has a dedicated workflow skill for its rollout model, use that skill for repo-specific routing
-
-## Core Rules
-
-### run vs depends
-
-- `run`: WHAT this task does (imperative, executes serially)
-- `depends`: WHAT must finish BEFORE (declarative, builds global DAG, enables parallelism)
-
-```toml
-[tasks.test]
-description = "Run test suite"
-depends = ["build", "lint"]  # build & lint run in parallel
-run = "cargo test"
-```
-
-- Never call `mise <task>` inside run strings — use `{ task = "x" }`
-- Never put ordering logic in `run` that belongs in `depends`
-- Keep >3 lines of shell out of `run` arrays; place long scripts in `mise-tasks/` or `scripts/`
-- Treat task TOML as an interface: keep its description, working directory, environment, dependencies, platform route, and one runner; move branching, cleanup, and command sequences into a named helper.
-- Keep routine aggregate tasks non-destructive. Put reset, clean, prune, deploy, and in-place restore behind explicitly named tasks rather than including them in a generic `update`, `check`, or `ci` task.
-
-### Aggregation vs alias
-
-- Aggregation tasks (`check`, `lint`) coordinate independent prerequisites — prefer `depends`-only
-- Tasks that write the same files are not independent — run them serially with `run = [{ task = "a" }, { task = "b" }]` instead of listing them in `depends`
-- `alias = ["b"]` is optional CLI sugar; a task named `deploy` or `format` is not an alias unless it declares `alias = [...]`
-
-### Entry points vs internal sub-tasks (`hide = true`)
-
-- When a task exists only as a `depends` component of an aggregate (e.g. `lint:eslint`, `lint:stylelint` under `lint`), keep it as a separate task for DAG parallelism but mark it `hide = true` so `mise tasks` lists only user-facing entry points
-- Hidden tasks still run via `depends` and remain directly runnable with `mise run <name>`; only listing/completion visibility changes
-- Prefer "hide internal parts" over "inline them into the aggregate's `run` list" — inlining serializes independent work and loses parallelism
-- If many sub-tasks are thin 1:1 wrappers around package-manager scripts, move the shell implementation to the package scripts (source of truth) and keep mise tasks as declarations of entry points + DAG only
-
-### Configuration structure
-
-Section order: `[settings]` → `[env]` → `[tools]` → `[tasks]`.
-Within `[tasks]`: individual commands → aggregation tasks → aliases/meta-tasks, with separator comments (`# === Commands ===`).
-
-### Naming
-
-- Single-task commands: action-first names (`format`, `validate`, `lint`)
-- Orchestration workflows: workflow names (`check`, `verify`, `deploy`, `upgrade`)
-- lowercase-kebab-case, always include `description`, group related tasks with common prefixes
-- Prefix meta-tasks with `+` only when the repository already uses that convention
-
-### Tool and package management
-
-- Declare ALL npm/Python packages in `[tools]` as `"npm:<pkg>"` / `"pipx:<pkg>"`; never `npm install -g` or `pip install --user`
-- Shared repositories: pin concrete LTS majors or exact patches (`node = "24"` or `node = "24.15.0"`); personal global configs may use symbolic channels (`node = "lts"`)
-- Resolve the newest acceptable version first, then record the concrete version — no floating channels in committed configs or CI
-- Add tools to `[tools]` only when tasks or documented setup flows actually invoke them
-- pnpm is the pinning exception: the version lives only in `package.json` `packageManager` (CI's `pnpm/action-setup` reads it, so a mise.toml pin is a drifting duplicate). Put no pnpm line in `[tools]`; set `[settings] idiomatic_version_file_enable_tools = ["pnpm"]` so mise reads package.json. Never use the `npm:pnpm` backend or corepack (Node 25+ no longer ships it)
-- Migration from `global-package.json`, pinning policy, pipx/CI caveats: [configuration guide](references/tool-management-configuration.md) and [integration guide](references/tool-management-integration.md)
-
-## mise bootstrap (user-global / dotfiles mode)
-
-`mise bootstrap` is declarative machine setup: OS packages, repos, dotfiles, macOS defaults, launchd/systemd units, login shell, tools, and a final `[tasks.bootstrap]`. Classify these requests as user-global / dotfiles mode.
-
-- Config keys must be nested tables (`[bootstrap.packages]`, not flat `bootstrap = ...`)
-- Package backends: apk/apt/dnf/pacman/brew/brew-cask/mas; cask support is native (no Homebrew required); pin versions via name suffix (`brew:postgresql@17`), values are `"latest"`
-- `packages import` is brew-formulae-only; `packages prune` is opt-in and prefix-inventory based — always `--dry-run` first
-- Declarative sections converge idempotently; the custom `[tasks.bootstrap]` hook must be kept idempotent by the user
-
-Sections, subcommands, prune safety, and Brewfile migration: `references/bootstrap.md`.
-
-## Review Workflow
-
-0. Classify the request: project-local vs user-global / dotfiles
-1. Structure: section ordering and task organization
-2. Dependencies: `depends` vs `run` usage; run `mise task deps <task>` to visualize the DAG
-3. Parallelism: aggregation tasks that serialize independent work
-4. Aliases: conflicts and intuitive naming
-5. Task families: many DB/env/dotenvx/secrets/infra/deploy/tools tasks → consider responsibility-based include files
-
-For repository-specific reviews, additionally verify the answer:
-
-- Preserves the repo's documented lightweight-check, deep-verify, refresh, and deploy semantics where they differ
-- Does not treat generated outputs as editing surfaces when the repo separates them from authoring surfaces
-- Does not bake local Windows workstation PATH/shell failures into a mac/Linux-first task contract
-- Separates task behavior as implemented from description wording that could be clearer
-
-## Common Issues
-
-| Issue                                                | Fix                                                                        |
-| ---------------------------------------------------- | -------------------------------------------------------------------------- |
-| `run = "mise build && mise test"` (nested processes) | `run = [{ task = "build" }, { task = "test" }]`                            |
-| `{ task = "build" }` at the head of `run`            | Move to `depends = ["build"]`                                              |
-| Serial `{ task = ... }` list of independent tasks    | Aggregate with `depends` for parallel execution                            |
-| `run_windows` syntax mismatched with actual shell    | Inspect the real shell first; see `references/windows-shells.md`           |
-| Generated `mise.toml` rejected after formatting      | Fix the template/generator; exclude generated outputs from formatter tasks |
+- Nested `run = "mise a && mise b"` → `run = [{ task = "a" }, { task = "b" }]` (or `depends` if independent).
+- `{ task = "build" }` at the start of `run` → move to `depends = ["build"]`.
+- Verify DAG changes with `mise tasks ls` and `mise task deps <task>` without executing destructive DB/secret/deploy tasks.
 
 ## References
 
-Load as needed:
-
-- `references/best-practices.md` — full run-vs-depends mental model, command composition patterns, advanced features (`depends_post`, `wait_for`, `retry`, `timeout`), CI integration, performance
-- `references/bootstrap.md` — mise bootstrap sections, packages subcommands/backends, prune safety, Brewfile migration
-- [mise.toml template index](references/config-templates.md) — configuration templates, task patterns, CI/CD, and a checklist
-- `references/current-patterns.md` — real-world dotfiles task patterns
-- `references/task-family-splitting.md` — project-local split rules for DB/env/secrets/infra/deploy/tools families
-- `references/task-config-includes.md` — user-global `[task_config].includes` split guidance
-- `references/windows-shells.md` — Windows shell selection, `run_windows` syntax, quoting, generated-file pitfalls
-- [Tool management index](references/tool-management.md) — version pinning policy, npm/pipx migration, troubleshooting
-- `resources/examples/npm-package-migration.md` — worked npm migration example
-- `resources/templates/mise-config-template.toml` — starter template
+- `references/tasks-and-layout.md` — `[task_config].includes` for user-global and project-local task families, dotenvx `usage` args
+- `references/tool-management.md` — version pinning, pnpm exception, `minimum_release_age`, macOS `._*` codesign fix
+- `references/bootstrap.md` — `mise bootstrap` sections, CLI, `packages import`/`prune` safety, Brewfile migration
