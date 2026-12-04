@@ -94,3 +94,7 @@ x 2026-11-17 2026-11-13 learning-intake 報告「Explicit Opus review cannot be 
 x 2026-11-17 2026-11-06 learning-intake 報告「agmsg-deployed-unrendered-template」(20261106-1930) を不採用にする：agmsg 依存と agmsg-delegation は PR #150 以降で撤去済みで、直す対象が存在しない +apm
 x 2026-11-17 2026-11-13 learning-intake 報告「ship-pr-issue-link」(20261113-1251) を対応済みとして閉じる：中核は同日の PR #142 で ship の PR 行に反映済み。残差2点（issue 無し時の明記、PR テンプレートの節構成への整合）は 2026-11-17 の受入れで ship へ追記した +apm
 x 2026-12-04 2026-11-13 削除済み bats への参照を整理する：tier 表と helper allowlist の一致テストは #126（d8c431f）で tests/run-codex-worker.bats ごと消えたが、references/models.md の『テストが落ちる』の保証、run-codex-worker.sh・run-cursor-worker.sh・run-opencode-worker.sh のコメント、AGENTS.md の focused tests が残っている。完了条件：一致テストを戻すか、参照と保証の記述を消すかを決めて 5 箇所を揃え、validate:workspace が通った +apm +orchestrator @task 完了：run-*-worker.sh は削除済み、models.md・AGENTS.md の該当記述も解消済み（rg 0 件）で validate:workspace 通過を確認
+x 2026-12-04 2026-10-09 orchestrator-worker の自己判定で model ID を確認する手段を決める：破棄。発端のセッション側の事情が変わり、この repo では models.md の版管理（最終照合 2026-11-24）と fail closed の規則で代替できている +apm +orchestrator
+x 2026-12-04 2026-11-13 luna xhigh と terra medium を実タスクで比べる：破棄。models.md の照合（2026-11-24）はこの比較なしで更新され、モデルの顔ぶれの変化が速く実測の有効期間が短い。必要になったら新規に積み直す +apm +orchestrator
+x 2026-12-04 2026-11-13 native:sync の rehearsal で本来の HOME の ssh 設定を効かせる：見送りと決定。--https が標準手順として定着したため、仮 HOME の隔離は崩さない（docs/native-distribution.md） +apm +native
+x 2026-12-04 2026-11-13 upgrade:deps が pin 変更なしでも lock の版表記を書き換える件：解消済みとして閉じる。APM 0.39.2 で pin 変更なしの apm lock は generated_at 以外の差分 0 件（docs/package-decisions-distribution-and-maintenance.md） +apm

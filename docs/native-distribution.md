@@ -111,6 +111,7 @@ backup 複製内で `migrate_roots` と `reinstate_entries` を通し、allowlis
 手順 B は切り替え・通常更新とも共通。push 済み checkout で `mise run native:sync` を実行する（local HEAD と `origin/main` の一致・clean tree を確認）。
 
 - **オプション**: SSH 不可環境は `mise run native:sync -- --https`（checkout の `tmp/native-https/` に専用 Git config を生成し既存設定非変更）、SHA 明示は `--source-ref <SHA>`。
+- **rehearsal は本来の HOME の ssh 設定を使わない**: rehearsal は仮 HOME で動くため、`~/.ssh/config` の `Include` が仮 HOME 基準で展開され、port 22 遮断のネットワークでは clone が落ちる。この場合は `--https` を使う（標準手順として定着済み）。ssh 設定だけ本来の HOME を使わせる仕組みは、仮 HOME の隔離を崩すため作らない（2026-12-04 決定）。
 - **承認オプション**: rehearsal に `dropped.txt` / `skipped.txt` があると実 HOME 書換前に停止する。内容を確認し完全一致する `--allow-drop <root>/<entry>` / `--allow-skip <root>/<entry>` を指定して再実行する（pristine な `auto-approved-skips.txt` と `.claude/skills/synced` は指定不要・指定すると拒否。allowlist 外 `lost` と `baseline_skips` は許可不可）。
 - **ログと世代間引き（`retention`）**: 実行ログ・backup・rehearsal は `tmp/native-sync/<UTC>.<suffix>/` に作られる。全 stage 完走後、成功世代（`after-counts.txt` / `before-counts.txt`、`migrate.log` の stamp と完了行、`native-migrate-<UTC>.txt` の `moved`/`done` 一致・symlink 不使用・rollback/失敗痕跡なし、manifest 退避整合、一意 stamp をすべて満たす世代）のうち、**直近 3 世代にも直近 7 日以内にも入らない世代**（実行ディレクトリ・`<root>.bak-<UTC>`・`native-migrate-<UTC>.*`・`apm.yml.<UTC>.bak`）を削除し `retention-report.txt`（`pruned` / `retained` / `unjudged`）を残す（cache 退避・`*.pre-apm-mcp-*`・`tmp/native-https` は対象外。retention 失敗は配布完了済みのため rollback 不要）。
 
