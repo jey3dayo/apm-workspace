@@ -42,5 +42,5 @@ description: Use when measuring function-level Cognitive or Cyclomatic Complexit
 
 - 同名呼び出しの再帰扱い（誤判定）: `fn build` 内の `x.build()`、`fn new` 内の `Vec::new()`、`fn default` 内の `Bar::default()`、`toString()` 内の `this.a.toString()` 等を 1 回ごと +1 誤加算する（TS / Rust 共通）。cyclomatic が小さいのに cognitive だけ高いのが手がかり — 本体の同名呼び出し数と差の整合を確認する
 - dispatcher: フラットな `switch` / `match` は cognitive +1 のみ。上位に来る dispatcher は case 内ネストが原因（dev モックは除外、本番は case 単位で確認）
-- 他ツール差: biome `noExcessiveCognitiveComplexity` とは値が食い違うためしきい値を流用しない
+- 他ツール差: biome の `noExcessiveCognitiveComplexity`（既定 `info` の opt-in ルール）とは値が食い違うためしきい値を流用しない
 - 採用判断: いきなり `--max-cognitive` gate にせず report タスクから始める（`--max-cognitive N` は超過時のみ非ゼロ終了・stderr 空なので違反関数は JSON から抽出）。clippy の `cognitive_complexity` は既定無効（`restriction`）のため Rust の関数単位ランキングで特に有効。全量走査が速いため差分測定や `--cache` は遅さ実測後に検討する
