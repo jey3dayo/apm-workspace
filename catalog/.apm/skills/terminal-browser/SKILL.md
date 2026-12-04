@@ -10,23 +10,19 @@ description: >-
 
 # terminal-browser
 
-`terminal-browser open <url|path>` がターミナルペインに実ブラウザ（Chromium）を出す。URL と同じ書式でローカル HTML パスも開けるので、**ページを書いて開くだけで成果物をユーザーの隣に可視化できる**。コマンドの正確な仕様は `terminal-browser --help` / `terminal-browser action --help` が正本で、ここには書き写さない。
+`terminal-browser open <url|path>` でターミナルペイン内に実 Chromium を開く（ローカル HTML パスも可）。正確な仕様は `terminal-browser --help` / `terminal-browser action --help` が正本。
 
-## 基本の使い分け
+## 使い分け
 
-- 会話の隣に見せる: `terminal-browser open --split right <url>`（`down` / `left` / `up` も可）。`--split` 無しは現在ペインを乗っ取るので、エージェントからの起動では常に `--split` を付ける
-- 開いているタブの確認: `terminal-browser ls`（browser key / tab id が action の selector になる）
-- タブの自動操作: `terminal-browser action -- <command>`。agent-browser 互換 CLI で、`snapshot` / `click @e14` / `fill @e3 "text"` / `eval "expr"` などを現在ターミナルタブのアクティブタブへ送る
-- リモートの localhost プレビュー: `terminal-browser open --ssh <user@host> <url>`。ブラウザはローカルで動き、ネットワークリクエストだけをリモート経由にする。リモート側へ terminal-browser を直接インストールして使うのは描画が全フレーム転送になり非推奨
-- ブラウザ技術でターミナルアプリを作る場合は `--app-mode`（`--preload` / `--main-script` 併用）。実例は zenbu-labs/terminal-code
+- 隣に見せる: `terminal-browser open --split right <url>`（`down`/`left`/`up` 可）。`--split` なしは現在ペインを乗っ取るためエージェント起動では必ず付ける
+- タブ確認・自動操作: `terminal-browser ls`（`browser key` / `tab id` 取得）→ `terminal-browser action -- <cmd>`（agent-browser 互換: `snapshot` / `click @e14` / `fill @e3 "text"` / `eval "expr"` 等）
+- リモート localhost プレビュー: `terminal-browser open --ssh <user@host> <url>`（ローカル描画・ネットワークのみリモート経由。リモート側直接導入は全フレーム転送になり非推奨）
+- ターミナルアプリ化: `--app-mode`（`--preload` / `--main-script` 併用。例: `zenbu-labs/terminal-code`）
 
-## ハマりどころ
+## 注意・検証への組込み
 
-- kitty graphics protocol 対応ターミナル必須（ghostty / kitty / cmux / VSCode など）。macOS 標準 Terminal.app と Windows は不可。描画されないときはまずターミナル対応を疑う
-- `action` が既存ペインでなく新規 Chrome を操作することがある。狙いのタブに当たらないときは `terminal-browser ls` で selector を確認し、`--browser <key> --tab <id>` を明示する
-- Herdr / 非 macOS Ghostty では split が壊れることがある（現状は upstream issues で確認）。split が壊れる環境では `--split` を諦めて専用タブで開いてもらう
-- Codex sandbox 内では pane 検出に必要な内部コマンドがブロックされるため、escalated permissions で実行する（upstream の codex overlay と同旨）
-
-## 検証への組み込み
-
-ユーザーが UI 変更を一緒に見たいと頼んだとき、スクリーンショットで終えず、対象ページを `--split right` で開いてユーザーが直接触れる状態にする。頼まれていないときは、エージェント自身の確認を `action -- snapshot` / `eval` で行い、ペインは作らない。
+- kitty graphics protocol 対応ターミナル必須（ghostty / kitty / cmux / VSCode 等。Terminal.app・Windows 不可）
+- `action` が別 Chrome を叩く場合は `terminal-browser ls` で selector を確認し `--browser <key> --tab <id>` を明示
+- Herdr / 非 macOS Ghostty では split が壊れることがあるため専用タブで開く
+- Codex sandbox 内は pane 検出がブロックされるため escalated permissions で実行
+- ユーザーが一緒に見たいと頼んだときはスクショで終えず `--split right` で開く。頼まれていない自己確認は `action -- snapshot` / `eval` で行いペインを作らない
