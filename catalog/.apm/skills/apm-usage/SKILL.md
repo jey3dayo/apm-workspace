@@ -12,295 +12,111 @@ description: >-
 
 # APM Usage
 
-Route work in the APM workspace by ownership first, then choose the smallest task that matches the intent.
-
-The authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`; "the checkout" below) is where every edit happens. On the native HOME, `~/.apm` holds only the APM consumer state (rendered manifest, lock, `apm_modules`, migrate records) and is not a git checkout: never edit there.
+Route work in the APM workspace by ownership first, then run the smallest task matching the intent. Every edit happens in the authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`; "the checkout"). On the native HOME, `~/.apm` holds only consumer state and is never an editing surface (except placing private skills under `~/.apm/skills/`).
 
 ## Ownership
 
-Paths in this section are relative to the checkout.
+Paths are relative to the checkout.
 
-- Edit `.apm/skills/**` for skills that operate only on this APM workspace.
-- Edit `catalog/.apm/skills/**` for personal skills that should be available
-  in the global automatic rollout.
-- Edit `catalog/.apm/instructions/ai-collaboration.instructions.md` (the global guide), `catalog/commands/**` and `catalog/rules/**` for shared guidance; shared agents live in `catalog/.apm/agents/`, with target-specific packages under `catalog/agents/<target>/.apm/agents/`. When creating or changing an agent definition, read the model-assignment rules in `orchestrator-worker` first: an agent whose judgement drives a production change, an approval, or a rejection carries no `model:` and inherits the parent's.
-- Edit `optional-skills/<id>/**` for skills that should be tracked
-  here but installed only by selected repositories.
-- Treat each optional skill directory as an individually installable package;
-  the `optional-skills` collection root has no package manifest.
-- Edit the root `apm.yml` and `apm.lock.yaml` for dependency selection and accepted upstream state.
-- Edit `README.md`, `llms.txt`, and `docs/**` only for workspace-owned prose.
-- Treat `.claude/skills/**` and `.agents/skills/**` as runtime
-  bridges for workspace-only skills: create or repoint the per-skill symlinks
-  there, but never edit skill content through them.
-- Treat `apm_modules/` and deployed targets as generated state, not editing surfaces.
-- For an external dependency listed in `apm.yml` / `apm.lock.yaml`, edit the upstream repository checkout when that checkout is the user-specified source of truth. Commit and push there first, then accept the new resolved commit through the checkout.
+- `.apm/skills/**`: workspace-only skills. Maintain `.claude/skills/<id>` and `.agents/skills/<id>` symlink bridges; never edit through the bridges.
+- `catalog/.apm/skills/**`: global personal skills (use `writing-for-agents` for new/migrated skills).
+- `catalog/.apm/instructions/ai-collaboration.instructions.md` (global guide), `catalog/.apm/instructions/claude-md-design.instructions.md` (scoped rule), `catalog/claude/rules/model-policy.md` (manual Claude-only rule). Shared agents: `catalog/.apm/agents/`; target-specific agents: `catalog/agents/<target>/.apm/agents/` (follow `orchestrator-worker` model-assignment rules: agents driving production change, approval, or rejection omit `model:` to inherit the parent).
+- `optional-skills/<id>/**`: independently installable repo-scoped skills (collection root has no manifest; never add to root `apm.yml`).
+- `manual-skills/.apm/skills/**` + `manual-skills/upstreams/**`: upstream skills that fail the normal managed lane (symlinks, packaging quirks, missing files, incompatible layout). Promote to `catalog/.apm/skills/<id>/` once tuned over time.
+- Root `apm.yml` + `apm.lock.yaml`: external global dependencies and accepted resolutions. For a user-specified upstream checkout, edit/commit/push upstream first, then bump the pin here.
+- `README.md`, `llms.txt`, `docs/**`: workspace prose only (do not restage catalog unless `catalog/**` changed).
+- `apm_modules/` and deployed targets (`~/.claude/`, `~/.codex/`, `~/.agents/skills/`): generated/cache state — never hand-edit.
 
 ## MCP Ownership Gate
 
-Before any persistent MCP configuration write:
+Before any persistent MCP write:
 
-1. Inspect the checkout's root `apm.yml`, ownership guidance, and rollout script first.
-2. Classify the requested path as a source of truth or deployed output before writing.
-3. Choose the destination and verify its delivery result:
-   - Root native: edit `dependencies.mcp` in the tracked root `apm.yml`. The migrate stage installs with `--only apm` and does not deliver MCP itself; after a successful migrate, native:sync's MCP stage runs `apm install -g --only mcp` and delivers the root `mcp:` servers, backing up the host MCP configuration files first (see the boundary table in `docs/native-distribution.md`). Confirm the delivered host MCP configuration matches the manifest, including removals.
-   - Repository-local: edit the target repository's `apm.yml`.
-     - For a manifest-only request, stop after the edit.
-     - To add and deliver a server, use `apm install --mcp <name> ...` there. To change or remove an existing declaration, edit the manifest and run `apm install --only mcp` to reconcile active targets.
-     - After an addition, confirm the server appears in each intended target's MCP configuration and in lock fields `mcp_servers` / `mcp_target_servers`.
-     - After a change, confirm the target contains the requested configuration and `mcp_configs` plus the target mapping match.
-     - After removal, if no remaining direct or transitive dependency requires it, confirm the server is absent from target configuration and lock fields `mcp_servers`, `mcp_configs`, and `mcp_target_servers`. If it remains transitively required, report that instead of claiming removal.
-     - Judge the tree even when install reports failure.
-   - Host-local: use `mise run setup:mcp:host`, then verify the resolved server with `codex mcp list` and one real tool call.
-4. For diagnostics, prefer a one-run `codex -c` override and state that it is temporary. Do not run `codex mcp add` / `codex mcp remove` or hand-edit `~/.codex/config.toml` as the durable change.
+1. Inspect root `apm.yml`, ownership rules, and rollout scripts, and classify the target path as source of truth vs. deployed output.
+2. Apply to the right owner and verify delivery:
+   - Root native (global): edit `dependencies.mcp` in root `apm.yml`. `native:sync` installs skills with `--only apm` first, then its MCP stage runs `apm install -g --only mcp` (backing up host configs except `~/.cursor/mcp.json`; see `docs/native-distribution.md`). Verify host configs match the manifest, including removals.
+   - Repository-local: edit the target repo's `apm.yml`. Stop after the edit for manifest-only requests; otherwise run `apm install --mcp <name> ...` (add) or `apm install --only mcp` (change/remove). Verify target MCP config and lock fields (`mcp_servers`, `mcp_configs`, `mcp_target_servers`) — report transitive retention on removal and always inspect the tree even after a failed install.
+   - Host-local: run `mise run setup:mcp:host`, then verify via `codex mcp list` and one real tool call.
+3. For diagnostics, use a temporary `codex -c` override. Never use `codex mcp add`/`remove` or hand-edit `~/.codex/config.toml` as a durable change.
 
-Repo-local and on-demand placement: keep `tauri-mcp-server`-style runtime MCPs in the repository that needs them, and add screen-control MCPs on demand rather than globally. There is no fixed list of repo-local MCPs — enumerate repositories with `ghq list -p` and read each `apm.yml`. Connection status for SaaS connectors lives in `docs/saas-connectors.md` of the checkout. Use the `docs/package-decisions.md` index to find where to record removal decisions.
+Placement rules (global foundations vs. repo-local runtime/browser/credential MCPs, tool-by-signal table, exception docs, and parallel-session browser constraints) live in `references/repo-local-mcp.md`. SaaS connector priority lives in `docs/saas-connectors.md`; record removal decisions via `docs/package-decisions.md`.
 
 ## Skill Placement
 
-新しい知識を追加するときの置き場は次の順で選ぶ。上位で表現できるものを下位へ落とさない。
+Choose the highest applicable layer for new knowledge: **Skill** (reusable procedure) > **Agent** (automated task) > **Command** (manual user trigger) > **Rules/Steering** (repo-specific rules) > **llms.txt** (short agent index) > **Docs** (minimal fallback).
 
-1. Skill — 繰り返し使う知識
-2. Agent — 自動実行すべきタスク
-3. Command — ユーザーが手動実行する操作
-4. Rules/Steering — プロジェクト固有のルール
-5. llms.txt — agent 向けの短い入口・索引
-6. Docs — 上記で表現できない場合のみ、最小限
+Name the narrowest lane before creating or installing a skill:
 
-Choose the narrowest lane that matches who needs the skill. Name the lane
-before installing or creating a skill.
-
-| Lane                | Scope                                                                | Source of truth                    | Delivery                                                                        |
-| ------------------- | -------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------- |
-| `workspace-only`    | APM workspace operations only                                        | `.apm/skills/<id>/`                | Local `.claude/skills/<id>` and `.agents/skills/<id>` bridges                   |
-| `repository-local`  | One repository's runtime, credentials, framework, or workflow        | Target repository's `apm.yml`      | `apm install <package-ref>` in that repository                                  |
-| `optional`          | Workspace-owned skill used by selected repositories                  | `optional-skills/<id>/`            | Direct `apm install jey3dayo/apm-workspace/optional-skills/<id>#main`           |
-| `global-catalog`    | Personal cross-repository workflow                                   | `catalog/.apm/skills/<id>/`        | Global automatic rollout                                                        |
-| `global-dependency` | External cross-repository foundation                                 | Root `apm.yml` and `apm.lock.yaml` | Edit root `apm.yml` in the checkout, roll out with section B                    |
-| `private`           | Machine-local overlay (gitignored here, tracked in the private repo) | `private-skills/.apm/skills/<id>/` | Not delivered by native distribution; place it in the consumer `~/.apm/skills/` |
-| `manual`            | Upstream package that cannot use the managed lane                    | `manual-skills/.apm/skills/<id>/`  | Manual-skills package rollout                                                   |
+- `workspace-only` (`.apm/skills/<id>/`): APM workspace operations only; delivered via local symlink bridges.
+- `repository-local` (target repo's `apm.yml`): tied to one repo's runtime, credentials, framework, browser session, or service; installed via `apm install <ref>` there.
+- `optional` (`optional-skills/<id>/`): workspace-owned, used by selected repos via `jey3dayo/apm-workspace/optional-skills/<id>#main`.
+- `global-catalog` (`catalog/.apm/skills/<id>/`): personal cross-repo workflow owned here; global rollout.
+- `global-dependency` (root `apm.yml` + `apm.lock.yaml`): external cross-repo foundation; global rollout via `native:sync`.
+- `private` (`private-skills/.apm/skills/<id>/`): machine-local or unpublishable overlay (gitignored here, tracked in private repo); placed manually under consumer `~/.apm/skills/`.
+- `manual` (`manual-skills/.apm/skills/<id>/`): upstream packaging failure; rolled out via `manual-skills` package.
 
 ## Install Gate
 
-Before an install, assign exactly one lane name.
+Assign exactly one lane before installing:
 
-1. Use `workspace-only` when the skill operates the APM workspace itself.
-2. Use `repository-local` when it depends on one repository's runtime,
-   credentials, framework, browser session, or service.
-3. Use `optional` when this workspace owns the skill but only selected
-   repositories need it.
-4. Use `global-catalog` or `global-dependency` only when it is useful across
-   unrelated repositories, has no repository-specific credential or runtime
-   dependency, is publishable as written (this workspace is a public repo, so
-   no colleague handles, internal system names or URLs, or personal data), and
-   is expected to be used repeatedly. Between the two, use
-   `global-catalog` when this workspace owns and evolves the skill, and
-   `global-dependency` when an external upstream package is the source of
-   truth.
-5. Use `private` for machine-local work and for any skill that fails the
-   publishable test in step 4 (`scripts/lint-catalog-leaks.ts` only catches
-   known leaks, so decide this before writing). Use `manual` only for an
-   upstream packaging failure.
-
-If the lane is unclear, start with `repository-local` in a known consumer
-repository and promote it to a global lane only after real use proves the need.
-If no consumer repository can be named yet, do not install anywhere; record the
-candidate and revisit when a concrete repository needs it.
-
-Before installing into or reviewing a `repository-local` manifest, check its
-`targets:` list against which agent runtimes are actually used in that
-repository. A `targets: [codex]`-only manifest never deploys to
-`.claude/skills/`; add `claude` (and `agent-skills` when applicable) whenever
-Claude Code is one of the repository's runtimes, otherwise every
-repository-local skill or MCP silently misses Claude Code.
-
-The workspace-only bridge contract is the Ownership table and the Rollout and
-Verification section of the checkout's `AGENTS.md`.
-
-Use `manual-skills/.apm/skills/<id>/` only for upstream skills that do not install or deploy cleanly through the normal managed lane because of symlinks, packaging quirks, missing bundled files, or incompatible upstream layout. Record the reason and provenance under `manual-skills/upstreams/**`.
-
-If a manual skill becomes a workspace-owned skill that will be tuned over time, migrate it into `catalog/.apm/skills/<id>/`.
+1. `workspace-only` for APM workspace operations; `repository-local` for single-repo runtime/credentials/framework/browser; `optional` for workspace-owned skills needed by selected repos.
+2. `global-catalog` or `global-dependency` only when useful across unrelated repos, free of repo-specific credentials/runtime, **publishable as written** (public repo: no colleague handles, internal names/URLs, or personal data), and expected to be reused.
+3. `private` for machine-local work or anything failing the publishable test (`scripts/lint-catalog-leaks.ts` catches only known patterns — decide before writing). `manual` only for upstream packaging failures.
+4. When the lane is unclear, start `repository-local` in a named consumer repo and promote after real use; if no consumer repo exists, record the candidate without installing.
+5. Whenever touching a `repository-local` `apm.yml`, verify `targets:` includes every agent runtime actually used in that repo (e.g., a `targets: [codex]`-only manifest silently skips `.claude/skills/`; add `claude` / `agent-skills` as needed, re-run `apm install`, and verify `.claude/skills/<id>`).
 
 ## Migration Gate
 
-Moving content out of `catalog/` into a project repository is not a file move: every
-line is new at the destination even when the diff at the source is empty. Verify the
-contract before the content becomes active, not before the copy.
+Moving content out of `catalog/` into a project repository activates every line as new at the destination. Verify the contract before activation:
 
-1. Copy the candidate into an isolated branch or worktree and keep it out of the
-   destination's auto-loaded paths until the check passes. For `.claude/agents/`,
-   `.claude/commands/` and `.claude/skills/`, the copy itself is activation.
-2. Reconcile the contract surface in full against the destination's own sources of
-   truth: credentials and profile names, environment and resource identifiers,
-   executable scripts, delegation targets, and referenced paths. Prose outside that
-   surface does not need a line-by-line audit.
-3. Record the reconciliation as `statement -> destination source path:line -> match /
-fixed / unverified` in the existing PR or report. Do not open a new ledger.
-4. A migration that touches production operations needs a reviewer other than the
-   author to confirm the reconciliation before activation.
-5. Leave anything still `unverified` deactivated.
-
-After acceptance, cut the duplication: have the migrated content reference the
-repository's own operational skills and scripts instead of restating volatile values.
-A one-time gate does not stop the copy from rotting again once it lives repo-local.
+1. Copy into an isolated branch/worktree outside auto-loaded paths (`.claude/{agents,commands,skills}/` activate immediately on copy).
+2. Reconcile the contract surface against destination sources of truth: credentials/profiles, environment/resource IDs, executable scripts, delegation targets, and referenced paths.
+3. Record `statement -> destination source path:line -> match / fixed / unverified` in the existing PR or report (no new ledger).
+4. Require a non-author reviewer before activating anything touching production operations; leave `unverified` items deactivated.
+5. After acceptance, replace volatile restated values with references to the destination repo's own skills/scripts.
 
 ## Task Selection
 
-- The real HOME is native (`~/.apm/apm.yml` starts with `# Rendered by scripts/native.sh`). The legacy writer (`deploy`, `apply`, `upgrade`, `refresh` and their helper tasks) was removed on 2026-11-10; its last version is commit `0bcce09`. Roll out only with `mise run native:sync`; `docs/native-distribution.md` section B describes its internal stages and the direct rollback command it prints.
-- Run `mise run check` before a rollout. It performs formatting checks, all linters, offline action-lock verification, workspace and catalog validation, and the full Bats suite.
-- Run the hidden `mise run doctor` task for read-only workspace and deployed-state diagnostics, including intake reports.
-- `mise run upgrade:deps` regenerates the checkout's `apm.lock.yaml` after manifest changes; it does not update manifest pins. Follow [the refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7) for holds and lock review.
-- For skill creation, updates, installs, or migrations in this workspace, include section B and a deployed target check in the plan unless the user explicitly asks for a local-only change.
+- Rollout: `mise run native:sync` is the sole rollout task on the native HOME (`~/.apm/apm.yml` starts with `# Rendered by scripts/native.sh`). Legacy writer tasks were retired on 2026-11-10 (`0bcce09`). See `docs/native-distribution.md` section B for stages and rollback.
+- Validation: `mise run check` (format, linters, offline actions-lock, workspace/catalog validation, Bats suite). Run before rollout.
+- Diagnostics: hidden `mise run doctor` (read-only workspace, deployed state, intake inbox).
+- Lock refresh: `mise run upgrade:deps` regenerates `apm.lock.yaml` after manual manifest edits (does not bump pins). Follow [the refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7).
+- Include section B rollout and deployed-target verification in plans for workspace skill/guidance/dependency changes unless local-only was requested.
 
 ## Routing
 
-- If the request is "change a workspace-only skill", edit `.apm/skills/**`.
-  Keep its bridge entries as symlinks to that source; do not add it to the
-  global catalog or root manifest.
-- If the request is "change a personal skill", edit `catalog/.apm/skills/**`; use `writing-for-agents` for new or migrated managed skills.
-- If the request is "make a skill repository-specific", edit
-  `optional-skills/<id>/**` and keep the skill out of the root `apm.yml`.
-- If the request is "optimize" or "customize" a cross-repository skill for this workspace, treat it as personal skill work and prefer `catalog/.apm/skills/<id>/`.
-- If the request is to preserve a reusable implementation judgment from real work, such as "Valibot belongs in schemas", "Result conversion belongs at a boundary", or "DB access belongs in repositories", encode it as a concern -> owner candidates -> caller rule table in the relevant personal skill under `catalog/.apm/skills/<id>/`.
-- If the user does not specify the target skill id for that reusable judgment, inspect named skills, catalog triggers, and existing examples first; update the closest existing personal skill instead of creating a new skill by default.
-- If the request is "change shared guidance", edit `catalog/**`, run `mise run check`, then roll out with section B.
-- If the request is "change dependency selection", edit or review `apm.yml` / `apm.lock.yaml`, writing entries per `references/manifest-style.md`.
-- If the request is about `mise upgrade <tool>`, `minimum_release_age`, latest eligible release selection, or why a non-APM tool version did not update, use the `mise` skill unless the pinned `apm` source, APM manifest, lockfile, or rollout task selection is the actual subject.
-- If the request is to add an individual APM package, assign its lane before
-  running `apm install`. For the `global-dependency` lane, edit the root
-  `apm.yml` in the checkout and roll out with section B (Fast Path 6); use
-  `apm install <package-ref>` from the target repository for the
-  `repository-local` lane.
-- If the request touches a `repository-local` manifest for any reason
-  (new dependency, audit, cleanup), also check that `targets:` covers every
-  agent runtime actually used in that repository before finishing. Fix a
-  `codex`-only manifest that should also deploy to Claude Code by adding
-  `claude`, then re-run `apm install` and verify `.claude/skills/<id>` exists
-  for the affected skills.
-- For an optional skill from this workspace, add only
-  `jey3dayo/apm-workspace/optional-skills/<id>#main` to the consuming repository.
-- For an optional skill embedded in an external bundle, keep the external
-  package as the source of truth and select it in the consuming repository with
-  `apm install <package-ref> --skill <id>`.
-- If the request is to scan an arbitrary repository and create, update, or clean up its repo-local `apm.yml`, read `references/repo-manifest.md`.
-- If the APM workspace has no repo-local MCP distribution lane for a target repository, record the intended placement as guidance and keep the global manifest lightweight. Treat implementing repo-local MCP distribution as a separate workspace-mechanics task.
-- If the request is "change only workspace docs or notes", edit the workspace files directly and do not restage the catalog unless `catalog/**` changed too.
-
-## Repo-Local MCP Recommendations
-
-Prefer project-local APM installs for MCPs that depend on a specific app runtime, browser session, UI workflow, or repository credential context; keep global APM limited to cross-repo foundations (lightweight notifications, current docs lookup, public research/readers, core agent bridges). Concrete tool-by-signal recommendations and the repo-local exception-documentation rule are in `references/repo-local-mcp.md` — read it when deciding placement.
+- Reusable implementation judgment from real work (e.g., "DB access belongs in repositories"): encode as a `concern -> owner candidates -> caller rule` table in the closest existing personal skill under `catalog/.apm/skills/<id>/` rather than creating a new skill by default.
+- Dependency selection / manifest edits: follow `references/manifest-style.md`.
+- Scanning an arbitrary repo to create/update/clean its repo-local `apm.yml`: read `references/repo-manifest.md`.
+- Selecting an optional skill from an external bundle: keep upstream as source of truth and install via `apm install <package-ref> --skill <id>`.
+- Non-APM `mise upgrade` / `minimum_release_age` questions: route to the `mise` skill unless the pinned `apm` source, manifest, lockfile, or rollout task is the subject.
+- Missing repo-local MCP distribution lane: record placement guidance and treat building the lane as a separate workspace-mechanics task.
 
 ## Self-Referencing Repo-Local Skills
 
-A repository whose `apm.yml` declares its own `skills/*` (for example
-`jey3dayo/dotfiles/skills/nvim` inside that same repository) resolves the
-**remote** ref, never the working tree. Two failure modes follow, and the
-second is the dangerous one.
+A repo declaring its own `skills/*` in `apm.yml` resolves the **remote** ref, never the working tree:
 
-- Unpushed source. Running `apm install` before pushing reverts the deployed
-  copies to the remote content, and `apm audit` reports the corrected local files
-  as drift. Push first, then install.
-- Stale SHA pin — silent. `#main` earns an `unpinned` warning, so pinning to a
-  SHA is tempting. But once pinned, editing the source no longer changes anything:
-  `apm install` keeps deploying the pinned commit, `apm audit` reports
-  `No drift detected` because the deployed files do match the pin, and nothing
-  warns. The repository looks healthy while shipping stale skills.
-
-Prefer a SHA pin only when the repository's change flow bumps it as a required
-step. The full sequence is: edit the source, commit, **push**, bump the pin in
-`apm.yml` to the pushed SHA, `apm install`, then commit the lockfile. Treat a
-skipped bump as a defect, not a cosmetic lag. When nobody owns that discipline,
-`#main` plus the unpinned warning is the safer trade: noisy but never silent.
+- Unpushed source: `apm install` before pushing reverts deployed copies; push first, then install.
+- Stale SHA pin (silent failure): once pinned to a SHA, local edits never deploy and `apm audit` reports no drift. Use a SHA pin only when the repo's change flow enforces `edit -> commit -> push -> bump pin -> apm install -> commit lockfile`; otherwise `#main` (noisy unpinned warning, never silent) is safer.
 
 ## Guardrails
 
-- Do not treat `apm_modules/` as the place to edit managed skills.
-- Do not pin a self-referencing repo-local skill to a SHA without making the pin
-  bump part of the repository's documented change flow. A stale pin fails
-  silently — no warning, no drift, old content deployed.
-- Do not manage the same skill in both `catalog/.apm/skills/**` and `manual-skills/.apm/skills/**`.
-- Do not manage the same skill in both `catalog/.apm/skills/**` and `optional-skills/<id>/**`.
-- Do not manage the same skill in `.apm/skills/**` and any global or optional
-  skill lane.
-- Do not add the `optional-skills` collection root to the root `apm.yml`; install individual skill refs only in consuming repositories.
-- Do not duplicate an external dependency into `catalog/.apm/skills/**` just because a local checkout exists. Keep one source of truth: upstream checkout, managed catalog, manual copy, or private overlay.
-- Do not add local `./packages/*` refs to the root `apm.yml`.
-- Do not hand-edit deployed targets such as `~/.claude/`, `~/.codex/`, or `~/.agents/skills`.
-- Do not judge a deployed skill orphaned by its absence from `catalog/.apm/skills/**` and `optional-skills/**`; deployed targets are mostly fed by external dependencies, so that test marks most of a healthy target as orphaned. Name the supplier of every entry before it reaches a delete line -- a lock record, `apm_modules/**`, `private-skills/.apm/skills/<id>`, `manual-skills`, or a workspace-only symlink bridge -- and treat only an entry with no supplier as a candidate. A lock record keeps an entry off that line but never proves the skill is still supplied — the lock keeps records for skills the catalog has already retired, so check the manifest, the record's owner, the locator's scope and target, and the deployed path itself before concluding anything about a record.
-- For manual `apm_modules/` cache cleanup: `apm prune` can miss orphaned owner directories and removed nested skills. Compare `apm_modules/` against both the manifest and the lock, and delete an unreferenced path only after proving its resolved absolute path remains under `apm_modules/`. An orphan list printed from a temporary deployment compile is not evidence about the real workspace.
-- `apm audit --ci` and searching a deployed target: see `references/rollout-fast-paths.md` for the reading and grep-wrapper caveats.
-- For `executables.allow` approval format: the key is `github.com/<owner>/<repo>[/<path>]` and does not match what `apm approve` outputs. When `apm install` prompts `Trust <package>? [y/N]`, answer No and approve in `apm.yml`; answering y stores the approval in `config.json` where it blocks `native:sync`.
-- Prefer `mise` tasks over ad hoc script entrypoints for normal operation.
-- Before changing user-global `mise` tools, verify the resolved binary path and install tree. `mise latest` can lag or differ because of release-age policy, so compare with the upstream registry when exact latest-version behavior matters.
-- Before committing a change to `apm.lock.yaml`, separate the intended dependency update from unrelated unpinned dependency drift. Report unrelated drift instead of hiding it inside the target dependency change.
-- When `apm.yml` includes a `gist.github.com/...#<sha>` dependency, verify the refreshed `apm.lock.yaml` record after any lock refresh. The workspace validator accepts APM's shortened `owner/<gist-id>` lock form as the same gist dependency, but the deployed target should still be checked before declaring the rollout complete.
-- If an upstream skill path is wrong, correct it to the real upstream path and treat the corrected successful install as the main result.
-- Report a deploy warning only when it affects the skill changed in this task, its manifest or lock entry, its `manual-skills` provenance, or the deploy exit code. Known orphaned guidance and unrelated `manual-skills` warnings are residual noise; leave them out of the final report.
+- Never duplicate a skill across lanes (`catalog`, `manual-skills`, `optional-skills`, `.apm/skills`, external dependency); keep one source of truth. Never add local `./packages/*` or the `optional-skills` collection root to root `apm.yml`.
+- Never mark a deployed skill orphaned solely because it is absent from `catalog/` or `optional-skills/`. Name its supplier (lock record, `apm_modules/**`, `private-skills`, `manual-skills`, workspace bridge) and cross-check manifest, lock owner/scope/target, and deployed path (the lock retains retired skills).
+- For manual `apm_modules/` cleanup: compare against both manifest and lock, and delete only after proving the resolved absolute path stays inside `apm_modules/`. Ignore orphan lists from temporary compile runs.
+- `apm audit --ci` and deployed-target grep caveats: see `references/rollout-fast-paths.md`.
+- `executables.allow`: approve in `apm.yml` (short key `<owner>/<repo>[/<path>]`; see `docs/native-distribution.md`), not by answering `y` to `Trust <package>? [y/N]` (which writes `config.json` and can diverge from manifest policy).
+- Prefer `mise` tasks over ad hoc scripts. Verify resolved binary paths before changing user-global `mise` tools (`mise latest` can lag due to `minimum_release_age`).
+- Separate intended `apm.lock.yaml` changes from unrelated unpinned drift before committing; report unrelated drift. For `gist.github.com/...#<sha>`, verify the regenerated lock record (shortened `owner/<gist-id>` is valid) and deployed target.
+- If an upstream skill path is wrong, fix it to the real path and treat the successful install as the main result. Omit unrelated residual deploy/orphan warnings from final reports unless they affect the changed skill, manifest/lock entry, provenance, or exit code.
 
 ## Fast Paths
 
-1. Workspace-only skill changed:
-   - edit `.apm/skills/**`
-   - verify `.claude/skills/<id>` and `.agents/skills/<id>` are symlinks to
-     the source
-   - run `mise run check`
-
-2. Personal skill changed:
-   - edit `catalog/.apm/skills/**`
-   - optionally run `mise run format:markdown:bold-headings`
-   - run `mise run check`, then roll out with section B
-   - verify `~/.agents/skills/<id>/` contains the deployed skill
-
-3. Optional repository skill changed:
-   - edit `optional-skills/<id>/**`
-   - run a temporary `apm install jey3dayo/apm-workspace/optional-skills/<id>#main` from a fixture repository
-   - do not run the global deployment as the delivery mechanism
-   - verify the consuming repository's directly referenced skill is present after installation
-
-4. Shared guidance changed:
-   - edit `catalog/**`
-   - run `mise run check`
-   - review the diff, commit and push, then roll the pushed SHA out with `mise run native:sync`
-
-5. Upstream refresh:
-   - follow [the refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7), including holds, manual pin changes, lock regeneration and diff review
-   - if the manifest contains `gist.github.com/...#<sha>`, verify its regenerated `apm.lock.yaml` record as the gist Guardrail describes (the shortened `owner/<gist-id>` `repo_url` is the accepted form) before rollout
-   - confirm the target dependency's `resolved_commit` and the deployed file's hash
-     before calling the refresh done; a zero exit from the migration stage is not evidence the pin moved
-   - review `apm.lock.yaml` before commit with `git diff apm.lock.yaml`
-   - the upstream skill content a refresh or pin bump accepts makes it a
-     non-trivial change for the independent review before sharing, even when `apm.yml`
-     moves by one line; give the reviewer the upstream compare of each moved commit
-
-6. Individual package or MCP added:
-   - assign `workspace-only`, `repository-local`, `optional`,
-     `global-dependency`, `private`, or `manual` before installing;
-     `global-catalog` is not an install lane — create the skill via
-     Fast Path 2 instead
-   - for repo-local dependencies, work in the target repository and use `apm install <package-ref>` or `apm install --mcp <name> ...`
-   - for global changes, run `mise run check`, then roll out with section B; for repo-local changes, run that repository's defined APM or project checks
-   - for repo-local changes, also confirm `targets:` includes every runtime the
-     repository actually uses (add `claude` if it only lists `codex` but the
-     repository uses Claude Code) before running `apm install`
-   - verify the intended `apm.yml`, `apm.lock.yaml`, and deployed target changed, and no unrelated workspace dependencies drifted
-   - judge a repo-local `apm install` by the tree, not by its exit code or summary: after a failure run `git status --short`, since target files and tracked skills can already be rewritten even when it reports no transaction changes committed; after a rerun, confirm each new dependency has `deployed_files` in `apm.lock.yaml`, because leftovers skipped as local/unmanaged can still exit 0. Revert only the files this install wrote
-
-7. Checked-out external dependency changed:
-   - edit the external repository checkout that is the source of truth
-   - run that repository's relevant checks
-   - commit and push the external repository
-   - in the checkout, follow [the refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7) and verify the target lock entry points to the pushed commit
-   - check whether `apm.lock.yaml` also changed unrelated unpinned dependencies
-   - verify the deployed target such as `~/.agents/skills/<id>` contains the updated content
-   - keep unrelated dirty files in the checkout unstaged unless the user explicitly includes them
-
-8. Manual skill promoted to workspace-owned:
-   - move the skill from `manual-skills/.apm/skills/<id>/` to `catalog/.apm/skills/<id>/`
-   - update `manual-skills/upstreams/**` to note the migration
-   - run `mise run check`, then roll out with section B
-   - verify the deployed target contains one copy of the skill
-
-9. Global external dependency removed:
-   - confirm `git status --short apm.lock.yaml` is clean, delete its `apm.yml` line, and follow [the lock regeneration and review sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7); verify the removed entry and unrelated drift before rollout with section B
-   - verify the skill is gone from both deployed targets, and use the `docs/package-decisions.md` index to find where to record the removal
-   - do not run `apm uninstall -g <manifest-ref>` on the native HOME: it writes the consumer `~/.apm` and the real HOME, and the next native rollout overrides it; `references/rollout-fast-paths.md` keeps its old-path side effects as a record
+1. **Workspace-only skill**: edit `.apm/skills/**` → confirm `.claude/skills/<id>` and `.agents/skills/<id>` symlinks → `mise run check`.
+2. **Personal skill**: edit `catalog/.apm/skills/**` → `mise run check` → PR/merge → `mise run native:sync` → verify `~/.agents/skills/<id>/`.
+3. **Optional skill**: edit `optional-skills/<id>/**` → test `apm install jey3dayo/apm-workspace/optional-skills/<id>#main` in a fixture repo (no global rollout) → verify installed skill.
+4. **Shared guidance**: edit `catalog/**` → `mise run check` → PR/merge → `mise run native:sync`.
+5. Upstream refresh: follow [the refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7) → review `git diff apm.lock.yaml` (and gist records if present) → independent review with upstream commit compare (non-trivial even for 1-line pin bumps) → verify target `resolved_commit` and deployed file hash after rollout.
+6. Add package or MCP: assign lane per Install Gate (`global-catalog` uses Fast Path 2) → for repo-local, check `targets:` and run `apm install` in target repo; for global, edit root `apm.yml` and roll out via section B → judge repo-local installs by `git status --short` and `deployed_files` in `apm.lock.yaml` (not exit code alone; revert only files written by this install on failure).
+7. Checked-out external dependency: edit/verify/commit/push upstream → run Fast Path 5 refresh sequence in checkout → check for unrelated lock drift and verify deployed target → leave unrelated dirty files unstaged.
+8. **Promote manual skill**: move `manual-skills/.apm/skills/<id>/` → `catalog/.apm/skills/<id>/`, note migration in `manual-skills/upstreams/**`, run `mise run check` + section B, confirm a single deployed copy.
+9. Remove global external dependency: confirm clean `apm.lock.yaml`, delete `apm.yml` line, run [the refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7), roll out via section B, confirm removal from targets, record decision via `docs/package-decisions.md`. Never run `apm uninstall -g` on native HOME (`references/rollout-fast-paths.md`).
