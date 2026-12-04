@@ -9,6 +9,8 @@ Entry-point memo for curated agents in the catalog. Upstream installability eval
 
 ## Sources & Per-Agent Mapping
 
+配置先: 下記の 4 件はいずれも target 別配置で、実体は `catalog/agents/claude/.apm/agents/` と `catalog/agents/cursor/.apm/agents/` の両方にある（`catalog/.apm/agents/` には無い）。
+
 - <https://github.com/msitarzewski/agency-agents> (`24485830cd4b3c63a4a357b0664d9dedbab9653a`, MIT) — adapted (frontmatter normalized for Claude/Cursor, upstream emoji/vibe dropped):
   - `frontend-developer.agent.md` ← `engineering/engineering-frontend-developer.md` (general frontend)
   - `ui-designer.agent.md` ← `design/design-ui-designer.md` (visual design / handoff)

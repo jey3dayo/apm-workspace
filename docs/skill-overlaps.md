@@ -4,7 +4,7 @@
 
 ## デザイン / UI・UX / 監査系
 
-経緯: [デザイン / UI・UX / レビュー系スキルの棲み分け](package-decisions-skill-reorganization.md#デザイン--uiux--レビュー系スキルの棲み分け2026-07-16)。
+経緯: [デザイン / UI・UX / レビュー系スキルの棲み分け](package-decisions-skill-reorganization.md#デザイン--uiux--レビュー系スキルの棲み分け2026-07-16)。表の内容は後続の [2026-10-31 の間引き](package-decisions-distribution-and-maintenance.md#2026-10-31-重なっているスキルを間引いた)・[2026-11-10 の重複スキル除外](package-decisions-distribution-and-maintenance.md#2026-11-10-ibelickui-skills-の重複スキルを外した)と、[`package-decisions-skill-reorganization.md`](package-decisions-skill-reorganization.md) の「`docs-manager` 降格・`terminal-browser` / `drawio` 撤去・`cccc` 復元（2026-12-04）」で更新済み。
 
 | 役割                                               | スキル                                                                                                                                                            |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
