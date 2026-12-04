@@ -1,6 +1,6 @@
 # apm-workspace
 
-Operational authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`) for the global APM skill rollout (`apm` pinned in `mise.toml`). Never edit `~/.apm` (consumer state), `apm_modules/`, or deployed targets (`~/.claude/`, `~/.codex/`, `~/.agents/skills/`).
+Operational authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`) for the global APM skill rollout (`apm` pinned in `mise.toml`). Never edit `~/.apm` (consumer state; sole exception: placing private skills under `~/.apm/skills/`), `apm_modules/`, or deployed targets (`~/.claude/`, `~/.codex/`, `~/.agents/skills/`).
 
 ## Documentation Map
 
@@ -27,5 +27,5 @@ mise run doctor             # hidden: deployed-state and intake diagnostics
 
 1. Edit, verify, commit, and push upstream.
 2. Check `docs/dependency-holds.txt`, update the SHA pin in `apm.yml`, and run `mise run upgrade:deps` (`-- --dry-run` previews).
-3. Review `git diff apm.lock.yaml` (see `todo.txt` for known metadata churn) and run `mise run validate:workspace`.
+3. Review `git diff apm.lock.yaml` and run `mise run validate:workspace`.
 4. Open a PR; after merge, roll out with `mise run native:sync` and verify `~/.agents/skills/<id>/SKILL.md`. Record add/remove decisions via [`docs/package-decisions.md`](docs/package-decisions.md).
