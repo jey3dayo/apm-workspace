@@ -325,3 +325,13 @@
   `natural-japanese` はビジネス文書の自然さと AI 臭さの除去を扱う。名前が近く混同しやすい。
 - 再検討するなら: 上流 gist が消えた場合は vendor へ戻す。その場合の置き場は `catalog` ではなく
   `manual-skills/.apm/skills/**` + `upstreams/japanese-tech-writing/PROVENANCE.md`。
+
+## 外部スキル 7 本の撤去（2026-12-04）
+
+- Status: 撤去（2026-12-04）
+- 対象:
+  - `cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review`（併せて孤立する `catalog/.apm/agents/thermo-nuclear-code-quality-review.agent.md` も撤去）
+  - `mattpocock/skills` の 5 本（`codebase-design` / `domain-modeling` / `improve-codebase-architecture` / `research` / `setup-matt-pocock-skills`）
+  - `Jakubantalik/transitions-dev/skills/transitions-dev`
+- 理由: ポートフォリオ整理で常時ロードの外部スキル数を絞り込んだ。`thermo-nuclear-code-quality-review` は `/code-review` や `pstack` / `sol-loop` / `council` で足りており実利用がなかった。`mattpocock/skills` の 5 本は初期セットアップ用（`setup-matt-pocock-skills`）や他スキル・組み込み機能と重複する領域を外し、`prototype` / `retro` / `wayfinder` / `grilling` / `writing-for-agents` に絞った。`transitions-dev` も `emilkowalski/skills` 系と重複するため外した。なおレビュー系は `tstack` と併せて `pstack` 系を活かす方針とした。
+- 再検討するなら: 上記領域で既存スキル・組み込み機能に明確な不足が出た場合に個別 SHA pin で再導入する。

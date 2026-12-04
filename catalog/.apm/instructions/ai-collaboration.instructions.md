@@ -93,9 +93,8 @@ permission や PreToolUse hook で拒否されたコマンドは、同一・類�
 
 1. 通常操作・ログイン済みページ検証（ego lite 導入済み Mac 上のエージェント）→ `ego-browser`（最優先、使い方は `ego-browser skill` 正本）
 2. 画面共有操作、または ego lite 不可環境 → `claude-in-chrome` または Codex Chrome アドオン
-3. ターミナルペインでユーザーの隣に表示 → `terminal-browser`（kitty graphics 必須）
-4. ヘッドレス自動化・スクレイピング・反復検証 → `browser-harness`
-5. ログイン済みサイト読み取り・API 証拠採取 → `opencli-usage` → `opencli-browser`
+3. ヘッドレス自動化・スクレイピング・反復検証 → `browser-harness`
+4. ログイン済みサイト読み取り・API 証拠採取 → `opencli-usage` → `opencli-browser`
 
 ego lite 運用境界:
 

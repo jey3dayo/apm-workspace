@@ -309,3 +309,16 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
   `scheduled-audit-ops` は 2026-09-02 に `optional-skills` へ移動した
 - 再導入する場合: 組み込みレビューで賄えない要件（プロジェクト設定統合、
   星評価レポート等）が実運用で必要になった理由を本ファイルに追記してから戻す
+
+## `docs-manager` 降格・`terminal-browser` / `drawio` 撤去・`cccc` 復元（2026-12-04）
+
+- Status: 再編（2026-12-04）
+- `docs-manager` を `optional-skills/docs-manager/` へ降格（孤立する `catalog/.apm/agents/docs-manager.agent.md` は削除し、スキル単独で動く形へ整理）:
+  - 理由: OKF / `.docs-manager-config.json` 運用が全 repo 標準にはならなかったため global 常設から外し、利用 repo だけ個別 install できるようにした。
+- `terminal-browser`（`catalog/.apm/skills/terminal-browser/`）を撤去:
+  - 理由: 実利用が定着せず、ブラウザ操作は `ego-browser`・`claude-in-chrome`・`browser-harness` / `agent-browser` 系に集約した。共通ガイドの「ブラウザ操作の選択」からも除外した。
+- `drawio`（`optional-skills/drawio/`）を撤去:
+  - 理由: 図版作成スキルとして利用予定がなくなったため削除した。
+- `cccc`（`catalog/.apm/skills/cccc/`）を復元:
+  - 理由: PR #280 の整理時に未参照として削除したが、関数複雑度計測スキルとして引き続き使うため git 履歴（`f8e2f03`）から圧縮版で復元した。
+- 再検討するなら: `docs-manager` は全 repo で OKF 運用が広がった場合に `catalog/` へ戻す。撤去スキルは git 履歴から復元可。

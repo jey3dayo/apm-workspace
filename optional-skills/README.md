@@ -33,10 +33,10 @@ For UI review lane routing, use:
 apm install jey3dayo/apm-workspace/optional-skills/review-board#main
 ```
 
-For draw.io diagram authoring (AWS architecture, flowcharts, sequence, ER), use:
+For docs governance (OKF / YAML frontmatter, tags, size, link validation via `.docs-manager-config.json`), use:
 
 ```bash
-apm install jey3dayo/apm-workspace/optional-skills/drawio#main
+apm install jey3dayo/apm-workspace/optional-skills/docs-manager#main
 ```
 
 External bundles that contain optional sub-skills should remain external

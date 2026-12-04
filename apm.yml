@@ -15,7 +15,6 @@ dependencies:
     - jey3dayo/apm-workspace/manual-skills#main
 
     # --- review ---
-    - cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
     # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - shadcn/improve/skills/improve#cac56e1ebd3c279aa9153616cfeac7b174ab90f9
     # pstack (v0.15.48): no-comments and the skills it directly references, plus reframe / sharpen, the correct set and how.
@@ -41,13 +40,8 @@ dependencies:
       ref: 8f2d57610a73efc97d743c9b0b0ecb1002e09fa4
       alias: japanese-tech-writing
     # mattpocock/skills (after v1.3.2); plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
-    - mattpocock/skills/skills/engineering/codebase-design#fe3b143d813e0d9f0b22531e4e4c5f239745d643
-    - mattpocock/skills/skills/engineering/domain-modeling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
-    - mattpocock/skills/skills/engineering/improve-codebase-architecture#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/prototype#fe3b143d813e0d9f0b22531e4e4c5f239745d643
-    - mattpocock/skills/skills/engineering/research#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/retro#fe3b143d813e0d9f0b22531e4e4c5f239745d643
-    - mattpocock/skills/skills/engineering/setup-matt-pocock-skills#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/wayfinder#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/productivity/grilling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/productivity/writing-for-agents#fe3b143d813e0d9f0b22531e4e4c5f239745d643
@@ -86,7 +80,6 @@ dependencies:
       ref: 4d766c65fc3c63c611ecbc375882231152dea8c4 # v0.2.3
       skills:
         - fixing-accessibility
-    - Jakubantalik/transitions-dev/skills/transitions-dev#038b0bdc75375c2beed51d1e824c98cdc7b86f8c
     # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max#b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
 

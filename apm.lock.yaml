@@ -175,28 +175,6 @@ dependencies:
     source: LICENSE
     hash: sha256:fb3dd814f7b2807de2a812446c61643cf235e731bbf8cf908c0a5962d8917121
 - repo_url: cursor/plugins
-  name: thermo-nuclear-code-quality-review
-  host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  version: unknown
-  virtual_path: cursor-team-kit/skills/thermo-nuclear-code-quality-review
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/thermo-nuclear-code-quality-review
-  - .agents/skills/thermo-nuclear-code-quality-review/SKILL.md
-  - .claude/skills/thermo-nuclear-code-quality-review
-  - .claude/skills/thermo-nuclear-code-quality-review/SKILL.md
-  deployed_file_hashes:
-    .agents/skills/thermo-nuclear-code-quality-review/SKILL.md: sha256:7faca08b51b643b2ddd0836f92af15574444024685dcc1e677dbbb39ae8c9e8f
-    .claude/skills/thermo-nuclear-code-quality-review/SKILL.md: sha256:7faca08b51b643b2ddd0836f92af15574444024685dcc1e677dbbb39ae8c9e8f
-  content_hash: sha256:e4ddbf2e7dacd1503b9e02701cd953fef3abeccb04b718aefe701f1921ff4db9
-  carried_licenses:
-  - path: LICENSE
-    source: cursor-team-kit/LICENSE
-    hash: sha256:702f5f331b56aff0e33d8c7826df5202559f894145eb70355c6477b55b5bb8a0
-- repo_url: cursor/plugins
   name: architect
   host: github.com
   resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
@@ -585,81 +563,6 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:0210b8b66cf00358242cb921ba2be3a46dfe0190159b1b952388a3880ce1ff54
-- repo_url: jakubantalik/transitions-dev
-  materialization_repo_url: Jakubantalik/transitions-dev
-  name: transitions-dev
-  host: github.com
-  resolved_commit: 038b0bdc75375c2beed51d1e824c98cdc7b86f8c
-  resolved_ref: 038b0bdc75375c2beed51d1e824c98cdc7b86f8c
-  version: unknown
-  virtual_path: skills/transitions-dev
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/transitions-dev
-  - .agents/skills/transitions-dev/01-card-resize.md
-  - .agents/skills/transitions-dev/02-number-pop-in.md
-  - .agents/skills/transitions-dev/03-notification-badge.md
-  - .agents/skills/transitions-dev/04-text-states-swap.md
-  - .agents/skills/transitions-dev/05-menu-dropdown.md
-  - .agents/skills/transitions-dev/06-modal.md
-  - .agents/skills/transitions-dev/07-panel-reveal.md
-  - .agents/skills/transitions-dev/08-page-side-by-side.md
-  - .agents/skills/transitions-dev/09-icon-swap.md
-  - .agents/skills/transitions-dev/10-success-check.md
-  - .agents/skills/transitions-dev/11-avatar-group-hover.md
-  - .agents/skills/transitions-dev/12-error-state-shake.md
-  - .agents/skills/transitions-dev/SKILL.md
-  - .agents/skills/transitions-dev/_root.css
-  - .claude/skills/transitions-dev
-  - .claude/skills/transitions-dev/01-card-resize.md
-  - .claude/skills/transitions-dev/02-number-pop-in.md
-  - .claude/skills/transitions-dev/03-notification-badge.md
-  - .claude/skills/transitions-dev/04-text-states-swap.md
-  - .claude/skills/transitions-dev/05-menu-dropdown.md
-  - .claude/skills/transitions-dev/06-modal.md
-  - .claude/skills/transitions-dev/07-panel-reveal.md
-  - .claude/skills/transitions-dev/08-page-side-by-side.md
-  - .claude/skills/transitions-dev/09-icon-swap.md
-  - .claude/skills/transitions-dev/10-success-check.md
-  - .claude/skills/transitions-dev/11-avatar-group-hover.md
-  - .claude/skills/transitions-dev/12-error-state-shake.md
-  - .claude/skills/transitions-dev/SKILL.md
-  - .claude/skills/transitions-dev/_root.css
-  deployed_file_hashes:
-    .agents/skills/transitions-dev/01-card-resize.md: sha256:e464e54fd9bc855c96d1dc3a570227fbe9e97857626fd9ba85035d927a918157
-    .agents/skills/transitions-dev/02-number-pop-in.md: sha256:723c6318d4c785febeb998326651cbbd04294d7712f8d32dfac85fef9e8bf5d1
-    .agents/skills/transitions-dev/03-notification-badge.md: sha256:f8f58844de1acf988f9437e4e1957478c48c6392939ac161ae3b9f6b55ea02f9
-    .agents/skills/transitions-dev/04-text-states-swap.md: sha256:009cd172b725e2352859f27eb36ec2da5fa0a37990dc817e6e2f6ffee57fcac0
-    .agents/skills/transitions-dev/05-menu-dropdown.md: sha256:70048541fd6389cfee736bf15a2bb21b062bc59c022562dc8d19773499630243
-    .agents/skills/transitions-dev/06-modal.md: sha256:55638bf7e92d54d54cd09ad360442d7433e5b7a4b34bea24138643c76c03339a
-    .agents/skills/transitions-dev/07-panel-reveal.md: sha256:1e6e726ccbbf44a5122200096f9bae7f1484be55fd17c102bfee870fd1a7418f
-    .agents/skills/transitions-dev/08-page-side-by-side.md: sha256:f0c036a4e88cf76cf29959034fc7bc9083fbc52202c8ce81dec6d98dc5f6c226
-    .agents/skills/transitions-dev/09-icon-swap.md: sha256:a0e51feb26af16b254d9eec18baf47d36cea7e539e035b68ad026c85ef7e259b
-    .agents/skills/transitions-dev/10-success-check.md: sha256:41cf869bd2a08e73019f6ed6d13728ef7b5ad624d053c2be23db96378cd26dba
-    .agents/skills/transitions-dev/11-avatar-group-hover.md: sha256:4f440f0f6e3e2c99631d6cd168e326ea7c41052bedea71331b0db1fc67e82a84
-    .agents/skills/transitions-dev/12-error-state-shake.md: sha256:063429750d2b5d6510890ff98dba2f13eaf9bf5c2f3b648fa17c8498d0bf92bc
-    .agents/skills/transitions-dev/SKILL.md: sha256:a62129f3a894a79678f60276ca34838b46357820639d5755cf932e390d1bb735
-    .agents/skills/transitions-dev/_root.css: sha256:6ed248a269da79f623729708dabcc3719485d400615a0d91b9f5e9fd307aa33f
-    .claude/skills/transitions-dev/01-card-resize.md: sha256:e464e54fd9bc855c96d1dc3a570227fbe9e97857626fd9ba85035d927a918157
-    .claude/skills/transitions-dev/02-number-pop-in.md: sha256:723c6318d4c785febeb998326651cbbd04294d7712f8d32dfac85fef9e8bf5d1
-    .claude/skills/transitions-dev/03-notification-badge.md: sha256:f8f58844de1acf988f9437e4e1957478c48c6392939ac161ae3b9f6b55ea02f9
-    .claude/skills/transitions-dev/04-text-states-swap.md: sha256:009cd172b725e2352859f27eb36ec2da5fa0a37990dc817e6e2f6ffee57fcac0
-    .claude/skills/transitions-dev/05-menu-dropdown.md: sha256:70048541fd6389cfee736bf15a2bb21b062bc59c022562dc8d19773499630243
-    .claude/skills/transitions-dev/06-modal.md: sha256:55638bf7e92d54d54cd09ad360442d7433e5b7a4b34bea24138643c76c03339a
-    .claude/skills/transitions-dev/07-panel-reveal.md: sha256:1e6e726ccbbf44a5122200096f9bae7f1484be55fd17c102bfee870fd1a7418f
-    .claude/skills/transitions-dev/08-page-side-by-side.md: sha256:f0c036a4e88cf76cf29959034fc7bc9083fbc52202c8ce81dec6d98dc5f6c226
-    .claude/skills/transitions-dev/09-icon-swap.md: sha256:a0e51feb26af16b254d9eec18baf47d36cea7e539e035b68ad026c85ef7e259b
-    .claude/skills/transitions-dev/10-success-check.md: sha256:41cf869bd2a08e73019f6ed6d13728ef7b5ad624d053c2be23db96378cd26dba
-    .claude/skills/transitions-dev/11-avatar-group-hover.md: sha256:4f440f0f6e3e2c99631d6cd168e326ea7c41052bedea71331b0db1fc67e82a84
-    .claude/skills/transitions-dev/12-error-state-shake.md: sha256:063429750d2b5d6510890ff98dba2f13eaf9bf5c2f3b648fa17c8498d0bf92bc
-    .claude/skills/transitions-dev/SKILL.md: sha256:a62129f3a894a79678f60276ca34838b46357820639d5755cf932e390d1bb735
-    .claude/skills/transitions-dev/_root.css: sha256:6ed248a269da79f623729708dabcc3719485d400615a0d91b9f5e9fd307aa33f
-  content_hash: sha256:e96027de3db1f75a59fc66b23f869fe4585427575f2e58ffde8df8395d049b07
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:d543c8f8692bbcfaaaba11ab0c1f2e958e8da7a736e7d9dcc65f2eefdc022eda
 - repo_url: jey3dayo/apm-workspace
   name: catalog
   host: github.com
@@ -1241,48 +1144,6 @@ dependencies:
     .claude/skills/japanese-tech-writing/SKILL.md: sha256:ad350e0e6f5630fd94d8ab98a6aee194053b0096fdc944c23e271d6dfa09ee68
   content_hash: sha256:9ab4ebef4f2911953f4edc581369b41f7642c6cf9bac87096c4aacb50aa92fc4
 - repo_url: mattpocock/skills
-  name: codebase-design
-  host: github.com
-  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  version: unknown
-  virtual_path: skills/engineering/codebase-design
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:0eece2d6148eede9eebea3989944ea6215b809204352ca82a3a83203b79b78b4
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- repo_url: mattpocock/skills
-  name: domain-modeling
-  host: github.com
-  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  version: unknown
-  virtual_path: skills/engineering/domain-modeling
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:e36432074050a633a70ecdf311e17ea21d9fde628f58246b3694ecfe04711e84
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- repo_url: mattpocock/skills
-  name: improve-codebase-architecture
-  host: github.com
-  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  version: unknown
-  virtual_path: skills/engineering/improve-codebase-architecture
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:3c72a8a3852beda9b28b6a14ce665506ea57a59a76568cf826873ec17d798c5a
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- repo_url: mattpocock/skills
   name: prototype
   host: github.com
   resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
@@ -1297,20 +1158,6 @@ dependencies:
     source: LICENSE
     hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
 - repo_url: mattpocock/skills
-  name: research
-  host: github.com
-  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  version: unknown
-  virtual_path: skills/engineering/research
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:4a52e8e17a984526a0f3f25bc138097b4ca8b5f15e35b7c318fa024c6b04e0fd
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- repo_url: mattpocock/skills
   name: retro
   host: github.com
   resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
@@ -1320,20 +1167,6 @@ dependencies:
   is_virtual: true
   package_type: claude_skill
   content_hash: sha256:4d42bb16dc68325fe941153ff3341f8be8f770121479bc41921d477d27a45ad5
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- repo_url: mattpocock/skills
-  name: setup-matt-pocock-skills
-  host: github.com
-  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  version: unknown
-  virtual_path: skills/engineering/setup-matt-pocock-skills
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:62575ce56502cacdfcb0030933301f2686e8cf6907e6acd02866640982db0297
   carried_licenses:
   - path: LICENSE
     source: LICENSE
