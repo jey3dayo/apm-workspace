@@ -7,7 +7,8 @@
 - **global（外部）** (`apm.yml` `dependencies.apm` / `apm.lock.yaml`): 横断外部スキル。全 repo 自動 rollout。名前は転記せず manifest / lock を直接確認する。
 - **global（自作 catalog）** (`catalog/.apm/skills/**`): 個人の横断ワークフロー。全 repo 自動 rollout。名前はディレクトリで直接確認する。
 - **global MCP** (`apm.yml` `dependencies.mcp`): `native:sync` が Cursor `~/.cursor/mcp.json` を含む各ホストへ配布（手編集非前提。[経緯](package-decisions-packages-and-mcp.md#cursor-user-scope-mcp-cursormcpjson)）。
-- **workspace 専用** (`.apm/skills/**`): この workspace 内の symlink bridge のみ。
+- **host-local MCP** (`mise.toml` + `scripts/apm-workspace.sh`): `mise bootstrap` で整合を取る（ランタイム設定は手編集しない）。
+- **workspace-only** (`.apm/skills/**`): この workspace 内の symlink bridge のみ。
   - `agent-curation`（エージェント定義・採用記録。共通 `catalog/.apm/agents/`、target 別 `catalog/agents/{claude,cursor}/.apm/agents/`）、`skill-auditor`（スキル棚卸し）、`find-skills`（スキル探索）。
 - **manual** (`manual-skills/.apm/skills/**`): 通常レーンで扱えない upstream コピーを `manual-skills` package で配布。
   - `gh-address-comments`・`gh-fix-ci`（OpenAI 由来退役コピー）、`explain-before-shorten`（Zenn 記事 `SKILL.md` 原文管理）。
@@ -15,7 +16,7 @@
   - `google-forms-survey-builder`（例: `tech-talks`）、`slack-app-management`（Slack App repo）、`scheduled-audit-ops`（`docs/prompts/config.toml` を持つ repo）、`review-board`（UI レビューレーン）、`docs-manager`（`.docs-manager-config.json` / OKF 運用 repo）。
 - **private** (`private-skills/.apm/skills/**`, gitignored、正本 `github.com/jey3dayo/private-skills`): native 非配布、consumer `~/.apm/skills/` へ配置。
   - `work-reports`, `work-log-maintenance`（社内情報を含むため分離）。
-- **repo-local / on-demand**（各 repo の `apm.yml`）: ランタイム・認証・ブラウザ依存のもの。一覧の複製は置かず `ghq list -p` で各 repo の `apm.yml` を確認する。
+- **repository-local**（各 repo の `apm.yml`）: ランタイム・認証・ブラウザ依存のもの。一覧の複製は置かず `ghq list -p` で各 repo の `apm.yml` を確認する。
   - 移管済み: `internal-api-a`〜`d`（会社マーケット `plugins/service-integrations/<id>` ref を repo-local 導入）、`aws-credential-helper`（2026-10-19 撤去、会社マーケットプラグイン管理）。
 
 ## 更新ルール
