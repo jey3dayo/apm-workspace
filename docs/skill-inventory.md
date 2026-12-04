@@ -12,7 +12,7 @@
 - **manual** (`manual-skills/.apm/skills/**`): 通常レーンで扱えない upstream コピーを `manual-skills` package で配布。
   - `gh-address-comments`・`gh-fix-ci`（OpenAI 由来退役コピー）、`explain-before-shorten`（Zenn 記事 `SKILL.md` 原文管理）。
 - **optional** (`optional-skills/<id>/**`): 利用 repo が個別 ref で直接 install。
-  - `google-forms-survey-builder`（例: `tech-talks`）、`slack-app-management`（Slack App repo）、`scheduled-audit-ops`（`docs/prompts/config.toml` を持つ repo）、`review-board`（UI レビューレーン）、`drawio`（draw.io 図管理 repo）。
+  - `google-forms-survey-builder`（例: `tech-talks`）、`slack-app-management`（Slack App repo）、`scheduled-audit-ops`（`docs/prompts/config.toml` を持つ repo）、`review-board`（UI レビューレーン）、`docs-manager`（`.docs-manager-config.json` / OKF 運用 repo）。
 - **private** (`private-skills/.apm/skills/**`, gitignored、正本 `github.com/jey3dayo/private-skills`): native 非配布、consumer `~/.apm/skills/` へ配置。
   - `work-reports`, `work-log-maintenance`（社内情報を含むため分離）。
 - **repo-local / on-demand**（各 repo の `apm.yml`）: ランタイム・認証・ブラウザ依存のもの。一覧の複製は置かず `ghq list -p` で各 repo の `apm.yml` を確認する。

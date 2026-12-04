@@ -31,7 +31,7 @@ Scan repo root and guidance directories for `AGENTS.md`, `CLAUDE.md`, `llms.txt`
 | User-facing setup, usage, architecture, operations | `README.md`, `docs/**`                                                   |
 | Release-visible behavior / user-facing history     | `CHANGELOG.md`                                                           |
 
-Hand off instead of routing here: `DESIGN.md` / `DESIGN_REVIEW.md` split details → `design-md-workflow`; broad doc creation/repair/metadata/tags/size/links → `docs-manager`.
+Hand off instead of routing here: `DESIGN.md` / `DESIGN_REVIEW.md` split details → `design-md-workflow`; broad doc creation/repair/metadata/tags/size/links → `docs-manager` (optional skill when installed).
 
 ### 4. Recommend Before Editing
 

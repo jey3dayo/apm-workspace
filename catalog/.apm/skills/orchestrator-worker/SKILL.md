@@ -57,7 +57,7 @@ platform 別モデル対応・利用不可/`server_overloaded` 対処・選定�
 
 - agent モデルは `.agent.md` frontmatter `model:` に記載（Orchestrator 役は agent 化しない）
 - 本番反映・承認・却下に直結する判断の agent（read-only triage 含む）は `model` 省略で親継承
-- skill の `model:` は fork・末端完結・手順固定・判断なしの 4 本（`atomic-commit` / `apm-deploy-verify` / `docs-manager` / `polish`）限定。親の残りターン降格防止に `context: fork` + `agent:` + `background: false` を併記し、対象は引数と git 状態から決め判断は親へ返す
+- skill の `model:` は fork・末端完結・手順固定・判断なしの 3 本（`atomic-commit` / `apm-deploy-verify` / `polish`）限定。親の残りターン降格防止に `context: fork` + `agent:` + `background: false` を併記し、対象は引数と git 状態から決め判断は親へ返す
 
 ## Reviewer の tier
 
