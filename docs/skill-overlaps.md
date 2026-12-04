@@ -32,18 +32,9 @@
 - コメントの要不要の確認 → `no-comments`（pstack）
 - 出荷前の影響範囲の実証 → `blast-radius`（pstack）
 - 反復レビューと合議レビュー → `sol-loop`（通常の反復）/ `council`（heavy な変更の複数プロバイダ合議）
-- 判断に迷う変更を実 Opus と実 Codex の両方で blocking 0 まで通す → `cross-review`（方針。反復の仕組みは `sol-loop`）
-- セキュリティ指摘の仕分け・修正・検証 → `security-fix`（秘密値の扱いは `1password` / `dotenvx`、秘密に関わる変更のゲートは `cross-review`）
 - コード品質全般 → 組み込み `/code-review` / `thermo-nuclear-code-quality-review`
 - diff を人間が TUI で見てコメントをやり取りする → `tuicr`
 - 改善候補の洗い出し（実装はしない） → `improve`（shadcn、汎用）
-
-## ドキュメント系の使い分け
-
-- `CHANGELOG.md` のエントリの保守 → `todo-changelog-ops`
-- `CHANGELOG.md` の書式・リンク・frontmatter の検証 → `docs-manager`
-- 変更のあとに `CHANGELOG.md` などの入口文書が古くなっていないかの検出 → `docs-review`
-- 単発の棚卸し報告 → `project-inventory`、定期監査と Issue 化 → `scheduled-audit-ops`（optional）
 
 ## 日本語執筆・推敲系の使い分け
 

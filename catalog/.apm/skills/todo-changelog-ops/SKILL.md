@@ -5,8 +5,8 @@ description: >-
   repository's TODO.md and CHANGELOG.md: add, close or prune TODO entries, move
   landed work (from TODO.md, todo.txt, issues or PRs) into CHANGELOG, and set up
   tracking in a repo with none. Release version sections belong to the release
-  workflow. For CHANGELOG.md, this skill owns maintenance; format and link
-  validation is docs-manager and drift detection after a change is docs-review.
+  workflow. For CHANGELOG.md, this skill owns maintenance; see the owner
+  table in the body for validation (docs-manager) and drift detection (docs-review).
 ---
 
 # TODO / CHANGELOG Ops

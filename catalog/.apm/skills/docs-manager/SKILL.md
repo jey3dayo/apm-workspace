@@ -8,7 +8,7 @@ description: >-
   Docs governance: validate and fix Markdown docs against metadata, OKF / YAML
   frontmatter, tag, link and size rules (`.docs-manager-config.json`), and convert docs
   to OKF when the project opts in. Which docs drifted after a change is docs-review.
-  For CHANGELOG.md it only validates format, links and frontmatter; entry maintenance is todo-changelog-ops.
+  CHANGELOG.md entry maintenance is todo-changelog-ops.
 ---
 
 # Docs Manager
@@ -21,9 +21,7 @@ This skill is for project documentation maintenance, not generic prose editing. 
 
 The detailed schemas and examples already live in `templates/`, `examples/`, and `references/`.
 
-CHANGELOG.md は、書式・リンク・frontmatter の検証だけを担当する。エントリの追加・移動・整理は `todo-changelog-ops`、変更後に CHANGELOG が古くなっていないかの検出は `docs-review` が担当する。
-
-Out of scope: CHANGELOG のエントリ保守、文章の言い回しだけの修正、1ファイルの内容要約、docs rule より設計内容そのもののレビューが主目的の作業。
+Out of scope: CHANGELOG のエントリ保守（`todo-changelog-ops`）、文章の言い回しだけの修正、1ファイルの内容要約、docs rule より設計内容そのもののレビューが主目的の作業。
 
 ## First Pass
 

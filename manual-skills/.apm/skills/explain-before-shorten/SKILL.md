@@ -107,7 +107,7 @@ description: >
 
 ## 関連スキルとの分担
 
-- 本スキルは、説明文を口頭で伝わる形にしてから短く整える用途に限る。文章全体の構成や冗長さの見直しは `natural-japanese`、技術文書の段落構成や論証の厳密さは `japanese-tech-writing` が担当する。通常の推敲は本スキルのあとに `yomiyasu`、構成から清書するときは `natural-japanese` → `japanese-tech-writing` → `yomiyasu` の順に使う。
+- 本スキルは、説明文を口頭で伝わる形にしてから短く整える用途に限る。構成や冗長さの見直しは `natural-japanese`、技術文書の論証は `japanese-tech-writing` に任せる。
 - メールや文書の専用スキルがある場合は、その形式・承認・保存のルールに従い、本スキルは説明の整え方にだけ適用する。
 
 ## Post-Run Reflection

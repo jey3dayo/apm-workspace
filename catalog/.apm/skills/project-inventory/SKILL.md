@@ -36,6 +36,5 @@ argument-hint: "[repo-or-path] [focus]"
 
 - 棚卸しは「見る」まで。直し始めない。修正・実装・Issue 化は、報告を受けてから別作業。
 - CI の失敗デバッグはこのスキルの外（`gh-fix-ci` の領分）。CI Auditor が扱うのは遅さ・不安定さの計測だけ。
-- 単発の棚卸し報告はこのスキル、定期的に回す監査と Issue 化は `scheduled-audit-ops`（optional レーン。使う repo が個別に install している場合）。繰り返し監査の設定・実行を頼まれたら `scheduled-audit-ops` へ渡す。このスキルは Issue 化しない。
 - 汎用のコードベース監査・改善計画（`improve` 等）とは別物で、本スキルは Vox の6プロンプトからのトラック選定に限る。
 - トラック単体で頼まれたら束ねない（例：状態だけなら `state-machine-audit` を直接使う）。
