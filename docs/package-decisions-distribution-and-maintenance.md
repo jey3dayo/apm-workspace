@@ -439,3 +439,8 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
   - 大型自作スキル（`mise`、`docs-manager`、`git-worktree`、`design-md-workflow`、`linear-task-ops`）から、対象外の Windows 向けリファレンス（`windows-shells.md`）、完了済み移行メモ（`asana-to-linear-mapping.md`）、汎用ボイラープレート・重複サンプル群を削除・統合した。
 - 残したもの: 現役参照のある `terminal-browser`、PR #278 で境界整理済みの `docs-manager`（大幅圧縮）、直近保守中の `.apm/skills/skill-auditor` は維持した。
 - 配布上の注意: マージ後に `native:sync` を実行すると、`cccc` と `pwa-layout` が `dropped.txt` に現れるため、`--allow-drop` で意図した削除として承認して反映する。
+
+## `upgrade:deps` の lock 揺れは解消済みとして閉じる（2026-12-04）
+
+- 実測: APM 0.39.2（現行 pin）で、隔離コピーに pin 変更なしで `apm lock` を実行すると、`generated_at` を除いて差分 0 件だった。`version` の書き換えも `carried_licenses` の追加も再現しない。
+- 結論: 0.35 / 0.36 系で見えた揺れは現行 APM では出ないため、`scripts/upgrade-deps.sh` への書き戻し処理は足さない。再発したら lock の確認は `resolved_commit` を見る。
