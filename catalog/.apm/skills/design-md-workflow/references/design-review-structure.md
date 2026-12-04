@@ -1,48 +1,21 @@
 # `DESIGN_REVIEW.md` Structure
 
-## Purpose
+Operational guide for reviewing UI and deciding where design changes live (routing, review, escalation). Keep visual-system rules in `DESIGN.md`; exclude backlog, product planning, and generic implementation notes.
 
-`DESIGN_REVIEW.md` is the operational guide for reviewing UI and deciding where design changes should live.
+## Default Section Order
 
-Keep it about routing, review, and escalation. Keep visual system rules out of it unless they are quoted briefly to explain a routing decision.
-Do not use it for backlog capture, broad product planning, or generic implementation notes.
+`## Purpose` → `## Scope` → `## Routing Rules` → `## Review Flow` → `## Review Format` → `## Escalation` → `## Notes`
 
-## Recommended Section Set
+## Routing Rules & Review Flow
 
-Use this section order by default:
+Decide between `DESIGN.md`, shared UI primitives/references, and feature-local components in that evaluation order:
 
-1. `## Purpose`
-2. `## Scope`
-3. `## Routing Rules`
-4. `## Review Flow`
-5. `## Review Format`
-6. `## Escalation`
-7. `## Notes`
-
-## Routing Rules
-
-Define how to decide between:
-
-- `DESIGN.md`
-- shared UI primitives or shared references
-- feature-local components
-
-Promote into shared only when semantics, state model, and accessibility behavior are aligned. Do not promote based on visual similarity alone.
-If the decision is still fundamentally about reusable visual language, move that rule into `DESIGN.md` and keep only the routing rule here.
-
-## Review Flow
-
-Default evaluation order:
-
-1. `DESIGN.md`
-2. shared UI or reference surfaces
-3. feature-local components
-
-Use this file to explain the order and the promotion criteria, not to restate the full visual language.
+- Promote to shared only when semantics, state model, and accessibility align (never on visual similarity alone).
+- Reusable visual language belongs in `DESIGN.md`; keep only the routing rule here.
 
 ## Review Format
 
-If the repository has no existing format, use this Japanese review format:
+Default Japanese format when none exists:
 
 ```md
 総合判定: OK | 調整推奨 | 大幅修正推奨
@@ -69,19 +42,7 @@ If the repository has no existing format, use this Japanese review format:
 3. ...
 ```
 
-## Escalation
+## Escalation & Notes
 
-Escalate when:
-
-- the rule might belong in both `DESIGN.md` and shared code
-- the exception appears in multiple screens
-- the design language is contradictory or under-specified
-- the team needs an explicit local exception that should not spread
-
-When escalating, state which decision is unresolved and what evidence is missing.
-
-## Notes
-
-- Prefer the smallest correction that restores clear ownership.
-- Keep review operations separate from design-system authoring.
-- Document intentional local exceptions explicitly so they do not silently spread.
+- Escalate (stating the unresolved decision and missing evidence) when a rule spans `DESIGN.md` + shared code, an exception repeats across screens, the design language contradicts/under-specifies, or an explicit non-spreading local exception is needed.
+- Prefer the smallest fix restoring clear ownership; keep review ops separate from design-system authoring; document intentional local exceptions explicitly.

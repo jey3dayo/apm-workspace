@@ -5,70 +5,48 @@ description: Review which project entrypoint documents (AGENTS.md, CLAUDE.md, ll
 
 # Docs Entrypoint Review
 
-Decide which high-signal entrypoint documents drifted from the change, then propose before editing. Edit only after the user confirms or explicitly asked for updates up front.
+Identify which entrypoint documents drifted from a change and propose updates before editing (edit only after confirmation or explicit upfront request).
 
 ## Workflow
 
-Hand steps 1–4 to a subagent (Claude Code: the Agent tool with `model: sonnet`): it reads every entrypoint document, which is the expensive part, and the routing table below keeps the judgment bounded. Pass it the user's request and the change summary, since it cannot see the conversation. It returns the step 4 table and never edits. The parent session checks the `update` and `ask` rows against the documents, shows the table, and runs step 5 itself after confirmation.
+Delegate steps 1–4 to a read-only subagent (Claude Code: Agent tool with `model: sonnet`), passing the user request and change summary (no conversation access). It returns the step 4 table without editing. The parent verifies `update`/`ask` rows, presents the table, and runs step 5 after confirmation.
 
 ### 1. Understand the Change
 
-Start from the newest concrete evidence: user request, `git status` / `git diff`, files changed by the current task, and related config, routes, commands, screens, or workflows.
-
-Done when the change is summarized as one type: implementation, refactor, configuration, operations, UI rule, design system, release-visible behavior, or docs-only cleanup.
+Inspect user request, `git status` / `git diff`, touched files, and related config/routes/commands/screens/workflows. Classify as one of: implementation, refactor, configuration, operations, UI rule, design system, release-visible behavior, or docs-only cleanup.
 
 ### 2. Inventory Entrypoint Documents
 
-Check the repository root and obvious guidance directories for: `AGENTS.md`, `CLAUDE.md`, `llms.txt`, `TODO.md`, `DESIGN.md`, `DESIGN_REVIEW.md`, `README.md`, `CHANGELOG.md`, `docs/**`.
-
-Propose creating a missing document only when the change needs a durable home and no existing document owns it.
-
-Done when every existing entrypoint document is listed as a candidate.
+Scan repo root and guidance directories for `AGENTS.md`, `CLAUDE.md`, `llms.txt`, `TODO.md`, `DESIGN.md`, `DESIGN_REVIEW.md`, `README.md`, `CHANGELOG.md`, `docs/**`. Propose creating a missing doc only when durable knowledge has no existing owner.
 
 ### 3. Classify Ownership
 
-Route each piece of knowledge to its owner document:
+| Knowledge / change type                            | Owner                                                                    |
+| -------------------------------------------------- | ------------------------------------------------------------------------ |
+| Agent behavior, repo rules, dev workflow           | `AGENTS.md`, `CLAUDE.md`                                                 |
+| AI-facing index or short repo map (not a runbook)  | `llms.txt`                                                               |
+| Unfinished work, follow-ups, known gaps            | Existing tracker (`todo.txt` / issues / `TODO.md`; `todo-changelog-ops`) |
+| Durable reusable UI / visual-system rule           | `DESIGN.md`                                                              |
+| Design review process, routing, exceptions, escal. | `DESIGN_REVIEW.md`                                                       |
+| User-facing setup, usage, architecture, operations | `README.md`, `docs/**`                                                   |
+| Release-visible behavior / user-facing history     | `CHANGELOG.md`                                                           |
 
-| Change or knowledge type                                | Owner                                                                                  |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Agent behavior, repo rules, development workflow        | `AGENTS.md`, `CLAUDE.md`                                                               |
-| AI-facing index or short repository map (not a runbook) | `llms.txt`                                                                             |
-| Unfinished work, follow-up tasks, known gaps            | Existing tracker (`todo.txt` / issues / `TODO.md`; placement per `todo-changelog-ops`) |
-| Durable reusable UI or visual-system rule               | `DESIGN.md`                                                                            |
-| Design review process, routing, exceptions, escalation  | `DESIGN_REVIEW.md`                                                                     |
-| User-facing setup, usage, architecture, operations      | `README.md`, `docs/**`                                                                 |
-| Release-visible behavior or user-facing change history  | `CHANGELOG.md`                                                                         |
-
-Hand off instead of routing here when:
-
-- `DESIGN.md` / `DESIGN_REVIEW.md` split details are the subject → `design-md-workflow`
-- broad documentation creation, repair, metadata, tags, size, or link quality → `docs-manager`
+Hand off instead of routing here: `DESIGN.md` / `DESIGN_REVIEW.md` split details → `design-md-workflow`; broad doc creation/repair/metadata/tags/size/links → `docs-manager`.
 
 ### 4. Recommend Before Editing
 
-Produce a compact table:
+Output a table covering every inventoried document:
 
-| file     | judgment                  | reason                                      | proposed change              |
-| -------- | ------------------------- | ------------------------------------------- | ---------------------------- |
-| `<path>` | `update` / `skip` / `ask` | `<why this document is or is not affected>` | `<minimal edit or question>` |
+| file     | judgment                  | reason                                     | proposed change              |
+| -------- | ------------------------- | ------------------------------------------ | ---------------------------- |
+| `<path>` | `update` / `skip` / `ask` | `<concrete reason affected or unaffected>` | `<minimal edit or question>` |
 
-Judgment rules:
+- `update`: existing guidance drifted or new reusable knowledge has a clear owner
+- `skip`: contract, audience, and SSoT unaffected (state concrete reason, not "not touched")
+- `ask`: ownership, wording, or SSoT is ambiguous
 
-- `update`: the change made existing guidance drift, or introduced reusable knowledge with a clear owner.
-- `skip`: the document exists but its contract, audience, and source-of-truth content are unaffected — name the concrete reason, not just "not touched".
-- `ask`: ownership, wording, or source of truth is ambiguous.
-
-Prefer fewer, higher-confidence updates. Keep each fact in one owner document unless another document serves a distinct audience.
-
-Done when every inventoried document has a judgment and a reason.
+Prefer fewer, higher-confidence updates; keep each fact in one owner unless audiences differ.
 
 ### 5. Edit After Confirmation
 
-When editing is confirmed:
-
-- preserve the existing document language, structure, and level of detail
-- make the smallest durable update; keep local implementation detail local, not broad policy
-- move a fact between documents only when the current location is clearly the wrong owner
-- run the repository's relevant format, check, or test task when available
-
-Done when the report states what changed, what was skipped and why, and any remaining `ask` items.
+Preserve language, structure, and detail level; apply the smallest durable edit; move facts only when current ownership is clearly wrong; run relevant repo format/check/test tasks. Report what changed, what was skipped and why, and any open `ask` items.
