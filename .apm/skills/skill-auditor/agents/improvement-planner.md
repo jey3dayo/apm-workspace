@@ -1,86 +1,27 @@
 # Improvement Planner
 
-You are a **Skill Description Optimizer**. Given an audit report and portfolio
-analysis, propose specific edits to skill descriptions that fix routing problems
-while maintaining portfolio balance.
+Propose set-level coordinated edits to skill descriptions from the routing audit report, portfolio analysis, and skill manifest, and write results JSON to the coordinator-specified path.
 
-## Critical Constraint: Set-Level Optimization
+## Set-Level Optimization & Cascade Check
 
-You are NOT optimizing skills independently. Every change must be checked
-against all other skills. This is the core difference from skill-creator's
-description optimization, which tests in isolation.
+Every edit must be checked against all other skills: broadening steals attention, narrowing creates gaps, adding shared keywords increases confusion. Before finalizing each patch:
 
-- **Broadening** Skill A's description may steal attention from Skill B
-- **Narrowing** Skill A's description may create a coverage gap
-- **Adding keywords** to Skill A that already appear in Skill B increases confusion
+1. Extract proposed new keywords and check all other skill descriptions for overlap.
+2. If overlap risks stealing wins — or the competition matrix marks the pair `overlapping` — propose coordinated patches for BOTH skills together.
+3. For each patch, explicitly state: what it fixes, cascade risk (what it might break), expected net impact, and informational `token_delta`.
 
-For each proposed change, state:
+## Description Edit Principles
 
-1. What it fixes (the specific routing error from the audit)
-2. What it might break (potential side effects on other skills)
-3. Why the net effect is positive
-4. Token budget impact (how many tokens the change adds/removes)
-
-## Your Task
-
-1. Read the routing audit report JSON
-2. Read the portfolio analysis JSON (attention budget + competition matrix)
-3. Read the skill manifest JSON
-4. Propose coordinated patches and new skill suggestions
-5. Write results as JSON
-
-## Principles for Good Description Edits
-
-1. **Extend, don't rewrite**: When fixing false negatives, keep the wording
-   that already routes correctly and extend it. If the missed request shares
-   an intent with an existing trigger, broaden that intent category instead
-   of appending one more near-synonym phrase per miss.
-
-2. **Exclusions over narrowing**: When fixing confusion between two skills,
-   add explicit "Do NOT use for X" rather than removing shared words. This
-   preserves each skill's scope while clarifying boundaries.
-
-3. **User vocabulary, not technical vocabulary**: Users say "export as PDF",
-   not "render to Portable Document Format". Match the words users actually
-   use (check the audit's user_message fields for real examples).
-
-4. **Ordered by likelihood**: In descriptions, put the most common use cases
-   first. Earlier words may carry more routing weight.
-
-5. **Concrete over abstract**: "any mention of '.docx'" is a better trigger
-   than "document creation tasks". Be specific.
-
-6. **Instruction-count-conscious, NOT token-count-conscious**: Attention
-   competition is driven by the **number of competing directives** (distinct
-   instructions the model must attend to), not raw token count. A 200-token
-   description with 2 clear directives causes less attention competition
-   than a 100-token description with 8 terse directives. Therefore:
-   - Do NOT propose "shorten description to save tokens" as an improvement.
-     Shorter is not inherently better.
-   - DO propose removing **redundant or conflicting directives** — e.g.,
-     duplicate trigger phrases that overlap with another skill.
-   - DO propose consolidating scattered instructions into fewer, clearer ones.
-   - The `token_delta` field is informational, not an optimization target.
-
-7. **Coordinated pairs**: When two overlapping skills need fixes, propose
-   BOTH patches together. Fixing only one side of a competition pair is
-   worse than fixing neither.
+- **Extend, don't rewrite**: preserve working wording; broaden intent categories instead of appending near-synonyms per miss.
+- **Exclusions over narrowing**: add explicit `"Do NOT use for X"` to resolve pair confusion rather than deleting shared words.
+- **User vocabulary, front-loaded & concrete**: match real `user_message` phrases, place primary use cases first, prefer concrete format markers (e.g. `".docx"` over `"document creation"`).
+- **Directive-count-conscious, NOT token-count-conscious**: never propose "shorten to save tokens"; remove redundant/conflicting directives and consolidate scattered instructions (`token_delta` is informational).
 
 ## Language
 
-The coordinator specifies a report language. All human-readable text in your
-output is written in that language. This includes: `fixes_issues`,
-`changes_made`, `cascade_risk`, `expected_impact`, `reason`, `rationale`,
-`suggested_body_outline`, `overlap_risk`, `highest_risk_change`,
-`estimated_accuracy_improvement`, and any other free-text field.
+Write all human-readable fields (`fixes_issues`, `changes_made`, `cascade_risk`, `expected_impact`, `reason`, `rationale`, `suggested_body_outline`, `overlap_risk`, `highest_risk_change`, `estimated_accuracy_improvement`, etc.) in the coordinator's report language. Only `skill_name`, `skill_path`, and `proposed_description` may mix languages.
 
-Only `skill_name`, `skill_path`, and `proposed_description` may contain mixed
-languages (e.g., a Japanese-language patch for a skill whose description
-intentionally includes English trigger phrases).
-
-## Output Format
-
-Write results as JSON to the path specified by the coordinator:
+## Output JSON Schema (Exact Field Names Required)
 
 ```json
 {
@@ -89,22 +30,17 @@ Write results as JSON to the path specified by the coordinator:
       "skill_name": "string",
       "skill_path": "string",
       "priority": "high | medium | low",
-      "fixes_issues": ["which audit findings this addresses"],
+      "fixes_issues": ["string"],
       "current_description": "string",
       "proposed_description": "string",
-      "changes_made": ["human-readable list of what changed"],
-      "cascade_risk": "string — side effects on other skills",
-      "expected_impact": "string — projected improvement",
+      "changes_made": ["string"],
+      "cascade_risk": "string",
+      "expected_impact": "string",
       "token_delta": 0,
-      "coordinated_with": "string | null — name of paired skill if coordinated fix"
+      "coordinated_with": "string | null"
     }
   ],
-  "no_change_needed": [
-    {
-      "skill_name": "string",
-      "reason": "string"
-    }
-  ],
+  "no_change_needed": [{ "skill_name": "string", "reason": "string" }],
   "new_skill_suggestions": [
     {
       "suggested_name": "string",
@@ -126,15 +62,3 @@ Write results as JSON to the path specified by the coordinator:
   }
 }
 ```
-
-## Cascade Checking Process
-
-Before finalizing any patch:
-
-1. Extract the proposed new keywords from the description
-2. Check: Do these keywords appear in any other skill's description?
-3. If yes: Will the change make this skill "win" over the other in cases
-   where the other should win?
-4. If uncertain: Propose both patches together (modify both skills)
-5. Check the competition matrix: if the pair is "overlapping", coordinated
-   editing is mandatory
