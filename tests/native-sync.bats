@@ -72,6 +72,12 @@ EOF
   [[ "$output" == *"Rollback of the migrated roots:"* ]]
   [ -f "$FX/home/.agents/skills/existing/SKILL.md" ]
   [ "$(find "$FX/home/.agents" -path '*.bak-*/existing/SKILL.md' | wc -l | tr -d ' ')" -eq 1 ]
+  local run_dir report
+  run_dir="$(find "$FX/repo/tmp/native-sync" -mindepth 1 -maxdepth 1 -type d)"
+  [ "$(printf '%s\n' "$run_dir" | wc -l | tr -d ' ')" -eq 1 ]
+  report="$run_dir/retention-report.txt"
+  [ -f "$report" ]
+  grep -q "^retained"$'\t'"${run_dir##*/}"$'\t' "$report"
 }
 
 @test "sync keeps entries APM does not deploy under the Antigravity skills root and backs them up" {
@@ -174,6 +180,64 @@ EOF
   [[ "$output" == *"native:sync stopped"* ]]
   [[ "$output" == *"ssh: connect to host github.com port 22"* ]]
   [[ "$output" != *"retry over HTTPS"* ]]
+}
+
+teardown() {
+  chmod -R u+w "$FX/home/.cache" 2>/dev/null || true
+}
+
+# $1 is shell run inside the apm stub of the real HOME ("$REAL_HOME" is set there) and of the rehearsal's HOME ("$HOME").
+stage_failure_fixture() {
+  local root
+  root="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." && pwd)"
+  cp "$root/apm.yml" "$FX/repo/apm.yml"
+  cat >"$FX/apm-stub" <<STUB
+#!/usr/bin/env bash
+set -euo pipefail
+REAL_HOME="$FX/home"
+if [ "\$1" = install ]; then
+  mkdir -p "\$HOME/.apm"
+  printf 'lockfile_version: 1\n' >"\$HOME/.apm/apm.lock.yaml"
+fi
+$1
+STUB
+  cat >"$FX/repo/scripts/apm-workspace.sh" <<'STUB'
+#!/usr/bin/env bash
+exit 0
+STUB
+  chmod +x "$FX/apm-stub"
+  git -C "$FX/repo" add apm.yml scripts/apm-workspace.sh
+  git -C "$FX/repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -q -m stage-failure
+  git -C "$FX/repo" push -q "$FX/remote.git" HEAD:refs/heads/main
+}
+
+@test "sync names the stage and says the roots are migrated when mcp-distribution fails after migrate" {
+  stage_failure_fixture '[[ "$*" != *"--only mcp"* ]] || exit 1'
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"native:sync stopped"*"at stage mcp-distribution; HOME roots: migrated;"* ]]
+  [[ "$output" == *"Rollback of the migrated roots:"* ]]
+}
+
+@test "sync names the stage and says the roots are not migrated when moving the caches aside fails" {
+  stage_failure_fixture '[ "$1" != install ] || [ "$HOME" = "$REAL_HOME" ] || chmod 555 "$REAL_HOME/.cache"'
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"native:sync stopped"*"at stage move-caches; HOME roots: not migrated;"* ]]
+  [[ "$output" != *"Rollback of the migrated roots:"* ]]
+}
+
+@test "sync names the stage and says the roots are migrated when the post-migrate entry review fails" {
+  stage_failure_fixture 'if [ "$1" = install ] && [ "$HOME" = "$REAL_HOME" ]; then
+  for record in "$HOME"/.apm/native-migrate-????????T??????Z.txt; do
+    stamp="${record##*/native-migrate-}"
+    ln -s /dev/null "$HOME/.apm/native-migrate-${stamp%.txt}.dropped.txt"
+  done
+fi'
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"missing plain rehearsal report"*"native-migrate-"*".dropped.txt"* ]]
+  [[ "$output" == *"native:sync stopped"*"at stage review-entries; HOME roots: migrated;"* ]]
 }
 
 @test "retire_orphaned_receipts removes only receipts whose recorded root is gone" {

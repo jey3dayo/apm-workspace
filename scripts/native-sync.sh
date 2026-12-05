@@ -19,6 +19,8 @@ successful generations (run directory, <root>.bak-<UTC>, native-migrate-<UTC>.* 
 neither among the newest 3 nor within the last 7 days. Generations that failed or cannot be matched are never deleted; they
 are listed in retention-report.txt of the run directory. Caches are moved, never deleted.
 Failures after migrate has claimed a stamp print its rollback command; rollback restores only the migrated roots.
+A stopped run reports its stage and whether the HOME roots were migrated. Run directories of syncs that stopped before
+migrate can be reclaimed with scripts/native.sh retention-reclaim (lists only; --apply deletes).
 Use the backup and docs/native-distribution.md for the other files and for restoring caches.
 EOF
 }
@@ -113,6 +115,7 @@ sync_counts() {
 sync_stage() {
   local stage="$1"
   shift
+  SYNC_STAGE="$stage"
   log "native:sync: $stage (log: $SYNC_RUN/$stage.log)"
   "$@" 2>&1 | tee "$SYNC_RUN/$stage.log"
 }
@@ -203,13 +206,14 @@ sync_retention() {
 }
 
 sync_finish() {
-  local status=$? stamp="" source destination
+  local status=$? stamp="" source destination roots="not migrated"
   trap - EXIT
+  [ "$SYNC_MIGRATED" != 1 ] || roots=migrated
   stamp="$(sync_migrate_stamp)" || stamp=""
   if [ "$status" != 0 ] && [ "$SYNC_DISTRIBUTED" = 1 ]; then
     log "the distribution above completed; only pruning the old generations failed (exit $status, log: $SYNC_RUN/retention.log). This failure needs no rollback."
   elif [ "$status" != 0 ]; then
-    log "native:sync stopped (exit $status); backup and logs: $SYNC_RUN"
+    log "native:sync stopped (exit $status) at stage ${SYNC_STAGE:-none}; HOME roots: $roots; backup and logs: $SYNC_RUN"
   fi
   if [ "$status" != 0 ] && [ "$SYNC_HTTPS" = 0 ] && grep -qsE 'ssh: connect to host (ssh\.)?github\.com port [0-9]+' "$SYNC_RUN"/*.log; then
     log "GitHub over SSH failed (the rehearsal's disposable HOME may not load your ~/.ssh/config); retry over HTTPS: mise run native:sync -- --https"
@@ -272,7 +276,7 @@ cmd_sync() (
   done
   HOME_DIR="$home_dir" REAL_HOME="$real_home"
   SYNC_HOME="$(target_home sync)" SYNC_REAL_HOME="$real_home"
-  SYNC_HTTPS="$https" SYNC_DISTRIBUTED=0
+  SYNC_HTTPS="$https" SYNC_DISTRIBUTED=0 SYNC_STAGE="" SYNC_MIGRATED=0
   assert_not_checkout "$SYNC_HOME"
   if ! native_lock_held "$SYNC_HOME"; then
     native_lock_command "$SYNC_HOME" "${sync_args[@]}"
@@ -294,6 +298,7 @@ cmd_sync() (
   backup="$SYNC_RUN/backup"
   sync_stage backup sync_native backup "${home_args[@]}" --backup-dir "$backup"
   sync_stage rehearse sync_native rehearse "${home_args[@]}" --backup-dir "$backup" --source-ref "$sha" --migrate
+  SYNC_STAGE=review-rehearsal
   rehearsal=""
   for path in "$backup"/rehearsal-*; do
     [ -d "$path" ] || continue
@@ -302,10 +307,14 @@ cmd_sync() (
   done
   [ -n "$rehearsal" ] || fail "no rehearsal directory under $backup"
   sync_review_rehearsal "$rehearsal" "$sha"
+  SYNC_STAGE=move-caches
   sync_assert_source "$sha"
   sync_move_caches
   sync_stage migrate sync_native migrate "${home_args[@]}" --source-ref "$sha" --rehearsal "$rehearsal"
+  SYNC_MIGRATED=1
+  SYNC_STAGE=migrate-stamp
   stamp="$(sync_migrate_stamp)" || fail "migrate did not print one valid recorded stamp; inspect $SYNC_RUN/migrate.log"
+  SYNC_STAGE=review-entries
   sync_review_entries "$SYNC_HOME/.apm/native-migrate-$stamp.dropped.txt" "$SYNC_ALLOW_DROP" drop
   sync_review_entries "$SYNC_HOME/.apm/native-migrate-$stamp.skipped.txt" "$SYNC_ALLOW_SKIP" skip
   sync_stage mcp-distribution run_apm_mcp_distribution "$SYNC_HOME"
