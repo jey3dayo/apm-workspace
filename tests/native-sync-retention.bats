@@ -340,7 +340,7 @@ plan_fixture() {
   seed_generation begun 302 no-after-counts
   plan_fixture
   [ "$status" -eq 0 ]
-  grep -q "^unjudged"$'\t'"$(gen_run before)"$'\t'"stopped before migrate: " <<<"$output"
+  grep -q "^unjudged"$'\t'"$(gen_run before)"$'\t'"no sign of migrate in the run directory: " <<<"$output"
   grep -q "^unjudged"$'\t'"$(gen_run aside)"$'\t'"stopped after the caches were set aside, before migrate: " <<<"$output"
   grep -q "^unjudged"$'\t'"$(gen_run begun)"$'\t'"stopped after migrate began: " <<<"$output"
 }

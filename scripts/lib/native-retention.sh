@@ -91,7 +91,7 @@ retention_judge() {
     elif retention_present "$entry/cache-aside.txt" || retention_cache_aside_in_home "$home" "${entry##*/}"; then
       RETENTION_REASON="stopped after the caches were set aside, before migrate: no after-counts.txt"
     elif retention_stopped_before_migrate "$entry"; then
-      RETENTION_REASON="stopped before migrate: no migrate.log, cache-aside.txt or after-counts.txt"
+      RETENTION_REASON="no sign of migrate in the run directory: no migrate.log, cache-aside.txt or after-counts.txt"
     else
       RETENTION_REASON="no after-counts.txt"
     fi
