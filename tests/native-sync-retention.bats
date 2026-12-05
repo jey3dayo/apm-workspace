@@ -109,7 +109,8 @@ seed_generation() {
     "") ;;
     no-after-counts) rm "$run/after-counts.txt" ;;
     cache-aside-only) rm "$run/after-counts.txt" "$run/migrate.log"; printf 'src\tdst\n' >"$run/cache-aside.txt" ;;
-    before-migrate) rm "$run/after-counts.txt" "$run/migrate.log" ;;
+    before-migrate) rm "$run/after-counts.txt" "$run/migrate.log"; rm -r "$home/.cache/apm.native-aside-$run_stamp.$run_suffix" ;;
+    aside-in-home-only) rm "$run/after-counts.txt" "$run/migrate.log" ;;
     other-home) printf 'home=%s/elsewhere\ncreated=fixture\n' "$FX" >"$run/backup/complete" ;;
     missing-bak) rm -r "$home/.claude/skills.bak-$stamp" ;;
     restored) printf 'restored\t.agents/skills\n' >>"$home/.apm/native-migrate-$stamp.txt" ;;
@@ -491,4 +492,36 @@ seed_home_owned_cases() {
   [ "$status" -eq 0 ]
   [ -d "$FX/repo/tmp/native-sync/$(stopped_run mine)" ]
   [ -d "$FX/repo/tmp/native-sync/$(stopped_run other)" ]
+}
+
+@test "retention-reclaim keeps a run while the HOME holds a migrate stamped in the same second as the next run of the HOME" {
+  seed_stopped_run mine 600
+  seed_stopped_run next 550 with-migrate-log
+  mkdir -p "$FX/home/.apm"
+  : >"$FX/home/.apm/native-migrate-$(stopped_run next | cut -c1-16).txt"
+  run reclaim_fixture
+  [ "$status" -eq 0 ]
+  [ "$(grep -c '^would remove' <<<"$output")" -eq 0 ]
+  run reclaim_fixture --apply
+  [ "$status" -eq 0 ]
+  [ -d "$FX/repo/tmp/native-sync/$(stopped_run mine)" ]
+}
+
+@test "the plan says the caches were set aside when only the HOME shows it" {
+  seed_generation aside 300 aside-in-home-only
+  [ ! -e "$FX/repo/tmp/native-sync/$(gen_run aside)/cache-aside.txt" ]
+  [ -d "$FX/home/.cache/apm.native-aside-$(gen_run aside)" ]
+  plan_fixture
+  [ "$status" -eq 0 ]
+  grep -q "^unjudged"$'\t'"$(gen_run aside)"$'\t'"stopped after the caches were set aside, before migrate: " <<<"$output"
+}
+
+@test "retention-reclaim without a native-sync directory lists and removes nothing and succeeds" {
+  rm -rf "$FX/repo/tmp/native-sync"
+  run reclaim_fixture
+  [ "$status" -eq 0 ]
+  [[ "$output" == "0 run directories "* ]]
+  run reclaim_fixture --apply
+  [ "$status" -eq 0 ]
+  [[ "$output" == "removed 0 run directories, 0 KiB" ]]
 }

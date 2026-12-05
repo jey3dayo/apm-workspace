@@ -68,6 +68,12 @@ retention_stopped_before_migrate() {
   ! retention_present "$1/migrate.log" && ! retention_present "$1/cache-aside.txt" && ! retention_present "$1/after-counts.txt"
 }
 
+# sync_move_caches moves the caches before it writes cache-aside.txt, so the HOME can show a set-aside cache of run $2 that
+# the run directory does not.
+retention_cache_aside_in_home() {
+  retention_present "$1/.cache/apm.native-aside-$2" || retention_present "$1/Library/Caches/apm.native-aside-$2"
+}
+
 retention_log_stamps() {
   sed -n 's/^native-migrate stamp: //p' "$1"
 }
@@ -82,7 +88,7 @@ retention_judge() {
   if ! retention_plain_file "$entry/after-counts.txt"; then
     if retention_present "$entry/migrate.log"; then
       RETENTION_REASON="stopped after migrate began: no after-counts.txt"
-    elif retention_present "$entry/cache-aside.txt"; then
+    elif retention_present "$entry/cache-aside.txt" || retention_cache_aside_in_home "$home" "${entry##*/}"; then
       RETENTION_REASON="stopped after the caches were set aside, before migrate: no after-counts.txt"
     elif retention_stopped_before_migrate "$entry"; then
       RETENTION_REASON="stopped before migrate: no migrate.log, cache-aside.txt or after-counts.txt"
@@ -333,8 +339,8 @@ retention_run_is_for_home() {
   retention_plain_file "$1/backup/complete" && grep -qxF "home=$2" "$1/backup/complete"
 }
 
-# A migrate whose stamp falls from this run's time up to the next run's time (of the same HOME) may have been started by
-# this run: its migrate.log can be missing when tee could not create it. $4 is retention_home_stamps' output.
+# A migrate whose stamp falls from this run's time up to the next run's time inclusive (of the same HOME) may have been
+# started by this run: its migrate.log can be missing when tee could not create it. $4 is retention_home_stamps' output.
 retention_may_own_home_stamp() {
   local dir="$1" t="${2:0:16}" home="$3" home_stamps="$4" entry other next="" stamp
   for entry in "$dir"/*; do
@@ -347,23 +353,21 @@ retention_may_own_home_stamp() {
   while IFS= read -r stamp; do
     [ -n "$stamp" ] || continue
     [ "$stamp" \< "$t" ] && continue
-    if [ -z "$next" ] || [ "$stamp" \< "$next" ]; then return 0; fi
+    if [ -z "$next" ] || ! [ "$stamp" \> "$next" ]; then return 0; fi
   done <<<"$4"
   return 1
 }
 
 # Reads only. Succeeds for a run directory that is plain, old enough ($3 is the cutoff stamp), made for this HOME ($4),
 # stopped before migrate and left no trace in the HOME: no migrate stamp ($5 is retention_home_stamps' output) and no
-# cache set aside, which sync_move_caches does before it writes cache-aside.txt.
+# cache set aside.
 retention_reclaimable() {
-  local dir="$1" name="$2" cutoff="$3" home="$4" home_stamps="$5" aside
+  local dir="$1" name="$2" cutoff="$3" home="$4" home_stamps="$5"
   [[ "$name" =~ $RETENTION_RUN_PATTERN ]] || return 1
   retention_plain_dir "$dir/$name" && retention_unlinked "$dir/$name" || return 1
   retention_run_is_for_home "$dir/$name" "$home" || return 1
   retention_stopped_before_migrate "$dir/$name" || return 1
-  for aside in "$home/.cache/apm.native-aside-$name" "$home/Library/Caches/apm.native-aside-$name"; do
-    ! retention_present "$aside" || return 1
-  done
+  ! retention_cache_aside_in_home "$home" "$name" || return 1
   ! retention_may_own_home_stamp "$dir" "$name" "$home" "$home_stamps" || return 1
   [ "${name:0:16}" \< "$cutoff" ]
 }
