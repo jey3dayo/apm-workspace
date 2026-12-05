@@ -63,6 +63,11 @@ retention_counts_complete() {
   [ "$(cut -f1 "$before")" = "$(cut -f1 "$after")" ]
 }
 
+# A run that never reached migrate leaves nothing in the HOME; a link counts as present so it is never treated as absent.
+retention_stopped_before_migrate() {
+  ! retention_present "$1/migrate.log" && ! retention_present "$1/cache-aside.txt" && ! retention_present "$1/after-counts.txt"
+}
+
 retention_log_stamps() {
   sed -n 's/^native-migrate stamp: //p' "$1"
 }
@@ -74,7 +79,18 @@ retention_judge() {
   local moved="" done_roots="" lines=0 row_pattern=$'^(moved|done|absent)\t([^\t]+)$'
   RETENTION_STAMP="" RETENTION_MANIFEST="" RETENTION_ROOTS="" RETENTION_REASON=""
 
-  retention_plain_file "$entry/after-counts.txt" || { RETENTION_REASON="no after-counts.txt"; return 1; }
+  if ! retention_plain_file "$entry/after-counts.txt"; then
+    if retention_present "$entry/migrate.log"; then
+      RETENTION_REASON="stopped after migrate began: no after-counts.txt"
+    elif retention_present "$entry/cache-aside.txt"; then
+      RETENTION_REASON="stopped after the caches were set aside, before migrate: no after-counts.txt"
+    elif retention_stopped_before_migrate "$entry"; then
+      RETENTION_REASON="stopped before migrate: no migrate.log, cache-aside.txt or after-counts.txt"
+    else
+      RETENTION_REASON="no after-counts.txt"
+    fi
+    return 1
+  fi
   retention_counts_complete "$entry" || { RETENTION_REASON="after-counts.txt is incomplete"; return 1; }
   if ! retention_plain_dir "$entry/backup" || ! retention_plain_file "$entry/backup/complete"; then
     RETENTION_REASON="no backup/complete"
@@ -88,7 +104,7 @@ retention_judge() {
   [ "$(printf '%s\n' "$stamps" | wc -l | tr -d ' ')" = 1 ] || { RETENTION_REASON="migrate.log has several stamp lines"; return 1; }
   [[ "$stamps" =~ $RETENTION_STAMP_PATTERN ]] || { RETENTION_REASON="migrate.log stamp is malformed"; return 1; }
   stamp="$stamps"
-  grep -qxF "migrated $home; the previous roots are kept as <root>.bak-$stamp (record: $(migrate_record "$home" "$stamp"))" "$entry/migrate.log" ||
+  grep -qxF "$(migrate_completion_line "$home" "$stamp")" "$entry/migrate.log" ||
     { RETENTION_REASON="migrate.log does not show the migrate of $stamp finishing for this HOME"; return 1; }
 
   retention_unlinked "$apm" || { RETENTION_REASON=".apm is reached through a link"; return 1; }
@@ -300,4 +316,70 @@ retention_apply() {
     total=$((total + RETENTION_PRUNED_KIB))
   done <<<"$plan"
   log "retention: pruned $pruned generations ($total KiB), retained $retained, unjudged $unjudged (list: $report)"
+}
+
+# Reads only. Succeeds for a run directory that is plain, old enough ($3 is the cutoff stamp) and stopped before migrate.
+retention_reclaimable() {
+  local dir="$1" name="$2" cutoff="$3"
+  [[ "$name" =~ $RETENTION_RUN_PATTERN ]] || return 1
+  retention_plain_dir "$dir/$name" && retention_unlinked "$dir/$name" || return 1
+  retention_stopped_before_migrate "$dir/$name" || return 1
+  [ "${name:0:16}" \< "$cutoff" ]
+}
+
+# Reads only. $1 native-sync directory, $2 the current UTC stamp. Prints reclaim<TAB>run<TAB>KiB for each run directory
+# that stopped before migrate and is older than RETENTION_KEEP_DAYS.
+retention_reclaim_plan() {
+  local dir kib entry name cutoff now="$2"
+  [[ "$now" =~ $RETENTION_STAMP_PATTERN ]] || fail "the current time must be a UTC stamp such as 20261109T120000Z, got: $now"
+  [ -d "$1" ] || return 0
+  dir="$(physical_path "$1")" || fail "cannot resolve $1"
+  cutoff="$(retention_cutoff "$now")" || fail "cannot compute the retention cutoff"
+  for entry in "$dir"/*; do
+    name="${entry##*/}"
+    retention_reclaimable "$dir" "$name" "$cutoff" || continue
+    kib="$(du -sk "$entry" | awk '{ print $1 + 0 }')" || fail "cannot measure $name"
+    printf 'reclaim\t%s\t%s\n' "$name" "$kib"
+  done
+}
+
+# $1 native-sync directory, $2 the current UTC stamp, $3 the plan retention_reclaim_plan printed.
+retention_reclaim_apply() {
+  local dir cutoff kind name kib count=0 total=0
+  dir="$(physical_path "$1")" || fail "cannot resolve $1"
+  cutoff="$(retention_cutoff "$2")" || fail "cannot compute the retention cutoff"
+  while IFS=$'\t' read -r kind name kib; do
+    [ -n "$kind" ] || continue
+    [ "$kind" = reclaim ] || fail "unknown line in the reclaim plan: $kind"
+    retention_reclaimable "$dir" "$name" "$cutoff" || fail "refusing to reclaim $name: it is not an old plain run directory that stopped before migrate"
+    rm -rf "${dir:?}/$name" || fail "cannot remove $dir/$name"
+    printf 'removed\t%s\t%s KiB\n' "$name" "$kib"
+    count=$((count + 1))
+    total=$((total + kib))
+  done <<<"$3"
+  printf 'removed %s run directories, %s KiB\n' "$count" "$total"
+}
+
+cmd_retention_reclaim() {
+  local apply=0 args=() arg home dir="$REPO_ROOT/tmp/native-sync" now plan kind name kib count=0 total=0
+  for arg in "$@"; do
+    if [ "$arg" = --apply ]; then apply=1; else args+=("$arg"); fi
+  done
+  parse_options ${args[@]+"${args[@]}"}
+  [ -n "$HOME_DIR" ] || REAL_HOME=1
+  home="$(target_home retention-reclaim)"
+  if ! native_lock_held "$home"; then native_lock_command "$home" retention-reclaim "$@"; return; fi
+  now="$(date -u +%Y%m%dT%H%M%SZ)"
+  plan="$(retention_reclaim_plan "$dir" "$now")"
+  if [ "$apply" = 1 ]; then
+    retention_reclaim_apply "$dir" "$now" "$plan"
+    return
+  fi
+  while IFS=$'\t' read -r kind name kib; do
+    [ -n "$kind" ] || continue
+    printf 'would remove\t%s\t%s KiB\n' "$name" "$kib"
+    count=$((count + 1))
+    total=$((total + kib))
+  done <<<"$plan"
+  printf '%s run directories stopped before migrate and are older than %s days, %s KiB. Nothing was removed; add --apply to remove them.\n' "$count" "$RETENTION_KEEP_DAYS" "$total"
 }

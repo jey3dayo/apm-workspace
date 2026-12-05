@@ -64,6 +64,11 @@ migrate_record() {
   printf '%s/.apm/native-migrate-%s.txt\n' "$1" "$2"
 }
 
+# The line migrate logs once it finished; retention_judge looks for exactly this line.
+migrate_completion_line() {
+  printf 'migrated %s; the previous roots are kept as <root>.bak-%s (record: %s)' "$1" "$2" "$(migrate_record "$1" "$2")"
+}
+
 # Creates the record exclusively (noclobber), so only the run that owns a stamp may move roots or roll them back; a second
 # run that drew the same stamp stops here, before it sets the failure trap.
 claim_migrate_record() {

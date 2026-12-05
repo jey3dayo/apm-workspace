@@ -233,7 +233,7 @@ Move them aside or make them plain directories and files of this HOME."
   rm -rf "${home:?}/.apm/native-migrate-$MIGRATE_STAMP.untouched"
   trap - EXIT
 
-  log "migrated $home; the previous roots are kept as <root>.bak-$MIGRATE_STAMP (record: $(migrate_record "$home" "$MIGRATE_STAMP"))"
+  log "$(migrate_completion_line "$home" "$MIGRATE_STAMP")"
   log "to undo: $(migrate_rollback_command "$home" "$REAL_HOME" "$MIGRATE_STAMP")"
   printf '%s\n' "$MIGRATE_STAMP"
 }

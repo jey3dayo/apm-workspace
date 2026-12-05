@@ -76,6 +76,10 @@ now = datetime.datetime.now(datetime.timezone.utc)
 print((now - datetime.timedelta(hours=int(sys.argv[1]), seconds=int(sys.argv[2]))).strftime("%Y%m%dT%H%M%SZ"))' "$1" "$2"
 }
 
+completion_line() {
+  bash -c '. "$1/scripts/native.sh"; migrate_completion_line "$2" "$3"' _ "$FX/repo" "$1" "$2"
+}
+
 # Seeds a finished generation that started HOURS ago: the run directory, what its migrate left in the HOME and a cache
 # set aside. DEFECT names the one thing to break; $FX/generations.txt remembers "tag run stamp" for the assertions.
 seed_generation() {
@@ -87,7 +91,7 @@ seed_generation() {
   mkdir -p "$run/backup/home" "$home/.apm" "$home/.claude" "$home/.agents"
   printf 'home=%s\ncreated=fixture\n' "$home" >"$run/backup/complete"
   printf 'native-migrate stamp: %s\nkept the previous manifest as %s/.apm/apm.yml.%s.bak\n' "$stamp" "$home" "$stamp" >"$run/migrate.log"
-  printf 'migrated %s; the previous roots are kept as <root>.bak-%s (record: %s/.apm/native-migrate-%s.txt)\n' "$home" "$stamp" "$home" "$stamp" >>"$run/migrate.log"
+  printf '%s\n' "$(completion_line "$home" "$stamp")" >>"$run/migrate.log"
   printf '.agents/skills\t1\n.claude/skills\t1\n' >"$run/before-counts.txt"
   printf '.agents/skills\t1\n.claude/skills\t1\n' >"$run/after-counts.txt"
   printf 'previous manifest\n' >"$home/.apm/apm.yml.$stamp.bak"
@@ -104,6 +108,8 @@ seed_generation() {
   case "$defect" in
     "") ;;
     no-after-counts) rm "$run/after-counts.txt" ;;
+    cache-aside-only) rm "$run/after-counts.txt" "$run/migrate.log"; printf 'src\tdst\n' >"$run/cache-aside.txt" ;;
+    before-migrate) rm "$run/after-counts.txt" "$run/migrate.log" ;;
     other-home) printf 'home=%s/elsewhere\ncreated=fixture\n' "$FX" >"$run/backup/complete" ;;
     missing-bak) rm -r "$home/.claude/skills.bak-$stamp" ;;
     restored) printf 'restored\t.agents/skills\n' >>"$home/.apm/native-migrate-$stamp.txt" ;;
@@ -237,7 +243,7 @@ plan_fixture() {
   [ -d "$FX/repo/tmp/native-sync/manual-keep" ]
   [ -f "$FX/repo/tmp/native-sync/20260101-sync.log" ]
   load_report
-  grep -qE "^unjudged"$'\t'"$(gen_run failed)"$'\t'"no after-counts.txt" "$FX/report.txt"
+  grep -qE "^unjudged"$'\t'"$(gen_run failed)"$'\t'"stopped after migrate began: no after-counts.txt" "$FX/report.txt"
   grep -qE "^unjudged"$'\t'"$(gen_run foreign)"$'\t'"backup is for another HOME" "$FX/report.txt"
   grep -qE "^unjudged"$'\t'"$(gen_run nobak)"$'\t'"skills.bak-$(gen_stamp nobak) missing for .claude/skills" "$FX/report.txt"
   grep -qE "^unjudged"$'\t'"$(gen_run undone)"$'\t'"record has restored lines" "$FX/report.txt"
@@ -325,4 +331,110 @@ plan_fixture() {
   [ "$status" -eq 0 ]
   [ "$(grep -c '^prune' <<<"$output")" -eq 0 ]
   [ "$(grep -c "^unjudged"$'\t'"$(gen_run old)"$'\t' <<<"$output")" -eq 1 ]
+}
+
+@test "the plan gives a different reason for a run that stopped before migrate, after the caches were set aside, and after migrate began" {
+  seed_generation before 300 before-migrate
+  seed_generation aside 301 cache-aside-only
+  seed_generation begun 302 no-after-counts
+  plan_fixture
+  [ "$status" -eq 0 ]
+  grep -q "^unjudged"$'\t'"$(gen_run before)"$'\t'"stopped before migrate: " <<<"$output"
+  grep -q "^unjudged"$'\t'"$(gen_run aside)"$'\t'"stopped after the caches were set aside, before migrate: " <<<"$output"
+  grep -q "^unjudged"$'\t'"$(gen_run begun)"$'\t'"stopped after migrate began: " <<<"$output"
+}
+
+reclaim_fixture() {
+  sync_fixture bash "$FX/repo/scripts/native.sh" retention-reclaim "$@"
+}
+
+# A run directory that started HOURS ago and holds only what a sync leaves before it migrates. KIND adds the traces of a
+# later stage, or makes the entry something other than a plain run directory. $FX/runs.txt remembers "tag name".
+seed_stopped_run() {
+  local tag="$1" hours="$2" kind="${3:-before-migrate}" suffix="${1}xxxxxx" name run
+  suffix="${suffix:0:6}"
+  name="$(stamp_ago "$hours" 0).$suffix"
+  run="$FX/repo/tmp/native-sync/$name"
+  case "$kind" in
+    link)
+      mkdir -p "$FX/elsewhere"
+      printf 'outside\n' >"$FX/elsewhere/keep"
+      mkdir -p "$FX/repo/tmp/native-sync"
+      ln -s "$FX/elsewhere" "$run"
+      ;;
+    badname)
+      name="manual-$tag"
+      run="$FX/repo/tmp/native-sync/$name"
+      mkdir -p "$run"
+      ;;
+    *) mkdir -p "$run/backup"; printf 'x\n' >"$run/before-counts.txt" ;;
+  esac
+  case "$kind" in
+    with-migrate-log) printf 'native-migrate stamp: %s\n' "$(stamp_ago "$hours" -45)" >"$run/migrate.log" ;;
+    with-cache-aside) printf 'src\tdst\n' >"$run/cache-aside.txt" ;;
+    with-after-counts) printf 'x\n' >"$run/after-counts.txt" ;;
+  esac
+  printf '%s\t%s\n' "$tag" "$name" >>"$FX/runs.txt"
+}
+
+stopped_run() { awk -F '\t' -v t="$1" '$1 == t { print $2 }' "$FX/runs.txt"; }
+
+seed_reclaim_cases() {
+  seed_stopped_run old1 240
+  seed_stopped_run old2 400
+  seed_stopped_run recent 2
+  seed_stopped_run sixdays 144
+  seed_stopped_run logged 300 with-migrate-log
+  seed_stopped_run aside 301 with-cache-aside
+  seed_stopped_run counted 302 with-after-counts
+  seed_stopped_run linked 303 link
+  seed_stopped_run named 304 badname
+}
+
+@test "retention-reclaim lists the old runs that stopped before migrate and removes nothing without --apply" {
+  seed_reclaim_cases
+  run reclaim_fixture
+  [ "$status" -eq 0 ]
+  grep -qE "^would remove"$'\t'"$(stopped_run old1)"$'\t'"[0-9]+ KiB$" <<<"$output"
+  grep -qE "^would remove"$'\t'"$(stopped_run old2)"$'\t'"[0-9]+ KiB$" <<<"$output"
+  [ "$(grep -c '^would remove' <<<"$output")" -eq 2 ]
+  [[ "$output" == *"Nothing was removed"* ]]
+  local tag
+  for tag in old1 old2 recent sixdays logged aside counted linked named; do
+    [ -e "$FX/repo/tmp/native-sync/$(stopped_run "$tag")" ] || [ -L "$FX/repo/tmp/native-sync/$(stopped_run "$tag")" ]
+  done
+}
+
+@test "retention-reclaim --apply removes only the old runs that stopped before migrate" {
+  seed_reclaim_cases
+  run reclaim_fixture --real-home --apply
+  [ "$status" -eq 0 ]
+  [ ! -e "$FX/repo/tmp/native-sync/$(stopped_run old1)" ]
+  [ ! -e "$FX/repo/tmp/native-sync/$(stopped_run old2)" ]
+  local tag
+  for tag in recent sixdays logged aside counted named; do
+    [ -d "$FX/repo/tmp/native-sync/$(stopped_run "$tag")" ]
+  done
+  [ -L "$FX/repo/tmp/native-sync/$(stopped_run linked)" ]
+  [ -f "$FX/elsewhere/keep" ]
+  grep -qE "^removed"$'\t'"$(stopped_run old1)"$'\t' <<<"$output"
+  [[ "$output" == *"removed 2 run directories"* ]]
+}
+
+@test "retention-reclaim does not run while another native operation holds the HOME lock" {
+  seed_reclaim_cases
+  python3 "$FX/repo/scripts/native-home.py" run "$FX/home" sleep 30 >/dev/null 2>&1 3>&- &
+  local holder=$! tries=0
+  until run reclaim_fixture; [[ "$output" == *"another native operation is active"* ]]; do
+    tries=$((tries + 1))
+    [ "$tries" -lt 50 ] || { pkill -P "$holder" || true; return 1; }
+    sleep 0.1
+  done
+  run reclaim_fixture --apply
+  pkill -P "$holder" || true
+  wait "$holder" || true
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"another native operation is active"* ]]
+  [ -d "$FX/repo/tmp/native-sync/$(stopped_run old1)" ]
+  [ -d "$FX/repo/tmp/native-sync/$(stopped_run old2)" ]
 }

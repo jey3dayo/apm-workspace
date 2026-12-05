@@ -3,8 +3,9 @@
 # followed by `apm compile -g --clean` deploy them. What APM does not deploy is listed in docs/native-distribution.md
 # and stays with the existing manual helpers. sync is the operator entrypoint and orchestrates the internal plan, backup,
 # rehearsal and migration stages. migrate-rollback remains an internal recovery command because sync prints it after a
-# failed migration. All native operations share a persistent lock in .cache/apm-native-operation.lock, outside the
-# caches migrate moves aside.
+# failed migration. retention-reclaim is the other operator command: it lists, and with --apply removes, the old run
+# directories that stopped before migrate and so left nothing in the HOME. All native operations share a persistent lock
+# in .cache/apm-native-operation.lock, outside the caches migrate moves aside.
 set -euo pipefail
 
 SCRIPT_PATH="${BASH_SOURCE[0]}"
@@ -74,6 +75,7 @@ main() {
     rehearse) cmd_rehearse "$@" ;;
     migrate) cmd_migrate "$@" ;;
     migrate-rollback) cmd_migrate_rollback "$@" ;;
+    retention-reclaim) cmd_retention_reclaim "$@" ;;
     *) printf 'error: unknown native command: %s\n' "$command" >&2; exit 2 ;;
   esac
 }
