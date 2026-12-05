@@ -98,3 +98,4 @@ x 2026-12-04 2026-10-09 orchestrator-worker の自己判定で model ID を確�
 x 2026-12-04 2026-11-13 luna xhigh と terra medium を実タスクで比べる：破棄。models.md の照合（2026-11-24）はこの比較なしで更新され、モデルの顔ぶれの変化が速く実測の有効期間が短い。必要になったら新規に積み直す +apm +orchestrator
 x 2026-12-04 2026-11-13 native:sync の rehearsal で本来の HOME の ssh 設定を効かせる：見送りと決定。--https が標準手順として定着したため、仮 HOME の隔離は崩さない（docs/native-distribution.md） +apm +native
 x 2026-12-04 2026-11-13 upgrade:deps が pin 変更なしでも lock の版表記を書き換える件：解消済みとして閉じる。APM 0.39.2 で pin 変更なしの apm lock は generated_at 以外の差分 0 件（docs/package-decisions-distribution-and-maintenance.md） +apm
+x 2026-12-05 2026-10-09 cursor reviewer / worker が ~/.cursor の read deny で起動直後に EPERM で落ちる件を直す：agent が ~/.cursor/projects/<slug> を作れず READY 前に exit 1（cymaster の linked worktree、2026-09-30）。helper の preflight は agent 本体の起動を検査していない。報告は tmp/learning-intake/2026-09-30-cursor-reviewer-eperm-cursor-projects.md +apm +agmsg @task 2026-12-05 取り下げ：ユーザー判断で対応しない。profile の緩和と preflight への smoke 追加は行っていない
