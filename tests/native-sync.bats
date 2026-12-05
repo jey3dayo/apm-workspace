@@ -28,6 +28,10 @@ setup() {
   git -C "$FX/repo" push -q "$FX/remote.git" HEAD:refs/heads/main
 }
 
+teardown() {
+  chmod -R u+w "$FX/home/.cache" 2>/dev/null || true
+}
+
 sync_fixture() {
   env -i PATH="$PATH" HOME="$FX/home" TMPDIR="$FX/tmp" GIT_CONFIG_GLOBAL="$FX/gitconfig" GIT_CONFIG_NOSYSTEM=1 \
     APM_NATIVE_SOURCE_URL="$FX/remote.git" APM_NATIVE_ACCOUNT_HOME="$FX/home" \
@@ -180,10 +184,6 @@ EOF
   [[ "$output" == *"native:sync stopped"* ]]
   [[ "$output" == *"ssh: connect to host github.com port 22"* ]]
   [[ "$output" != *"retry over HTTPS"* ]]
-}
-
-teardown() {
-  chmod -R u+w "$FX/home/.cache" 2>/dev/null || true
 }
 
 # $1 is shell run inside the apm stub of the real HOME ("$REAL_HOME" is set there) and of the rehearsal's HOME ("$HOME").

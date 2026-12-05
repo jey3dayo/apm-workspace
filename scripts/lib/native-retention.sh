@@ -358,9 +358,8 @@ retention_may_own_home_stamp() {
   return 1
 }
 
-# Reads only. Succeeds for a run directory that is plain, old enough ($3 is the cutoff stamp), made for this HOME ($4),
-# stopped before migrate and left no trace in the HOME: no migrate stamp ($5 is retention_home_stamps' output) and no
-# cache set aside.
+# Reads only. Succeeds for an old ($3 is the cutoff stamp) plain run directory of this HOME ($4) that stopped before migrate
+# and left no migrate stamp ($5 is retention_home_stamps' output) or set-aside cache in the HOME.
 retention_reclaimable() {
   local dir="$1" name="$2" cutoff="$3" home="$4" home_stamps="$5"
   [[ "$name" =~ $RETENTION_RUN_PATTERN ]] || return 1
