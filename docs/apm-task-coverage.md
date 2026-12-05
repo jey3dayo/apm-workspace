@@ -2,7 +2,7 @@
 
 ## Contract & Source of Truth
 
-- Path ownership (catalog, optional-skills, workspace-only skills, lockfiles, caches) lives in the root [`AGENTS.md`](../AGENTS.md); this file covers task responsibilities only.
+- Path ownership (catalog, optional-skills, workspace-only skills, lockfiles, caches) lives in `catalog/.apm/skills/apm-usage/SKILL.md` and [`skill-inventory.md`](skill-inventory.md); this file covers task responsibilities only.
 - `mise run native:sync` is the sole rollout task (stages, delivery targets, and rollback live in [`native-distribution.md`](native-distribution.md#実-home-を切り替える手順)). `setup:mcp:host` and `setup:rex:host` also write to HOME.
 - The bold-heading formatter helper is vendored at `scripts/replace-bold-headings.ts`.
 

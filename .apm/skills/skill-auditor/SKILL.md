@@ -75,7 +75,7 @@ Append summary to `<base_dir>/health-history.json` (init `[]` if missing) with k
 
 ### Step 9–10: Apply Approved Patches & Summarize
 
-1. Resolve each patch's owner lane first (`AGENTS.md` Ownership table, `apm-usage`). Never apply to delivery surfaces (`~/.claude/skills/`, `~/.agents/skills/`): rewrite `skill_path` to owner source (`catalog/.apm/skills/<id>/SKILL.md`, `.apm/skills/<id>/`) and roll out per `apm-usage`. Upstream/private skills stay proposal-only.
+1. Resolve each patch's owner lane first (`apm-usage`, `docs/skill-inventory.md`). Never apply to delivery surfaces (`~/.claude/skills/`, `~/.agents/skills/`): rewrite `skill_path` to owner source (`catalog/.apm/skills/<id>/SKILL.md`, `.apm/skills/<id>/`) and roll out per `apm-usage`. Upstream/private skills stay proposal-only.
 2. Present before/after and cascade risk for per-patch user approval. `apply_patches.py` applies every JSON in `--patches`, so copy only approved owner-rewritten patches to `<workspace>/approved-patches/` (keep `<workspace>/patches/` untouched):
 
 ```bash

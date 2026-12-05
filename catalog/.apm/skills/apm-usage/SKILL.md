@@ -43,7 +43,7 @@ Placement rules, tool-by-signal table, and parallel-session browser constraints:
 
 ## Skill Placement & Install Gate
 
-Layer priority: Skill > Agent > Command > Rules/Steering > llms.txt > Docs.
+Layer priority: Skill > Agent > Command > Rules/Steering > Docs.
 
 Assign exactly one narrowest lane before creating/installing:
 

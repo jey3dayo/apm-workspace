@@ -4,7 +4,7 @@ Operational authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`) for t
 
 ## Documentation Map
 
-- [`AGENTS.md`](AGENTS.md): ownership table, guardrails, rollout/verification rules (primary contract).
+- [`AGENTS.md`](AGENTS.md): checkout SSoT, rollout and verification entry points, task tracking (primary contract).
 - [`todo.txt`](todo.txt) / [`done.txt`](done.txt): open tasks (tuxedo) and completed archive.
 - [`docs/native-distribution.md`](docs/native-distribution.md): `native:sync` rollout, manual boundaries, and rollback.
 - [`docs/apm-task-coverage.md`](docs/apm-task-coverage.md): `mise` task contract and visibility.

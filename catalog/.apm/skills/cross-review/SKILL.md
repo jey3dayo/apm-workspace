@@ -10,7 +10,7 @@ description: >-
 
 # Cross Review
 
-判断に迷う変更を、作者と別の実モデル 2 系統（Opus と Codex）で両方 blocking 0 まで通すゲート方針。起動手順・受理条件・上限・モデル ID は `orchestrator-worker` / `sol-loop`（heavy は `council`）/ 共通ガイドが正本。
+判断に迷う変更を、作者と別の実モデル 2 系統（Opus と Codex）で両方 blocking 0 まで通すゲート方針。起動手順・受理条件・上限・モデル ID は `orchestrator-worker` / `sol-loop`（heavy は `council`）が正本。
 
 ## 「実」の定義と観点分担
 

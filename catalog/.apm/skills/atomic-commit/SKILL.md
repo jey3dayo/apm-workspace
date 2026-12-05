@@ -21,7 +21,7 @@ fork 実行では会話履歴が見えない。親は対象ファイルと意図
 2. スタイル確認: `git log --oneline -10` で Conventional Commits（type / scope / 言語）の傾向に合わせる。
 3. 論理グループ化: 優先順は (高) 機能・目的の一致 / 変更種別（設定・テスト・docs）→ (中) ディレクトリ・モジュール → (低) ファイル種別。1 ファイルに無関係変更が混在すれば hunk 分割（対話可なら `git add -p`、不可なら対象 hunk の patch を `git apply --cached`）。依存される側を先に並べる。未完成・意図不明は保留し理由を報告。
 4. グループごとにコミット:
-   - 明示ファイル指定で `git add <files...>` のみ（一括 stage 禁止は共通ガイド正本）。
+   - 明示ファイル指定で `git add <files...>` のみ（`git add -A` / `git add .` / `git add -u` / `git commit -a` 禁止）。
    - commit 直前に `git diff --cached --name-only` がグループと一致することを確認。自分が誤って stage したグループ外だけ `git restore --staged <file>` で外し、他セッション/親が積んだ staged hunk は外さず保留報告する。
    - メッセージは簡潔な変更記述のみ（署名・フッター不要）。hook が失敗または書換したら停止して報告（明示指示なく `--no-verify` 禁止）。
 5. 完了確認: `git status` と `git log --oneline -<件数>` で意図したコミットと除外ファイル（名前・理由）を報告。

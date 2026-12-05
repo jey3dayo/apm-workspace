@@ -115,9 +115,16 @@ Worker の `verified` は独立確認の入力に過ぎない。受入判断と�
 
 - `git status --short`、`git diff`、`git ls-files --others --exclude-standard`（各 untracked 内容）を実見（worktree Worker 受領時は主 checkout の `git status --short` も前後比較）
 - 定義外変更やタスク横断衝突の有無を確認し、全体 test / typecheck と DoD を通す
-- 主張の広さと検証の広さを一致させる（途中 commit 主張は各 commit 確認、「参照なし」は対象集合全検索、不存在根拠は共通ガイド「事実確認」準拠）
+- 主張の広さと検証の広さを一致させる（途中 commit 主張は各 commit 確認、「参照なし」は対象集合全検索、不存在根拠は `principle-prove-it-works` 準拠）
 
 完了条件: 確認対象・結果・未確認範囲を対応させて報告した。
+
+## 検証粒度（DoD）と共通運用
+
+- 作業中は変更範囲に応じた軽い確認に留め、外部共有直前に full gate を実行する（小修正: touched file の format と関連テスト / 型・lint・テスト影響: 該当領域の focused check / 共通基盤・依存・設定・生成物・永続データ構造: 早めに full gate へ昇格 / commit 前: `git diff --check` と staged files の format・lint）
+- push / PR / deploy 前は repo 定義の full gate（`check` / `test` / `ci` / `verify`）。lefthook 導入 repo は pre-commit / pre-push を full gate とみなし、push 前は `lefthook run pre-push`。省略時は実行した確認と省略理由を報告する
+- 非軽微変更は外部共有前に独立レビューする（指摘対応は最大 3 回）。出荷は `full-stop`（マージ込みは `full-send`）
+- 未明示の依存 version / manifest / lockfile 変更は採用しない。並行セッションは編集が重なり得るため、不明なら隔離 worktree に置き、共有ツリーでは他セッション差分を破棄・一括 stage せず明示の完了合図を正とする
 
 ## 出荷（full-stop / full-send）時の上書き
 
