@@ -438,3 +438,31 @@ seed_reclaim_cases() {
   [ -d "$FX/repo/tmp/native-sync/$(stopped_run old1)" ]
   [ -d "$FX/repo/tmp/native-sync/$(stopped_run old2)" ]
 }
+
+# A migrate can run although tee never created migrate.log, so a run is not reclaimable while the HOME holds a migrate of
+# the time between this run and the next one.
+seed_home_owned_cases() {
+  seed_stopped_run foreign 600
+  seed_stopped_run later 550 with-migrate-log
+  seed_stopped_run nativeowned 500
+  seed_stopped_run bakowned 400
+  seed_stopped_run recordowned 300
+  mkdir -p "$FX/home/.apm" "$FX/home/.claude/skills.native-$(stamp_ago 500 -45)" "$FX/home/.agents/skills.bak-$(stamp_ago 400 -45)"
+  : >"$FX/home/.apm/native-migrate-$(stamp_ago 300 -45).txt"
+  : >"$FX/home/.apm/native-migrate-$(stamp_ago 550 -45).txt"
+}
+
+@test "retention-reclaim lists and removes only runs whose time window holds no migrate of the HOME" {
+  seed_home_owned_cases
+  run reclaim_fixture
+  [ "$status" -eq 0 ]
+  grep -qE "^would remove"$'\t'"$(stopped_run foreign)"$'\t' <<<"$output"
+  [ "$(grep -c '^would remove' <<<"$output")" -eq 1 ]
+  run reclaim_fixture --apply
+  [ "$status" -eq 0 ]
+  [ ! -e "$FX/repo/tmp/native-sync/$(stopped_run foreign)" ]
+  local tag
+  for tag in later nativeowned bakowned recordowned; do
+    [ -d "$FX/repo/tmp/native-sync/$(stopped_run "$tag")" ]
+  done
+}

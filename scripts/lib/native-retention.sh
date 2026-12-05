@@ -174,11 +174,33 @@ retention_judge() {
   RETENTION_ROOTS="${RETENTION_ROOTS% }"
 }
 
+# Reads only. The sorted migrate stamps $1 (a physical HOME) still carries: those of .apm/native-migrate-<stamp>.*, and of
+# <root>.<infix>-<stamp> for each MIGRATE_ROOTS root and each infix after $1 (bak: moved aside, native: rolled back).
+retention_home_stamps() {
+  local home="$1" path root infix stamp
+  shift
+  {
+    for path in "$home/.apm"/native-migrate-*; do
+      retention_present "$path" || continue
+      if [[ "${path##*/}" =~ ^native-migrate-([0-9]{8}T[0-9]{6}Z)\. ]]; then printf '%s\n' "${BASH_REMATCH[1]}"; fi
+    done
+    for root in $MIGRATE_ROOTS; do
+      for infix in "$@"; do
+        for path in "$home/$root.$infix"-*; do
+          retention_present "$path" || continue
+          stamp="${path#"$home/$root.$infix"-}"
+          if [[ "$stamp" =~ $RETENTION_STAMP_PATTERN ]]; then printf '%s\n' "$stamp"; fi
+        done
+      done
+    done
+  } | LC_ALL=C sort -u
+}
+
 # Reads only. $1 HOME, $2 native-sync directory, $3 this run's directory (never pruned), $4 the current UTC stamp.
 # Prints prune<TAB>run<TAB>stamp<TAB>manifest|-<TAB>roots|-, retain<TAB>run<TAB>stamp<TAB>newest|recent, unjudged<TAB>name<TAB>reason.
 retention_plan() {
   local home dir="$2" current="${3##*/}" now="$4" cutoff entry name named="" gens="" unjudged="" entries=() index=0
-  local stamps stamp suffix label manifest roots root path count home_stamps orphan sorted
+  local stamps stamp suffix label manifest roots root path count orphan sorted
   [[ "$now" =~ $RETENTION_STAMP_PATTERN ]] || fail "the current time must be a UTC stamp such as 20261109T120000Z, got: $now"
   home="$(physical_path "$1")" || fail "cannot resolve $1"
   [ -d "$dir" ] || fail "$dir is not a directory"
@@ -239,19 +261,7 @@ retention_plan() {
   done <<<"$sorted"
   printf '%s' "$unjudged"
 
-  home_stamps=""
-  for path in "$home/.apm"/native-migrate-*; do
-    retention_present "$path" || continue
-    if [[ "${path##*/}" =~ ^native-migrate-([0-9]{8}T[0-9]{6}Z)\. ]]; then home_stamps+="${BASH_REMATCH[1]}"$'\n'; fi
-  done
-  for root in $MIGRATE_ROOTS; do
-    for path in "$home/$root".bak-*; do
-      retention_present "$path" || continue
-      stamp="${path#"$home/$root".bak-}"
-      if [[ "$stamp" =~ $RETENTION_STAMP_PATTERN ]]; then home_stamps+="$stamp"$'\n'; fi
-    done
-  done
-  sorted="$(printf '%s' "$home_stamps" | LC_ALL=C sort -u)" || fail "cannot order the migrate stamps"
+  sorted="$(retention_home_stamps "$home" bak)" || fail "cannot order the migrate stamps"
   while IFS= read -r orphan; do
     [ -n "$orphan" ] || continue
     printf '%s' "$named" | awk -F '\t' -v s="$orphan" '$1 == s { found = 1 } END { exit !found }' ||
@@ -318,45 +328,69 @@ retention_apply() {
   log "retention: pruned $pruned generations ($total KiB), retained $retained, unjudged $unjudged (list: $report)"
 }
 
-# Reads only. Succeeds for a run directory that is plain, old enough ($3 is the cutoff stamp) and stopped before migrate.
+# A migrate whose stamp falls from this run's time up to the next run's time may have been started by this run: its
+# migrate.log can be missing when tee could not create it. $3 is retention_home_stamps' output.
+retention_may_own_home_stamp() {
+  local dir="$1" t="${2:0:16}" home_stamps="$3" entry other next="" stamp
+  for entry in "$dir"/*; do
+    other="${entry##*/}"
+    [[ "$other" =~ $RETENTION_RUN_PATTERN ]] || continue
+    [ "${other:0:16}" \> "$t" ] || continue
+    if [ -z "$next" ] || [ "${other:0:16}" \< "$next" ]; then next="${other:0:16}"; fi
+  done
+  while IFS= read -r stamp; do
+    [ -n "$stamp" ] || continue
+    [ "$stamp" \< "$t" ] && continue
+    if [ -z "$next" ] || [ "$stamp" \< "$next" ]; then return 0; fi
+  done <<<"$home_stamps"
+  return 1
+}
+
+# Reads only. Succeeds for a run directory that is plain, old enough ($3 is the cutoff stamp), stopped before migrate and
+# left no migrate trace in the HOME ($4 is retention_home_stamps' output for it).
 retention_reclaimable() {
-  local dir="$1" name="$2" cutoff="$3"
+  local dir="$1" name="$2" cutoff="$3" home_stamps="$4"
   [[ "$name" =~ $RETENTION_RUN_PATTERN ]] || return 1
   retention_plain_dir "$dir/$name" && retention_unlinked "$dir/$name" || return 1
   retention_stopped_before_migrate "$dir/$name" || return 1
+  ! retention_may_own_home_stamp "$dir" "$name" "$home_stamps" || return 1
   [ "${name:0:16}" \< "$cutoff" ]
 }
 
-# Reads only. $1 native-sync directory, $2 the current UTC stamp. Prints reclaim<TAB>run<TAB>KiB for each run directory
-# that stopped before migrate and is older than RETENTION_KEEP_DAYS.
+# Reads only. $1 native-sync directory, $2 HOME, $3 the current UTC stamp. Prints reclaim<TAB>run<TAB>KiB for each run
+# directory that stopped before migrate, left no migrate trace in the HOME and is older than RETENTION_KEEP_DAYS.
 retention_reclaim_plan() {
-  local dir kib entry name cutoff now="$2"
+  local dir kib entry name cutoff home home_stamps now="$3"
   [[ "$now" =~ $RETENTION_STAMP_PATTERN ]] || fail "the current time must be a UTC stamp such as 20261109T120000Z, got: $now"
   [ -d "$1" ] || return 0
   dir="$(physical_path "$1")" || fail "cannot resolve $1"
+  home="$(physical_path "$2")" || fail "cannot resolve $2"
+  home_stamps="$(retention_home_stamps "$home" bak native)" || fail "cannot read the migrate stamps of $home"
   cutoff="$(retention_cutoff "$now")" || fail "cannot compute the retention cutoff"
   for entry in "$dir"/*; do
     name="${entry##*/}"
-    retention_reclaimable "$dir" "$name" "$cutoff" || continue
+    retention_reclaimable "$dir" "$name" "$cutoff" "$home_stamps" || continue
     kib="$(du -sk "$entry" | awk '{ print $1 + 0 }')" || fail "cannot measure $name"
     printf 'reclaim\t%s\t%s\n' "$name" "$kib"
   done
 }
 
-# $1 native-sync directory, $2 the current UTC stamp, $3 the plan retention_reclaim_plan printed.
+# $1 native-sync directory, $2 HOME, $3 the current UTC stamp, $4 the plan retention_reclaim_plan printed.
 retention_reclaim_apply() {
-  local dir cutoff kind name kib count=0 total=0
+  local dir home home_stamps cutoff kind name kib count=0 total=0
   dir="$(physical_path "$1")" || fail "cannot resolve $1"
-  cutoff="$(retention_cutoff "$2")" || fail "cannot compute the retention cutoff"
+  home="$(physical_path "$2")" || fail "cannot resolve $2"
+  home_stamps="$(retention_home_stamps "$home" bak native)" || fail "cannot read the migrate stamps of $home"
+  cutoff="$(retention_cutoff "$3")" || fail "cannot compute the retention cutoff"
   while IFS=$'\t' read -r kind name kib; do
     [ -n "$kind" ] || continue
     [ "$kind" = reclaim ] || fail "unknown line in the reclaim plan: $kind"
-    retention_reclaimable "$dir" "$name" "$cutoff" || fail "refusing to reclaim $name: it is not an old plain run directory that stopped before migrate"
+    retention_reclaimable "$dir" "$name" "$cutoff" "$home_stamps" || fail "refusing to reclaim $name: it is not an old plain run directory that stopped before migrate and left no migrate trace in the HOME"
     rm -rf "${dir:?}/$name" || fail "cannot remove $dir/$name"
     printf 'removed\t%s\t%s KiB\n' "$name" "$kib"
     count=$((count + 1))
     total=$((total + kib))
-  done <<<"$3"
+  done <<<"$4"
   printf 'removed %s run directories, %s KiB\n' "$count" "$total"
 }
 
@@ -370,9 +404,9 @@ cmd_retention_reclaim() {
   home="$(target_home retention-reclaim)"
   if ! native_lock_held "$home"; then native_lock_command "$home" retention-reclaim "$@"; return; fi
   now="$(date -u +%Y%m%dT%H%M%SZ)"
-  plan="$(retention_reclaim_plan "$dir" "$now")"
+  plan="$(retention_reclaim_plan "$dir" "$home" "$now")"
   if [ "$apply" = 1 ]; then
-    retention_reclaim_apply "$dir" "$now" "$plan"
+    retention_reclaim_apply "$dir" "$home" "$now" "$plan"
     return
   fi
   while IFS=$'\t' read -r kind name kib; do
