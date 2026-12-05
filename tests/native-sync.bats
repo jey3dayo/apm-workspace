@@ -219,6 +219,14 @@ STUB
   [[ "$output" == *"Rollback of the migrated roots:"* ]]
 }
 
+@test "sync says the roots are unconfirmed when the migrate stage itself fails" {
+  stage_failure_fixture '[ "$1" != install ] || [ "$HOME" != "$REAL_HOME" ] || exit 1'
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"native:sync stopped"*"at stage migrate; HOME roots: unconfirmed ("* ]]
+  [[ "$output" != *"HOME roots: not migrated"* ]]
+}
+
 @test "sync names the stage and says the roots are not migrated when moving the caches aside fails" {
   stage_failure_fixture '[ "$1" != install ] || [ "$HOME" = "$REAL_HOME" ] || chmod 555 "$REAL_HOME/.cache"'
   run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync

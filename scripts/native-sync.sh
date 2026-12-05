@@ -208,7 +208,11 @@ sync_retention() {
 sync_finish() {
   local status=$? stamp="" source destination roots="not migrated"
   trap - EXIT
-  [ "$SYNC_MIGRATED" != 1 ] || roots=migrated
+  if [ "$SYNC_MIGRATED" = 1 ]; then
+    roots=migrated
+  elif [ "$SYNC_STAGE" = migrate ]; then
+    roots="unconfirmed (the migrate stage did not finish cleanly; check migrate.log and the rollback command below)"
+  fi
   stamp="$(sync_migrate_stamp)" || stamp=""
   if [ "$status" != 0 ] && [ "$SYNC_DISTRIBUTED" = 1 ]; then
     log "the distribution above completed; only pruning the old generations failed (exit $status, log: $SYNC_RUN/retention.log). This failure needs no rollback."
@@ -321,6 +325,7 @@ cmd_sync() (
   sync_stage opencode sync_workspace sync:opencode
   sync_stage doctor sync_workspace doctor
   sync_stage doctor-intake sync_workspace doctor-intake
+  SYNC_STAGE=counts
   sync_counts "$SYNC_HOME" >"$SYNC_RUN/after-counts.txt.partial"
   awk -F '\t' 'NR == FNR { before[$1] = $2; next } { printf "%s: %d -> %d (%+d)\n", $1, before[$1], $2, $2 - before[$1] }' \
     "$SYNC_RUN/before-counts.txt" "$SYNC_RUN/after-counts.txt.partial"
