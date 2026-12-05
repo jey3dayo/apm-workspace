@@ -1,91 +1,124 @@
 ---
 name: text-ablation-audit
 description: >-
-  Audit agent-facing unstructured text (AGENTS.md, skills, rules, spec /
-  architecture markdown), convert mechanically enforceable prose into code,
-  types, lints and tests, and prove with a blinded ablation eval (full /
-  domain-only / minimal text, 3 fresh replicates each, separate judge model)
-  which text actually earns its context window; delete only what fails a
-  pre-registered prune rule（「テキストの棚卸し」「ablation」「指示文・スキルの削減」
-  「プロンプトの断捨離」）. Based on @poteto's ablation prompt (X, 2026-12-03).
-  Not for deleting text on intuition, and never run the prune phase against a
-  setup the user has not approved as the target.
+  Audit agent-facing unstructured text (AGENTS.md, skills, rules, spec docs):
+  convert mechanically enforceable prose into code, types, lints, or tests, and
+  keep only prose that earns its context window in a blinded ablation eval
+  against a pre-registered prune rule（「テキストの棚卸し」「ablation」
+  「指示文・スキルの削減」「プロンプトの断捨離」）. Use for evidence-based
+  pruning of agent instructions, not intuition-based cuts. Post-change doc drift
+  is `docs-review`; auto-memory is `memory-audit`; wording craft itself is
+  `writing-for-agents`.
 ---
 
 # Text Ablation Audit
 
-Unstructured agent-facing text is a liability until measured: it can silently
-hurt model performance, and it rots against the code it describes. This skill
-replaces as much of it as possible with executable enforcement, then keeps
-only the prose that empirically earns its context window.
+Unstructured agent-facing text is a liability until measured: it rots against
+code and can silently hurt model performance. Convert enforceable prose into
+executable checks first, then keep only the prose that empirically earns its
+context window (based on @poteto's ablation prompt, X, 2026-12-03).
 
 ## Model Allocation
 
-- Executor (runs the eval tasks and the conversion work): the model that
-  normally works in the target repo. Text value is model-relative — results
-  measured on a stronger model do not transfer to the model that actually
-  does the work, and bias toward "text unnecessary".
-- Judge: a separate model from a different family than the executor, grading
+- Executor (eval tasks and rule conversion): the model that normally works in
+  the target repo (ask the user if unclear). Text value is model-relative —
+  evaluating on a stronger model biases toward "text unnecessary" and does not
+  transfer.
+- Judge: a separate model from a different family in a fresh session, grading
   blinded artifacts only.
-- Strongest available model: only for eval design (rubric, prune rule) and
-  for classifying claims as irreducible judgment calls.
-- A cheap, fast model may draft the Phase 1 inventory; classification is
-  verified before anything is converted or deleted.
+- Strongest available model: eval design (rubric, held-out probes, prune rule)
+  and verification of `Irreducible judgment call` classifications only.
+- Cheap, fast model: optional for drafting the Phase 1 inventory; verify every
+  classification before converting or deleting anything.
 
-## Phase 1 — Inventory and Classification
+## Phase 1 — Inventory and Classification (Read-Only)
 
-List every agent-facing doc, rule and skill file in the repo with its byte
-size. Classify each claim in the text into exactly one bucket:
+Confirm the approved target repo and text scope first (exclude unapproved global
+configs or sibling repos). List every in-scope agent-facing doc, rule, and skill
+with its byte size, and classify each claim into one bucket:
 
-- Restates code or types: delete candidate (the code is the source of truth).
-- Mechanically enforceable: convert into a linter, compiler check, typed
-  API, or test, then delete the prose.
-- Irreducible judgment call: candidate to keep, only if concise.
+- Restates code, types, or config: facts already readable from a single file or
+  command (deletion candidate for eval, not deleted yet).
+- Mechanically enforceable: rules expressible as a linter, type/compiler check,
+  CI gate, or test.
+- Irreducible judgment call: unwritten conventions, architecture/policy
+  trade-offs, or load-bearing environment/setup gotchas that code does not state
+  (when unsure whether setup prose is load-bearing, classify here and test it in
+  the eval).
 
-## Phase 2 — Convert and Prune
+Done when: every in-scope file and claim has one bucket and byte count recorded
+in scratch output (e.g. `tmp/text-ablation-audit/`, uncommitted).
 
-Move enforceable rules into CI / lints / tests first and confirm the checks
-actually fire. Only then delete the dead prose, and shrink root instructions
-to what automated checks cannot catch. Do all of this on a branch or worktree
-so every deletion stays recoverable until the eval verdict is in.
+## Phase 2 — Convert Enforceable Rules
+
+Work on an isolated branch or worktree so all changes stay recoverable. Move
+enforceable rules into CI, lints, types, or tests first. Prove each check fails
+(red) on a violation and passes (green) once compliant. Delete only prose fully
+covered by a verified check; leave code-restatement candidates and
+root-instruction cuts intact for Phase 3 so mechanical checks and prose ablation
+are not confounded.
+
+Done when: every converted rule has a verified red→green check committed as the
+shared baseline for all eval conditions.
 
 ## Phase 3 — Blinded Ablation Eval
 
-- Pick 1–2 representative real tasks from the repo with an objective rubric
-  and stress tests.
-- Pre-register the prune rule before running anything (for example: drop the
-  larger text set unless its median beats the smaller set by at least 2
-  points). A rule written after seeing scores is not a rule.
-- Run 3 fresh, isolated replicates per condition, on clean commits that
-  differ ONLY in the text under test:
-  - A: full current instructions / skills
-  - B: domain-only instructions
-  - C: minimal root instructions only (0 skills / extra docs)
-- Audit the transcripts for leaks: verify which files were actually opened
-  versus merely sitting in the system prompt.
+Before running any task, confirm target scope and eval budget with the user, and
+pre-register the rubric, held-out stress/probe tests (kept out of the executor's
+workspace and prompt), and prune rule (for example: drop the larger text set
+unless its median beats the smaller set by at least 2 points). A rule written
+after seeing scores is invalid.
 
-## Phase 4 — Grading and Scorecard
+- Pick 1–2 representative real tasks from the target repo.
+- Build 3 clean commits on top of the Phase 2 baseline that differ ONLY in the
+  text under test:
+  - A (full): all remaining instructions, skills, and docs.
+  - B (domain-only): `Irreducible judgment call` domain guidance only (code
+    restatements and non-essential skills/docs removed).
+  - C (minimal): minimal root harness required to build and test (0 skills and
+    0 extra docs).
+- Run 3 fresh, isolated replicates per condition per task. Block leakage from
+  user-level configs (`~/.claude/`, `~/.agents/`, `~/.codex/`), parent
+  `AGENTS.md`, caches, and auto-memory so each replicate sees only its
+  condition's text.
+- Audit transcripts for leaks and actual usage: separate files actively opened
+  from text merely sitting in the system prompt.
 
-Grade blinded diffs and built artifacts only — strip branch names, SHAs and
-notes — using the separate judge model plus automated probe tests. Report:
+Done when: all replicates for every condition have clean, leak-audited
+transcripts and outputs (if budget runs out mid-eval, stop and report partial
+state without grading).
 
-- Scores per condition (median and spread), against the pre-registered rule.
-- Which docs / skills were never opened in any replicate.
-- Where extra text measurably hurt, and where it measurably helped.
+## Phase 4 — Blinded Grading and Scorecard
+
+Strip branch names, commit SHAs, condition labels, and notes from diffs and
+built artifacts; assign randomized anonymous IDs before passing them to the
+separate judge model and held-out automated probes. Report:
+
+- Scores per condition (median and spread) evaluated against the pre-registered
+  prune rule.
+- Docs and skills never opened in any replicate.
+- Concrete cases where extra text measurably helped or hurt.
+- Proposed deletions and expected byte delta.
+
+Done when: the scorecard is presented and the user approves applying the prune
+rule (unless the user explicitly pre-approved end-to-end execution for the
+target repo).
 
 ## Phase 5 — Apply the Prune Rule
 
-Delete everything that fails the pre-registered rule, keep what passed, and
-turn recurring failure modes into tests or lints — not new prose. Re-run the
-repo's normal gate (CI) after the prune and report the final byte delta of
-agent-facing text.
+Delete every file or section that failed the pre-registered rule, keep what
+passed, and encode recurring failure modes observed during the eval as tests or
+lints instead of adding new prose. Re-run the target repo's full CI / validation
+gate and report the final byte delta of agent-facing text.
+
+Done when: deletions and regression checks pass the repo's full gate on the
+branch, ready for review/merge.
 
 ## Cost and Safety
 
-- The full eval is 9 task runs plus judging. Pilot with 1 repo and 1 task
-  before scaling; stop and report if the budget runs out mid-eval rather
-  than grading partial replicates.
-- Never skip the eval and delete on the inventory alone: an unguarded run of
-  this procedure can delete setup files that are still load-bearing.
-- Deletions stay on a branch until the user has seen the scorecard, unless
-  the user explicitly approved full-send for the target repo.
+- Budget: 9 task runs per task (3 conditions × 3 replicates) plus judging. Pilot
+  with 1 repo and 1 task before scaling.
+- Evidence gate: run the eval before deleting unverified prose — inventory-only
+  pruning can drop load-bearing setup instructions.
+- Approval boundary: keep all edits on a branch/worktree until the user approves
+  the scorecard, and touch only setups the user explicitly approved as targets.
