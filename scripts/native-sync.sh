@@ -211,7 +211,7 @@ sync_finish() {
   if [ "$SYNC_MIGRATED" = 1 ]; then
     roots=migrated
   elif [ "$SYNC_STAGE" = migrate ]; then
-    roots="unconfirmed (the migrate stage did not finish cleanly; check migrate.log and the rollback command below)"
+    roots="unconfirmed (the migrate stage did not finish cleanly; check migrate.log; a rollback command follows when a migrate stamp was recorded)"
   fi
   stamp="$(sync_migrate_stamp)" || stamp=""
   if [ "$status" != 0 ] && [ "$SYNC_DISTRIBUTED" = 1 ]; then

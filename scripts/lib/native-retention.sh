@@ -336,7 +336,7 @@ retention_apply() {
 
 # tmp/native-sync is shared by every HOME, so only the backup that names this HOME shows which HOME a run belongs to.
 retention_run_is_for_home() {
-  retention_plain_file "$1/backup/complete" && grep -qxF "home=$2" "$1/backup/complete"
+  retention_plain_dir "$1/backup" && retention_plain_file "$1/backup/complete" && grep -qxF "home=$2" "$1/backup/complete"
 }
 
 # A migrate whose stamp falls from this run's time up to the next run's time inclusive (of the same HOME) may have been

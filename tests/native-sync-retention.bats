@@ -368,6 +368,12 @@ seed_stopped_run() {
       run="$FX/repo/tmp/native-sync/$name"
       mkdir -p "$run"
       ;;
+    backup-link)
+      mkdir -p "$run" "$FX/linked-backup-$tag"
+      printf 'x\n' >"$run/before-counts.txt"
+      printf 'home=%s\ncreated=fixture\n' "$FX/home" >"$FX/linked-backup-$tag/complete"
+      ln -s "$FX/linked-backup-$tag" "$run/backup"
+      ;;
     other-home)
       mkdir -p "$run/backup"
       printf 'x\n' >"$run/before-counts.txt"
@@ -524,4 +530,17 @@ seed_home_owned_cases() {
   run reclaim_fixture --apply
   [ "$status" -eq 0 ]
   [[ "$output" == "removed 0 run directories, 0 KiB" ]]
+}
+
+@test "retention-reclaim leaves a run whose backup directory is a link to a backup of this HOME" {
+  seed_stopped_run old 240
+  seed_stopped_run linkedbackup 300 backup-link
+  run reclaim_fixture
+  [ "$status" -eq 0 ]
+  grep -qE "^would remove"$'\t'"$(stopped_run old)"$'\t' <<<"$output"
+  [ "$(grep -c '^would remove' <<<"$output")" -eq 1 ]
+  run reclaim_fixture --apply
+  [ "$status" -eq 0 ]
+  [ ! -e "$FX/repo/tmp/native-sync/$(stopped_run old)" ]
+  [ -d "$FX/repo/tmp/native-sync/$(stopped_run linkedbackup)" ]
 }
