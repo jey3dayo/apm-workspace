@@ -328,37 +328,48 @@ retention_apply() {
   log "retention: pruned $pruned generations ($total KiB), retained $retained, unjudged $unjudged (list: $report)"
 }
 
-# A migrate whose stamp falls from this run's time up to the next run's time may have been started by this run: its
-# migrate.log can be missing when tee could not create it. $3 is retention_home_stamps' output.
+# tmp/native-sync is shared by every HOME, so only the backup that names this HOME shows which HOME a run belongs to.
+retention_run_is_for_home() {
+  retention_plain_file "$1/backup/complete" && grep -qxF "home=$2" "$1/backup/complete"
+}
+
+# A migrate whose stamp falls from this run's time up to the next run's time (of the same HOME) may have been started by
+# this run: its migrate.log can be missing when tee could not create it. $4 is retention_home_stamps' output.
 retention_may_own_home_stamp() {
-  local dir="$1" t="${2:0:16}" home_stamps="$3" entry other next="" stamp
+  local dir="$1" t="${2:0:16}" home="$3" home_stamps="$4" entry other next="" stamp
   for entry in "$dir"/*; do
     other="${entry##*/}"
     [[ "$other" =~ $RETENTION_RUN_PATTERN ]] || continue
     [ "${other:0:16}" \> "$t" ] || continue
+    retention_run_is_for_home "$entry" "$home" || continue
     if [ -z "$next" ] || [ "${other:0:16}" \< "$next" ]; then next="${other:0:16}"; fi
   done
   while IFS= read -r stamp; do
     [ -n "$stamp" ] || continue
     [ "$stamp" \< "$t" ] && continue
     if [ -z "$next" ] || [ "$stamp" \< "$next" ]; then return 0; fi
-  done <<<"$home_stamps"
+  done <<<"$4"
   return 1
 }
 
-# Reads only. Succeeds for a run directory that is plain, old enough ($3 is the cutoff stamp), stopped before migrate and
-# left no migrate trace in the HOME ($4 is retention_home_stamps' output for it).
+# Reads only. Succeeds for a run directory that is plain, old enough ($3 is the cutoff stamp), made for this HOME ($4),
+# stopped before migrate and left no trace in the HOME: no migrate stamp ($5 is retention_home_stamps' output) and no
+# cache set aside, which sync_move_caches does before it writes cache-aside.txt.
 retention_reclaimable() {
-  local dir="$1" name="$2" cutoff="$3" home_stamps="$4"
+  local dir="$1" name="$2" cutoff="$3" home="$4" home_stamps="$5" aside
   [[ "$name" =~ $RETENTION_RUN_PATTERN ]] || return 1
   retention_plain_dir "$dir/$name" && retention_unlinked "$dir/$name" || return 1
+  retention_run_is_for_home "$dir/$name" "$home" || return 1
   retention_stopped_before_migrate "$dir/$name" || return 1
-  ! retention_may_own_home_stamp "$dir" "$name" "$home_stamps" || return 1
+  for aside in "$home/.cache/apm.native-aside-$name" "$home/Library/Caches/apm.native-aside-$name"; do
+    ! retention_present "$aside" || return 1
+  done
+  ! retention_may_own_home_stamp "$dir" "$name" "$home" "$home_stamps" || return 1
   [ "${name:0:16}" \< "$cutoff" ]
 }
 
 # Reads only. $1 native-sync directory, $2 HOME, $3 the current UTC stamp. Prints reclaim<TAB>run<TAB>KiB for each run
-# directory that stopped before migrate, left no migrate trace in the HOME and is older than RETENTION_KEEP_DAYS.
+# directory of this HOME that stopped before migrate, left no migrate or cache trace in the HOME and is older than RETENTION_KEEP_DAYS.
 retention_reclaim_plan() {
   local dir kib entry name cutoff home home_stamps now="$3"
   [[ "$now" =~ $RETENTION_STAMP_PATTERN ]] || fail "the current time must be a UTC stamp such as 20261109T120000Z, got: $now"
@@ -369,7 +380,7 @@ retention_reclaim_plan() {
   cutoff="$(retention_cutoff "$now")" || fail "cannot compute the retention cutoff"
   for entry in "$dir"/*; do
     name="${entry##*/}"
-    retention_reclaimable "$dir" "$name" "$cutoff" "$home_stamps" || continue
+    retention_reclaimable "$dir" "$name" "$cutoff" "$home" "$home_stamps" || continue
     kib="$(du -sk "$entry" | awk '{ print $1 + 0 }')" || fail "cannot measure $name"
     printf 'reclaim\t%s\t%s\n' "$name" "$kib"
   done
@@ -385,7 +396,7 @@ retention_reclaim_apply() {
   while IFS=$'\t' read -r kind name kib; do
     [ -n "$kind" ] || continue
     [ "$kind" = reclaim ] || fail "unknown line in the reclaim plan: $kind"
-    retention_reclaimable "$dir" "$name" "$cutoff" "$home_stamps" || fail "refusing to reclaim $name: it is not an old plain run directory that stopped before migrate and left no migrate trace in the HOME"
+    retention_reclaimable "$dir" "$name" "$cutoff" "$home" "$home_stamps" || fail "refusing to reclaim $name: it is not an old plain run directory of this HOME that stopped before migrate and left no trace in it"
     rm -rf "${dir:?}/$name" || fail "cannot remove $dir/$name"
     printf 'removed\t%s\t%s KiB\n' "$name" "$kib"
     count=$((count + 1))

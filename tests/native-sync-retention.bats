@@ -349,7 +349,7 @@ reclaim_fixture() {
 }
 
 # A run directory that started HOURS ago and holds only what a sync leaves before it migrates. KIND adds the traces of a
-# later stage, or makes the entry something other than a plain run directory. $FX/runs.txt remembers "tag name".
+# later stage, or makes the entry something other than a plain run directory of this HOME. $FX/runs.txt remembers "tag name".
 seed_stopped_run() {
   local tag="$1" hours="$2" kind="${3:-before-migrate}" suffix="${1}xxxxxx" name run
   suffix="${suffix:0:6}"
@@ -367,9 +367,19 @@ seed_stopped_run() {
       run="$FX/repo/tmp/native-sync/$name"
       mkdir -p "$run"
       ;;
-    *) mkdir -p "$run/backup"; printf 'x\n' >"$run/before-counts.txt" ;;
+    other-home)
+      mkdir -p "$run/backup"
+      printf 'x\n' >"$run/before-counts.txt"
+      printf 'home=%s/elsewhere\ncreated=fixture\n' "$FX" >"$run/backup/complete"
+      ;;
+    *)
+      mkdir -p "$run/backup"
+      printf 'x\n' >"$run/before-counts.txt"
+      printf 'home=%s\ncreated=fixture\n' "$FX/home" >"$run/backup/complete"
+      ;;
   esac
   case "$kind" in
+    cache-moved) mkdir -p "$FX/home/.cache/apm.native-aside-$name" ;;
     with-migrate-log) printf 'native-migrate stamp: %s\n' "$(stamp_ago "$hours" -45)" >"$run/migrate.log" ;;
     with-cache-aside) printf 'src\tdst\n' >"$run/cache-aside.txt" ;;
     with-after-counts) printf 'x\n' >"$run/after-counts.txt" ;;
@@ -389,6 +399,8 @@ seed_reclaim_cases() {
   seed_stopped_run counted 302 with-after-counts
   seed_stopped_run linked 303 link
   seed_stopped_run named 304 badname
+  seed_stopped_run foreign 305 other-home
+  seed_stopped_run moved 306 cache-moved
 }
 
 @test "retention-reclaim lists the old runs that stopped before migrate and removes nothing without --apply" {
@@ -400,7 +412,7 @@ seed_reclaim_cases() {
   [ "$(grep -c '^would remove' <<<"$output")" -eq 2 ]
   [[ "$output" == *"Nothing was removed"* ]]
   local tag
-  for tag in old1 old2 recent sixdays logged aside counted linked named; do
+  for tag in old1 old2 recent sixdays logged aside counted linked named foreign moved; do
     [ -e "$FX/repo/tmp/native-sync/$(stopped_run "$tag")" ] || [ -L "$FX/repo/tmp/native-sync/$(stopped_run "$tag")" ]
   done
 }
@@ -412,7 +424,7 @@ seed_reclaim_cases() {
   [ ! -e "$FX/repo/tmp/native-sync/$(stopped_run old1)" ]
   [ ! -e "$FX/repo/tmp/native-sync/$(stopped_run old2)" ]
   local tag
-  for tag in recent sixdays logged aside counted named; do
+  for tag in recent sixdays logged aside counted named foreign moved; do
     [ -d "$FX/repo/tmp/native-sync/$(stopped_run "$tag")" ]
   done
   [ -L "$FX/repo/tmp/native-sync/$(stopped_run linked)" ]
@@ -465,4 +477,18 @@ seed_home_owned_cases() {
   for tag in later nativeowned bakowned recordowned; do
     [ -d "$FX/repo/tmp/native-sync/$(stopped_run "$tag")" ]
   done
+}
+
+@test "retention-reclaim does not let a run of another HOME end the window of a run of this HOME" {
+  seed_stopped_run mine 600
+  seed_stopped_run other 550 other-home
+  mkdir -p "$FX/home/.apm"
+  : >"$FX/home/.apm/native-migrate-$(stamp_ago 500 0).txt"
+  run reclaim_fixture
+  [ "$status" -eq 0 ]
+  [ "$(grep -c '^would remove' <<<"$output")" -eq 0 ]
+  run reclaim_fixture --apply
+  [ "$status" -eq 0 ]
+  [ -d "$FX/repo/tmp/native-sync/$(stopped_run mine)" ]
+  [ -d "$FX/repo/tmp/native-sync/$(stopped_run other)" ]
 }
