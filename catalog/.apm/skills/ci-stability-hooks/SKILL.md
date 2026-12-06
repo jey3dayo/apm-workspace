@@ -1,6 +1,6 @@
 ---
 name: ci-stability-hooks
-description: "Use when adding or reviewing CI-stability hooks and gates: Lefthook/pre-commit/pre-push configuration, aligning local push gates with GitHub Actions, deciding commit-vs-push gate scope, or migrating pre-commit to Lefthook. For mise task design itself, use `mise`; for debugging failing PR checks, use `gh-fix-ci`."
+description: "Use when adding or reviewing Lefthook/pre-commit/pre-push gates so local hooks predict CI failures. Not for mise tasks (`mise`) or failing checks (`gh-fix-ci`)."
 ---
 
 # CI Stability Hooks
