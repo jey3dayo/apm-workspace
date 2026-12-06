@@ -20,11 +20,9 @@
 /.agents/skills/*
 !/.agents/skills/agent-curation
 !/.agents/skills/find-skills
-!/.agents/skills/skill-auditor
 /.claude/skills/*
 !/.claude/skills/agent-curation
 !/.claude/skills/find-skills
-!/.claude/skills/skill-auditor
 /.claude/settings.local.json
 /.claude/skill-report/
 # apm >= 0.35 deploy ledger; local state, keep contents

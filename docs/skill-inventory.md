@@ -9,7 +9,7 @@
 - **global MCP** (`apm.yml` `dependencies.mcp`): `native:sync` が Cursor `~/.cursor/mcp.json` を含む各ホストへ配布（手編集非前提。[経緯](package-decisions-packages-and-mcp.md#cursor-user-scope-mcp-cursormcpjson)）。
 - **host-local MCP** (`mise.toml` + `scripts/apm-workspace.sh`): `mise bootstrap` で整合を取る（ランタイム設定は手編集しない）。
 - **workspace-only** (`.apm/skills/**`): この workspace 内の symlink bridge のみ。
-  - `agent-curation`（エージェント定義・採用記録。共通 `catalog/.apm/agents/`、target 別 `catalog/agents/{claude,cursor}/.apm/agents/`）、`skill-auditor`（スキル棚卸し）、`find-skills`（スキル探索）。
+  - `agent-curation`（エージェント定義・採用記録。共通 `catalog/.apm/agents/`、target 別 `catalog/agents/{claude,cursor}/.apm/agents/`）、`find-skills`（スキル探索）。
 - **manual** (`manual-skills/.apm/skills/**`): 通常レーンで扱えない upstream コピーを `manual-skills` package で配布。
   - `gh-address-comments`・`gh-fix-ci`（OpenAI 由来退役コピー）、`explain-before-shorten`（Zenn 記事の `SKILL.md` を取り込み、2 点だけローカル調整。来歴は `manual-skills/upstreams/explain-before-shorten/PROVENANCE.md`）。
 - **optional** (`optional-skills/<id>/**`): 利用 repo が個別 ref で直接 install。

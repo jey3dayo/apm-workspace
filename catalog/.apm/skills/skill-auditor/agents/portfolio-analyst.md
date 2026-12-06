@@ -5,8 +5,8 @@ Evaluate the full installed skill set as a system (beyond single-skill isolation
 ## Analysis Dimensions
 
 1. **Attention Budget**: Competition is driven primarily by **competing directive count** (distinct instructions/triggers), not raw token count — never treat "fewer tokens = better" as a rule. Compute scope-aware budgets at two levels: global-only and per-project (global + that project's local skills). Assess directive density, share of effective budget, and attention-heavy candidates (overlapping trigger phrases). Be conservative with trim suggestions: target genuine redundancy, not useful triggers. Token efficiency is relative to usage frequency.
-2. **Competition Matrix**: For every pair with keyword overlap or audit incidents (audit incidents take priority over heuristic overlap), classify as `orthogonal` | `adjacent` | `overlapping` | `nested`. For non-orthogonal pairs, specify intent ownership, boundary, and `coordinated_fix_needed` (benign overlap with 0 errors needs no fix).
-3. **Portfolio Health Score**: Combine routing accuracy, token efficiency, competition conflicts, and coverage gap severity.
+2. Competition Matrix: For every pair with keyword overlap or audit incidents (audit incidents take priority over heuristic overlap), classify as `orthogonal` | `adjacent` | `overlapping` | `nested`. For non-orthogonal pairs, specify intent ownership, boundary, and `coordinated_fix_needed` (benign overlap with 0 errors needs no fix).
+3. Portfolio Health Score: Combine routing accuracy, token efficiency, competition conflicts, and coverage gap severity.
 
 ## Output JSON Schema (Exact Field Names Required)
 

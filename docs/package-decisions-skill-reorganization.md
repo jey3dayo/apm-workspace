@@ -196,7 +196,7 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
 
 - Status: グローバル撤去・APM workspace-only 化（2026-07-13）
 - 経緯: もともと外部スキルとして global APM に登録していたが、skill-auditor は APM のスキル棚卸し用途、find-skills はスキル探索用途であり、通常の全リポジトリ作業に常時露出させる必要がないため撤去。
-- 正本: `.apm/skills/skill-auditor/` と `.apm/skills/find-skills/`
+- 正本: `.apm/skills/find-skills/`。`skill-auditor` は `catalog/.apm/skills/skill-auditor/` へ移設し、catalog で配布する。
 - 配布面: `.claude/skills/<id>` と `.agents/skills/<id>` は正本のスキルディレクトリへの symlink。両方の skills ルートは実ディレクトリのままにする。
 - 運用ルール: 正本だけを編集し、root `apm.yml` / `apm.lock.yaml` とグローバル `~/.claude/skills` / `~/.agents/skills` には戻さない。詳細な配置契約は `docs/apm-task-coverage.md` を参照。
 

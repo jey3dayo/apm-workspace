@@ -12,10 +12,10 @@ Every edit must be checked against all other skills: broadening steals attention
 
 ## Description Edit Principles
 
-- **Extend, don't rewrite**: preserve working wording; broaden intent categories instead of appending near-synonyms per miss.
-- **Exclusions over narrowing**: add explicit `"Do NOT use for X"` to resolve pair confusion rather than deleting shared words.
-- **User vocabulary, front-loaded & concrete**: match real `user_message` phrases, place primary use cases first, prefer concrete format markers (e.g. `".docx"` over `"document creation"`).
-- **Directive-count-conscious, NOT token-count-conscious**: never propose "shorten to save tokens"; remove redundant/conflicting directives and consolidate scattered instructions (`token_delta` is informational).
+- Extend, don't rewrite: preserve working wording; broaden intent categories instead of appending near-synonyms per miss.
+- Exclusions over narrowing: add explicit `"Do NOT use for X"` to resolve pair confusion rather than deleting shared words.
+- User vocabulary, front-loaded & concrete: match real `user_message` phrases, place primary use cases first, prefer concrete format markers (e.g. `".docx"` over `"document creation"`).
+- Directive-count-conscious, NOT token-count-conscious: never propose "shorten to save tokens"; remove redundant/conflicting directives and consolidate scattered instructions (`token_delta` is informational).
 
 ## Language
 
