@@ -35,6 +35,7 @@ Vox（@Voxyz_ai）の 6 プロンプト集（https://x.com/Voxyz_ai/status/21220
 ## 境界
 
 - 報告まで。修正・実装・Issue 化は別作業
+- 既知の残作業を複数の台帳から集めて消化する場合は `backlog-sweep`
 - CI 失敗デバッグは `gh-fix-ci`（CI Auditor は遅さ・不安定さの計測のみ）
 - 汎用コードベース監査（`improve` 等）とは別で、Vox 6 プロンプト選定に限る
 - 単体トラック依頼は束ねない（例: 状態だけなら `state-machine-audit` を直接使う）

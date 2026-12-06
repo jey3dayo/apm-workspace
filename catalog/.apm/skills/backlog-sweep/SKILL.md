@@ -11,6 +11,8 @@ description: >-
 
 1タスクの委譲は `orchestrator-worker`、本スキルは残作業全体を対象に、散らばった台帳を 1 つの表へ畳んで Worker プールへ流し続ける運用を定義する。tier 表・委譲判定・分割基準・受領後検証の正本は `orchestrator-worker` に置き、本スキルは台帳統合・プール編成・振り分けループ・終了条件の 4 点だけを持つ。
 
+プロジェクトを調査して新たに見つかった課題を報告する場合は `project-inventory`。
+
 ## 1. 発火するか判定する
 
 未着手タスクが 2 面以上（`todo.txt`、`plans/`、GitHub issue、PR レビュー指摘、CI 失敗一覧、APM workspace authoring checkout `~/src/github.com/jey3dayo/apm-workspace` の `tmp/intake/` など）に散っているときだけ使う。1 面だけなら `orchestrator-worker` で普通に委譲する。件数は判定に使わない。

@@ -11,7 +11,7 @@ description: >-
 
 Optional repository-scoped skill for docs governance (broken links, OKF / YAML frontmatter, tags, size limits). Target `ARGUMENTS` if given, otherwise `docs_root` from `.docs-manager-config.json`. Never write new prose content or touch code comments; leave ambiguous fixes for user/parent decision; never commit or push.
 
-Out of scope: `CHANGELOG.md` entry maintenance (`todo-changelog-ops`), prose copyediting only, 1-file summary, design-content review.
+Out of scope: `CHANGELOG.md` entry maintenance (`todo-changelog-ops`), recurring audit definitions under `docs/prompts` (`scheduled-audit-ops`), prose copyediting only, 1-file summary, design-content review.
 
 ## First Pass
 
@@ -26,7 +26,7 @@ Determine effective rules (`docs_root`, `project_type`, `metadata_profile`, meta
 2. Metadata: date, audience, tags, format. Under `okf`, YAML frontmatter is SSoT (`type` required; `title`/`description`/`resource`/`tags`/`timestamp`/`audience`/`owner` recommended; `timestamp`=`最終更新`, `tags`=`タグ` aliases; body metadata warns only on conflict). Non-OKF governance follows config.
 3. Tags: required prefix, separator, vocabulary (vocabulary applies to tag values only; `対象`/`Audience` only when explicit; if undefined, check prefix + separator only).
 4. Size: line thresholds (`acceptable` → improvement candidate, `warning` → warn, `maximum` → split required).
-5. Links (unless disabled): run project link checker or `npx markdown-link-check` over `docs_root` and `.claude`. Check internal paths, heading anchors (verify real file), external URLs (301/302 → canonical URL), and image paths. Repair at cause (update moved path/anchor, replace dead URL or rewrite sentence without link; prefer relative internal links and permanent external URLs) and re-run until clean.
+5. Links (unless disabled): run project link checker or `npx markdown-link-check` over `ARGUMENTS` if given, otherwise over `docs_root` and `.claude`. Check internal paths, heading anchors (verify real file), external URLs (301/302 → canonical URL), and image paths. Repair at cause (update moved path/anchor, replace dead URL or rewrite sentence without link; prefer relative internal links and permanent external URLs) and re-run until clean.
 6. Project-Specific Rules: `custom_rules.required_files` and `update_frequency` (missing files are reported as missing, not stale).
 
 ## Editing & Reporting

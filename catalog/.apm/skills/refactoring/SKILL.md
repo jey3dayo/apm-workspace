@@ -1,7 +1,7 @@
 ---
 name: refactoring
 description: >-
-  Plan and execute TS/JS/React refactoring orchestration: react-doctor diagnostics,
+  Diagnose, plan, and execute general TS/JS/React refactors: react-doctor diagnostics,
   dead code and unused exports, helper extraction, mutation-testing test-safety
   checks, and validation / Result / repository boundary ownership（「リファクタ」
   「コード整理」）. Duplicate-code detection itself is `similarity` and test-safety

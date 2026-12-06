@@ -5,6 +5,8 @@ description: "JEY workspace 固有の Linear 運用ルール: issue のプロジ
 
 # Linear Task Ops
 
+開発作業の進捗・完了報告を書く場合は `dev-progress-report`。
+
 ## 役割分担と MCP 信頼性
 
 - 読み取り: Linear MCP tools（`list_issues`, `get_issue`, `list_projects` 等）。MCP 利用可能時はスクリプトで再実装しない。

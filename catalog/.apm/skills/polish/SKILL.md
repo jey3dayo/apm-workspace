@@ -4,7 +4,7 @@ model: sonnet
 context: fork
 agent: implementer
 background: false
-description: PR を出す前に、base との diff で追加・変更した行を、共有ガイドと repo の AGENTS.md / CLAUDE.md の開発原則に照らして整える。
+description: PR 前の diff の仕上げ。base との差分で追加・変更した行だけを、共有ガイドと repo の AGENTS.md / CLAUDE.md の開発原則に照らして整える。
 argument-hint: "[base-ref] [files...] [intent]"
 ---
 
