@@ -1,0 +1,6 @@
+interface:
+  display_name: "agy Docs Audit"
+  short_description: "Read-only docs audit delegated to the Antigravity CLI"
+  default_prompt: "Use $agy-docs-audit to run a read-only documentation audit of this repository through agy -p and report verified findings without changing anything."
+policy:
+  allow_implicit_invocation: false
