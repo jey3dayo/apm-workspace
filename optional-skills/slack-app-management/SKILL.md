@@ -1,6 +1,11 @@
 ---
 name: slack-app-management
-description: Slack app management knowledge for app settings, manifests, OAuth installs, scopes, bot users, Marketplace settings, App Home, display names, sender names, mrkdwn message formatting, and safe workspace-visible changes. Use when diagnosing or changing a Slack app, installed app, bot user, app label, DM header, chat sender, message text decoration, Slack links, block quotes, app approval/install state, token impact, Slack API app settings, Slack Marketplace settings, or stale Slack app name propagation.
+description: >-
+  Slack app diagnosis/safe changes (incl. workspace-visible). App/API and
+  Marketplace settings, manifests, App Home, OAuth installs/scopes,
+  approval/install state, token impact, installed apps/bot users, labels/display
+  names, stale name propagation, DM headers, chat senders/sender names, mrkdwn
+  (text decoration, links, block quotes).
 ---
 
 # Slack App Management

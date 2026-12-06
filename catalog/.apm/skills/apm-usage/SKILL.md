@@ -1,13 +1,12 @@
 ---
 name: apm-usage
 description: >-
-  Owner router for the APM workspace checkout: which lane and path own a skill,
-  agent, rule or MCP change, and how it is rolled out (native `native:*`
-  rollout, 再配布). Covers apm.yml / apm.lock.yaml pins, `apmのバージョンあげて`,
-  global MCP add/change/remove including ~/.codex/config.toml and `codex mcp
-  add`/`remove`, repo-local apm.yml creation/cleanup（「repo に apm.yml を置いて」
-  「この repo におすすめ skill 入れて」「ローカルスキル整理」）, and manual-skills /
-  orphaned package triage. Skill wording itself: writing-for-agents.
+  APM workspace checkout lane/path and `native:*` 再配布 for skill/agent/rule/MCP edits.
+  apm.yml/apm.lock.yaml pins, `apmのバージョンあげて`,
+  global MCP add/change/remove (~/.codex/config.toml, `codex mcp add`/`remove`),
+  repo-local apm.yml creation/cleanup（「repo に apm.yml を置いて」
+  「この repo におすすめ skill 入れて」「ローカルスキル整理」）, manual-skills/orphaned package
+  triage. Skill wording → writing-for-agents.
 ---
 
 # APM Usage
