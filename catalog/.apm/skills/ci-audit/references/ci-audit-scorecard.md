@@ -1,6 +1,6 @@
 # CI Cross-Repo Audit Scorecard
 
-Use when auditing or re-scoring CI across several repositories. The unit of measurement is one repository (an app repo and its infra repo are measured separately). Measure the default branch as it exists on `origin` and in GitHub run history, never the working tree. Step numbers refer to the Workflow in `SKILL.md`.
+Use when auditing or re-scoring CI across several repositories. The unit of measurement is one repository (an app repo and its infra repo are measured separately). Measure the default branch as it exists on `origin` and in GitHub run history, never the working tree. Section numbers refer to `SKILL.md` of `ci-stability-hooks`.
 
 ## Classifying a Fix
 
@@ -28,7 +28,7 @@ If fixing an empty-pass gate turns it red, the fix stays mechanical; resolving t
 | S9  | Workflow duplication       | Count workflows, lines, and step sequences written in two or more places                                                                                                   | One shared place (composite action, reusable workflow, or shared task) per procedure  | Measure only                                             |
 | S10 | Action/runtime freshness   | Read deprecation annotations on the latest default-branch run (`gh run view <id>`); check runtime versions are pinned                                                      | No deprecation warnings; versions pinned                                              | Measure only                                             |
 
-Pre-push plus CI running the same check is not itself a deviation, because `SKILL.md` defines pre-push as a CI-equivalent gate. The deviation is a push running checks it cannot break, measured by `glob` presence.
+Pre-push plus CI running the same check is not itself a deviation, because `ci-stability-hooks` defines pre-push as a CI-equivalent gate. The deviation is a push running checks it cannot break, measured by `glob` presence.
 
 `rules/branches` in S5 is unconfirmed against a real repository; verify the response shape on the first repo.
 
@@ -58,8 +58,8 @@ Mark an item not applicable only when the mechanism it measures does not exist i
 
 Read-only: no repository changes, commits, pushes, or ruleset changes.
 
-1. Run Workflow steps 1-2: list the files defining quality gates and the available commands.
-2. Run the alignment step: match pre-push against CI. This fills S4 and S10.
+1. Run `ci-stability-hooks` section 1: list the files defining quality gates and the available commands.
+2. Run its section 4: match pre-push against CI. This fills S4 and S10.
 3. Fill S1-S10 using the measures above. Write "not measured" with a reason instead of leaving blanks. `lefthook run` can sync `.git/hooks`; prefer existing timings and report the side effect if you run it.
 4. Before writing "0 findings", confirm the aggregation can surface one known positive (for S2, check that both push and pull_request appear in the results).
 5. List deviations, one line each: item number, current state, evidence (run URL or file and line), proposed fix, class.

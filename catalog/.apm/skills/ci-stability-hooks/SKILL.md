@@ -1,6 +1,6 @@
 ---
 name: ci-stability-hooks
-description: "Use when adding or reviewing CI-stability hooks and gates: Lefthook/pre-commit/pre-push configuration, aligning local push gates with GitHub Actions, deciding commit-vs-push gate scope, migrating pre-commit to Lefthook, or auditing and re-scoring CI across repositories. For mise task design itself, use `mise`; for debugging failing PR checks, use `gh-fix-ci`."
+description: "Use when adding or reviewing CI-stability hooks and gates: Lefthook/pre-commit/pre-push configuration, aligning local push gates with GitHub Actions, deciding commit-vs-push gate scope, or migrating pre-commit to Lefthook. For mise task design itself, use `mise`; for debugging failing PR checks, use `gh-fix-ci`."
 ---
 
 # CI Stability Hooks
@@ -50,11 +50,4 @@ pre-push:
 - Ensure every stage of the repo's aggregate gate (`check`/`ci`/`verify`) runs in CI or `pre-push` (prefer calling the aggregate from CI so it cannot drift; exclude local-only stages that depend on gitignored/deployed state with an explicit reason). Keep deploy/release/production/manual jobs out of local hooks.
 - Check workflow dependency drift once during review (advice only, never in `pre-push`): read latest default-branch run annotations (`gh run view <id>`) for deprecations, and on pnpm 11.16.0+ run `pnpm outdated --include-github-actions`. Suggest `update.githubActions: true` only when no Renovate/Dependabot and no `actions.lock` exist (leave enabling to the user; GHES needs `update.githubActionsServer`).
 - Verify: `lefthook validate`, `git diff --check`, focused checks on touched files, and `lefthook run pre-push` when practical (report any skipped full gate).
-
-## 5. Audit Checks & Cross-Repo Scoring
-
-- Empty-pass gates: find gates that succeed with zero targets or a missing tool/script (`continue-on-error`, `|| true`, absent-tool branches); they must fail or report skip.
-- Double triggers: read `on:` for `push` plus `pull_request` and confirm in run history that one SHA does not run the same workflow twice.
-- Required status checks: read the default branch's rules/branch protection and confirm each required name matches a real job.
-- Lefthook is a supplement: required CI is the real gate and `pre-push` only predicts it. Before bumping Lefthook, read the release notes and reproduce locally, then ship through the normal gate.
-- Cross-repo audit or re-scoring: read `references/ci-audit-scorecard.md`.
+- Cross-repo audit, scorecard, and re-scoring are out of scope here: use `ci-audit`.
