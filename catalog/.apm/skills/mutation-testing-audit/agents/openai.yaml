@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mutation Testing Audit"
+  short_description: "Audit test quality with mutation testing"
+  default_prompt: "Use $mutation-testing-audit to audit test quality on this TypeScript project with mutation testing and close the survived mutants."
+policy:
+  allow_implicit_invocation: false

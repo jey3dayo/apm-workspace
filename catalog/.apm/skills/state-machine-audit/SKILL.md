@@ -8,6 +8,7 @@ context: fork
 agent: researcher
 background: false
 argument-hint: "[repo-or-path] [report-destination]"
+disable-model-invocation: true
 ---
 
 # State Machine Audit

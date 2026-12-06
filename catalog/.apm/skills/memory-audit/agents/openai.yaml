@@ -1,0 +1,6 @@
+interface:
+  display_name: "Memory Audit"
+  short_description: "Audit the auto-memory directory against current facts"
+  default_prompt: "Use $memory-audit to audit the auto-memory directory and report which entries to keep, fix, or remove."
+policy:
+  allow_implicit_invocation: false
