@@ -6,6 +6,7 @@ description: >-
   equivalent / timeout), add adversarial tests, and re-run until targeted
   survivors reach zero（「ミューテーションテスト」「mutation testing」「テスト品質の監査」）.
   Not for UI/jsdom tests and not a CI gate.
+disable-model-invocation: true
 ---
 
 # Mutation Testing Audit

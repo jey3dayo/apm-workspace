@@ -9,6 +9,7 @@ description: >-
   pruning of agent instructions, not intuition-based cuts. Post-change doc drift
   is `docs-review`; auto-memory is `memory-audit`; wording craft itself is
   `writing-for-agents`.
+disable-model-invocation: true
 ---
 
 # Text Ablation Audit

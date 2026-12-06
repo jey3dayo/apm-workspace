@@ -4,6 +4,7 @@ description: >-
   auto-memory ディレクトリ（MEMORY.md と個別メモリ）の棚卸し。
   メモリの整理・見直し・棚卸しを頼まれたとき、メモリの記述が現状と食い違うと気づいたとき、
   索引やリンクが壊れているときに使う。
+disable-model-invocation: true
 ---
 
 # Memory Audit

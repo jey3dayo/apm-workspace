@@ -1,0 +1,6 @@
+interface:
+  display_name: "Text Ablation Audit"
+  short_description: "Prune agent-facing text with an ablation eval"
+  default_prompt: "Use $text-ablation-audit to audit agent-facing text and keep only the prose that earns its place in an ablation eval."
+policy:
+  allow_implicit_invocation: false

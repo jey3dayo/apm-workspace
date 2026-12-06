@@ -1,0 +1,6 @@
+interface:
+  display_name: "State Machine Audit"
+  short_description: "Read-only audit of implicit state machines"
+  default_prompt: "Use $state-machine-audit to enumerate the implicit state machines in this codebase without changing any code."
+policy:
+  allow_implicit_invocation: false
