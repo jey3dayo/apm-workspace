@@ -1,0 +1,6 @@
+interface:
+  display_name: "Perspective Audit"
+  short_description: "Read-only audit of missing viewpoints in a plan, prompt, or design"
+  default_prompt: "Use $perspective-audit to audit the given plan, prompt, checklist, or design for viewpoints it never looks at, and report gaps with concrete probes without changing anything."
+policy:
+  allow_implicit_invocation: false
