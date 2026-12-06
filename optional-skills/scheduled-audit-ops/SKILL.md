@@ -1,13 +1,12 @@
 ---
 name: scheduled-audit-ops
 description: >-
-  Repository scheduled audits: synchronize repository-owned audit definitions under docs/prompts
-  with Codex automations, or run those audits and publish evidence-backed, prioritized, deduplicated
-  GitHub Issues. Use when creating or updating scheduled repository audits, validating audit prompt
-  configuration, reflecting prompt changes into Codex schedules, executing a configured audit,
-  reconciling prior audit findings with Issues, or running report jobs that write only allowlisted
-  report files and open at most one pull request. Use it for recurring audits; a one-off inventory
-  report with no schedule or Issue publication is project-inventory.
+  Repo-owned recurring audits. Create/update, validate `docs/prompts` config,
+  sync prompts to Codex automation schedules, run configured audits, publish
+  evidence-backed/prioritized/deduplicated GitHub Issues, and reconcile prior
+  findings with Issues. Report jobs write only allowlisted report files and open
+  at most one PR.
+  Unscheduled one-off inventory reports without Issue publication use project-inventory.
 ---
 
 # Scheduled Audit Ops
