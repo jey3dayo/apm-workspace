@@ -1,6 +1,6 @@
 ---
 name: similarity
-description: Use when a TypeScript or JavaScript codebase needs duplicate-code detection, similar function or type-definition analysis, or refactoring-candidate triage based on `similarity-ts`. Do not use for Python, Go, Rust, or general multi-language clone detection.
+description: Use when a TS/JS codebase needs duplicate-code or similar-function detection and refactoring triage via `similarity-ts`. Not for other languages.
 ---
 
 # Similarity
