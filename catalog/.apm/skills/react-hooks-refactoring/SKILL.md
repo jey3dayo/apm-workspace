@@ -1,7 +1,7 @@
 ---
 name: react-hooks-refactoring
 description: >-
-  Choosing React hooks and refactoring existing hook / useEffect code, including deciding when not to use a hook:
+  Design and refactor React hook and useEffect usage, including choosing a hook or deciding whether one is needed:
   values computed during render, key resets, URL state, useEffect anti-patterns (You Might Not Need an Effect),
   React 19 Actions with useOptimistic / useActionState / useFormStatus, use + Suspense data reads,
   useEffectEvent limits, state placement and Suspense boundaries, React Compiler memoization defaults,
