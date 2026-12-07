@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent Text Audit"
+  short_description: "Audit agent-facing text with source-backed prune rules"
+  default_prompt: "Use $agent-text-audit to trace claims to current sources, identify enforceable checks, and prune only where the defined evidence rules allow."
+policy:
+  allow_implicit_invocation: false

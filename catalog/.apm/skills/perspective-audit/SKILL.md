@@ -40,6 +40,6 @@ The first table is the axes the p-stack (poteto's ambitious prompt set) already 
 
 ## 境界
 
-- text-ablation-audit との住み分け：あちらはエージェント向け文書の棚卸し、指示の機械化、分類ごとのルールに沿った削除。こちらは観点の抜け
+- agent-text-audit との住み分け：あちらはエージェント向け文書の棚卸し、指示の機械化、分類ごとのルールに沿った削除。こちらは観点の抜け
 - ci-audit との住み分け：あちらは CI の横断監査、こちらは考え方・計画の監査
 - 修正はしない。指摘だけ出す
