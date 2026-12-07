@@ -1,5 +1,5 @@
 ---
-name: text-ablation-audit
+name: agent-text-audit
 description: >-
   Audit agent-facing text by tracing claims to current sources, moving
   enforceable rules into checks, and pruning only where explicit evidence rules
@@ -7,7 +7,7 @@ description: >-
 disable-model-invocation: true
 ---
 
-# Text Ablation Audit
+# Agent Text Audit
 
 Unstructured agent-facing text can drift from code. This workflow checks claims
 against their sources, moves enforceable rules into verified checks, and applies
@@ -52,7 +52,7 @@ by model.
 ## Phase 1 — Inventory and Classification (Read-Only)
 
 Write the inventory to uncommitted scratch output such as
-`tmp/text-ablation-audit/`. Record the target repo's current `HEAD` and defer
+`tmp/agent-text-audit/`. Record the target repo's current `HEAD` and defer
 target text and check edits to Phase 2.
 
 A **claim** is one independently checkable fact, instruction, or obligation.
