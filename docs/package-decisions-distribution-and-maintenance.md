@@ -391,6 +391,7 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
 - 保留は `docs/dependency-holds.txt` で強制する（pin が変わると `validate:workspace` が落ちる）。解除するときは同じ PR でその行を消す。
 - 注意: 週次の dependency-holds ワークフローが見る「apm が受け入れるか」では after v3.3.0 は合格する（lock 再生成は通った）。解除の可否は apm の受理ではなく rehearsal の lost 判定で見ること。
 - 再検討するなら: example files の削除を正として取り込む判断をするとき（`native-roots.sh` の allowlist 追加とセットで）、または上流が example files を戻したとき。
+- 追記（2026-12-07）: 保留を解除し pin を v3.3.5（`9045d283`）へ上げた。週次の dependency-holds ワークフローが Issue #302 で v3.3.5 の `apm install` 通過を知らせた。`docs/dependency-holds.txt` の行は同じ変更で消した。
 
 ## `cursor/plugins` の pstack から `no-comments` 一式を採用（2026-11-25）
 
