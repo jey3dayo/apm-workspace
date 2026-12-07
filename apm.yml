@@ -88,7 +88,7 @@ dependencies:
     - jackwener/opencli/skills/opencli-usage#9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8 # v2.0.3
     - jackwener/opencli/skills/opencli-browser#9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8 # v2.0.3
     - openai/skills/skills/.curated/screenshot#49f948faa9258a0c61caceaf225e179651397431
-    - tt-a1i/archify/archify#44781293f38728baf04dbad33ce1a0cef8c39cca # after v3.2.0
+    - tt-a1i/archify/archify#9045d28304f325409b5170198633bb653fc203b9 # v3.3.5
 
     # --- agent tools ---
     - vercel-labs/agent-desktop/skills/agent-desktop#43d839c169979447d3f2773193fc99e41ee7fcde # v1.4.0

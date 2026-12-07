@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-02T06:37:50.927592+00:00'
+generated_at: '2026-12-07T08:45:18.921279+00:00'
 apm_version: 0.39.2
 manifest_targets:
 - agent-skills
@@ -1625,8 +1625,8 @@ dependencies:
 - repo_url: tt-a1i/archify
   name: archify
   host: github.com
-  resolved_commit: 44781293f38728baf04dbad33ce1a0cef8c39cca
-  resolved_ref: 44781293f38728baf04dbad33ce1a0cef8c39cca
+  resolved_commit: 9045d28304f325409b5170198633bb653fc203b9
+  resolved_ref: 9045d28304f325409b5170198633bb653fc203b9
   version: unknown
   virtual_path: archify
   is_virtual: true
@@ -2419,7 +2419,7 @@ dependencies:
     .claude/skills/archify/scripts/render-examples.mjs: sha256:c2c99c4153cf21f0526cf3f041c1d81716017be182d404173f8961fa494e8c8c
     .claude/skills/archify/scripts/update-contract.mjs: sha256:b6eb5e18ebea770c0a0c2cf2ba45d122d85abe61e94b9a5426602a9f84910b31
     .claude/skills/archify/skill-release.json: sha256:1ea25551e0359e547267d40e83812ffd1a7bdf7398826b65f2a2fcf1a11ba596
-  content_hash: sha256:efb45ca4a3cd27c9a573f883d8bab6dfd4b88cf081f51d01a2eca8d8443bcc28
+  content_hash: sha256:be7fd0ff1dab015b02d51fd1b9a7d0e0f3b5a6be35c6cce7c04e11e05cf00406
 - repo_url: vercel-labs/agent-desktop
   name: agent-desktop
   host: github.com
@@ -7218,24 +7218,6 @@ deployments:
   content_hash: sha256:cf0608450f6f83ce788a55f448ec268f8b10700c42211d6e00c509d6b16ce65e
 - kind: project-relative
   target: claude
-  value: .claude/skills/thermo-nuclear-code-quality-review
-  runtime: null
-  scope: project
-  owners:
-  - cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review
-  active_owner: cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/thermo-nuclear-code-quality-review/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review
-  active_owner: cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review
-  content_hash: sha256:7faca08b51b643b2ddd0836f92af15574444024685dcc1e677dbbb39ae8c9e8f
-- kind: project-relative
-  target: claude
   value: .claude/skills/todo-changelog-ops
   runtime: null
   scope: project
@@ -7252,141 +7234,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:89b31894049a27acbd6ef7bdf7d6dff8c90b1bc87618b210e06fe673304dcbd1
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/01-card-resize.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:e464e54fd9bc855c96d1dc3a570227fbe9e97857626fd9ba85035d927a918157
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/02-number-pop-in.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:723c6318d4c785febeb998326651cbbd04294d7712f8d32dfac85fef9e8bf5d1
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/03-notification-badge.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:f8f58844de1acf988f9437e4e1957478c48c6392939ac161ae3b9f6b55ea02f9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/04-text-states-swap.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:009cd172b725e2352859f27eb36ec2da5fa0a37990dc817e6e2f6ffee57fcac0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/05-menu-dropdown.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:70048541fd6389cfee736bf15a2bb21b062bc59c022562dc8d19773499630243
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/06-modal.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:55638bf7e92d54d54cd09ad360442d7433e5b7a4b34bea24138643c76c03339a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/07-panel-reveal.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:1e6e726ccbbf44a5122200096f9bae7f1484be55fd17c102bfee870fd1a7418f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/08-page-side-by-side.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:f0c036a4e88cf76cf29959034fc7bc9083fbc52202c8ce81dec6d98dc5f6c226
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/09-icon-swap.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:a0e51feb26af16b254d9eec18baf47d36cea7e539e035b68ad026c85ef7e259b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/10-success-check.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:41cf869bd2a08e73019f6ed6d13728ef7b5ad624d053c2be23db96378cd26dba
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/11-avatar-group-hover.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:4f440f0f6e3e2c99631d6cd168e326ea7c41052bedea71331b0db1fc67e82a84
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/12-error-state-shake.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:063429750d2b5d6510890ff98dba2f13eaf9bf5c2f3b648fa17c8498d0bf92bc
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:a62129f3a894a79678f60276ca34838b46357820639d5755cf932e390d1bb735
-- kind: project-relative
-  target: claude
-  value: .claude/skills/transitions-dev/_root.css
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:6ed248a269da79f623729708dabcc3719485d400615a0d91b9f5e9fd307aa33f
 - kind: project-relative
   target: claude
   value: .claude/skills/tuicr
@@ -12285,24 +12132,6 @@ deployments:
   content_hash: sha256:cf0608450f6f83ce788a55f448ec268f8b10700c42211d6e00c509d6b16ce65e
 - kind: project-relative
   target: codex
-  value: .agents/skills/thermo-nuclear-code-quality-review
-  runtime: null
-  scope: project
-  owners:
-  - cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review
-  active_owner: cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/thermo-nuclear-code-quality-review/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review
-  active_owner: cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review
-  content_hash: sha256:7faca08b51b643b2ddd0836f92af15574444024685dcc1e677dbbb39ae8c9e8f
-- kind: project-relative
-  target: codex
   value: .agents/skills/todo-changelog-ops
   runtime: null
   scope: project
@@ -12319,141 +12148,6 @@ deployments:
   - jey3dayo/apm-workspace/catalog
   active_owner: jey3dayo/apm-workspace/catalog
   content_hash: sha256:89b31894049a27acbd6ef7bdf7d6dff8c90b1bc87618b210e06fe673304dcbd1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/01-card-resize.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:e464e54fd9bc855c96d1dc3a570227fbe9e97857626fd9ba85035d927a918157
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/02-number-pop-in.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:723c6318d4c785febeb998326651cbbd04294d7712f8d32dfac85fef9e8bf5d1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/03-notification-badge.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:f8f58844de1acf988f9437e4e1957478c48c6392939ac161ae3b9f6b55ea02f9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/04-text-states-swap.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:009cd172b725e2352859f27eb36ec2da5fa0a37990dc817e6e2f6ffee57fcac0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/05-menu-dropdown.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:70048541fd6389cfee736bf15a2bb21b062bc59c022562dc8d19773499630243
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/06-modal.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:55638bf7e92d54d54cd09ad360442d7433e5b7a4b34bea24138643c76c03339a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/07-panel-reveal.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:1e6e726ccbbf44a5122200096f9bae7f1484be55fd17c102bfee870fd1a7418f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/08-page-side-by-side.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:f0c036a4e88cf76cf29959034fc7bc9083fbc52202c8ce81dec6d98dc5f6c226
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/09-icon-swap.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:a0e51feb26af16b254d9eec18baf47d36cea7e539e035b68ad026c85ef7e259b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/10-success-check.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:41cf869bd2a08e73019f6ed6d13728ef7b5ad624d053c2be23db96378cd26dba
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/11-avatar-group-hover.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:4f440f0f6e3e2c99631d6cd168e326ea7c41052bedea71331b0db1fc67e82a84
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/12-error-state-shake.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:063429750d2b5d6510890ff98dba2f13eaf9bf5c2f3b648fa17c8498d0bf92bc
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:a62129f3a894a79678f60276ca34838b46357820639d5755cf932e390d1bb735
-- kind: project-relative
-  target: codex
-  value: .agents/skills/transitions-dev/_root.css
-  runtime: null
-  scope: project
-  owners:
-  - jakubantalik/transitions-dev/skills/transitions-dev
-  active_owner: jakubantalik/transitions-dev/skills/transitions-dev
-  content_hash: sha256:6ed248a269da79f623729708dabcc3719485d400615a0d91b9f5e9fd307aa33f
 - kind: project-relative
   target: codex
   value: .agents/skills/tuicr
