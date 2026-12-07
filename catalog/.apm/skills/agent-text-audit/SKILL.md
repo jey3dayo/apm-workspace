@@ -19,6 +19,8 @@ Audit agent-facing text in `AGENTS.md`, skills, rules, and spec docs. Use
 `writing-for-agents` for wording.
 
 This audit leaves the effect of judgment text on agent behavior unmeasured.
+Measuring it would require a demonstrated isolation and authentication harness
+and tasks that exercise the target text.
 
 ## Model Allocation
 
@@ -76,7 +78,7 @@ Use exactly one bucket per claim:
   them.
 
 Record `STALE` as a tag alongside the claim's bucket. Compare each claim with
-current `HEAD`, tag stale claims, and record a proposed correction for Phase 2.
+current `HEAD`, tag stale claims, and propose corrections for the final edit.
 If the subject no longer exists, reclassify the claim and use its new bucket
 when applying the Prune Rules.
 
@@ -93,7 +95,7 @@ Done when scratch output records all of the following.
 - The independent classifications and any disagreements, the irreducible spot
   audit results, and unresolved setup checks.
 
-## Phase 2 — Convert and Prune
+## Phase 2 — Convert Enforceable Rules
 
 Begin by looking for an existing check for each `Mechanically enforceable`
 claim. In the isolated branch or worktree, introduce a temporary violation and
@@ -108,6 +110,11 @@ assets. Preserve the spec asset as the source of truth. Convert or prune only
 the agent-facing claim and make the check enforce the intended specification.
 Rank conversions by clarity of coverage and implementation cost. List claims
 left unconverted with the reason.
+
+Done when every converted rule has a recorded red→green demonstration and the
+check fully covers its claim.
+
+## Apply and Report
 
 ### Prune Rules
 
