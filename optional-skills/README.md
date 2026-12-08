@@ -18,7 +18,7 @@ apm install jey3dayo/apm-workspace/optional-skills/google-forms-survey-builder#m
 For the workspace-owned Slack app guidance, use:
 
 ```bash
-apm install jey3dayo/apm-workspace/optional-skills/slack-app-management#main
+apm install jey3dayo/apm-workspace/optional-skills/slack-app-ops#main
 ```
 
 For scheduled audit prompt operations in repositories with `docs/prompts/config.toml`, use:
