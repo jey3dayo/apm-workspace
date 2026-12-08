@@ -17,6 +17,7 @@ and omits the evaluation.
 Audit agent-facing text in `AGENTS.md`, skills, rules, and spec docs. Use
 `docs-review` for post-change doc drift, `memory-audit` for auto-memory, and
 `writing-for-agents` for wording.
+Use `agy-docs-audit` to delegate read-only candidate discovery to `agy`.
 
 This audit leaves the effect of judgment text on agent behavior unmeasured.
 Measuring it would require a demonstrated isolation and authentication harness
