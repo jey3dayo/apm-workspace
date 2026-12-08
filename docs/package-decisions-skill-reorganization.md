@@ -339,3 +339,10 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
 - 理由: スキル整理の判断で削除した。監査系スキルの棚卸しで用途が重なり、使わないと判断した。
 - 確認: 撤去前に本体以外の参照が無いことを grep で確認した。
 - 再検討するなら: 実利用する場面を特定してから、git 履歴から復元する。
+
+## `docs-review` を監査形式へ移行（2026-12-08）
+
+- Status: 形式変更（2026-12-08、ユーザー判断）
+- `catalog/.apm/skills/docs-review/` に `disable-model-invocation: true` と Codex 側の `allow_implicit_invocation: false` を付け、監査系スキルと同じ user-invocable only の形式に揃えた。名前は `docs-review` のまま。
+- 理由: 性質が監査（変更後のドキュメント drift 検出と更新候補の提示）であり、モデルが文脈から自動発火するより本人が叩くときだけ動く方が回しやすいため。
+- 他スキルからの参照（`intake` / `todo-changelog-ops` / `agent-text-audit` / `docs-manager` の所有境界の記述）は所有関係の記録としてそのまま残す。

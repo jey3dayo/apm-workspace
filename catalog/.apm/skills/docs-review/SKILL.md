@@ -1,6 +1,7 @@
 ---
 name: docs-review
-description: Review which project entrypoint documents (AGENTS.md, CLAUDE.md, llms.txt, TODO.md, DESIGN*.md, README.md, CHANGELOG.md, docs/**) drifted after a change and propose update candidates before editing. Use when the user asks to check docs drift or to update docs after a change. Writing DESIGN.md rules themselves is design-md-workflow. CHANGELOG.md maintenance is todo-changelog-ops.
+description: "User-invoked only (`/docs-review`). Review which project entrypoint documents (AGENTS.md, CLAUDE.md, llms.txt, TODO.md, DESIGN*.md, README.md, CHANGELOG.md, docs/**) drifted after a change and propose update candidates before editing（「docs drift」「ドキュメントの陳腐化チェック」）. Writing DESIGN.md rules themselves is `design-md-workflow`. CHANGELOG.md maintenance is `todo-changelog-ops`."
+disable-model-invocation: true
 ---
 
 # Docs Entrypoint Review
