@@ -332,9 +332,9 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
 - `skill-auditor` を `skill-audit` に改名した。引き続き `catalog/.apm/skills/skill-audit/` から配布する。
 - `slack-app-management` を `slack-app-ops` に改名した。導入先では `jey3dayo/apm-workspace/optional-skills/slack-app-ops#main` を指定する。
 
-## `perspective-audit` を撤去（2026-12-07）
+## `perspective-audit` を撤去（2026-12-08）
 
-- Status: 撤去（2026-12-07、ユーザー判断）
+- Status: 撤去（2026-12-08、ユーザー判断）
 - 旧正本: `catalog/.apm/skills/perspective-audit/`
 - 理由: スキル整理の判断で削除した。監査系スキルの棚卸しで用途が重なり、使わないと判断した。
 - 確認: 撤去前に本体以外の参照が無いことを grep で確認した。
