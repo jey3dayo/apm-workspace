@@ -1,10 +1,10 @@
 ---
-name: skill-auditor
+name: skill-audit
 description: Audit Claude Code skill routing and portfolio health from session transcripts.
 disable-model-invocation: true
 ---
 
-# Skill Auditor
+# Skill Audit
 
 Analyze real Claude Code session transcripts for routing errors, attention competition, and coverage gaps, then generate an interactive HTML report and owner-routed patches. Optional dependency: `pip install tiktoken` (falls back to char estimation). No external API keys required.
 

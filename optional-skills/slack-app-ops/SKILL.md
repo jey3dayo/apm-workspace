@@ -1,5 +1,5 @@
 ---
-name: slack-app-management
+name: slack-app-ops
 description: >-
   Slack app diagnosis/safe changes (incl. workspace-visible). App/API and
   Marketplace settings, manifests, App Home, OAuth installs/scopes,
@@ -8,7 +8,7 @@ description: >-
   (text decoration, links, block quotes).
 ---
 
-# Slack App Management
+# Slack App Ops
 
 Diagnose Slack app issues across Slack API, manifests, Marketplace settings, and Slack UI. Start read-only, identify the surface that owns the symptom, then apply the narrowest safe change.
 

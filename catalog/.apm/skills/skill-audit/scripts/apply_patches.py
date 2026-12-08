@@ -171,7 +171,7 @@ def main():
 
     mode = "APPLY" if args.confirm else "DRY RUN"
     print(f"\n{'='*60}")
-    print(f"  Skill Auditor — Patch Application ({mode})")
+    print(f"  Skill Audit — Patch Application ({mode})")
     print(f"{'='*60}\n")
 
     changelog_entries = []
@@ -212,7 +212,7 @@ def main():
         })
 
     with open(args.output, "w", encoding="utf-8") as f:
-        f.write(f"# Skill Auditor Changelog\n\n")
+        f.write(f"# Skill Audit Changelog\n\n")
         f.write(f"**Date**: {datetime.now(timezone.utc).isoformat()}\n")
         f.write(f"**Mode**: {mode}\n")
         f.write(f"**Patches applied**: {len(changelog_entries)}\n\n")

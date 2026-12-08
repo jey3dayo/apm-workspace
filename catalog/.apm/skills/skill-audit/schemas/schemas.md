@@ -1,6 +1,6 @@
 # Audit Report Schema Reference
 
-Exact JSON schemas required by `skill-auditor` scripts and the HTML report generator.
+Exact JSON schemas required by `skill-audit` scripts and the HTML report generator.
 
 ## `transcripts.json` (`collect_transcripts.py`)
 

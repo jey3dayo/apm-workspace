@@ -53,14 +53,14 @@
 - 再導入: 利用リポジトリで
   `jey3dayo/apm-workspace/optional-skills/google-forms-survey-builder#main` を追加する。
 
-### slack-app-management
+### slack-app-ops
 
 - Status: 個別プロジェクト向けへ移管（2026-07-15）
-- 正本: `optional-skills/slack-app-management/`
+- 正本: `optional-skills/slack-app-ops/`
 - 理由: Slack App を実装・運用するリポジトリに限定され、通常のリポジトリへ global
   rollout する必要がないため。
 - 再導入: 利用リポジトリで
-  `jey3dayo/apm-workspace/optional-skills/slack-app-management#main` を追加する。
+  `jey3dayo/apm-workspace/optional-skills/slack-app-ops#main` を追加する。
 
 ### drawio
 
@@ -151,7 +151,7 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
   メンテナンスがコネクタ側に集約され、ローカルの残骸が SSoT ドリフトの温床になるため。
 - 判断基準: 対象サービスのコネクタが接続済みで、スキルの中身がコネクタと
   役割被り（API アクセス手順・read-only 照会ラッパー等）なら撤去。
-  役割が被らないスキル（例: slack-app-management は Slack アプリ管理で
+  役割が被らないスキル（例: slack-app-ops は Slack アプリ管理で
   SlackDB コネクタとは別役割）は未使用かどうかだけで判断する。
 - 再検討するなら: claude.ai コネクタが使えない環境（headless / cron /
   コネクタ未認証のマシン）での CLI 作業が常態化した場合のみ、
@@ -196,7 +196,7 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
 
 - Status: グローバル撤去・APM workspace-only 化（2026-07-13）
 - 経緯: もともと外部スキルとして global APM に登録していたが、skill-auditor は APM のスキル棚卸し用途、find-skills はスキル探索用途であり、通常の全リポジトリ作業に常時露出させる必要がないため撤去。
-- 正本: `.apm/skills/find-skills/`。`skill-auditor` は `catalog/.apm/skills/skill-auditor/` へ移設し、catalog で配布する。
+- 正本: `.apm/skills/find-skills/`。`skill-audit` は `catalog/.apm/skills/skill-audit/` を正本とし、catalog で配布する。
 - 配布面: `.claude/skills/<id>` と `.agents/skills/<id>` は正本のスキルディレクトリへの symlink。両方の skills ルートは実ディレクトリのままにする。
 - 運用ルール: 正本だけを編集し、root `apm.yml` / `apm.lock.yaml` とグローバル `~/.claude/skills` / `~/.agents/skills` には戻さない。詳細な配置契約は `docs/apm-task-coverage.md` を参照。
 
@@ -326,3 +326,8 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
 - `cccc`（`catalog/.apm/skills/cccc/`）を復元:
   - 理由: PR #280 の整理時に未参照として削除したが、関数複雑度計測スキルとして引き続き使うため git 履歴（`f8e2f03`）から圧縮版で復元した。
 - 再検討するなら: `docs-manager` は全 repo で OKF 運用が広がった場合に `catalog/` へ戻す。撤去スキルは git 履歴から復元可。
+
+## スキル 2 件の改名（2026-12-08）
+
+- `skill-auditor` を `skill-audit` に改名した。引き続き `catalog/.apm/skills/skill-audit/` から配布する。
+- `slack-app-management` を `slack-app-ops` に改名した。導入先では `jey3dayo/apm-workspace/optional-skills/slack-app-ops#main` を指定する。
