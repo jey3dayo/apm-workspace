@@ -152,6 +152,25 @@
 - 利用側: Claude CLI / Codex CLI には marketplace プラグインとして導入済み。APM 経由の配置は次の `mise run deploy` で所有記録が消える（プラグイン側のコピーは別レーン）。
 - 再検討するなら: marketplace プラグインだけでは届かないターゲットが出たとき。
 
+## 会社マーケットの service-integration plugin を APM の外で管理する（2026-12-08）
+
+- Status: APM の管理対象外。Claude Code / Codex それぞれの plugin 機能で導入している。上の aws-credential-helper と同じ扱いを、`<work-marketplace>` の `plugins/service-integrations/<id>` 全般に広げて記録する。
+- 有効化の場所（2026-12-08 に実機で確認）:
+  - Claude Code: `~/.claude/settings.json` の `enabledPlugins`（`<id>@<marketplace>`）。実体は `~/.claude/plugins/cache/<marketplace>/<id>/<version>/`。
+  - Codex: `~/.codex/config.toml` の `[plugins."<id>@<marketplace>"]` と `[marketplaces.<name>]`。
+  - 2 つの有効化は独立していて、同期しない。Codex 側のほうが有効な plugin が少ない。揃えたいときは `config.toml` に plugin の節を足す（リポジトリ外のファイルなので、編集前にユーザーへ確認する）。
+- 中身: 確認した plugin は `.claude-plugin/plugin.json`（`skillsPath: "skills"`）と `skills/<id>/` だけで、hooks や MCP を持たない。skill 側に `agents/openai.yaml` を持つものがある。
+- 管理しない理由:
+  - この repo は PUBLIC で、会社マーケットの repo 名・plugin id を `apm.yml` に書けない（internal-api と同じ制約）。
+  - 取得に社内 org の認証が要り、全体更新を止めうる（aws-credential-helper と同じ）。
+  - plugin のまま入れているので、APM と二重導入にならない。
+- APM で管理する場合の形（未検証）:
+  - plugin のルートではなく skill のディレクトリで pin する（`<work-marketplace>/plugins/service-integrations/<id>/skills/<id>#<SHA>`）。ルートに `.claude-plugin` があると APM は Claude native plugin として扱い、`~/.claude/settings.json` へ書き込んで native 配布の検査と衝突する。skill のディレクトリを依存のルートにすれば通常の skill（`claude_skill`）になる。根拠は [plugin 形式 package を subdirectory pin へ移行（2026-12-02）](#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02)。
+  - 呼び名が `<id>:<id>` から `<id>` に変わる。`enabledPlugins` と `config.toml` の plugin を外さないと同じ skill が二重に見える。
+  - 実際に入れる前に、使い捨て HOME で `--only apm` の install を試し、settings.json と plugin 置き場が作られないことを確かめる。
+- 再検討するなら: Codex・Cursor・`.agents/skills` へ plugin 機能なしで配る必要が出たとき、または会社マーケットが公開・認証の制約を外せたとき。
+- 現状の確認: `jq .enabledPlugins ~/.claude/settings.json` と `grep -n '^\[plugins\.' ~/.codex/config.toml`。
+
 ## work-skill-deployer
 
 - Status: global APM の管理対象から撤去（2026-10-02）
