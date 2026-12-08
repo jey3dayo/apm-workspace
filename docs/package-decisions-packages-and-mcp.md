@@ -156,8 +156,8 @@
 
 - Status: APM の管理対象外。Claude Code / Codex それぞれの plugin 機能で導入している。上の aws-credential-helper と同じ扱いを、`<work-marketplace>` の `plugins/service-integrations/<id>` 全般に広げて記録する。
 - 有効化の場所（2026-12-08 に実機で確認）:
-  - Claude Code: `~/.claude/settings.json` の `enabledPlugins`（`<id>@<marketplace>`）。実体は `~/.claude/plugins/cache/<marketplace>/<id>/<version>/`。
-  - Codex: `~/.codex/config.toml` の `[plugins."<id>@<marketplace>"]` と `[marketplaces.<name>]`。
+  - Claude Code: `~/.claude/settings.json` の `enabledPlugins`（`<id>@<work-marketplace>`）。実体は `~/.claude/plugins/cache/<work-marketplace>/<id>/<version>/`。
+  - Codex: `~/.codex/config.toml` の `[plugins."<id>@<work-marketplace>"]` と `[marketplaces.<work-marketplace>]`。
   - 2 つの有効化は独立していて、同期しない。Codex 側のほうが有効な plugin が少ない。揃えたいときは `config.toml` に plugin の節を足す（リポジトリ外のファイルなので、編集前にユーザーへ確認する）。
 - 中身: 確認した plugin は `.claude-plugin/plugin.json`（`skillsPath: "skills"`）と `skills/<id>/` だけで、hooks や MCP を持たない。skill 側に `agents/openai.yaml` を持つものがある。
 - 管理しない理由:
