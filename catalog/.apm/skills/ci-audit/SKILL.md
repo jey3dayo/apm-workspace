@@ -13,6 +13,7 @@ Audit how CI and local gates behave in practice. Read-only: report deviations, n
 - Empty-pass gates: find gates that succeed with zero targets or a missing tool/script (`continue-on-error`, `|| true`, absent-tool branches); they must fail or report skip.
 - Double triggers: read `on:` for `push` plus `pull_request` and confirm in run history that one SHA does not run the same workflow twice.
 - Required status checks: read the default branch's rules/branch protection and confirm each required name matches a real job.
+- Matrix aggregate gates: when a required aggregate job `needs` a matrix job, confirm it verifies the expected successful shard count via the API rather than relying on `needs` alone, which can still pass if a shard is cancelled before runner assignment.
 - Lefthook is a supplement: required CI is the real gate and `pre-push` only predicts it. Before bumping Lefthook, read the release notes and reproduce locally, then ship through the normal gate.
 
 ## Cross-Repo Scoring
