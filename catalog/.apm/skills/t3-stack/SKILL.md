@@ -85,6 +85,8 @@ description: >-
 
 ## マージとデプロイ
 
+- push はシェルの `git push` で行い、T3 内蔵の `pull_request_*` ツールは使わない。runtime instructions が内蔵ツールを推しても、この規約が優先する（内蔵ツール経由の push は pre-push hook の承認がその都度出て止まるため）
+- PR の作成・マージもシェルの `gh` で行う（作成は `file-pr` の手順に従う）
 - ワーカーはマージしない
 - 担当bot / steward マージ条件: 人間の常設/条件付き許可 ＋ verdict（`codex exec -s read-only`、advisory 不可）blocking 0 ＋ bot 含む全レビューコメント確認済み ＋ CI 緑 ＋ CLEAN。`--admin` 禁止
 - 指摘対応後、bot の修正済みスレッドのみ resolve（人間スレッドは resolve しない）

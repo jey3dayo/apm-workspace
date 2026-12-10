@@ -62,6 +62,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 - verdict レビューは `orchestrator-worker` の `codex exec -s read-only` 既定（T3 読み取り専用スレッドは advisory）。差し戻しは同じ子へ `t3_thread_send`（**公式の「小さな指摘は親が直す」より優先**）、再レビューは修正後 `HEAD` で新規 verdict 経路を使い前回指摘・反論を prompt 記載
 - マージ権限は `t3-stack` 同一条件。反映範囲は stg 常設許可・production 都度承認とし台帳冒頭へ明記
 - PR 作成は `file-pr`。`full-send` は verdict gate 衝突のため人間明示時のみ
+- push は `t3-stack`「マージとデプロイ」の規約どおりシェルの `git push` を使う（内蔵 `pull_request_*` は使わない）
 
 ## 7. 報告
 
