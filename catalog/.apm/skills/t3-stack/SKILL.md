@@ -62,6 +62,7 @@ description: >-
 - Supervised 以上は全プロジェクトに効くためリポ範囲は運用で守る
 - UI 表示と実モードがずれることがある（pingdotgg/t3code#29632: 画面変更後 composer 1 通送信まで未反映）。実モードは `t3_thread_configure` / `read` の `runtimeMode` で確認
 - 子の承認要求は画面に出るため担当bot が人間へ伝達。権限・購入・予算・ログイン切れ・仕様分岐はワーカーが止まり、担当bot が要対応を 1 つにまとめる
+- 承認で止まったコマンドの回収と allow 候補への集約は `references/approval-harvest.md` の手順に従う（autoMode の切り分け指針も同所）
 
 ## worktree のセットアップ
 
