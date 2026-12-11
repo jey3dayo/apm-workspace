@@ -7,8 +7,8 @@
 | 役割 / 区分           | Claude                                                   | Codex                                                                                                                         | opencode / cursor                                                                                      |
 | --------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Steward               | `sonnet` medium（Opus advisor 併用既定）/ `opus`         | `gpt-6-luna`（handoff 専用）                                                                                                  | —                                                                                                      |
-| Architect             | `fable` / `opus`                                         | `gpt-6.2-sol`（推奨）/ `gpt-6.2-astra` / `gpt-6.1-sol` / `gpt-6.1-terra`                                                      | —                                                                                                      |
-| Reviewer              | `fable`（既定、429 時は opus/Codex へ切替）/ `opus`      | `gpt-6.1-terra` medium（既定）/ 難度高 `gpt-6.1-sol`（候補 `gpt-6.2-sol`）/ 明示時のみ `gpt-6.2-astra`（旧 `gpt-6-sol` 不可） | cursor 明示時のみ: `claude-fable-5-2-xhigh`（既定）/ `claude-opus-5-5-high` / `gpt-5.6-sol-xhigh`      |
+| Architect             | `fable` / `opus`                                         | `gpt-6.2-sol`（推奨）/ `gpt-6.2-astra` / `gpt-6.1-terra`                                                      | —                                                                                                      |
+| Reviewer              | `fable`（既定、429 時は opus/Codex へ切替）/ `opus`      | `gpt-6.1-terra` medium（既定）/ 難度高 `gpt-6.2-sol` / 明示時のみ `gpt-6.2-astra`（旧 `gpt-6-sol` 不可） | cursor 明示時のみ: `claude-fable-5-2-xhigh`（既定）/ `claude-opus-5-5-high` / `gpt-5.6-sol-xhigh`      |
 | Worker（既定）        | `sonnet` high（機械的検証 `haiku`）                      | `gpt-6-luna` xhigh                                                                                                            | opencode（Worker 専用）: `deepseek/deepseek-flash` `--variant high` / cursor: `claude-sonnet-5-5-high` |
 | Worker 昇格（難度）   | `opus`（深刻なバグ・本当に難しい問題で詰まったときのみ） | effort `max` → `gpt-6.2-sol`（不可時 `gpt-6.1-sol`）                                                                          | opencode: 経路差し替え（Codex Luna）/ cursor: `claude-opus-5-5-high`                                   |
 | Worker 昇格（長文脈） | —                                                        | `gpt-6.1-terra`                                                                                                               | opencode / cursor: 未計測のため対象外（Codex Terra 経路へ）                                            |
@@ -18,7 +18,7 @@ T3 Code 経由レビューは `t3-stack` 指定（Claude Opus / Codex sol）優�
 ## モデル更改と代替手順
 
 - 照合先（provider 固有の一次情報のみ使用）: [Claude Models](https://platform.claude.com/docs/en/models/overview) / [OpenAI API Models](https://developers.openai.com/api/docs/models)（Codex client より先行するため正本）/ [Codex Models](https://developers.openai.com/codex/models) / [Codex rate card](https://help.openai.com/en/articles/20001106-codex-rate-card) / [Cursor Models](https://cursor.com/docs/models-and-pricing)（Cursor 独自名で照合）。価格帯不変の後継へ更新し最終照合日を書き換える。
-- 最終照合: 2026-11-24（Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5、OpenAI GPT-6.2 Astra・Sol / GPT-6.1 Terra / GPT-6 Luna、Cursor GPT-5.6 Sol）。
+- 最終照合: 2026-12-11（Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5、OpenAI GPT-6.2 Astra・Sol / GPT-6.1 Terra / GPT-6 Luna、Cursor GPT-5.6 Sol）。
 - Codex Sol 代替: `gpt-6.2-sol` 非対応または `server_overloaded` 時は skill 起因とせず `gpt-6.1-sol` を明示選択（自動 fallback なし。旧 `gpt-6-sol` は cached input 単価が 2 倍のため不可）。
 
 ## 選定理由（要約）
