@@ -15,7 +15,7 @@ Audit how CI and local gates behave in practice. Read-only: report deviations, n
 - Required status checks: read the default branch's rules/branch protection and confirm each required name matches a real job.
 - Matrix aggregate gates: when a required aggregate job `needs` a matrix job, confirm it verifies the expected successful shard count via the API rather than relying on `needs` alone, which can still pass if a shard is cancelled before runner assignment.
 - Lefthook is a supplement: required CI is the real gate and `pre-push` only predicts it. Before bumping Lefthook, read the release notes and reproduce locally, then ship through the normal gate.
-- Alert/recovery pairing: when a failure or stop notification exists for a service, confirm a paired recovery or steady-state notification is configured for the same destination, and that known benign one-off task terminations are excluded from the failure notification. A stop alert with no visible recovery leaves the outage open-ended.
+- Lifecycle notifications: for each long-running service, confirm start and stop notifications are configured; where a stop or failure notification exists, confirm a paired recovery or steady-state notification is configured for the same destination, and that known benign one-off task terminations are excluded from the stop notification. A service with no lifecycle notifications, or a stop alert with no visible recovery, leaves its state changes invisible and the outage open-ended.
 
 ## Cross-Repo Scoring
 
