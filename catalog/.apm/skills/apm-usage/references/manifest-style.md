@@ -7,7 +7,7 @@ Applies to the APM workspace checkout's root `apm.yml` and to repo-local manifes
 - Shorthand is the default: `owner/repo[/path]#<ref>`, with `github.com` omitted (upstream canonical form).
 - Use the object form (`git:` + `ref:`) only for a field shorthand cannot carry: `skills:` to install a subset, `alias:`, or a non-GitHub host such as a gist URL.
 - External dependencies pin a full 40-character commit SHA. Workspace-owned refs (`jey3dayo/apm-workspace/...`) and self-referencing repo-local skills use `#main` (see Self-Referencing Repo-Local Skills in `SKILL.md`). A trailing `# vX.Y.Z` comment stays as `apm update` writes it.
-- Repo-local only: if `apm update --dry-run` proposes replacing a SHA with an annotated tag, verify it with `git ls-remote <url> 'refs/tags/*'` and inspect the tagged tree before editing. If it lacks a valid skill bundle, update the SHA manually or use `git:` + a branch `ref:` and record the exception via `docs/package-decisions.md`.
+- Repo-local only: when `apm update --dry-run` lists `old SHA -> new SHA (tag)` under `Revision pin updates for apm.yml`, match the new SHA prefix to `refs/tags/<tag>^{}` in `git ls-remote <url> 'refs/tags/*'`. Check for a downgrade and inspect that commit's tree before editing. If the skill bundle is invalid, update the SHA manually or use `git:` + a branch `ref:` and record the exception via `docs/package-decisions.md`.
 
 ## Grouping (root `apm.yml`)
 
