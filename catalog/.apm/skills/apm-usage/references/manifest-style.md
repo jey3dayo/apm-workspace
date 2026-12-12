@@ -7,7 +7,7 @@ Applies to the APM workspace checkout's root `apm.yml` and to repo-local manifes
 - Shorthand is the default: `owner/repo[/path]#<ref>`, with `github.com` omitted (upstream canonical form).
 - Use the object form (`git:` + `ref:`) only for a field shorthand cannot carry: `skills:` to install a subset, `alias:`, or a non-GitHub host such as a gist URL.
 - External dependencies pin a full 40-character commit SHA. Workspace-owned refs (`jey3dayo/apm-workspace/...`) and self-referencing repo-local skills use `#main` (see Self-Referencing Repo-Local Skills in `SKILL.md`). A trailing `# vX.Y.Z` comment stays as `apm update` writes it.
-- Exception: when the `apm update` revision-pin rewrite targets an annotated tag whose tree is not a valid skill bundle, use `git:` + `ref: main` (or another branch) on the object form. Follow `rollout-fast-paths.md` (Revision-pin failures on `apm update`) to record the decision.
+- Repo-local only: if `apm update` rewrites a SHA to an annotated tag without a valid skill bundle, keep updating the SHA manually or use `git:` + a branch `ref:` and record the exception via `docs/package-decisions.md`.
 
 ## Grouping (root `apm.yml`)
 
@@ -19,7 +19,7 @@ Applies to the APM workspace checkout's root `apm.yml` and to repo-local manifes
 
 ## `dependencies.mcp` entries
 
-Remote servers use `transport: http`. `http` and `streamable-http` deploy identical Claude Code and Codex config (checked on apm 0.31.0), and upstream examples use `http`.
+Remote servers use `transport: http`.
 
 ## Comments
 

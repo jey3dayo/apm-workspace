@@ -2,7 +2,7 @@
 
 APM CLI は `mise.toml` で固定したバージョンを使う。通常の配布は `mise run --skip-tools native:distribute` で `main` の更新から配布後の確認まで行う。配布本体の `native:sync` は plan → backup → migrate rehearsal → migration → MCP 配布 → OpenCode → doctor / intake → retention を順に実行する。migration は正常な rehearsal がある場合だけ実 HOME へ書き込み、失敗時は退避した root を自動 rollback する。
 
-実 HOME は 2026-11-10 に native へ切替済みで、authoring checkout は `~/src/github.com/jey3dayo/apm-workspace`（`~/.apm` は consumer 状態のみ）。Issue #68 の移行・旧 writer 退役・`native:sync` 集約は完了済み。`claude-md-design` は scoped instruction へ移行済み（#136）、`model-policy` は手動配置を継続（#137）。
+authoring checkout は `~/src/github.com/jey3dayo/apm-workspace`（`~/.apm` は consumer 状態のみ）。
 
 テストは `mise run test:sh` が `tests/native-distribution-{design,lifecycle,lock-hashes}.bats` を実行する（`catalog/` と `manual-skills/` を fixture repo に入れて使い捨て HOME へ実 APM 配布。macOS は `sandbox-exec` で通信・fixture 外書込みを遮断、`APM_NATIVE_FIXTURE_ROOT` で配置先変更可）。
 
@@ -73,7 +73,7 @@ apm は `env -i` 相当で必要最小限（`HOME`・`PATH`・ロケール・Git
 
 - **5 root 退避と空 root への install**: `~/.agents/skills`・`~/.claude/skills`・`~/.claude/agents`・`~/.cursor/agents`・`~/.gemini/config/skills` を install 前に `<root>.bak-<UTC>` へ移動（非削除。rules と compile root は移さない）。
 - **`reinstate_entries` による入れ直し**: compile 後に「`.bak` にあり install 後 root にない top-level entry」を戻す（既存は非上書き、root 外 symlink は checkout 非依存のため実体コピー、ただし `ego-browser` のみリンク維持、壊れたリンクは失敗）。
-- **subdirectory pin**: `browser-use/browser-harness` は repo 全体展開を避けるため subdirectory pin（`.../skills/browser-harness#<SHA>`）をそのまま通す。`nanaism/yomiyasu` の旧 plugin 変換は上流の `.codex-plugin` 削除に伴い撤去済み。
+- **subdirectory pin**: `browser-use/browser-harness` は repo 全体展開を避けるため subdirectory pin（`.../skills/browser-harness#<SHA>`）をそのまま通す。
 - **Codex CLI 制約**: APM で Codex プラグインをネイティブ登録するには、Codex CLI 0.163.0 以上が必要（`MINIMUM_CODEX_VERSION`）。
 
 ### bin/ の許可（`executables.allow`）
