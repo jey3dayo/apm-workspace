@@ -1,5 +1,7 @@
 # Rollout Fast Paths — Lock Refresh & APM Edge Cases
 
+Re-verify older APM behavior against the installed version before relying on it.
+
 ## SHA-pin bump sequence (Fast Path 5 / Fast Path 7)
 
 Also used for Fast Path 9 removals.
@@ -10,6 +12,12 @@ Also used for Fast Path 9 removals.
 4. Review `git diff apm.lock.yaml` for the intended `resolved_commit` and report any unrelated drift.
 
 Do not substitute `apm install -g` or `apm update -g` on the native HOME: they operate on consumer `~/.apm`, not the checkout's lock.
+
+## Revision-pin failures on `apm update` (observed 0.31.0)
+
+`apm update` rewrites SHA pins whose upstream has an **annotated** semver tag (`refs/tags/*^{}`) to the highest annotated tag (ignoring lightweight tags), which can move backward or fail integration if that tag predates the skill layout.
+
+Triage: run `apm update -g --dry-run` and `git ls-remote <url> 'refs/tags/*'`. If the highest annotated tag is stale, either keep bumping the SHA pin by hand via the sequence above, or switch to branch tracking (`git:` + `ref: main`) and record the decision via `docs/package-decisions.md` (precedent: `ibelick/ui-skills`).
 
 ## `apm uninstall -g` side effects (Fast Path 9)
 
