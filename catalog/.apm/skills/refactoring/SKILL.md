@@ -9,7 +9,7 @@ description: >-
 
 # Refactoring — TS/JS/React Orchestration
 
-3-phase workflow: **Diagnose → Analyze & Plan → Execute**. Save diagnostic outputs under `tmp/refactoring/` unless specified otherwise. Choosing React hooks / `useEffect` patterns belongs to `react-hooks-refactoring`; duplicate detection belongs to `similarity`; mutation auditing belongs to `mutation-testing-audit`.
+Save diagnostic outputs under `tmp/refactoring/` unless specified otherwise. Choosing React hooks / `useEffect` patterns belongs to `react-hooks-refactoring`; duplicate detection belongs to `similarity`; mutation auditing belongs to `mutation-testing-audit`.
 
 ## Phase 1: Diagnose
 
@@ -19,11 +19,11 @@ Run applicable diagnostic tracks in parallel (dispatch workers via `references/p
 - 1-B Duplicates: follow `../similarity/SKILL.md` → save 90%+ scan to `tmp/refactoring/similarity-report.md` (optional default scan to `tmp/refactoring/similarity-default.md`, plus `similarity-ts --types --threshold 0.95 src/types/` if present).
 - 1-C Boundary ownership: inspect existing owner folders (`schemas?`, `repositories?`, `db`, `services?`, `actions?`, `adapters?`) and imports (`valibot`, `neverthrow`, `ResultAsync`, `drizzle`, `.select`/`.insert`/`.update`). Treat a folder as owner only with concrete repo evidence; load `references/boundary_ownership.md` when drift is in scope.
 - 1-D Helper extraction: classify by concern/owner via `references/helper_extraction.md`. Apply the deletion test (keep only if deleting it causes complexity to reappear across N callers; inline pass-throughs) and keep module / interface / seam boundaries clear.
-- 1-F Test-safety spot check (conditional): when scope includes pure-logic modules with unit tests (especially before 3-3 replaces tests at a consolidated interface), run `../mutation-testing-audit/SKILL.md` → save brief to `tmp/refactoring/mutation-audit.md` and carry real-gap count into Phase 2. If skipped/unavailable, mark `not run` rather than guessing.
+- 1-F Test-safety spot check (conditional): when scope includes pure-logic modules with unit tests (especially before 3-3 replaces tests at a consolidated interface), run `../mutation-testing-audit/SKILL.md` → save brief to `tmp/refactoring/mutation-audit.md` and carry real-gap count into Phase 2.
 
 ## Phase 2: Analyze & Plan
 
-Base findings strictly on collected evidence (mark unrun tracks `not run`). Priority matrix:
+Mark unrun tracks `not run`.
 
 - Critical: `react-doctor` errors + similarity 95%+ → fix immediately; DB/query/transaction logic leaking into UI/route/feature when a repository owner exists → move behind owner.
 - High: `react-doctor` warnings or similarity 90–95%; duplicated schema / `Result` / error conversion outside owner → consolidate; mutation audit (1-F) real gaps in scope → write adversarial tests _before_ moving/consolidating.

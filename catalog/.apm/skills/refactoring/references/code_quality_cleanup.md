@@ -6,14 +6,12 @@ slices.
 
 ## Establish the Baseline
 
-1. Discover and use the repository-defined lint, typecheck, test, and format
-   commands. Do not invent a parallel command path.
+1. Use the repository's lint, typecheck, test, and format commands.
 2. Run the relevant checks without changing files.
 3. Record the total findings and group them by rule or diagnostic code. Keep
    the raw output available so the final count can be compared with the same
    command.
-4. Identify existing failures that are outside the selected scope; do not
-   attribute them to the cleanup.
+4. Identify pre-existing failures outside the selected scope.
 
 ## Classify by Risk
 

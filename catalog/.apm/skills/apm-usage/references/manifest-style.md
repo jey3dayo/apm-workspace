@@ -19,7 +19,7 @@ Applies to the APM workspace checkout's root `apm.yml` and to repo-local manifes
 
 ## `dependencies.mcp` entries
 
-Remote servers use `transport: http`. `http` and `streamable-http` deploy identical Claude Code and Codex config (checked on apm 0.31.0), and upstream examples use `http`.
+Remote servers use `transport: http`.
 
 ## Comments
 

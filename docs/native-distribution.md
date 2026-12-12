@@ -73,7 +73,7 @@ apm は `env -i` 相当で必要最小限（`HOME`・`PATH`・ロケール・Git
 
 - **5 root 退避と空 root への install**: `~/.agents/skills`・`~/.claude/skills`・`~/.claude/agents`・`~/.cursor/agents`・`~/.gemini/config/skills` を install 前に `<root>.bak-<UTC>` へ移動（非削除。rules と compile root は移さない）。
 - **`reinstate_entries` による入れ直し**: compile 後に「`.bak` にあり install 後 root にない top-level entry」を戻す（既存は非上書き、root 外 symlink は checkout 非依存のため実体コピー、ただし `ego-browser` のみリンク維持、壊れたリンクは失敗）。
-- **subdirectory pin**: `browser-use/browser-harness` は repo 全体展開を避けるため subdirectory pin（`.../skills/browser-harness#<SHA>`）をそのまま通す。`nanaism/yomiyasu` の旧 plugin 変換は上流の `.codex-plugin` 削除に伴い撤去済み。
+- **subdirectory pin**: `browser-use/browser-harness` は repo 全体展開を避けるため subdirectory pin（`.../skills/browser-harness#<SHA>`）をそのまま通す。
 - **Codex CLI 制約**: APM で Codex プラグインをネイティブ登録するには、Codex CLI 0.163.0 以上が必要（`MINIMUM_CODEX_VERSION`）。
 
 ### bin/ の許可（`executables.allow`）

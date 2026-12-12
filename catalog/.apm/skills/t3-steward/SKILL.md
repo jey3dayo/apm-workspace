@@ -69,6 +69,6 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 ## 8. 引き継ぎ・交代
 
-- `t3-stack` 準拠で `fork` 優先（別プロセス・別セッションは `takeover`）
-- 交代時は台帳の「現在の owner」を先に書換え、新旧 `environmentId`・`threadId` を担当bot へ伝えて保護リスト更新。旧スレッドは改名 → settle → archive（同名 2 本併存禁止）
+- 分岐・改名・旧スレッドの整理は `t3-stack` に従う（別プロセス・別セッションは `takeover`）
+- 交代時は台帳の「現在の owner」を先に書換え、新旧 `environmentId`・`threadId` を担当bot へ伝えて保護リスト更新
 - steward 停止時の中継代行は Codex Steward でなく Codex Architect（`orchestrator-worker` `references/models.md`）として起動。停止検知は外側（担当bot / 別プロバイダ）

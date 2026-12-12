@@ -15,7 +15,7 @@ Maintain a strict two-document system (mirroring the repo's own language and ter
 ## Workflow
 
 1. Gather lightest sufficient input: existing UI code (repeated tokens/primitives across screens), screenshots (stay conservative on hidden states), live URLs (inspect multiple pages, ignore broken inconsistencies), rough product intent (keep narrower), or existing docs (preserve roles; treat the file closest to current UI with less drift as baseline).
-2. Preserve pair separation: if both exist, strip role drift in-place; if one exists, create only the missing counterpart; if neither exists, create both.
+2. Correct misplaced content in existing files and create only missing files.
 3. Quick routing test:
    - Guides how UI looks/feels across multiple screens without review context → `DESIGN.md` (`references/design-md-structure.md`).
    - Tells a reviewer where a rule lives, when to promote to shared, or how to handle a one-off exception → `DESIGN_REVIEW.md` (`references/design-review-structure.md`).
@@ -26,8 +26,3 @@ Maintain a strict two-document system (mirroring the repo's own language and ter
    npx @google/design.md diff <before> DESIGN.md
    ```
 5. Final check: omit unsupported sections instead of inventing detail; prefer semantic roles over accidental literals; verify zero feature-local exceptions in `DESIGN.md` and zero durable visual rules stranded in `DESIGN_REVIEW.md`.
-
-## References
-
-- `references/design-md-structure.md`
-- `references/design-review-structure.md`

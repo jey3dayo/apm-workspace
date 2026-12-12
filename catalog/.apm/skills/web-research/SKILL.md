@@ -8,7 +8,7 @@ description: >-
 
 # Web Research
 
-Public web research from planning through cited synthesis. Default to public sources; stop and confirm before authenticated browsing, form submission, paid APIs, or internal sources (exception: optional xAI X search below when `XAI_API_KEY` is configured).
+Default to public sources; stop and confirm before authenticated browsing, form submission, paid APIs, or internal sources (exception: optional xAI X search below when `XAI_API_KEY` is configured).
 
 ## Workflow
 

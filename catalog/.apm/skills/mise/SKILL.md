@@ -8,8 +8,6 @@ description: >-
 
 # mise — Task Runner & Tool Configuration
 
-Design, review, and fix `mise.toml` configurations: task dependency graphs, tool/package pinning, and declarative machine bootstrap.
-
 ## Mode & Overrides
 
 Classify first and answer from that mode only:
@@ -34,7 +32,6 @@ Classify first and answer from that mode only:
 
 ## Common Pitfalls & Review
 
-- Nested `run = "mise a && mise b"` → `run = [{ task = "a" }, { task = "b" }]` (or `depends` if independent).
 - `{ task = "build" }` at the start of `run` → move to `depends = ["build"]`.
 - Verify DAG changes with `mise tasks ls` and `mise task deps <task>` without executing destructive DB/secret/deploy tasks.
 

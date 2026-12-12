@@ -1,6 +1,6 @@
 # Rollout Fast Paths — Lock Refresh & APM Edge Cases
 
-Detailed procedures referenced by `SKILL.md` Fast Paths and Guardrails. The refresh sequence follows `mise.toml` and `scripts/upgrade-deps.sh`; later sections record older APM (`0.29.0`–`0.31.0`) behaviors — re-verify against the installed version before relying on them.
+Re-verify older APM behavior against the installed version before relying on it.
 
 ## SHA-pin bump sequence (Fast Path 5 / Fast Path 7)
 
@@ -9,7 +9,7 @@ Also used for Fast Path 9 removals.
 1. Check `docs/dependency-holds.txt`: never bump a held pin (`validate:workspace` fails). Release a hold by deleting its line in the same PR and recording the decision via `docs/package-decisions.md`.
 2. Edit `apm.yml` by hand (update SHA pin, retain/update branch ref, or delete entry for removal).
 3. Regenerate `apm.lock.yaml` with `mise run upgrade:deps` (preview via `-- --dry-run`), then run `mise run validate:workspace` to verify holds and pin/lock consistency.
-4. Review `git diff apm.lock.yaml` for the intended `resolved_commit` and report any unrelated drift (metadata-only version churn is tracked in `todo.txt`).
+4. Review `git diff apm.lock.yaml` for the intended `resolved_commit` and report any unrelated drift.
 
 Do not substitute `apm install -g` or `apm update -g` on the native HOME: they operate on consumer `~/.apm`, not the checkout's lock.
 
@@ -21,7 +21,7 @@ Triage: run `apm update -g --dry-run` and `git ls-remote <url> 'refs/tags/*'`. I
 
 ## `apm uninstall -g` side effects (Fast Path 9)
 
-Never run `apm uninstall -g` on the native HOME: it mutates consumer `~/.apm` and the real HOME, and the next `native:sync` overrides it (discard accidental runs by running `native:sync`). On the legacy path (`0.29.0`–`0.31.0`), it also dropped comments after removed entries, folded gist URLs, and aborted on leftover `.apm-pin` cache markers.
+Never run `apm uninstall -g` on the native HOME: it mutates consumer `~/.apm` and the real HOME, and the next `native:sync` overrides it (discard accidental runs by running `native:sync`).
 
 ## Guardrail details
 

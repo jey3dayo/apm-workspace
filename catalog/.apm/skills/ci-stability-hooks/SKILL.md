@@ -5,7 +5,7 @@ description: "Use when adding or reviewing Lefthook/pre-commit/pre-push gates so
 
 # CI Stability Hooks
 
-Make local hooks predict ordinary CI failures without making commits painful. Call repo-defined quality commands rather than inventing parallel ones.
+Use the repository's existing quality checks.
 
 ## 1. Read Contract & Inventory Gates
 
