@@ -29,6 +29,7 @@ setup() {
 }
 
 teardown() {
+  touch "$FX/release-native" "$FX/release-mise" 2>/dev/null || true
   chmod -R u+w "$FX/home/.cache" 2>/dev/null || true
 }
 
@@ -469,4 +470,107 @@ reinstate_while_app_restarts() {
 
 @test "putting the app's link back accepts the same link when the app creates it at the last moment" {
   reinstate_while_app_restarts ln
+}
+
+@test "native and mise lock guards report active owners and ignore unlocked stale files" {
+  local owner cache lock
+  python3 "$FX/repo/scripts/native-home.py" run "$FX/home" bash -c 'while [ ! -e "$1" ]; do sleep 0.02; done' _ "$FX/release-native" >"$FX/native-owner.out" 2>&1 &
+  owner=$!
+  for attempt in $(seq 1 100); do
+    grep -qx "$owner" "$FX/home/.cache/apm-native-operation.lock" 2>/dev/null && break
+    sleep 0.02
+  done
+  grep -qx "$owner" "$FX/home/.cache/apm-native-operation.lock"
+  run python3 "$FX/repo/scripts/native-home.py" run "$FX/home" true
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"pid=$owner"* ]]
+  [[ "$output" == *"command="* ]]
+  [[ "$output" == *"elapsed="* ]]
+  touch "$FX/release-native"
+  wait "$owner"
+  [ ! -s "$FX/home/.cache/apm-native-operation.lock" ]
+
+  cache="$FX/mise-cache"
+  mkdir -p "$cache/lockfiles"
+  printf '%s\n' "$owner" >"$cache/lockfiles/deadbeef"
+  run python3 "$FX/repo/scripts/native-home.py" check-mise-install-locks "$cache"
+  [ "$status" -eq 0 ]
+
+  lock="$cache/lockfiles/cafebabe"
+  python3 -c 'import fcntl, os, sys, time; handle = open(sys.argv[1], "w"); fcntl.flock(handle, fcntl.LOCK_EX); handle.write(str(os.getpid()) + "\n"); handle.flush(); print(os.getpid(), flush=True);
+while not os.path.exists(sys.argv[2]): time.sleep(0.02)' "$lock" "$FX/release-mise" >"$FX/mise-owner.out" 2>&1 &
+  owner=$!
+  for attempt in $(seq 1 100); do
+    grep -qx "$owner" "$lock" 2>/dev/null && break
+    sleep 0.02
+  done
+  grep -qx "$owner" "$lock"
+  run python3 "$FX/repo/scripts/native-home.py" check-mise-install-locks "$cache"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"pid=$owner"* ]]
+  [[ "$output" == *"command="* ]]
+  [[ "$output" == *"elapsed="* ]]
+  touch "$FX/release-mise"
+  wait "$owner"
+}
+
+@test "distribute fast-forwards primary main, rehearses refreshed pins, and leaves unapproved drops untouched" {
+  local root apm_bin apm_python old_pin new_pin digest
+  root="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." && pwd)"
+  apm_bin="$(mise which apm)"
+  apm_python="$(head -n 1 "$apm_bin" | sed 's/^#!//')"
+  printf '#!%s\n' "$apm_python" >"$FX/apm-stub"
+  cat >>"$FX/apm-stub" <<'EOF'
+import hashlib
+import sys
+from pathlib import Path
+
+if sys.argv[1] == "install":
+    target = Path.home() / ".apm"
+    target.mkdir(parents=True, exist_ok=True)
+    skill = Path.home() / ".agents/skills/bar"
+    skill.mkdir(parents=True, exist_ok=True)
+    content = "renamed skill\n"
+    (skill / "SKILL.md").write_text(content, encoding="utf-8")
+    digest = hashlib.sha256(content.encode()).hexdigest()
+    (target / "apm.lock.yaml").write_text(
+        "lockfile_version: 1\ndependencies:\n"
+        "- repo_url: fixture/bar\n  name: bar\n  deployed_files:\n"
+        "  - .agents/skills/bar\n  - .agents/skills/bar/SKILL.md\n"
+        f"  deployed_file_hashes:\n    .agents/skills/bar/SKILL.md: sha256:{digest}\n",
+        encoding="utf-8",
+    )
+EOF
+  chmod +x "$FX/apm-stub"
+  cp "$root/apm.yml" "$FX/repo/apm.yml"
+  mkdir -p "$FX/repo/catalog/.apm/skills/foo"
+  printf 'renamed skill\n' >"$FX/repo/catalog/.apm/skills/foo/SKILL.md"
+  git -C "$FX/repo" add apm.yml catalog/.apm/skills/foo/SKILL.md
+  git -C "$FX/repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -q -m previous-source
+  git -C "$FX/repo" push -q "$FX/remote.git" HEAD:refs/heads/main
+  git -C "$FX/repo" remote add origin "$FX/remote.git"
+  old_pin="$(git -C "$FX/repo" rev-parse HEAD)"
+  git clone -q -b main "$FX/remote.git" "$FX/updater"
+  git -C "$FX/updater" mv catalog/.apm/skills/foo catalog/.apm/skills/bar
+  git -C "$FX/updater" -c user.name=fixture -c user.email=fixture@example.invalid commit -q -m rename-source-entry
+  git -C "$FX/updater" push -q origin HEAD:refs/heads/main
+  new_pin="$(git -C "$FX/updater" rev-parse HEAD)"
+
+  mkdir -p "$FX/disposable/.agents/skills/foo" "$FX/disposable/.apm"
+  printf 'old deployed skill\n' >"$FX/disposable/.agents/skills/foo/SKILL.md"
+  digest="$(shasum -a 256 <"$FX/disposable/.agents/skills/foo/SKILL.md" | awk '{print $1}')"
+  printf 'lockfile_version: 1\ndependencies:\n- repo_url: %s\n  name: foo\n  virtual_path: catalog\n  resolved_commit: %s\n  deployed_files:\n  - .agents/skills/foo\n  - .agents/skills/foo/SKILL.md\n  deployed_file_hashes:\n    .agents/skills/foo/SKILL.md: sha256:%s\n' \
+    "$FX/remote.git" "$old_pin" "$digest" >"$FX/disposable/.apm/apm.lock.yaml"
+
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" distribute --rehearse-only --home "$FX/disposable"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"native:distribute refreshed main=$new_pin"* ]]
+  [[ "$output" == *"pin check passed: rendered catalog and manual-skills refs use $new_pin"* ]]
+  [[ "$output" == *"rehearsal counters: lost=0 allowed_lost="*" dropped=1 baseline_skips=0 skip=0"* ]]
+  [[ "$output" == *".agents/skills: 1 -> 1 (+0)"* ]]
+  [[ "$output" == *"rename evidence: R100 catalog/.apm/skills/foo/SKILL.md -> catalog/.apm/skills/bar/SKILL.md"* ]]
+  [[ "$output" == *"--allow-drop remains required"* ]]
+  [ "$(git -C "$FX/repo" rev-parse HEAD)" = "$new_pin" ]
+  [ -f "$FX/disposable/.agents/skills/foo/SKILL.md" ]
+  [ ! -e "$FX/disposable/.agents/skills/bar" ]
 }

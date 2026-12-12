@@ -4,6 +4,7 @@
 import fcntl
 import hashlib
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -74,9 +75,106 @@ def operation_lock(home, *, create):
     try:
         fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
+        raw_pid = os.pread(descriptor, 64, 0).decode("ascii", "ignore").strip()
         os.close(descriptor)
-        fail(f"another native operation is active for {home}; wait for it to finish")
+        pid = int(raw_pid) if raw_pid.isdecimal() and int(raw_pid) > 0 else None
+        command, elapsed = process_details(pid) if pid else ("unknown", "unknown")
+        fail(
+            f"another native operation is active for {home}: pid={pid or 'unknown'} "
+            f"command={command} elapsed={elapsed}; wait for it to finish"
+        )
+    if not inherited:
+        os.ftruncate(descriptor, 0)
+        os.lseek(descriptor, 0, os.SEEK_SET)
+        os.write(descriptor, f"{os.getpid()}\n".encode("ascii"))
     return descriptor
+
+
+def clear_operation_owner(descriptor):
+    os.ftruncate(descriptor, 0)
+    os.lseek(descriptor, 0, os.SEEK_SET)
+
+
+def mise_cache_directory():
+    configured = os.environ.get("MISE_CACHE_DIR")
+    if configured:
+        return Path(configured).expanduser()
+    xdg = os.environ.get("XDG_CACHE_HOME")
+    if xdg:
+        return Path(xdg).expanduser() / "mise"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Caches" / "mise"
+    return Path.home() / ".cache" / "mise"
+
+
+def process_details(pid):
+    try:
+        result = subprocess.run(
+            ["ps", "-p", str(pid), "-o", "etime=", "-o", "comm="],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=1,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return "unknown", "unknown"
+    line = result.stdout.strip().splitlines()
+    if result.returncode != 0 or not line:
+        return "unknown", "unknown"
+    match = re.match(r"^(\S+)\s+(.+)$", line[0])
+    if not match:
+        return "unknown", "unknown"
+    return Path(match.group(2)).name or "unknown", match.group(1)
+
+
+def check_mise_install_locks(cache=None):
+    directory = Path(cache) if cache else mise_cache_directory()
+    lock_directory = directory / "lockfiles"
+    if not lock_directory.exists():
+        return 0
+    if lock_directory.is_symlink() or not lock_directory.is_dir():
+        fail(f"unsafe mise lock directory: {lock_directory}")
+    active = 0
+    for entry in sorted(lock_directory.iterdir()):
+        if not re.fullmatch(r"[0-9a-f]{1,16}", entry.name):
+            continue
+        try:
+            descriptor = os.open(entry, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except FileNotFoundError:
+            continue
+        except OSError as error:
+            fail(f"cannot inspect mise lock {entry.name}: {error}")
+        try:
+            info = os.fstat(descriptor)
+            if not stat.S_ISREG(info.st_mode):
+                continue
+            try:
+                fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raw_pid = os.read(descriptor, 64).decode("ascii", "ignore").strip()
+                if not raw_pid.isdecimal() or int(raw_pid) < 1:
+                    print(
+                        f"mise lock active: pid=unknown command=unknown elapsed=unknown lock={entry.name} "
+                        "(owner metadata unavailable; distribution is paused)",
+                        file=sys.stderr,
+                    )
+                    active += 1
+                    continue
+                pid = int(raw_pid)
+                command, elapsed = process_details(pid)
+                print(
+                    f"mise lock active: pid={pid} command={command} "
+                    f"elapsed={elapsed} lock={entry.name}",
+                    file=sys.stderr,
+                )
+                active += 1
+            else:
+                fcntl.flock(descriptor, fcntl.LOCK_UN)
+        finally:
+            os.close(descriptor)
+    if active:
+        return 1
+    return 0
 
 
 def check_opencode(home):
@@ -148,6 +246,9 @@ def check_design_rule(home, repository, source_ref, previous_digest=""):
 
 def main():
     command, home, *arguments = sys.argv[1:]
+    if command == "check-mise-install-locks":
+        cache = home if home else None
+        return check_mise_install_locks(cache)
     if command == "check-opencode":
         check_opencode(home)
         return 0
@@ -156,13 +257,20 @@ def main():
         return 0
     if command not in ("run", "check"):
         fail("unknown native HOME command")
+    owns_lock = command == "run" and not os.environ.get("APM_NATIVE_LOCK_FD")
     descriptor = operation_lock(home, create=command == "run")
     if command == "check":
         return 0
     if not arguments:
+        if owns_lock:
+            clear_operation_owner(descriptor)
         fail("native operation lock needs a command")
     environment = dict(os.environ, APM_NATIVE_LOCK_FD=str(descriptor))
-    result = subprocess.run(arguments, env=environment, pass_fds=(descriptor,), check=False)
+    try:
+        result = subprocess.run(arguments, env=environment, pass_fds=(descriptor,), check=False)
+    finally:
+        if owns_lock:
+            clear_operation_owner(descriptor)
     return result.returncode if result.returncode >= 0 else 128 - result.returncode
 
 

@@ -54,7 +54,7 @@ cmd_rehearse() {
   parse_options "$@"
   [ -n "$SOURCE_REF" ] || fail "rehearse needs --source-ref"
   local home sha dir rehearsal scratch path manifest shared lost stamp escaping mode=plain
-  local install_status=0 compile_status=skipped linked=0 reinstate_status=skipped allowed_lost=0 baseline_skips=0 dropped=0
+  local install_status=0 compile_status=skipped linked=0 reinstate_status=skipped allowed_lost=0 baseline_skips=0 dropped=0 skipped=0 auto_approved=0
   home="$(target_home rehearse)"
   if ! native_lock_held "$home"; then native_lock_command "$home" rehearse "$@"; return; fi
   assert_default_apm_config "$home"
@@ -127,11 +127,13 @@ $shared"
   if [ "$MIGRATE" = 1 ]; then
     dropped_entries "$scratch" "$stamp" >"$rehearsal/dropped.txt"
     dropped="$(wc -l <"$rehearsal/dropped.txt" | tr -d ' ')"
+    if [ -f "$rehearsal/skipped.txt" ]; then skipped="$(wc -l <"$rehearsal/skipped.txt" | tr -d ' ')"; fi
+    if [ -f "$rehearsal/auto-approved-skips.txt" ]; then auto_approved="$(wc -l <"$rehearsal/auto-approved-skips.txt" | tr -d ' ')"; fi
   else
     : >"$rehearsal/dropped.txt"
   fi
-  printf 'mode=%s\nhome=%s\nsource_ref=%s\nworkspace_only=%s\ninstall_status=%s\ncompile_status=%s\nreinstate_status=%s\nlost=%s\nallowed_lost=%s\ndropped=%s\nbaseline_skips=%s\n%s\n' \
-    "$mode" "$home" "$sha" "$WORKSPACE_ONLY" "$install_status" "$compile_status" "$reinstate_status" "$lost" "$allowed_lost" "$dropped" "$baseline_skips" "$(cat "$dir/home-state.txt")" \
+  printf 'mode=%s\nhome=%s\nsource_ref=%s\nworkspace_only=%s\ninstall_status=%s\ncompile_status=%s\nreinstate_status=%s\nlost=%s\nallowed_lost=%s\ndropped=%s\nskip=%s\nauto_approved_skips=%s\nbaseline_skips=%s\n%s\n' \
+    "$mode" "$home" "$sha" "$WORKSPACE_ONLY" "$install_status" "$compile_status" "$reinstate_status" "$lost" "$allowed_lost" "$dropped" "$skipped" "$auto_approved" "$baseline_skips" "$(cat "$dir/home-state.txt")" \
     >"$rehearsal/result.txt"
 
   if [ "$install_status" = 0 ] && [ "$compile_status" = 0 ] && [ "$lost" = 0 ] &&

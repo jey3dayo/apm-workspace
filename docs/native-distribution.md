@@ -1,6 +1,6 @@
-# APM native の配布（単一 mise 入口）
+# APM native の配布
 
-APM CLI は `mise.toml` で固定したバージョンを使う。配布の公開入口は `mise run native:sync` のみで、plan → backup → migrate rehearsal → migration → MCP 配布 → OpenCode → doctor / intake → retention を順に実行する。migration は正常な rehearsal がある場合だけ実 HOME へ書き込み、失敗時は退避した root を自動 rollback する。
+APM CLI は `mise.toml` で固定したバージョンを使う。通常の配布は `mise run --skip-tools native:distribute` で `main` の更新から配布後の確認まで行う。配布本体の `native:sync` は plan → backup → migrate rehearsal → migration → MCP 配布 → OpenCode → doctor / intake → retention を順に実行する。migration は正常な rehearsal がある場合だけ実 HOME へ書き込み、失敗時は退避した root を自動 rollback する。
 
 実 HOME は 2026-11-10 に native へ切替済みで、authoring checkout は `~/src/github.com/jey3dayo/apm-workspace`（`~/.apm` は consumer 状態のみ）。Issue #68 の移行・旧 writer 退役・`native:sync` 集約は完了済み。`claude-md-design` は scoped instruction へ移行済み（#136）、`model-policy` は手動配置を継続（#137）。
 
@@ -8,9 +8,12 @@ APM CLI は `mise.toml` で固定したバージョンを使う。配布の公�
 
 ## 入口
 
-`mise run native:sync` が push 済み `main` の確認から配布後診断までを通しで実行する（手順の詳細は [実 HOME を切り替える手順](#実-home-を切り替える手順) B 参照）。
+authoring checkout で `mise run --skip-tools native:distribute` を実行する。clean な `main` を `origin/main` へ fast-forward してから `native:sync` を実行する。`--skip-tools` は mise が事前検知より先に自動インストールを始めるのを防ぐ。配布に必要なツールは事前に揃えておく（詳細は [実 HOME を切り替える手順](#実-home-を切り替える手順) B 参照）。
+
+このタスクがまだない checkout では、初回に `git pull --ff-only origin main` で導入する。
 
 - **排他ロック**: sync と内部 stage は HOME ごとに `<HOME>/.cache/apm-native-operation.lock` を取得する（退避対象 `.cache/apm` 外、親 symlink・hard link 拒否、異常終了含めプロセス終了で OS 解放。保持中の移動・削除禁止）。
+- **事前検知**: 別の native 操作や mise のインストールロックを検知すると、保持者の PID・コマンド・経過時間を表示して停止する。mise の共有キャッシュで保持中のロックに PID の記録がなければ、保持者を `unknown` と表示して停止する。
 - **backup / rehearsal 対象パス**: `~/.apm/{apm.yml,config.json,apm.lock.yaml,deployment-receipts}`、`~/.claude/{skills,agents,rules,commands,CLAUDE.md}`、`~/.codex/{AGENTS.md,rules}`、`~/.cursor/{agents,rules,AGENTS.md}`、`~/.agents/skills`、`~/AGENTS.md`、`~/.config/opencode/AGENTS.md`、`~/.gemini/config/{skills,AGENTS.md}`。
 
 ### consumer manifest の生成と pin
@@ -31,6 +34,8 @@ root `apm.yml` の `jey3dayo/apm-workspace/catalog#main` と `manual-skills#main
 apm は `env -i` 相当で必要最小限（`HOME`・`PATH`・ロケール・Git 設定・`APM_NON_INTERACTIVE=1`・HOME 内 `TMPDIR=.cache/apm-native-tmp`）のみ渡して起動し、`APM_CACHE_DIR` / `XDG_*` 等の汚染を防ぐ。
 
 ## 切り替えのあとの authoring checkout
+
+ブランチと worktree の運用は [AGENTS.md](../AGENTS.md) を参照。
 
 `scripts/apm-workspace.sh` は `APM_WORKSPACE_DIR` 未設定時、`<HOME>/.apm` に `.git`（worktree のファイル含む）か `catalog/` があればそちらを、なければこの repo root を `$WORKSPACE_DIR` に選ぶ。
 
@@ -108,11 +113,11 @@ backup 複製内で `migrate_roots` と `reinstate_entries` を通し、allowlis
 
 ## 実 HOME を切り替える手順
 
-手順 B は切り替え・通常更新とも共通。push 済み checkout で `mise run native:sync` を実行する（local HEAD と `origin/main` の一致・clean tree を確認）。
+手順 B は切り替え・通常更新とも共通。`mise run --skip-tools native:distribute` が checkout の更新から配布後の pin 照合、rehearsal の `lost`・`allowed_lost`・`dropped`・`baseline_skips`・`skip`、5 root の前後件数の表示まで行う。更新済みの checkout で配布本体を直接呼ぶ場合は `mise run --skip-tools native:sync` を使う。
 
-- **オプション**: SSH 不可環境は `mise run native:sync -- --https`（checkout の `tmp/native-https/` に専用 Git config を生成し既存設定非変更）、SHA 明示は `--source-ref <SHA>`。
+- **オプション**: SSH 不可環境は `mise run --skip-tools native:distribute -- --https`（checkout の `tmp/native-https/` に専用 Git config を生成し既存設定非変更）。`--rehearse-only` では backup と rehearsal で停止する。`native:sync` では `--source-ref <SHA>` で SHA を指定できる。
 - **rehearsal は本来の HOME の ssh 設定を使わない**: rehearsal は仮 HOME で動くため、`~/.ssh/config` の `Include` が仮 HOME 基準で展開され、port 22 遮断のネットワークでは clone が落ちる。この場合は `--https` を使う（標準手順として定着済み）。ssh 設定だけ本来の HOME を使わせる仕組みは、仮 HOME の隔離を崩すため作らない（2026-12-04 決定）。
-- **承認オプション**: rehearsal に `dropped.txt` / `skipped.txt` があると実 HOME 書換前に停止する。内容を確認し完全一致する `--allow-drop <root>/<entry>` / `--allow-skip <root>/<entry>` を指定して再実行する（pristine な `auto-approved-skips.txt` と `.claude/skills/synced` は指定不要・指定すると拒否。allowlist 外 `lost` と `baseline_skips` は許可不可）。
+- **承認オプション**: `dropped.txt` / `skipped.txt` に未承認のパスがあれば、実 HOME を書き換える前に停止する。drop ごとの旧名の根拠と候補パスを確認し、意図した変更だけ完全一致する `--allow-drop <root>/<entry>` / `--allow-skip <root>/<entry>` を指定して再実行する（pristine な `auto-approved-skips.txt` と `.claude/skills/synced` は指定不要・指定すると拒否。allowlist 外 `lost` と `baseline_skips` は許可不可）。
 - **ログと世代間引き（`retention`）**: 実行ログ・backup・rehearsal は `tmp/native-sync/<UTC>.<suffix>/` に作られる。全 stage 完走後、成功世代（`after-counts.txt` / `before-counts.txt`、`migrate.log` の stamp と完了行、`native-migrate-<UTC>.txt` の `moved`/`done` 一致・symlink 不使用・rollback/失敗痕跡なし、manifest 退避整合、一意 stamp をすべて満たす世代）のうち、**直近 3 世代にも直近 7 日以内にも入らない世代**（実行ディレクトリ・`<root>.bak-<UTC>`・`native-migrate-<UTC>.*`・`apm.yml.<UTC>.bak`）を削除し `retention-report.txt`（`pruned` / `retained` / `unjudged`）を残す（cache 退避・`*.pre-apm-mcp-*`・`tmp/native-https` は対象外。retention 失敗は配布完了済みのため rollback 不要）。
 - **migrate 前に停止した run の回収（`retention-reclaim`）**: migrate 前に止まった sync の run ディレクトリは HOME に何も残さない。`after-counts.txt` が無いため、retention はこの run を `unjudged`（理由は `no sign of migrate in the run directory`）のまま残す。回収は `bash scripts/native.sh retention-reclaim` で行う。
   - 既定は一覧と KiB の表示だけで、何も消さない。HOME は既定で実 HOME で、`--home DIR` / `--real-home` は他の native コマンドと同じ。確認後に `--apply` を付けると、その時点で条件を再判定し、通った run だけを削除する。他の native 操作と同じ HOME ロックを取るので、実行中の操作があれば動かない。
@@ -136,7 +141,7 @@ B1〜B6 は `mise run native:sync` が一括実行する内部 stage、B7 は異
 
 ### 切り替えたあとの更新
 
-新しい SHA を配るときも毎回 `mise run native:sync` を使う。2 回目以降は前回 lock にあり今回消えた catalog skill を入れ直さず `allowed-lost.txt` に記録し、private skill など APM 非管理の entry は引き続き入れ直す。
+2 回目以降は前回 lock にあり今回消えた catalog skill を入れ直さず `allowed-lost.txt` に記録し、private skill など APM 非管理の entry は引き続き入れ直す。
 
 ## 確かめていないこと
 

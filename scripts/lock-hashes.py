@@ -77,6 +77,41 @@ def load_records(path):
         return records(yaml.load(handle, Loader=StrictLoader))
 
 
+def provenance(lock_path, target):
+    if not canonical(target):
+        fail(f"unusable path: {target!r}")
+    with open(lock_path, encoding="utf-8") as handle:
+        lock = yaml.load(handle, Loader=StrictLoader)
+    if not isinstance(lock, dict) or not isinstance(lock.get("dependencies", []), list):
+        fail("dependencies is not a list")
+    matches = []
+    for dependency in lock.get("dependencies", []):
+        if not isinstance(dependency, dict):
+            fail("a dependency is not a mapping")
+        deployed_files = dependency.get("deployed_files", [])
+        if not isinstance(deployed_files, list):
+            fail("deployed_files is not a list")
+        for path in deployed_files:
+            if not isinstance(path, str) or not canonical(path):
+                fail(f"unusable deployed path: {path!r}")
+        if not any(path == target or path.startswith(target + "/") for path in deployed_files):
+            continue
+        values = []
+        for key in ("repo_url", "name", "resolved_commit", "virtual_path"):
+            value = dependency.get(key, "")
+            if not isinstance(value, str) or CONTROL.search(value) or "|" in value:
+                value = ""
+            if key == "resolved_commit" and not re.fullmatch(r"[0-9a-f]{40}", value):
+                value = ""
+            values.append(value)
+        matches.append(tuple(values))
+    unique = sorted(set(matches))
+    if len(unique) == 1:
+        sys.stdout.write("|".join(unique[0]) + "\n")
+    elif len(unique) > 1:
+        fail(f"multiple lock dependencies record {target}")
+
+
 def deployed(path):
     return "__pycache__" not in path.split("/") and path.rsplit("/", 1)[-1] != ".apm-pin"
 
@@ -148,6 +183,9 @@ def pristine(lock, home, roots):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "provenance":
+        provenance(sys.argv[2], sys.argv[3])
+        return
     if sys.argv[1] == "pristine":
         pristine(sys.argv[2], sys.argv[3], sys.argv[4:])
         return

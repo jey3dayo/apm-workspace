@@ -11,7 +11,7 @@ description: >-
 
 # APM Usage
 
-Route APM workspace edits by ownership first, then run the smallest matching task. Edit only in the authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`; "the checkout"). `~/.apm` is consumer state only — never edit it except placing private skills under `~/.apm/skills/`.
+Route APM workspace edits by ownership first, then run the smallest matching task. Follow the authoring repository’s checkout and worktree policy in the root [AGENTS.md](https://github.com/jey3dayo/apm-workspace/blob/main/AGENTS.md#authoring-checkout-and-worktrees). `~/.apm` is consumer state only — never edit it except placing private skills under `~/.apm/skills/`.
 
 ## Ownership
 
@@ -33,7 +33,7 @@ Before any persistent MCP write:
 
 1. Inspect root `apm.yml`, ownership rules, and rollout scripts; classify target as SSoT vs deployed output.
 2. Edit the right owner and verify:
-   - Global (`dependencies.mcp` in root `apm.yml`): `native:sync` runs `--only apm` then `apm install -g --only mcp` (backs up host configs except `~/.cursor/mcp.json`; see `docs/native-distribution.md`). Verify host configs match manifest including removals.
+   - Global (`dependencies.mcp` in root `apm.yml`): the distribution procedure runs `--only apm` then `apm install -g --only mcp` (backs up host configs except `~/.cursor/mcp.json`; see [the distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md)). Verify host configs match manifest including removals.
    - Repo-local (target repo `apm.yml`): stop after edit if manifest-only; else `apm install --mcp <name> ...` (add) or `apm install --only mcp` (change/remove). Verify MCP config + lock (`mcp_servers`, `mcp_configs`, `mcp_target_servers`), report transitive retention, and inspect tree even after failed install.
    - Host-local: `mise run setup:mcp:host`, verify via `codex mcp list` + one real tool call.
 3. Diagnostics: temporary `codex -c` only. Never use `codex mcp add`/`remove` or hand-edit `~/.codex/config.toml` durably.
@@ -67,8 +67,8 @@ Moving `catalog/` content into a project repo activates every line as new there:
 
 ## Task Selection & Routing
 
-- Rollout: `mise run native:sync` (sole native rollout task; legacy writers retired 2026-11-10 `0bcce09`; see `docs/native-distribution.md` §B). Include §B + deployed verification in plans unless local-only requested.
-- Validation: `mise run check` before rollout. Diagnostics: hidden `mise run doctor`.
+- Rollout: follow [the distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md) §B (sole distribution procedure; legacy writers retired 2026-11-10 `0bcce09`). Include §B + deployed verification in plans unless local-only requested.
+- Use `apm-deploy-verify --light` for docs-only or skill-only changes within the verifier’s supported paths. Run `mise run check` for broader changes and `mise run doctor` for diagnostics.
 - Lock refresh (manual manifest edits, no pin bumps): `mise run upgrade:deps` per [the refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7).
 - Reusable implementation judgments: encode as a `concern -> owner candidates -> caller rule` table in the closest `catalog/.apm/skills/<id>/` instead of creating a new skill.
 - Manifest edits: `references/manifest-style.md`; arbitrary repo-local `apm.yml` scan/cleanup: `references/repo-manifest.md`; single optional skill from external bundle: `apm install <package-ref> --skill <id>`; non-APM `mise upgrade` / `minimum_release_age`: route to `mise` skill; missing repo-local MCP lane: record placement and track lane build separately.
@@ -83,17 +83,17 @@ A repo referencing its own `skills/*` resolves the **remote** ref, never the wor
 - Never call a deployed skill orphaned solely because it is absent from `catalog/` or `optional-skills/`: name its supplier (lock, `apm_modules/**`, `private-skills`, `manual-skills`, bridge) and cross-check manifest, lock (retains retired skills), and deployed path.
 - Manual `apm_modules/` cleanup: verify against manifest + lock and prove resolved absolute path stays inside `apm_modules/`. Ignore orphan lists from temporary compile runs.
 - `apm audit --ci` & deployed-target grep caveats: `references/rollout-fast-paths.md`.
-- `executables.allow`: approve in `apm.yml` (`<owner>/<repo>[/<path>]`; `docs/native-distribution.md`), never via interactive `y` (writes `config.json`).
+- `executables.allow`: approve in `apm.yml` (`<owner>/<repo>[/<path>]`; [distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md)), never via interactive `y` (writes `config.json`).
 - Prefer `mise` tasks; verify resolved binaries before changing global `mise` tools (`minimum_release_age` lags `mise latest`).
 - Separate intended `apm.lock.yaml` diffs from unrelated unpinned drift and report drift; for `gist.github.com/...#<sha>`, verify lock (`owner/<gist-id>` is valid) and deployed target.
 - Wrong upstream skill path: fix to real path and report successful install as primary result; omit unrelated residual deploy/orphan warnings unless affecting changed entry, provenance, or exit code.
 
 ## Fast Paths
 
-1. Workspace-only skill: edit `.apm/skills/**` → confirm `.claude/skills/<id>` & `.agents/skills/<id>` symlinks → `mise run check`.
-2. Personal skill: edit `catalog/.apm/skills/**` → `mise run check` → PR/merge → `mise run native:sync` → verify `~/.agents/skills/<id>/`.
+1. Workspace-only skill: edit `.apm/skills/**` → run `apm-deploy-verify --light <id>` to confirm Markdown and symlinks.
+2. Personal skill: edit `catalog/.apm/skills/**` → run `apm-deploy-verify --light <id>` → PR/merge → follow distribution procedure → run `apm-deploy-verify --light <id>` again for deployed comparison.
 3. Optional skill: edit `optional-skills/<id>/**` → test `apm install jey3dayo/apm-workspace/optional-skills/<id>#main` in fixture repo (no global rollout) → verify.
-4. Shared guidance: edit `catalog/**` → `mise run check` → PR/merge → `mise run native:sync`.
+4. Shared guidance: edit `catalog/**` → `mise run check` → PR/merge → follow distribution procedure.
 5. Upstream refresh: run [the refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7) → review `git diff apm.lock.yaml` (incl. gist) → independent review with upstream compare (non-trivial even for 1-line bumps) → verify `resolved_commit` & deployed hash post-rollout.
 6. Add package / MCP: assign lane (Install Gate; `global-catalog` → Fast Path 2) → repo-local: verify `targets:` + `apm install`, judge by `git status --short` + lock `deployed_files` (revert only newly written files on failure); global: edit root `apm.yml` + §B rollout.
 7. Checked-out external dep: edit/verify/commit/push upstream → Fast Path 5 in checkout → check unrelated lock drift + verify deployed target → leave unrelated dirty files unstaged.

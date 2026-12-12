@@ -3,14 +3,14 @@
 ## Contract & Source of Truth
 
 - Path ownership (catalog, optional-skills, workspace-only skills, lockfiles, caches) lives in `catalog/.apm/skills/apm-usage/SKILL.md` and [`skill-inventory.md`](skill-inventory.md); this file covers task responsibilities only.
-- `mise run native:sync` is the sole rollout task (stages, delivery targets, and rollback live in [`native-distribution.md`](native-distribution.md#実-home-を切り替える手順)). `setup:mcp:host` and `setup:rex:host` also write to HOME.
+- The [native distribution runbook](native-distribution.md#実-home-を切り替える手順) defines the rollout stages, delivery targets, and rollback. `setup:mcp:host` and `setup:rex:host` also write to HOME.
 - The bold-heading formatter helper is vendored at `scripts/replace-bold-headings.ts`.
 
 ## Public Tasks (`mise tasks`)
 
 - **`mise run check`**: sole read-only validation gate (`format:check`, `lint:yaml`, `lint:actions`, `actions-lock:verify`, `lint:frontmatter`, `lint:catalog-leaks`, `validate:workspace`, `validate:catalog`, `test:sh`). Covers skills, agents, rules, `AGENTS.md`, and commands.
 - **`mise run format`**: formats Markdown (incl. bold-heading normalization), TOML, and YAML.
-- **`mise run native:sync`**: verifies pushed `main`, then runs backup, rehearsal, migration, MCP distribution, OpenCode setup, diagnostics, and retention.
+- **`mise run --skip-tools native:distribute`** fast-forwards the authoring checkout, runs `native:sync`, and reports the rollout checks and counts. `native:sync` also runs directly from an updated checkout.
 - **`mise run upgrade:deps`**: lists dependency holds and regenerates `apm.lock.yaml` via `apm lock` (`-- --dry-run` previews).
 
 ## Hidden Tasks (Directly Runnable)
