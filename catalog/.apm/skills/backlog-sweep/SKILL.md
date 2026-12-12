@@ -32,7 +32,6 @@ description: >-
 | 割当         | プール内の担当 member                              |
 | 状態         | 未着手 / 実行中 / 検証待ち / 完了                  |
 
-- 触るファイルが重なる行は統合または直列化（並列化するなら worktree 分離）
 - 長時間セッションで context 圧縮が見込まれる場合は `tmp/backlog-sweep/<topic>.md` へ永続化する（再送・取りこぼし防止）
 
 完了条件: 全行の全列が埋まり、触るファイルの重なりが解消されている。
@@ -45,14 +44,13 @@ description: >-
   - `luna`×N + `opus`×1（Claude orchestrator + Codex Worker の混成。ユーザーのモデル指定は platform 横断の明示指示にあたる）
   - `sonnet`×N + `opus`×1（Claude 完結）
   - `luna`×N + `sol`×1（Codex 完結）
-- 昇格先へ回すのは `orchestrator-worker` の昇格 3 条件（難しいデバッグ / セキュリティ境界 / 複数案のトレードオフ判断）該当行のみ
+- 昇格先へ回すのは `orchestrator-worker` §4 の昇格条件に該当する行のみ
 
 完了条件: 編成（tier と枚数）を提示した。
 
 ## 4. 振り分ける
 
-- バリアを置かず、返った Worker から順に処理して次の行を送る
-- 1 行返るたびに `orchestrator-worker` §5 の検証（`git diff` 実見 / 定義外変更の有無 / 検証コマンド通過）を終えてから表を更新し、検証前に次を送らない
+- 返った行から順に `orchestrator-worker` §5 の検証を終え、表を更新してから次の行を送る
 - 報告から出た派生タスクはその場で実装させず表へ新行追加し、表経由でのみ流す
 - 消化した行は出典の面（`todo.txt` / plan / issue）へ結果を反映する
 
