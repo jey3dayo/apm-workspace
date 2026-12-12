@@ -69,7 +69,7 @@ apm は `env -i` 相当で必要最小限（`HOME`・`PATH`・ロケール・Git
 - **5 root 退避と空 root への install**: `~/.agents/skills`・`~/.claude/skills`・`~/.claude/agents`・`~/.cursor/agents`・`~/.gemini/config/skills` を install 前に `<root>.bak-<UTC>` へ移動（非削除。rules と compile root は移さない）。
 - **`reinstate_entries` による入れ直し**: compile 後に「`.bak` にあり install 後 root にない top-level entry」を戻す（既存は非上書き、root 外 symlink は checkout 非依存のため実体コピー、ただし `ego-browser` のみリンク維持、壊れたリンクは失敗）。
 - **subdirectory pin**: `browser-use/browser-harness` は repo 全体展開を避けるため subdirectory pin（`.../skills/browser-harness#<SHA>`）をそのまま通す。`nanaism/yomiyasu` の旧 plugin 変換は上流の `.codex-plugin` 削除に伴い撤去済み。
-- **Codex CLI 制約**: APM は Codex CLI 0.163.0 のみ受諾（`QUALIFIED_CODEX_VERSION`、上書き手段なし）。
+- **Codex CLI 制約**: APM で Codex プラグインをネイティブ登録するには、Codex CLI 0.163.0 以上が必要（`MINIMUM_CODEX_VERSION`）。
 
 ### bin/ の許可（`executables.allow`）
 
@@ -128,7 +128,7 @@ B1〜B6 は `mise run native:sync` が一括実行する内部 stage、B7 は異
 - **B1**: merge 済み SHA の manifest と手順を plan log へ出力。
 - **B2**: 非秘密対象の backup 作成。
 - **B3**: backup 複製で migrate rehearsal を実行し `lost=0`・`baseline_skips=0`・`allowed-lost.txt`・`dropped.txt`・`skipped.txt` を検証。
-- **B4**: `~/.cache/apm`（あれば `Library/Caches/apm` も）を上流壊れ symlink 回避のため `<名前>.native-aside-<UTC>` へ退避（install が再生成。戻すときは再生成分を別名退避して戻す）。
+- **B4**: 壊れた symlink を避けるため、`~/.cache/apm` と、存在すれば `~/Library/Caches/apm` をそれぞれ `<名前>.native-aside-<UTC>.<suffix>` へ退避する。復旧時は実行ディレクトリの `cache-aside.txt` で退避先を確認し、install が再生成したキャッシュを別名に移してから元に戻す。
 - **B5**: 同一 SHA と B3 rehearsal で migration 実行、stamp 記録。
 - **B5a**: `mcp-distribution`。通常ファイルの `~/.codex/config.toml`・`~/.claude.json`・`~/.gemini/config/mcp_config.json` を `.pre-apm-mcp-<UTC>` へ退避（`~/.cursor/mcp.json` は非退避）し、`apm install -g --only mcp --trust-bin` を実行（ログ `mcp-distribution.log`）。
 - **B6**: OpenCode ガイド配置（手書き保護、`APM_OPENCODE_OUTPUT` 非継承）、doctor・intake 実行、5 root の前後 entry 数表示、retention 実行。
