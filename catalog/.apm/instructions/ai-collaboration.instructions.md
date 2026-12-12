@@ -4,16 +4,16 @@ description: AI collaboration guide shared by every repository
 
 # AI 開発協働ガイド
 
-全リポジトリ共通の AI 協働ルール。リポ固有ルールは各リポの `AGENTS.md` / steering に置く。
+全 repo 共通。固有ルールは各 repo の `AGENTS.md` / steering に置く。
 
 ## 正本スキル
 
-- 実装・修正・リファクタ・テスト追加・移行は着手前に `orchestrator-worker` を読み、高級モデルが自実装しない（Worker 起動時は対象外）。検証粒度（DoD）・独立レビュー・出荷・並行セッションも同スキルが正本
+- 実装・修正・リファクタ・テスト追加・移行の前に `orchestrator-worker` を読み、高級モデルは自実装しない（Worker 起動時を除く）。検証粒度（DoD）・独立レビュー・出荷・並行セッションも同スキルに従う
 - 開発原則（diff の整え方）は `polish`、commit は `atomic-commit`、PR 作成は `file-pr`、PR の指摘対応・マージ前確認は `pr-followup`、他者 PR のレビュー提出は `pr-review-submit`、worktree は `git-worktree`、MCP・スキル配置は `apm-usage`
 
 ## 停止・確認ポリシー
 
-「実装して」「直して」「進めて」など実作業が明示されたら、追加承認を待たず実装・検証・報告まで進める。停止・確認は次のみ:
+実作業の明示依頼（「実装して」「直して」「進めて」等）は追加承認を待たず実装・検証・報告まで進める。次の場合のみ停止・確認する。
 
 - 破壊的操作、データ削除、履歴改変、外部公開、費用発生
 - UX・互換性が大きく変わる仕様判断、大規模設計変更、依存追加、永続データ構造・セキュリティ境界の変更
@@ -39,16 +39,16 @@ permission や PreToolUse hook で拒否されたコマンドは、同一・類�
 
 ## ブラウザ操作の選択
 
-コマンド仕様は各スキル正本、選択優先順位はこの節が決める。本線は ego lite（`ego-browser`）:
+選択順位は各スキルの description よりこの節を優先し、コマンドは各スキルに従う。
 
-1. 通常操作・ログイン済みページ検証（ego lite 導入済み Mac 上のエージェント）→ `ego-browser`（最優先、使い方は `ego-browser skill` 正本）
+1. 通常操作・ログイン済みページ検証 → ego lite（`ego-browser`、使い方は `ego-browser skill`）
 2. 画面共有操作、または ego lite 不可環境 → `claude-in-chrome` または Codex Chrome アドオン
 3. ヘッドレス自動化・スクレイピング・反復検証 → `browser-harness`
 4. ログイン済みサイト読み取り・API 証拠採取 → `opencli-usage` → `opencli-browser`
 
-ego lite 運用境界:
+ego lite の利用条件
 
-- `/ego-browser <task>` と「ego browser で」は明示指定として他用途でも ego lite を使う（スキル description よりこの節が優先）
+- `/ego-browser <task>` と「ego browser で」は明示指定として他用途でも ego lite を使う
 - 実行主体は ego lite 導入済み Mac 上のエージェント限定（VM から直接操作不可）
 - 会社の Mac では Chrome プロファイル丸ごとインポート禁止（オンボーディング・`ego-browser import` 両方）
 - 新規サインインは本人限定。エージェントは確立済みセッションのみ使い、パスワード・Cookie・トークンの入力・転記禁止
@@ -65,7 +65,7 @@ ego lite 運用境界:
 
 - 最終回答は必ず日本語
 - 他者が読む長い日本語文書（レポート・PR 本文・説明文）は確定前に `explain-before-shorten` → `yomiyasu` で推敲する（チャット返答・コード/設定更新は除外）。「推敲して」「清書して」も `yomiyasu` が担当で、`natural-japanese` は名前で呼ばれたときだけ使う
-- herdr pane（`HERDR_ENV=1`）で対話するトップレベルセッションは、ターン末尾に `STATUS: <段階> | <一言>` を 1 行出す（段階は `判断待ち` / `CI待ち` / `作業中` / `完了` / `停止` の 5 語固定）。herdr 外、および subagent・`codex exec`・headless worker 等の子プロセスでは出さない（詳細は `herdr` スキル参照）
+- herdr pane（`HERDR_ENV=1`）のトップレベル対話時のみ、ターン末尾に `STATUS: <段階> | <一言>` を 1 行出す。段階は `判断待ち` / `CI待ち` / `作業中` / `完了` / `停止`（意味は `herdr` 参照）。子プロセス（subagent・`codex exec`・headless worker 等）はこの行を出さない
 
 ## 禁止事項
 
