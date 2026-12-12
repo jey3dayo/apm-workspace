@@ -30,16 +30,16 @@ Judgment = tuple[str, list[str]]
 
 
 def default_reviewer_model() -> str:
-    in_reviewer = False
+    in_roles = False
     for line in MODELS.read_text(encoding="utf-8").splitlines():
-        if line == "### Reviewer（レビュアー）":
-            in_reviewer = True
+        if line == "## 役割ごとのモデル対応":
+            in_roles = True
             continue
-        if in_reviewer and line.startswith("### "):
+        if in_roles and line.startswith("## "):
             break
         columns = line.split("|")
-        if in_reviewer and len(columns) > 2 and columns[1].strip() == "Codex":
-            match = re.search(r"`(gpt-[^`]+)`", columns[2])
+        if in_roles and len(columns) > 3 and columns[1].strip() == "Reviewer":
+            match = re.search(r"`(gpt-[^`]+)`", columns[3])
             if match:
                 return match.group(1)
     raise RuntimeError(f"Codex Reviewer model not found in {MODELS}")
