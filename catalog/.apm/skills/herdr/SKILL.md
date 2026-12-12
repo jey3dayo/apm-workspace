@@ -63,12 +63,14 @@ pane=$("$HOME/.agents/skills/herdr/scripts/find-agent.sh" -q --kind claude --tit
 
 `pane_id` は session 固有。別 session 操作は `herdr --session <name> agent ...` を明示（pane 内では `HERDR_SOCKET_PATH` が `HERDR_SESSION` より優先）。`herd-status.sh` は前ターンの `STATUS:` が残り得るため要確認行は画面で確認する。
 
-`STATUS: <段階> | <一言>`（発火条件・子プロセス除外は共通ガイド常時ロード）の段階 5 語: `判断待ち`（返答待ち）/ `CI待ち`（CI・デプロイ等外部待ち）/ `作業中`（裏処理継続）/ `完了`（残作業なし）/ `停止`（失敗・制約停止、原因報告済み）。例: `STATUS: 判断待ち | PR #968 のマージ指示`。`HERDR_ENV=1` が子へ継承され `VERDICT` 等と衝突するため、トップレベル対話セッション限定。
+`STATUS` の出力条件と書式は共通ガイド「コミュニケーション原則」に従う。`HERDR_ENV=1` は子にも継承され、`VERDICT` 等と衝突し得る。
+
+段階は `判断待ち`（返答待ち）/ `CI待ち`（CI・デプロイ等外部待ち）/ `作業中`（裏処理継続）/ `完了`（残作業なし）/ `停止`（失敗・制約停止、原因報告済み）。例は `STATUS: 判断待ち | PR #968 のマージ指示`。
 
 ### House rules
 
 - 外部チャネル（inbox 等）送信後は必ず `find-agent.sh` で name/pane を読み直し `herdr agent prompt <name> "..." --wait` で起こす（送信成功 ≠ 到達）
-- 同一 checkout 並行作業は `orchestrator-worker` 準拠（重なり得る・不明なら隔離 worktree、共有ツリーで他セッション差分を消さない、完了は idle でなく明示合図 `DONE` 等が正）
+- 同一 checkout の並行作業は `orchestrator-worker`「検証粒度（DoD）と共通運用」に従う。pane の idle は完了合図にならない
 - server を勝手に再起動・stop・kill しない（互換エラー時も `herdr status` と失敗コマンドを報告して確認）
 - 自作以外の workspace / tab / pane / session を閉じない。明示なしに新 workspace / tab / worktree / cwd を作らない（「ペインを作って」は `herdr pane split --current`）
 - 背景作業は `--no-focus`。ID は JSON レスポンスから読む

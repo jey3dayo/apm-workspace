@@ -98,7 +98,7 @@ description: >-
 
 選択優先順位と ego lite 境界は共通ガイド「ブラウザ操作の選択」、並列セッション制約・認証境界は `apm-usage` `references/repo-local-mcp.md` が正本。
 
-- Mac 本線: ego lite（`ego-browser`）既定（`chrome-devtools-mcp` global 配布・製品別プロファイル退役済み）。repo-local 例外では Claude / Codex 双方の有効化と専用プロファイル一致を開始前確認（不一致は `BLOCKED(profile mismatch)`）
+- repo-local のブラウザ MCP を例外利用する場合は、開始前に Claude / Codex 双方の有効化と専用プロファイルの一致を確認する（不一致は `BLOCKED(profile mismatch)`）
 - steward とロック: steward は操作せず Verifier へ切り証拠で判定のみ。排他資源を掴めないときは待機・再試行・`--isolated` 切替せず `BLOCKED(browser busy)` を返し、占有中の子を settle して枠を空けてから追送
 - 証拠: 専用タブ新規作成、スクショ・ネットワーク・コンソールは即 `tmp/<task_id>/` へ保存してパス報告（文章再現しない）。production 確認は読み取り専用
 - ツール欠落時: 構成異常として新規セッション作成/開き直しを手配報告（普段の Chrome 代替不可）

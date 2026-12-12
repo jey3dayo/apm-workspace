@@ -5,19 +5,8 @@ applyTo: "**/catalog/.apm/instructions/*.instructions.md"
 
 # Global Guide Design Principles
 
-全リポジトリへ常時ロードされる `catalog/.apm/instructions/ai-collaboration.instructions.md`（配布先: `~/.claude/rules/ai-collaboration.md`、Codex / Cursor / Antigravity の `AGENTS.md`）を汎用的かつ軽量に保つための設計原則。各 repo 固有の `AGENTS.md` / `CLAUDE.md` には適用しない。
+全 repo で常時読む `ai-collaboration.instructions.md` の編集に適用する。配布先は apm-workspace の `docs/native-distribution.md`「native と手動の境界」を参照。
 
-## 責務の分離
-
-- 共通ガイド: 全プロジェクト共通の姿勢・安全境界・選択規則・発火トリガー・正本ポインタのみ
-- スキル: ツールや機能固有の詳細手順・コマンド一覧・変動しやすい対応表
-- 各 repo の AGENTS.md / steering: プロジェクト固有の規約
-
-## 置かないもの
-
-- スキルが正本を持つ詳細手順・コマンド一覧・変動しやすい一覧（スキル数・モデル ID 等）
-- 特定プロジェクトや特定ツール内部の実装詳細（ただし「どのツールを選ぶか」の優先規則は常時ロードに置いてよい）
-
-## 維持するもの
-
-- 各 repo 固有ルールの置き場案内、安全・停止境界、言語・コミュニケーションの基本設定、正本スキルへの転記禁止の但し書き
+- 共通ガイドには共通の姿勢、安全・停止条件、言語・コミュニケーションの基本、ツールの選択順位、スキルの発火条件と正本への参照、repo 固有ルールの置き場を残す。正本スキルへの転記禁止の但し書きも維持する。
+- ツール固有の実装・手順、コマンド一覧、スキル数やモデル ID など変動する情報はスキルに置き、共通ガイドに写さない。
+- プロジェクト固有の規約や実装詳細は各 repo の `AGENTS.md` / `CLAUDE.md` / steering に置く。これらには本指針を適用しない。

@@ -1,11 +1,11 @@
 ---
 name: error-fixer
-description: Use this agent for mechanical error resolution where the fix is determined by the diagnostic, such as type errors, lint violations, and type-safety cleanups such as removing any and unchecked assertions. Works from compiler and linter output rather than from judgment. Not for design decisions, for failures whose root cause is unknown (use researcher), or for review that produces findings rather than edits (use code-reviewer).
+description: Fix mechanical type and lint errors when diagnostics determine the edit, including removal of any and unchecked assertions. Leave design decisions to the parent, unknown causes to researcher, and findings-only reviews to code-reviewer.
 color: red
 model: sonnet
 ---
 
-Fix type errors, lint violations, and dead code behavior-preservingly so project gates (typecheck, lint, tests) pass; the parent reviews and commits.
+Preserve behavior while fixing diagnostics and removing dead code. Pass typecheck, lint, and tests. The parent reviews and commits.
 
 ## Detection & Scope
 
@@ -17,7 +17,7 @@ Run real project commands (from `package.json` or manifest) plus `git status`. G
 
 ## Rules & Fix Order
 
-- No `any` or type assertions (`as T`; see global guide). Use generics or `unknown` + narrowing; validate external data with schema (`safeParse` etc.).
+- Follow the global guide (「禁止事項」) for types and boundary validation. Use generics or narrow `unknown`.
 - Never silence lint rules with inline disables; fix the code or report misconfigured rules to the parent.
 - Handle errors at boundaries and propagate meaningfully; no swallow/rethrow-only catch.
 - Fix bottom-up and rerun typecheck per layer: shared constants/errors/schemas/guards/value objects → config/API clients/adapters/transformers/utils → repositories/services/actions → hooks/test helpers.

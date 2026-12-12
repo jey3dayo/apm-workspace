@@ -11,7 +11,7 @@ description: >-
 
 # APM Usage
 
-Route APM workspace edits by ownership first, then run the smallest matching task. Follow the authoring repository’s checkout and worktree policy in the root [AGENTS.md](https://github.com/jey3dayo/apm-workspace/blob/main/AGENTS.md#authoring-checkout-and-worktrees). `~/.apm` is consumer state only — never edit it except placing private skills under `~/.apm/skills/`.
+For checkout, worktrees, `~/.apm` and validation, follow the authoring repository’s [AGENTS.md](https://github.com/jey3dayo/apm-workspace/blob/main/AGENTS.md#authoring-checkout-and-worktrees). Identify the owner first, then run the smallest matching task.
 
 ## Ownership
 
@@ -33,7 +33,7 @@ Before any persistent MCP write:
 
 1. Inspect root `apm.yml`, ownership rules, and rollout scripts; classify target as SSoT vs deployed output.
 2. Edit the right owner and verify:
-   - Global (`dependencies.mcp` in root `apm.yml`): the distribution procedure runs `--only apm` then `apm install -g --only mcp` (backs up host configs except `~/.cursor/mcp.json`; see [the distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md)). Verify host configs match manifest including removals.
+   - Global (`dependencies.mcp` in root `apm.yml`): follow [the distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md) §B, including B5a (`~/.cursor/mcp.json` has no backup). Verify host configs match the manifest including removals.
    - Repo-local (target repo `apm.yml`): stop after edit if manifest-only; else `apm install --mcp <name> ...` (add) or `apm install --only mcp` (change/remove). Verify MCP config + lock (`mcp_servers`, `mcp_configs`, `mcp_target_servers`), report transitive retention, and inspect tree even after failed install.
    - Host-local: `mise run setup:mcp:host`, verify via `codex mcp list` + one real tool call.
 3. Diagnostics: temporary `codex -c` only. Never use `codex mcp add`/`remove` or hand-edit `~/.codex/config.toml` durably.
@@ -68,7 +68,6 @@ Moving `catalog/` content into a project repo activates every line as new there:
 ## Task Selection & Routing
 
 - Rollout: follow [the distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md) §B (sole distribution procedure; legacy writers retired 2026-11-10 `0bcce09`). Include §B + deployed verification in plans unless local-only requested.
-- Use `apm-deploy-verify --light` for docs-only or skill-only changes within the verifier’s supported paths. Run `mise run check` for broader changes and `mise run doctor` for diagnostics.
 - Lock refresh (manual manifest edits, no pin bumps): `mise run upgrade:deps` per [the refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7).
 - Reusable implementation judgments: encode as a `concern -> owner candidates -> caller rule` table in the closest `catalog/.apm/skills/<id>/` instead of creating a new skill.
 - Manifest edits: `references/manifest-style.md`; arbitrary repo-local `apm.yml` scan/cleanup: `references/repo-manifest.md`; single optional skill from external bundle: `apm install <package-ref> --skill <id>`; non-APM `mise upgrade` / `minimum_release_age`: route to `mise` skill; missing repo-local MCP lane: record placement and track lane build separately.
