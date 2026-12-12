@@ -1,6 +1,6 @@
 ---
 name: docs-review
-description: "User-invoked only (`/docs-review`). Review which project entrypoint documents (AGENTS.md, CLAUDE.md, llms.txt, TODO.md, DESIGN*.md, README.md, CHANGELOG.md, docs/**) drifted after a change and propose update candidates before editing（「docs drift」「ドキュメントの陳腐化チェック」）. Writing DESIGN.md rules themselves is `design-md-workflow`. CHANGELOG.md maintenance is `todo-changelog-ops`."
+description: "User-invoked only (`/docs-review`). After a change, identify drifted project entrypoint docs and propose updates before editing（「docs drift」「ドキュメントの陳腐化チェック」）. Use `design-md-workflow` to write DESIGN.md rules. `todo-changelog-ops` owns CHANGELOG maintenance."
 disable-model-invocation: true
 ---
 

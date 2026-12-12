@@ -4,11 +4,10 @@ model: sonnet
 context: fork
 agent: general-purpose
 background: false
-description: >
-  ユーザーがコミット実行を依頼したとき（`commit`、「コミット」、「最小単位でコミット」、`atomic commit`）、
-  未コミットで残った変更をまとめるよう依頼したとき、コミットと push をあわせて依頼したとき、
-  または dotenvx-managed `.env*` を含むコミット計画を依頼したときに使用する。
-  push 単独、PR 作成、ブランチ作成は扱わず、コミット分割とメッセージ作成に範囲を絞る。
+description: >-
+  ユーザーが commit（「コミット」「最小単位でコミット」「atomic commit」）、未コミット変更の整理、
+  commit+push、dotenvx-managed `.env*` を含むコミット計画を依頼したときに使う。commit 分割・メッセージ作成を扱い、
+  push 単独・PR 作成・branch 作成は対象外。
 ---
 
 # Atomic Commit

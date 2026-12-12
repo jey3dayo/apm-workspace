@@ -1,12 +1,11 @@
 ---
 name: react-hooks-refactoring
 description: >-
-  Design and refactor React hook and useEffect usage, including choosing a hook or deciding whether one is needed:
-  values computed during render, key resets, URL state, useEffect anti-patterns (You Might Not Need an Effect),
-  React 19 Actions with useOptimistic / useActionState / useFormStatus, use + Suspense data reads,
-  useEffectEvent limits, state placement and Suspense boundaries, React Compiler memoization defaults,
-  and the eslint-plugin-react-hooks recommended gate. Hook selection and
-  useEffect patterns only; general refactoring orchestration is `refactoring`.
+  Decide whether React hooks or `useEffect` are needed, choose or refactor them.
+  Covers render-time values, key resets, URL state, Effect anti-patterns,
+  React 19 Actions (`useOptimistic`/`useActionState`/`useFormStatus`),
+  `use`/Suspense, `useEffectEvent`, state/Suspense placement, Compiler memoization, and the
+  recommended `eslint-plugin-react-hooks` gate. General orchestration is `refactoring`.
 ---
 
 # React Hooks Refactoring

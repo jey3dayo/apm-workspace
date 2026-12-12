@@ -1,12 +1,10 @@
 ---
 name: refactoring
 description: >-
-  Diagnose, plan, and execute general TS/JS/React refactors: react-doctor diagnostics,
-  dead code and unused exports, helper extraction, mutation-testing test-safety
-  checks, and validation / Result / repository boundary ownership（「リファクタ」
-  「コード整理」）. Duplicate-code detection itself is `similarity` and test-safety
-  auditing itself is `mutation-testing-audit`; this skill consumes their reports.
-  Not for feature work.
+  General TS/JS/React refactors cover `react-doctor`, dead code/unused exports, helper
+  extraction, test safety, and validation/`Result`/repository boundary ownership
+  （「リファクタ」「コード整理」）. Consumes duplicate reports from `similarity` and
+  test-safety reports from `mutation-testing-audit`. Not for feature work.
 ---
 
 # Refactoring — TS/JS/React Orchestration

@@ -1,9 +1,9 @@
 ---
 name: memory-audit
 description: >-
-  User-invoked only (`/memory-audit`). auto-memory ディレクトリ（MEMORY.md と個別メモリ）の棚卸し。
-  メモリの整理・見直し・棚卸しを頼まれたとき、メモリの記述が現状と食い違うと気づいたとき、
-  索引やリンクが壊れているときに使う。
+  User-invoked only (`/memory-audit`). Review `MEMORY.md` and auto-memory notes for stale
+  claims, organization issues, or broken indexes/links（「メモリの棚卸し・見直し」
+  「現状との食い違い」）.
 disable-model-invocation: true
 ---
 

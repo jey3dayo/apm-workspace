@@ -1,10 +1,9 @@
 ---
 name: web-research
 description: >-
-  Public web research with cited evidence: look something up, find current info,
-  compare options, or X/Twitter signal. Fans large investigations out to parallel
-  subagents. Repo-local Markdown research write-up belongs to the upstream
-  `research` skill.
+  Research public web questions for current facts, comparisons, or X/Twitter signals with
+  cited evidence. Large investigations fan out to parallel subagents. Repo-local Markdown
+  write-ups belong to upstream `research`.
 ---
 
 # Web Research

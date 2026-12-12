@@ -1,9 +1,10 @@
 ---
 name: state-machine-audit
 description: >-
-  User-invoked only (`/state-machine-audit`). アプリの暗黙のステートマシンを全数洗い出す読み取り専用の深い監査。コードは変更しない。
-  「暗黙のステートマシン」「状態遷移の棚卸し」のような固い言い方のほか、「状態管理がぐちゃぐちゃ」「状態まわりを整理したい」「大きめのリファクタの前に状態まわりを全部洗い出したい」「アプリの状態を総点検したい」のような日常の言い方をされたとき、またはプロジェクト／コードベースの棚卸しの文脈で状態まわりの総点検が要るとき、大規模リファクタの診断フェーズに使う。
-  日常の整理・重複除去は `refactoring`、PR 前の仕上げは `polish` が持つ。`project-inventory`（プロジェクト棚卸し）の状態トラックとしても使われる。
+  User-invoked only (`/state-machine-audit`). Read-only, comprehensive audit of implicit app
+  state machines（「状態遷移の棚卸し」「状態管理がぐちゃぐちゃ」「状態を総点検」）.
+  Use before large refactors or as `project-inventory`'s state track. Routine cleanup belongs
+  to `refactoring`. Pre-PR finishing belongs to `polish`.
 context: fork
 agent: researcher
 background: false

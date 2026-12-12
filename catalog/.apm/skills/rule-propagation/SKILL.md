@@ -1,13 +1,9 @@
 ---
 name: rule-propagation
 description: >-
-  共有ルール（運用ルール、境界、手順）が変わったとき、そのルールが効いている全サーフェスへ
-  伝播させて整合を取る手順。「ルールを変えたので全部に反映して」「文書の整合を取って」
-  「古いルールが残っていないか全部見て」のような依頼で使う。対象は apm-workspace の
-  スキル群、Muse ローカルのスキル・コネクタ・メモリ、Google Drive の ai-memory
-  （howto / sources / profile）、Grok Bot 側の案内で、正本の置き場と更新経路は
-  サーフェスごとに違う。学びを規範へ落とす intake が入口側で、本スキルは
-  決まった規範を配る伝播側。
+  決定済みの共有ルールを全対象に反映し、古い記述や文書間の不整合を点検する。
+  対象は APM スキル、Muse ローカルのスキル・コネクタ・メモリ、Drive の ai-memory、
+  Grok Bot 側の案内。学びを規範にする段階は `intake`。
 ---
 
 # Rule Propagation

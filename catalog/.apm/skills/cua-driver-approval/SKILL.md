@@ -1,10 +1,8 @@
 ---
 name: cua-driver-approval
 description: >-
-  Cua Driver でデスクトップアプリの承認カードを背面から検査・クリックするときに使う。
-  T3 Code の承認ボタンを前面を奪わずに押す用途が中心。bounded manifest の作り方、
-  AX 観測の取得範囲、押してよい承認と止める承認の判定、クリック後の検証までを扱う。
-  MCP の global 登録はせず、承認専用セッションだけに有効化する。
+  Cua Driver でデスクトップアプリの承認カードを背面から検査・クリックするときに使う（主に T3 Code）。
+  bounded manifest と AX 観測で可否を判定し、結果を検証する。MCP は global 登録せず承認専用 session だけで有効化する。
 ---
 
 # Cua Driver approval

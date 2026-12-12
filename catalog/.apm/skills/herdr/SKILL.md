@@ -1,10 +1,8 @@
 ---
 name: herdr
 description: >-
-  Edit ~/.config/herdr/config.toml (keys, theme, sidebar, notifications, worktrees)
-  and fix `herdr config check` / startup warnings; inspect or drive live Herdr
-  workspaces, panes and agents via the CLI; spawn Claude/Codex in a new pane
-  (scripts/spawn-agent.sh).
+  Configure Herdr and fix validation/startup warnings. Inspect or control live workspaces,
+  panes, and agents via CLI. Spawn Claude/Codex in a pane.
 ---
 
 # Herdr Configuration and Runtime Control

@@ -1,6 +1,8 @@
 ---
 name: git-worktree
-description: Use when managing Git worktrees with `git wt` or `git worktree`, especially for branch isolation, `.worktrees/` layout, parallel work, cleaning up a worktree after its PR merges, or diagnosing worktree create/remove errors.
+description: >-
+  Manage Git worktrees with `git wt` or `git worktree`: branch isolation, `.worktrees/`
+  layout, parallel work, post-merge cleanup, and create/remove errors.
 ---
 
 # Git Worktree Management

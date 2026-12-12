@@ -1,10 +1,9 @@
 ---
 name: mise
 description: >-
-  mise.toml task design (run vs depends DAG, [task_config].includes, global vs
-  repo-local task placement), tool and npm:/pipx: version pinning, `mise upgrade`
-  and minimum_release_age, and `mise bootstrap` / `[dotfiles]` / Brewfile
-  migration. For APM workspace rollout use apm-usage.
+  Design mise tasks/DAGs, `[task_config].includes`, and global/repo placement. Pin tools and
+  npm:/pipx: packages. Manage upgrades/`minimum_release_age` and bootstrap/`[dotfiles]`/
+  Brewfile migration. APM rollout belongs to `apm-usage`.
 ---
 
 # mise — Task Runner & Tool Configuration

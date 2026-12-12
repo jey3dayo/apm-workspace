@@ -1,10 +1,9 @@
 ---
 name: t3-steward
 description: >-
-  T3 Code の product 常駐 steward（`<product>: steward`）として動くとき、または steward の状況ファイル・
-  台帳を読むときに使う。再開条件（心拍）、状況ファイルの項目と先書き、子スレッドの依頼文と追跡、
-  マージ・stg 反映の権限、steward の引き継ぎ・交代を扱う。子スレッド側の決まり、worktree、
-  ブラウザ、権限の共通基盤は t3-stack、判定・分割・tier は orchestrator-worker が持つ。
+  T3 Code の常駐 product steward として運営するとき、また状況ファイル／台帳を読むときに使う。
+  再開条件、子 thread の依頼・追跡、merge/stg 権限、引き継ぎ・交代を扱う。
+  共通基盤は `t3-stack`、委譲判定・tier は `orchestrator-worker`。
 ---
 
 # T3 steward

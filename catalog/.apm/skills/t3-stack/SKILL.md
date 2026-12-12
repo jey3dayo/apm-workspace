@@ -1,12 +1,8 @@
 ---
 name: t3-stack
 description: >-
-  T3 Code 経由で Mac 上の Claude Code / Codex スレッドへコーディングを委任するときに使う。
-  スレッド間の引き継ぎ・文脈の受け渡し、スレッドの作り直しもここで扱う
-  （steward の運営・交代は t3-steward）。
-  外部の担当bot（Muse、Grok Bot）が T3 MCP でスレッドを直接起動する側と、起動された Mac 側の
-  ワーカーが作業する側の共通ルール。通常セッション内の委譲判定と model tier は
-  orchestrator-worker が正本で、本スキルは T3 という基盤に固有の決まりだけを持つ。
+  T3 Code 経由で Mac 上の Claude Code / Codex thread に coding task を委任し、thread 間で文脈を受け渡し、引き継ぎ・再作成するときに使う。
+  外部担当bot の T3 MCP 起動と起動先 worker の共通規則を扱う。steward 運営は `t3-steward`、通常の委譲判定・model tier は `orchestrator-worker`。
 ---
 
 # T3 stack

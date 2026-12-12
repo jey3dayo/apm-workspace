@@ -1,6 +1,8 @@
 ---
 name: cccc
-description: Use when measuring function-level Cognitive or Cyclomatic Complexity（複雑度）with `cccc` (moznion/cccc), triaging its ranking, or deciding whether to adopt it as a report or a CI/lefthook gate. Duplicate detection is `similarity`.
+description: >-
+  Measure and triage function-level Cognitive/Cyclomatic Complexity（複雑度） with `cccc`.
+  Decide whether to adopt it as a report or CI/lefthook gate. Duplicate detection is `similarity`.
 ---
 
 # cccc

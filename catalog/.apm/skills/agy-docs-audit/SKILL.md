@@ -1,6 +1,6 @@
 ---
 name: agy-docs-audit
-description: "User-invoked only (`/agy-docs-audit`). Read-only documentation audit of a repository delegated to the Antigravity CLI (`agy -p`) as a sub-agent: duplicates, inconsistent terms, stale references, broken links, stale TODOs（「agy で docs 監査」「資料整理を agy に投げて」）. Verifying and applying the findings stays with the caller."
+description: "User-invoked only (`/agy-docs-audit`). Delegate a read-only repository docs audit to `agy -p` for duplicate wording, inconsistent terms, stale references/TODOs, and broken links（「agy で docs 監査」「資料整理を agy に投げて」）. The caller verifies and applies findings."
 disable-model-invocation: true
 ---
 
