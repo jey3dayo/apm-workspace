@@ -18,7 +18,7 @@ description: Use when a TS/JS codebase needs duplicate-code or similar-function 
 2. 高類似度から精査: `95%+` 即共通化候補 / `90–95%` 高優先精査 / `87–90%`（既定閾値）計画候補 / `<87%` ノイズ（明示指定スコープのみ低閾値・手動補完可）。同型パターンはテーマ単位でまとめ、計画は `references/report-analysis.md` に従い生レポートと別ファイル（`tmp/similarity-plan.md` 等、既存非上書き）へ書く。
 3. 実コードで表記揺れか業務ロジック差か見極める（ドメインが異なるなら重複のままが正解の場合あり）。
 4. `rg` で全参照確認 → テスト確保 → 1 ペアずつ抽出（抽象化のための `any` 禁止、毎回 type-check / lint / test 実行）。
-5. 同条件で再実行しペア数減少を確認。
+5. 同条件で再実行し、ペア数の変化を記録して減少を確認する。
 
 ## Key Options & 実測済みの落とし穴
 
