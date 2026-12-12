@@ -1,7 +1,7 @@
 ---
 name: mutation-testing-audit
 description: >-
-  Audit test quality with mutation testing (@mizchi/mutator) on TypeScript/Vitest
+  User-invoked only (`/mutation-testing-audit`). Audit test quality with mutation testing (@mizchi/mutator) on TypeScript/Vitest
   projects: pick pure-logic targets, classify survived mutants (real gap /
   equivalent / timeout), add adversarial tests, and re-run until targeted
   survivors reach zero（「ミューテーションテスト」「mutation testing」「テスト品質の監査」）.

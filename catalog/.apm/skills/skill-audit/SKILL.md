@@ -1,6 +1,6 @@
 ---
 name: skill-audit
-description: Audit Claude Code skill routing and portfolio health from session transcripts.
+description: "User-invoked only (`/skill-audit`). Audit Claude Code skill routing and portfolio health from session transcripts."
 disable-model-invocation: true
 ---
 

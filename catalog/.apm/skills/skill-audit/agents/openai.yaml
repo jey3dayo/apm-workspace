@@ -1,0 +1,6 @@
+interface:
+  display_name: "Skill Audit"
+  short_description: "Audit skill routing and portfolio health"
+  default_prompt: "Use $skill-audit to audit skill routing and portfolio health from session transcripts."
+policy:
+  allow_implicit_invocation: false

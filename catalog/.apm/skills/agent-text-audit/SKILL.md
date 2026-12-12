@@ -1,7 +1,7 @@
 ---
 name: agent-text-audit
 description: >-
-  Audit agent-facing text by tracing claims to current sources, moving
+  User-invoked only (`/agent-text-audit`). Audit agent-facing text by tracing claims to current sources, moving
   enforceable rules into checks, and pruning only where explicit evidence rules
   allow.
 disable-model-invocation: true
