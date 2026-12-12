@@ -2,7 +2,7 @@
 
 APM CLI は `mise.toml` で固定したバージョンを使う。通常の配布は `mise run --skip-tools native:distribute` で `main` の更新から配布後の確認まで行う。配布本体の `native:sync` は plan → backup → migrate rehearsal → migration → MCP 配布 → OpenCode → doctor / intake → retention を順に実行する。migration は正常な rehearsal がある場合だけ実 HOME へ書き込み、失敗時は退避した root を自動 rollback する。
 
-authoring checkout は `~/src/github.com/jey3dayo/apm-workspace`（`~/.apm` は consumer 状態のみ）。
+実 HOME は 2026-11-10 に native へ切替済みで、authoring checkout は `~/src/github.com/jey3dayo/apm-workspace`（`~/.apm` は consumer 状態のみ）。Issue #68 の移行・旧 writer 退役・`native:sync` 集約は完了済み。`claude-md-design` は scoped instruction へ移行済み（#136）、`model-policy` は手動配置を継続（#137）。
 
 テストは `mise run test:sh` が `tests/native-distribution-{design,lifecycle,lock-hashes}.bats` を実行する（`catalog/` と `manual-skills/` を fixture repo に入れて使い捨て HOME へ実 APM 配布。macOS は `sandbox-exec` で通信・fixture 外書込みを遮断、`APM_NATIVE_FIXTURE_ROOT` で配置先変更可）。
 
