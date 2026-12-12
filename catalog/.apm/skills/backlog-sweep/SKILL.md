@@ -1,10 +1,9 @@
 ---
 name: backlog-sweep
 description: >-
-  複数の面（todo.txt / plan リスト / issue / レビュー指摘）に散った backlog を1つの表に畳み、
-  Worker（既定は組み込み subagent、指示があれば常駐 pane プール）へ長時間振り分けて消化する。
-  「溜まってるタスクを消化して」「backlog を回して」のような、
-  1タスクの依頼ではなく残作業全体を捌く依頼で使う。
+  todo.txt・計画・issue・レビュー指摘など複数箇所の残作業全体を消化する依頼（「backlog を回して」）。
+  一覧にまとめて組み込み Worker に継続的に振り分ける。常駐 pane プールは指示時のみ。
+  単一タスクは `orchestrator-worker`。
 ---
 
 # Backlog Sweep

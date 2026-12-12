@@ -5,9 +5,8 @@ context: fork
 agent: implementer
 background: false
 description: >-
-  APM workspace の full source validation と、docs / skill に絞る --light verification を実行する。
-  「検証して」「配布一致を確認して」で使う。配布そのものは実行しない。
-  何を変更するか・どこが正本かの判断は apm-usage が正本。本スキルは検証と結果報告だけを担う。
+  APM workspace の full source validation、docs/skill の `--light` verification、配布一致確認を扱う
+  （「検証して」「配布一致を確認して」）。変更・正本の判断は `apm-usage`、検証・報告のみで配布しない。
 ---
 
 # APM Deploy Verify

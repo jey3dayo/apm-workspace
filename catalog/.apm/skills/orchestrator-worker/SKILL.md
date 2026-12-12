@@ -1,10 +1,9 @@
 ---
 name: orchestrator-worker
 description: >-
-  実装・修正・リファクタ・テスト追加・移行（implement / fix / refactor / test / migrate、
-  「実装して」「直して」）を高級モデルのセッションで受けたとき、自分で書かず
-  Worker へ切って渡し差分を検証するための委譲判定と model tier 表の正本。Steward として
-  自答か handoff かを決めるとき、他スキルが tier 表を要るときにも使う。
+  高級モデルのセッションで実装依頼（implement/fix/refactor/test/migrate、「実装して」「直して」）を
+  受けたら自分で書かず Worker に委譲し、差分を検証する。委譲判定、Steward の自答・handoff 判断、
+  他スキルも参照する model tier 表の正本。
 ---
 
 # Orchestrator-Worker

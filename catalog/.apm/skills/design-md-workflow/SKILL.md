@@ -1,9 +1,8 @@
 ---
 name: design-md-workflow
 description: >-
-  Create, update or review a paired DESIGN.md (durable visual rules) and DESIGN_REVIEW.md
-  (routing, exceptions, escalation) from code, screenshots, URLs or product intent,
-  and decide whether a rule belongs in DESIGN.md, shared UI or feature-local code.
+  Create, update, or review paired `DESIGN.md`/`DESIGN_REVIEW.md` from code, screenshots,
+  URLs, or product intent. Route durable visual rules to docs, shared UI, or feature-local code.
 ---
 
 # Design MD Workflow

@@ -1,11 +1,10 @@
 ---
 name: cross-review
 description: >-
-  Cross-review gate for changes where the author is unsure: pass a real Opus review
-  and a real Codex review (sol-loop or equivalent) until both report zero blocking
-  findings. Defines the review split, what counts as blocking, bot/human thread
-  discipline, the stricter rule for secrets-related changes, and what is left for the
-  user to decide. Use when asked to cross-review, or when another skill requires this gate.
+  Cross-review gate for uncertain changes, direct requests, or another skill's requirement.
+  Independent real Opus and Codex reviews must report zero blocking findings on the same diff.
+  Secrets-related changes use the stricter gate. Covers review roles, blocking findings,
+  PR threads, and user decisions.
 ---
 
 # Cross Review

@@ -1,10 +1,8 @@
 ---
 name: read-x-posts
 description: >-
-  Read a specific public X/Twitter post, thread, profile or feed from a URL,
-  post ID or handle via FxTwitter (api.fxtwitter.com), with no API key and no
-  paid X or Grok plan. For reading one known post, not for keyword search
-  across X, which stays with the web-research skill's xAI route.
+  Read public X/Twitter posts, threads, profiles, or feeds by URL, ID, or handle via
+  FxTwitter, without a key or paid X/Grok plan. Use `web-research` for X keyword search.
 ---
 
 # Read X Posts

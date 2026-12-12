@@ -1,12 +1,9 @@
 ---
 name: todo-changelog-ops
 description: >-
-  Decide where a task belongs (todo.txt / issue / docs / TODO.md), and maintain a
-  repository's TODO.md and CHANGELOG.md: add, close or prune TODO entries, move
-  landed work (from TODO.md, todo.txt, issues or PRs) into CHANGELOG, and set up
-  tracking in a repo with none. Release version sections belong to the release
-  workflow. For CHANGELOG.md, this skill owns maintenance; see the owner
-  table in the body for validation (docs-manager) and drift detection (docs-review).
+  Route work to todo.txt, issues, docs, or TODO.md. Maintain TODO.md/CHANGELOG.md by adding,
+  closing, pruning, moving landed work, or setting up tracking. Release version sections
+  belong to the release workflow. `docs-manager` validates. `docs-review` checks drift.
 ---
 
 # TODO / CHANGELOG Ops

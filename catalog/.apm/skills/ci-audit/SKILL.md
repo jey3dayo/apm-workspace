@@ -1,6 +1,6 @@
 ---
 name: ci-audit
-description: "User-invoked only (`/ci-audit`). Read-only audit of CI health in one repository or across several: empty-pass gates, double triggers, required status checks, cache effectiveness, and the cross-repo scorecard and re-scoring（「CI 横断監査」「スコアカード」「再採点」）. Hook and gate authoring is `ci-stability-hooks`; debugging failing PR checks is `gh-fix-ci`."
+description: "User-invoked only (`/ci-audit`). Read-only CI audit for one repository or cross-repo score/re-score（「CI 横断監査」「スコアカード」「再採点」）. Use `ci-stability-hooks` to author gates. Use `gh-fix-ci` to debug PR checks."
 disable-model-invocation: true
 ---
 

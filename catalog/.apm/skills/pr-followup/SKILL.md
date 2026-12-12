@@ -1,9 +1,8 @@
 ---
 name: pr-followup
 description: >-
-  自分の PR に付いたレビュー指摘（人間・bot）へ応える手順（`full-stop` / `full-send` 経由の出荷で `babysit-pr` から呼ばれる場合を含む）と、
-  PR をマージする前の未対応指摘の確認、「ready」と言われたときの draft 解除・レビュアー assign。
-  他人の PR へのレビュー提出や pending review の作成・追記は `pr-review-submit`。
+  自分の PR の human/bot review 指摘対応・返信、マージ前の未対応指摘確認、「ready」で draft 解除・reviewer assign に使う
+  （`full-stop` / `full-send` 経由を含む）。他人の PR の review 提出・pending review は `pr-review-submit`。
 ---
 
 # PR フォローアップ

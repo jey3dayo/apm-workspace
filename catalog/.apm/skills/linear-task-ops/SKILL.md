@@ -1,6 +1,8 @@
 ---
 name: linear-task-ops
-description: "JEY workspace 固有の Linear 運用ルール: issue のプロジェクト自動ルーティング、ラベル/取引ログの書式、issue 上限と archive、ガードレール。CRUD 自体は Linear MCP tools を使い、MCP が使えない環境や MCP に無い操作のみ GraphQL スクリプトへフォールバックする。Use when creating or editing Linear tasks, choosing a project or label, archiving issues to free the plan's issue limit, or appending transaction logs (date/payment/price) to an existing issue."
+description: >-
+  JEY workspace の Linear issue/task create/edit、project/label 選択、plan limit 対策の archive、transaction log 追記。
+  CRUD は Linear MCP を優先。未認証時は迂回せず、GraphQL への切替条件は本文に従う。
 ---
 
 # Linear Task Ops
