@@ -5,53 +5,72 @@ context: fork
 agent: implementer
 background: false
 description: >-
-  APM workspace の checkout で catalog を変更した後の機械的な検証一式（format / check /
-  配布先の内容一致）を実行する。
-  「検証して」「配布一致を確認して」で使う。配布そのものは実行しない（配布は docs/native-distribution.md の B）。
-  何を変更するか・どこが正本かの判断は apm-usage が正本。本スキルは実行と結果報告だけを担う。
+  APM workspace の full source validation と、docs / skill に絞る --light verification を実行する。
+  「検証して」「配布一致を確認して」で使う。配布そのものは実行しない。
+  何を変更するか・どこが正本かの判断は apm-usage が正本。本スキルは検証と結果報告だけを担う。
 ---
 
 # APM Deploy Verify
 
-catalog 変更後の機械検証を担う。設計判断・修正方針・配布本体（`docs/native-distribution.md` B）は呼び出し元の担当で、手順 3 の配布一致は B6 後に確認する。
+標準モードは full source validation、`--light` は docs / skill の read-only focused verification に使う。配布比較はどちらのモードでも source 条件がそろう場合だけ行う。配布手順は [runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md) を参照する。
 
-- 対象 checkout: cwd によらず常に `~/src/github.com/jey3dayo/apm-workspace`（以下 `<checkout>`、`<catalog>` は `<checkout>/catalog`）。全コマンドは `cd <checkout>` で実行する
-- 対象 skill 特定: fork 実行で会話履歴は見えないため、ARGUMENTS があればそれ、無ければ `git -C <checkout> status --short` / `git -C <checkout> diff` から決める
-- ログと終了コード: ログは `<checkout>/tmp/` のみ。`tee` 併用時は `set -o pipefail` を立てる（zsh では `PIPESTATUS` が空で `pipestatus` を使う）
+## 共通の作業場所と対象指定
 
-## 手順
+- `<checkout>` は apm-workspace の現在の作業ツリー。`git rev-parse --path-format=absolute --git-common-dir` が primary checkout（`~/src/github.com/jey3dayo/apm-workspace`）と一致する場合は `git rev-parse --show-toplevel` を使う。それ以外の cwd から呼ばれた場合は primary checkout を使う
+- 全コマンドは `<checkout>` を cwd として実行する。ログが必要なら `<checkout>/tmp/` に置く。`tee` 併用時は `set -o pipefail` を立てる（zsh では `PIPESTATUS` でなく `pipestatus`）
+- 標準モードの ARGUMENTS は確認対象 skill ID。省略時は現在の作業ツリーの git 差分から求める。削除済み catalog skill は `--removed <skill-id>` で指定し、base があれば削除前にその ID が存在したことも確認する
+- `--light` は `--base <ref>` と対象を受け取れる。対象は catalog skill ID、workspace-only skill ID、または `AGENTS.md`、`README.md`、`docs/*.md`、`docs/**/*.md` の path。skill directory 内の変更は Markdown 以外のファイルも許可する。省略時は base との差分に staged / unstaged / untracked paths を加えて求める
+- `--base <ref>` がなければ存在する `origin/main` を使う。`origin/main` がない場合は `--base <ref>` を指定する
+- post-distribution の clean primary checkout では git 差分が無いため、配布確認する skill ID を明示する。削除 skill は `--removed <skill-id>` で指定する
+- 例: `apm-deploy-verify --light apm-usage apm-deploy-verify` は指定 skill を focused check し、配布 pin が一致する clean primary checkout なら両配布先も確認する
 
-1. `mise -C <checkout> run format` → `mise -C <checkout> run check`。失敗したら即停止しログを返す
-2. 配布済みかを呼び出し元に聞かず実体比較で判定する:
+## 標準モード: full source validation
 
-   ```bash
-   head -1 ~/.apm/apm.yml
-   git -C <checkout> rev-parse HEAD
-   ```
+対象 source に対して次を実行し、失敗した時点で停止する。これらは呼び出し元の現在の worktree で実行し、pre-PR source validation も行う:
 
-   1 行目 `# Rendered by scripts/native.sh ... pinned at <sha>. ...` の `<sha>` が `HEAD` と一致しなければ（別形式含む）、両方の値を添えて「配布前のため未実行」と報告して終了する。
+1. `mise -C <checkout> run format`
+2. `mise -C <checkout> run check`
 
-3. 変更 skill ごとに配布一致を確認する:
+その後、[共通の配布比較](#共通の配布比較)へ進む。
 
-   ```bash
-   diff -rq ~/.claude/skills/<skill> ~/.agents/skills/<skill>
-   diff -q <catalog>/.apm/skills/<skill>/SKILL.md ~/.claude/skills/<skill>/SKILL.md
-   ```
+## `--light`: docs / skill focused verification
 
-   - workspace-only skill（`.apm/skills/<id>`）は上を使わず、`.claude/skills/<id>` と `.agents/skills/<id>` が symlink で `readlink -f` がどちらも `.apm/skills/<id>` の絶対パスと一致し、`SKILL.md` が存在することを確認する
-   - opencode は `.claude/skills` / `~/.agents/skills` を読むため、上の `~/.agents/skills` 一致が canonical skills face の検証を兼ねる。続けて負の条件を確認する:
+`--light` は配布前の feature worktree と配布後の primary checkout の両方で使える。`mise run format`、`mise run check`、Bats は実行しない。現在の作業ツリーを検証し、deployed pin を推測して source-only 差分を配布済みと扱わない。docs paths は Markdown のみとする。
 
-   ```bash
-   # 二重配布・agents face opt-out（Claude形式はopencode起動失敗・codex無視）・opencode target再混入の防止
-   [ ! -e ~/.config/opencode/skills ]
-   [ ! -e ~/.config/opencode/agents ]
-   [ ! -e ~/.codex/agents ]
-   ! grep -qx '  - opencode' apm.yml
-   ```
+1. `<checkout>` と対象 paths を確定する。`--base <ref>` があれば使い、なければ存在する `origin/main` を使う。base との committed diff、staged / unstaged diff、untracked files を含め、削除・追加・変更をすべて対象にする。選択した skill ID は source directory 全体を対象とし、その下の全 Markdown files を source format checks に加える。deletion は base にあった source directory の削除として記録する。対象外の path があれば停止して標準モードを案内する
+2. `<checkout>` で `git diff --check <resolved-base>...HEAD` と `git diff --check`、`git diff --cached --check` を実行する
+3. 対象のうち現存する Markdown files を `mise -C <checkout> exec -- prettier --check --log-level warn <files>` で確認する。catalog skill の対象パスが現存する場合は `mise -C <checkout> exec -- tsx scripts/replace-bold-headings.ts <paths...> --dry-run` も実行する
+4. catalog skill に変更があれば、存在する影響 skill directories に対して `mise -C <checkout> exec -- tsx scripts/lint-frontmatter.ts <skill-dirs...>` と `mise -C <checkout> exec -- tsx scripts/lint-catalog-leaks.ts <skill-dirs...>` を実行する。skill の追加・削除では `mise -C <checkout> run validate:catalog` も実行する
+5. workspace-only skill は配布面を比較せず、該当する `.claude/skills/<id>` と `.agents/skills/<id>` symlink の link target と `SKILL.md` の存在を確認する
+6. source checks 後、対象 skill IDs がある場合は [共通の配布比較](#共通の配布比較)へ進む。docs paths だけなら配布比較は不要
 
-対象外: `mise -C <checkout> run doctor` は `apm-usage` の管轄。
+## 共通の配布比較
+
+標準・`--light` の source checks 後に共通で適用する。対象 catalog skill ID がない docs-only changes は配布先を持たないため比較しない。
+
+配布比較は `<checkout>` が `~/src/github.com/jey3dayo/apm-workspace` と同じ primary checkout で、branch が `main`、working tree が clean であり、さらに `~/.apm/apm.yml` の先頭行が次の形式と完全一致して、`<sha>` が `<checkout>` の `HEAD` と一致する場合だけ実行する:
+
+```text
+# Rendered by scripts/native.sh from apm.yml with this repository pinned at <sha>. Do not edit; re-render.
+```
+
+`head -1 ~/.apm/apm.yml` と `git -C <checkout> rev-parse HEAD` で確認する。別形式の header、別 SHA、feature worktree、dirty tree では比較を skipped と報告し、source validation の結果はそのまま報告する。
+
+source に skill directory がある場合は、対象ごとに両方の配布先を再帰比較する:
+
+```bash
+diff -rq <checkout>/catalog/.apm/skills/<skill> ~/.claude/skills/<skill>
+diff -rq <checkout>/catalog/.apm/skills/<skill> ~/.agents/skills/<skill>
+```
+
+- 再帰比較は `SKILL.md`、`references/`、assets、および追加・削除されたファイルを含む。両方の配布先ディレクトリが存在し、source と一致することを確認する
+- source directory がなく、base に同 skill がある場合は削除として扱う。clean post-distribution checkout では base に削除前の内容がない場合があるため、削除 ID は `--removed <skill-id>` で明示する。`[ ! -e ~/.claude/skills/<skill> ] && [ ! -L ~/.claude/skills/<skill> ]` と `[ ! -e ~/.agents/skills/<skill> ] && [ ! -L ~/.agents/skills/<skill> ]` を確認する
+- catalog skill の配布比較を行った後に負の条件を確認する: `[ ! -e ~/.config/opencode/skills ]`, `[ ! -e ~/.config/opencode/agents ]`, `[ ! -e ~/.codex/agents ]`, `! grep -qx '  - opencode' <checkout>/apm.yml`
+- workspace-only skill (`.apm/skills/<id>`) は native 配布比較の対象外。両ランタイムの symlink があり、`readlink -f` の結果が同じ workspace-only source の absolute path と一致し、`SKILL.md` があることを確認する
 
 ## 報告
 
-- 実行コマンドと結果（通過 / 失敗）、skill ごとの一致 / 不一致を実体確認の根拠付きで列挙する
-- 失敗があっても自分で修正せず、失敗ログをそのまま返す
+- 実行モード、`<checkout>`、base ref、対象 paths / skill IDs、実行コマンドと結果を報告する
+- 配布比較を行った場合は pin 一致根拠と skill ごとの再帰一致 / 不一致を列挙する。追加・削除・`references/` を含む全ファイルの比較結果を含める
+- 配布比較を skip した場合は primary / branch / clean state / header / pin のどの条件によるかを報告する
+- 失敗があっても自分で修正しない

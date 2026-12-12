@@ -66,6 +66,7 @@ description: >-
 
 ## worktree のセットアップ
 
+- APM workspace の primary checkout と feature worktree の使い分けは root [AGENTS.md](https://github.com/jey3dayo/apm-workspace/blob/main/AGENTS.md#authoring-checkout-and-worktrees) を正本とする
 - `t3.json`（`runOnWorktreeCreate: true`、先頭 1 件、`T3CODE_PROJECT_ROOT` / `T3CODE_WORKTREE_PATH` 付き）は **MCP リンク経由かつ full access 未満では自動スキップされる**（`skipped-for-link`）。新 worktree 開始直後に未実行なら両環境変数を設定して手動実行する
 - 組み込み dotenv 同期なし（Issue #764 not_planned）。標準 2 層:
   - 個人 `post-checkout` フック（恒久）: `~/.config/git/hooks/post-checkout` を `init.templateDir` 経由で `.git/hooks` 配布（`core.hooksPath` は lefthook 競合のため不使用。既存 clone は `git init`、husky 等は既存フックから呼出）。新規リンク worktree のみ・メインに `.env.keys` あり・worktree に `.env.keys` なしの 3 条件で gitignore 対象 `.env*`（バックアップ除く）を symlink（非上書き・非読取・常時 exit 0）。mise trust は現行版継承（聞かれたら `trusted_config_paths` に `~/.t3/worktrees` 追加）
