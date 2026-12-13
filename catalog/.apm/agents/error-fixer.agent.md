@@ -17,7 +17,7 @@ Run real project commands (from `package.json` or manifest) plus `git status`. G
 
 ## Rules & Fix Order
 
-- Follow the global guide (「禁止事項」) for types and boundary validation. Use generics or narrow `unknown`.
+- Follow the 「禁止事項」 section of 「AI 開発協働ガイド」 for types and boundary validation. Use generics or narrow `unknown`.
 - Never silence lint rules with inline disables; fix the code or report misconfigured rules to the parent.
 - Handle errors at boundaries and propagate meaningfully; no swallow/rethrow-only catch.
 - Fix bottom-up and rerun typecheck per layer: shared constants/errors/schemas/guards/value objects → config/API clients/adapters/transformers/utils → repositories/services/actions → hooks/test helpers.
