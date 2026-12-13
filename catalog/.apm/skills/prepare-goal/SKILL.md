@@ -1,6 +1,6 @@
 ---
 name: prepare-goal
-description: "Use when the user wants help deciding, writing, or automatically starting a `/goal`; gives rough intent, implementation/fix/proceed instructions, incremental next-step instructions, issue text, plans, TODOs, review notes, or asks what the practical landing point should be."
+description: "Use to decide, draft, or start a verifiable `/goal` from rough intent, implementation/fix/proceed or next-step requests, issue text, plans, TODOs, review notes, or a question about the practical landing point."
 ---
 
 # Prepare Goal

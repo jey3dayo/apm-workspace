@@ -1,13 +1,13 @@
 ---
 name: herdr
 description: >-
-  Configure Herdr and fix validation/startup warnings. Inspect or control live workspaces,
-  panes, and agents via CLI. Spawn Claude/Codex in a pane.
+  Configure Herdr and fix validation/startup warnings; inspect/control live
+  workspaces, panes, and agents via CLI; spawn Claude/Codex in a pane.
 ---
 
 # Herdr Configuration and Runtime Control
 
-herdr は tmux 風 prefix モードを持つ agent runtime。設定編集は本スキル正本、runtime コマンド仕様は binary 同梱の `herdr --skill` が正本。
+設定編集の正本は本スキル、runtime コマンド仕様は binary 同梱の `herdr --skill`。
 
 ## Key facts
 
@@ -21,13 +21,13 @@ herdr は tmux 風 prefix モードを持つ agent runtime。設定編集は本�
 1. 既存 `config.toml` を読み、コメントの設計判断（prefix、Ghostty 互換、JIS の `¥` 等）を維持
 2. 項目は [references/configuration.md](references/configuration.md)（stable 0.9.1 基準）で確認。未掲載は `herdr --version` + `curl -fsSL https://herdr.dev/llms.txt` → config-reference JSON を `jq` でキー指定取得（構造解説のみ https://herdr.dev/docs/configuration/）。未知キー拒否時は回避策を書かず `herdr update` 確認
 3. セクション順とコメントを維持して最小編集（新規時も `--default-config` 丸写し禁止）
-4. `herdr config check` → `herdr server reload-config` → `herdr-server.log` 末尾に新規 warning なし確認
+4. 上記の検証・反映を行い、`herdr-server.log` 末尾に新規 warning がないことを確認
 
 ## Keybinding safety rules
 
-- prefix-first: 意図的な直接バインド以外は `prefix+` 必須（プレーン印字キー単独禁止）。直接バインドは `ctrl+alt` 系推奨、配列併記可（`["prefix+n", "ctrl+alt+]"]`）
+- prefix-first: 直接バインド以外は `prefix+` 必須（プレーン印字キー単独禁止）。直接バインドは `ctrl+alt` 系を推奨し、配列併記可（`["prefix+n", "ctrl+alt+]"]`）
 - 例外: `navigate_workspace_*` / `navigate_pane_*` は navigate-mode 専用でプレーンキー可（`prefix+`, `esc`, `enter`, `tab`, `shift+tab`, `left`, `right`, 無修飾 `1`–`9` 不可）
-- インデックス指定は `prefix+1..9`（legacy `[keys.indexed]` 不使用）、解除は `""`。既存デフォルト上書き時は元アクション退避を検討。copy mode でも設定 prefix が効く（`ctrl+b` を page-up に使うなら別 prefix）
+- インデックスは `prefix+1..9`（legacy `[keys.indexed]` 不使用）、解除は `""`。既存デフォルト上書き時は元アクション退避を検討。copy mode にも prefix が効くため、`ctrl+b` を page-up に使う場合は別 prefix を選ぶ
 - 記法: `ctrl+a` / `shift+n` / `alt+1` / `cmd+k`。JIS の `¥` は `|` でなく `¥`（U+00A5）
 
 ## Custom command keybindings

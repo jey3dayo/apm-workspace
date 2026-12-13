@@ -1,8 +1,8 @@
 ---
 name: linear-task-ops
 description: >-
-  JEY workspace の Linear issue/task create/edit、project/label 選択、plan limit 対策の archive、transaction log 追記。
-  CRUD は Linear MCP を優先。未認証時は迂回せず、GraphQL への切替条件は本文に従う。
+  JEY workspace の Linear issue/task 作成・編集、project/label 選択、plan 上限対応の archive、
+  transaction log 記録。CRUD は Linear MCP 優先。未認証なら迂回せず認証を依頼し、GraphQL 条件は本文に従う。
 ---
 
 # Linear Task Ops

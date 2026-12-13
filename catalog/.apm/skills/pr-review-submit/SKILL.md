@@ -1,7 +1,7 @@
 ---
 name: pr-review-submit
 description: >-
-  他人の PR に GitHub レビューを提出するか、その PR の pending review を作成・追記するときに使う。自分の PR に付いた指摘への対応は `pr-followup`。
+  他人の PR の GitHub review 提出、pending review の作成/追記用（draft・未assignを含む）。自分の PR の指摘は `pr-followup`。
 ---
 
 # PR レビューの提出

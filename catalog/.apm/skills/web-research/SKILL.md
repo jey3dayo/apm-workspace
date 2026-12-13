@@ -1,9 +1,8 @@
 ---
 name: web-research
 description: >-
-  Research public web questions for current facts, comparisons, or X/Twitter signals with
-  cited evidence. Large investigations fan out to parallel subagents. Reading a specific
-  X post by URL/ID/handle belongs to `read-x-posts`.
+  Research current public facts, comparisons, or X/Twitter signals with citations; parallelize large
+  investigations. Read a known X post by URL/ID/handle with `read-x-posts`.
 ---
 
 # Web Research

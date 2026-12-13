@@ -1,9 +1,8 @@
 ---
 name: security-fix
 description: >-
-  Triage, fix, or verify scanner/code-review security findings across authentication,
-  authorization, injection, SSRF, secrets, and dependencies. Secrets-related changes require
-  `cross-review`. Secret values belong to `1password`/`dotenvx`.
+  Triage, fix, or verify security findings in authentication, authorization, injection, SSRF,
+  secrets, or dependencies. Secrets-related changes require `cross-review`; secret values belong to `1password`/`dotenvx`.
 ---
 
 # Security Fix

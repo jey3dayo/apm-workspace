@@ -1,14 +1,14 @@
 ---
 name: intake
 description: >-
-  セッションの失敗・ユーザー訂正・反復した回避策を根拠つきで取り出し、owner を1つ決めて恒久規範へ反映する
-  （振り返り、drop box / `/retro` 取込、再発防止）。catalog skill の契約、共通規範、他 repo で見つけた APM の問題が対象。
-  広い弱点診断は `/retro`。
+  失敗、ユーザー訂正、反復した回避策、文書/実装の不一致を根拠つきで owner 1つの
+  恒久規範へ反映する（振り返り、drop box、`/retro` 取込）。対象は catalog 契約、共通規範、
+  他 repo で見つけた APM 問題。広い弱点診断は `/retro`。
 ---
 
 # Intake
 
-セッションの失敗を次回の振る舞いを変える 1 箇所の編集へ変換する（広い弱点診断は `/retro`）。既定の結果は `保留`、根拠と owner が揃ったものだけ `applied` にする。
+既定は `保留`。根拠と owner が揃った学びだけ、次回の振る舞いを変える正本1箇所へ適用する。
 
 ## 経路を先に決める
 
@@ -31,17 +31,15 @@ checkout で引数なし起動かつ drop box に未処理があるときは受�
 
 ## 2. owner を 1 つ名指しする
 
-1 項目につき owner は 1 つ（二重管理禁止）。機械検出できる違反は規約文より lint / hook / CI 優先（`/retro` の `CODING_STANDARDS.md` 提案は作らず下表へ読み替え）。
+1項目1 owner（二重管理禁止）。機械検出できる違反は規約文より lint / hook / CI を優先する。`/retro` でも `CODING_STANDARDS.md` は作らず、以下へ割り当てる。
 
-| 学びの性質                               | owner                                                                 | 適用の正本                        |
-| ---------------------------------------- | --------------------------------------------------------------------- | --------------------------------- |
-| 当該 repo 固有で機械検出可な違反         | 当該 repo の lint / lefthook / CI（本スキルは `todo.txt`/issue 起票） | `orchestrator-worker`             |
-| catalog skill の契約破れ・摩擦・食い違い | `catalog/.apm/skills/<name>/`                                         | `apm-usage` → `apm-deploy-verify` |
-| 全 repo 共通の規範・禁止事項・判断基準   | `catalog/.apm/instructions/ai-collaboration.instructions.md`          | `apm-usage`                       |
-| owner が許可範囲外（報告経路）           | APM 側 owner 候補 + drop box（`tmp/intake/`）                         | 本スキル §5                       |
-| 当該 repo 固有の規約・構成               | 当該 repo の `AGENTS.md` / `CLAUDE.md`                                | `docs-review`                     |
-| 当該 repo 固有のレビュー判断規約         | 当該 repo の `.claude/review-guidelines.md`                           | 本スキル §4                       |
-| コード・スクリプト不具合                 | 当該 repo の `todo.txt`（無ければ issue）への起票                     | `orchestrator-worker`             |
+- repo固有で機械検出できる違反 → repo の lint / lefthook / CI（本スキルは許可範囲内のみ `todo.txt`/issue 起票、範囲外は下段の報告経路）。適用: `orchestrator-worker`
+- catalog skill の契約破れ・摩擦・食い違い → `catalog/.apm/skills/<name>/`。適用: `apm-usage` → `apm-deploy-verify`
+- 全 repo 共通の規範・禁止事項・判断基準 → `catalog/.apm/instructions/ai-collaboration.instructions.md`。適用: `apm-usage`
+- 許可範囲外の owner → APM 側 owner 候補 + drop box（`tmp/intake/`）。適用: 本スキル §5
+- repo固有の規約・構成 → repo の `AGENTS.md` / `CLAUDE.md`。適用: `docs-review`
+- repo固有のレビュー判断規約 → repo の `.claude/review-guidelines.md`。適用: 本スキル §4
+- コード・スクリプト不具合 → repo の `todo.txt`（なければ issue）へ起票。適用: `orchestrator-worker`
 
 lint/CI と不具合行は許可範囲内のみ（範囲外は報告経路）。環境固有の一回限りのユーザー訂正はネイティブ memory へ（本スキル対象外）。owner 不明・根拠不足は `保留`（不足明記）。local 経路で `保留` にした APM 候補は §5 書式（`status: 未処理`・`不足:`）で `tmp/intake/` へ退避する。
 

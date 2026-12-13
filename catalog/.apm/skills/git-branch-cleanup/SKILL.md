@@ -1,15 +1,14 @@
 ---
 name: git-branch-cleanup
 description: >-
-  Safely plan and, only after explicit confirmation of exact plan rows, clean
-  merged local branches, their matching upstream branches, and clean linked
-  worktrees. Use for post-merge Git branch cleanup; do not use for remote-only,
-  other-owner, or ambiguous branch deletion.
+  Post-merge cleanup of merged local branches, matching upstreams, and clean
+  linked worktrees. Delete only rows from the confirmed plan; skip remote-only,
+  other-owner, or ambiguous branches.
 ---
 
 # Git Branch Cleanup
 
-Evidence-based post-merge cleanup. Default output is a Markdown plan; the first pass never deletes anything. Read `$git-worktree` before any worktree operation (`git wt` vs native syntax belongs there; safety contract, evidence, confirmation boundary, and deletion order belong here).
+Read `$git-worktree` before worktree operations; it owns `git wt` vs native syntax. This skill owns cleanup evidence, confirmation, safety, and deletion order. The first pass is plan-only (see Safety Contract).
 
 ## Delegate Planning to a Cheap Subagent
 

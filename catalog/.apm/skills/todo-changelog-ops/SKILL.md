@@ -1,14 +1,13 @@
 ---
 name: todo-changelog-ops
 description: >-
-  Route work to todo.txt, issues, docs, or TODO.md. Maintain TODO.md/CHANGELOG.md by adding,
-  closing, pruning, moving landed work, or setting up tracking. Release version sections
-  belong to the release workflow. `docs-manager` validates (when installed). `docs-review` checks drift.
+  Route work to todo.txt/issues/docs/TODO.md; add, close, prune, move landed items, or set up tracking.
+  Release sections belong to release workflow; optional `docs-manager`/`docs-review` rules are below.
 ---
 
 # TODO / CHANGELOG Ops
 
-外部トラッカーなしで作業を追跡するローカル標準。`TODO.md` が未完了、`CHANGELOG.md` が完了済みを持つ。
+外部トラッカーがない repo 向け。`TODO.md` は未完了、`CHANGELOG.md` は完了済みを記録する。
 
 ## 置き場の振り分け
 
@@ -37,11 +36,9 @@ description: >-
 
 ## CHANGELOG の担当と 2 モード
 
-| やりたいこと                         | 使うスキル                         |
-| ------------------------------------ | ---------------------------------- |
-| エントリの追加・移動・整理（保守）   | `todo-changelog-ops`（このスキル） |
-| 書式・リンク・frontmatter の規則検証 | `docs-manager`（optional、導入時） |
-| 変更後の陳腐化検出                   | `docs-review`                      |
+- 追加・移動・整理（保守）: `todo-changelog-ops`（本スキル）。
+- 書式・リンク・frontmatter 検証: `docs-manager`（導入時 optional）。
+- 変更後の陳腐化確認: `docs-review`。
 
 1 リポジトリ 1 モードで、本文は日本語・過去形・利用者/運用者視点の結果を書く（実装手段やファイル名を主語にしない）。
 

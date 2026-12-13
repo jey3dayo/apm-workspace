@@ -1,10 +1,10 @@
 ---
 name: dotenvx
 description: >-
-  dotenvx env files: `dotenvx run`, `encrypted:` values, `.env.*` loading, env drift,
-  key rotation (`.env.keys`, no `rotate` command in 2.x; the 1Password step goes to 1password),
-  and sanitizing shells where dotenvx/mise injection pollutes aws, terraform, cdk,
-  gh or an AWS credential helper.
+  dotenvx での鍵ローテーション（`.env.keys`）を主担当する。1Password 保管手順だけ
+  `1password` へ委譲する。ほかに `.env.*` loading/drift、`encrypted:` values、
+  `dotenvx run`、dotenvx/mise の影響を受けた aws、terraform、cdk、gh、AWS credential
+  helper 向け shell の整理を扱う（2.x に `rotate` コマンドはない）。
 ---
 
 # dotenvx

@@ -5,10 +5,8 @@ description: Cua Driver で承認カード以外の macOS GUI を操作すると
 
 # Cua Driver デスクトップ操作
 
-一般操作の開始前にも [承認セッションの分離](../cua-driver-approval/SKILL.md#承認セッションの分離) に従い、同じデスクトップでの同時操作を防ぐ。
-承認カードの検査・クリックは承認専用セッションに任せる。同じデスクトップで承認操作に引き継ぐときは、作業側が承認要求を出す前に一般操作を終えて自分の MCP を停止する。
-作業側に自己承認の権限を渡さない。一般 GUI 用の manifest では自分の承認カードを操作できるウィンドウを対象から外し、分離できなければ MCP を有効にしない。
-Computer Use など manifest の制限が及ばないツールも、自己承認を防げなければ作業側に渡さない。
+一般操作も [承認セッションの分離](../cua-driver-approval/SKILL.md#承認セッションの分離) に従い、同一デスクトップは同時操作させない。承認カードは専用セッションに任せる。同じデスクトップを引き継ぐ場合、承認要求の前に一般操作を終え、作業側 MCP を停止する。
+作業側に自己承認ツールを渡さない。manifest から自分の承認カードを操作するウィンドウを除外し、分離できなければ MCP を有効化しない。manifest 外の Computer Use 等も自己承認を防げなければ渡さない。
 
 一般 GUI 操作には、`cua-driver skills install` で導入済みの公式パック `cua-driver` を使う。共通の操作手順は公式の `SKILL.md` と `MACOS.md` を参照する。
 対象の制限と AX 観測の基本は承認スキルの [bounded manifest](../cua-driver-approval/SKILL.md#bounded-manifest) と [AX 観測](../cua-driver-approval/SKILL.md#ax-観測) を参照する。

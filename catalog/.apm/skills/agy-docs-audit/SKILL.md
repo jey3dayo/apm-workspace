@@ -1,35 +1,37 @@
 ---
 name: agy-docs-audit
-description: "User-invoked only (`/agy-docs-audit`). Delegate a read-only repository docs audit to `agy -p` for duplicate wording, inconsistent terms, stale references/TODOs, and broken links（「agy で docs 監査」「資料整理を agy に投げて」）. The caller verifies and applies findings."
+description: >-
+  User-invoked only (`/agy-docs-audit`). Delegate read-only docs discovery to
+  `agy -p` for duplicates, inconsistent terms, stale references/TODOs, and
+  broken links（「agy で docs 監査」「資料整理を agy に投げて」）；caller verifies
+  and applies findings.
 disable-model-invocation: true
 ---
 
 # agy Docs Audit
 
-Delegate a read-only documentation sweep to the Antigravity CLI in headless mode and treat the result as unverified candidates. Never let `agy` edit, commit, or push.
+Use headless `agy -p` for a read-only docs sweep. Treat findings as unverified; never let `agy` edit, commit, or push.
 
 ## Prerequisites
 
-- The `agy` CLI is installed and signed in on this machine. If `agy models` returns a sign-in error, stop and ask the owner to sign in again (interactive TUI); never store or relay login codes or tokens.
-- Use `agy` only as a sub-agent called from this harness through `agy -p`. Do not proxy its OAuth token, expose the raw model, or share the quota.
+- Require an installed, signed-in `agy`. If `agy models` reports a sign-in error, stop and ask the owner to sign in via the interactive TUI; never store or relay codes/tokens.
+- Invoke only as a sub-agent through `agy -p`. Do not proxy OAuth, expose the raw model, or share quota.
 
 ## Procedure
 
-1. Run `agy usage` and check the remaining quota. The quota is scarce: scope the run to the smallest set of directories that answers the question, audit them in one pass, and do not rerun the same target or chain broad unverified scans.
-2. From the repository root, run `agy -p "<prompt>" --print-timeout 900s`.
-3. Make the prompt state: the scope (repository and optional subdirectory), that only the native read and search tools may be used, that shell commands are forbidden, that no file may be written, and the output format (category, file, evidence, recommended action).
-4. Open each cited file and verify the finding before acting, especially "stale" and "duplicate" judgments.
-5. Report the verified findings. Apply fixes only when requested, with the caller's normal edit and commit procedure.
+1. Check quota with `agy usage`; scope to the smallest useful directories, run once, and do not repeat the same target or chain broad unverified scans.
+2. From repo root, run `agy -p "<prompt>" --print-timeout 900s`.
+3. Require the prompt to specify repo/subdirectory scope, native read/search tools only, no shell or file writes, and output fields: category, file, evidence, recommended action.
+4. Open cited files and verify every finding, especially stale/duplicate claims.
+5. Report verified findings. Apply fixes only on request through the caller's normal edit/commit process.
 
 ## Headless Permissions
 
-- Do not pass `--mode plan`: in headless mode it only announces what it would do and exits.
-- Do not pass `--sandbox`: it turns into a `command` permission request that is auto-denied and the run fails with `no output produced`.
-- Allow only `read_file(*)` in the CLI's `permissions.allow`. Add no `write_file` rule: without it writes are auto-denied, which is the write barrier.
-- Before widening beyond this read-only shape, get the owner's approval.
+- Do not pass `--mode plan` (it exits after announcing the plan) or `--sandbox` (it requests denied `command` permission and fails with `no output produced`).
+- Allow only `read_file(*)` in CLI `permissions.allow`; omit `write_file` to block writes.
+- Get owner approval before widening these permissions.
 
 ## Guardrails
 
-- Findings are candidates, not facts.
-- Public repositories: apply the repository's rule against company names (products, repositories) to `agy` output too, and strip them before the output reaches a PR or a file.
+- Findings are candidates, not facts. In public repos, follow that repo's rule against company names (products/repositories) and strip them from `agy` output before putting it in a PR or file.
 - Never delegate commit, push, or branch operations to `agy`.

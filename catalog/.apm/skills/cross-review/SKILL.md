@@ -9,7 +9,7 @@ description: >-
 
 # Cross Review
 
-判断に迷う変更を、作者と別の実モデル 2 系統（Opus と Codex）で両方 blocking 0 まで通すゲート方針。起動手順・受理条件・上限・モデル ID は `orchestrator-worker` / `sol-loop`（heavy は `council`）が正本。
+起動手順・受理条件・上限・モデル ID は `orchestrator-worker` / `sol-loop`（heavy は `council`）が正本。
 
 Out of scope: 他人の PR へのレビュー提出・pending review の作成や追記は `pr-review-submit`。自分の PR に付いた指摘への対応は `pr-followup`。
 
