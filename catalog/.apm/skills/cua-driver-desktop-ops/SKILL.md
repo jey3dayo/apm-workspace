@@ -1,25 +1,31 @@
 ---
 name: cua-driver-desktop-ops
-description: Cua Driver で macOS のデスクトップ GUI を操作するときに使う（承認カードを除く）。
+description: Cua Driver で承認カード以外の macOS GUI を操作するときに使う。
 ---
 
 # Cua Driver デスクトップ操作
 
-承認カードの判定・背面クリックは [cua-driver-approval](../cua-driver-approval/SKILL.md) に任せる。
-それ以外の GUI 操作には、`cua-driver skills install` で導入済みの公式パック `cua-driver` を使う。
-共通の操作手順は公式の `SKILL.md` と `MACOS.md`、対象の制限と AX 観測の基本は `cua-driver-approval` を参照する。
+承認カードの判定・クリックにはこのスキルを使わず、[cua-driver-approval](../cua-driver-approval/SKILL.md) の要件を満たす専用セッションに任せる。
+それ以外の GUI 操作には、`cua-driver skills install` で導入済みの公式パック `cua-driver` を使う。共通の操作手順は公式の `SKILL.md` と `MACOS.md` を参照する。
+対象の制限と AX 観測の基本は承認スキルの [bounded manifest](../cua-driver-approval/SKILL.md#bounded-manifest) と [AX 観測](../cua-driver-approval/SKILL.md#ax-観測) を参照する。
 Live2D Cubism Editor を操作するときは [ダイアログとメニューの実測メモ](references/cubism-editor.md) も読む。
 
-## 入力先と停止条件
+## 入力先の確認と前面操作
 
 - 入力直前に対象ウィンドウを照合する。`SecurityAgent` や `UserNotificationCenter` などのセキュリティ・同意プロンプトを検出したら、何も送らず人間に処理を任せる。誤検出の疑いがあってもキーを送らない。拒否されたらそこで終了する。
-- まず背面で操作する。Java 製アプリのモーダルでは背面クリックも背面キー入力も届かない例があった。結果が不明なら止める。送信済みのクリックは、不達でも前面化やツール変更で再試行しない。
-- 背面入力が届かないと確認できたら、まだ送っていない操作に限り前面操作を検討する。この作業で前面操作が未許可なら止めて人間に許可を求める。許可があれば `delivery_mode: "foreground"` で対象ウィンドウの前面化と入力を一度の呼び出しで行う。
-- Java ウィンドウには Computer Use のキー入力も届かなかった。メニュー操作には Computer Use の `menu` を併用できる場合がある。
+- まず背面で操作する。結果が不明なら止める。送信済みの操作は、不達でも前面化やツール変更で再試行しない。
+
+前面操作に切り替える場合は、次の順に確認する。
+
+1. 背面入力が届かないことを確認できた場合に限り、まだ送っていない操作を対象にする。
+2. この作業で前面操作が未許可なら止めて人間に許可を求める。拒否されたら終了する。
+3. 許可があれば `delivery_mode: "foreground"` で対象ウィンドウの前面化と入力を一度の呼び出しで行う。
+
+Java 製アプリのモーダルでは背面クリックも背面キー入力も届かない例があった。Java ウィンドウには Computer Use のキー入力も届かなかった。メニュー操作には Computer Use の `menu` を併用できる場合がある。
 
 ## クリックは1回だけ
 
-作業中は `cua-driver mcp` を1プロセスだけ維持し、`get_window_state` と `click` を同一セッションで行う。
+一般 GUI 操作用の `cua-driver mcp` はグローバルに登録せず、作業中だけ1プロセスを維持する。`get_window_state` と `click` は同一セッションで行い、作業終了時にプロセスを停止する。
 撮影は既定で禁止し、`include_screenshot: false` で観測する。対象を AX で一意に指定できれば、公式手順の `element_token` で撮影せずにクリックする。
 
 座標クリックにはスクリーンショットの文脈が必要。座標でしか指定できない場合は次の条件をすべて満たすときだけ押す。
