@@ -20,7 +20,7 @@ Live2D Cubism Editor を操作するときは [ダイアログとメニューの
 ## クリックは1回だけ
 
 作業中は `cua-driver mcp` を1プロセスだけ維持し、`get_window_state` と `click` を同一セッションで行う。
-撮影は既定で禁止し、`include_screenshot: false` で観測する。対象を一意に特定できなければ止める。
+撮影は既定で禁止し、`include_screenshot: false` と `tree_format: "elements"` を指定して AX 要素の `frame` を確認する。対象を一意に特定できなければ止める。
 対象が `element_token` で操作できる場合は公式手順に従い、撮影せずにクリックする。
 
 座標クリックは、送信前にトークンで操作できないと分かり、対象要素の AX フレームを取得できた場合に限る。
