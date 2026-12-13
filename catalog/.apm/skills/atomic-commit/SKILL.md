@@ -6,8 +6,8 @@ agent: general-purpose
 background: false
 description: >-
   ユーザーが commit（「コミット」「最小単位でコミット」「atomic commit」）、未コミット変更の整理、
-  commit+push、dotenvx-managed `.env*` を含むコミット計画を依頼したときに使う。commit 分割・メッセージ作成を扱い、
-  push 単独・PR 作成・branch 作成は対象外。
+  commit+push（commit 分割のみ担い、push は呼び出し元が実行）、dotenvx-managed `.env*` を含む
+  コミット計画を依頼したときに使う。push 単独・PR 作成・branch 作成は対象外。
 ---
 
 # Atomic Commit

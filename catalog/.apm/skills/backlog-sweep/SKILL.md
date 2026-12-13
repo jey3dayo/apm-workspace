@@ -2,7 +2,7 @@
 name: backlog-sweep
 description: >-
   todo.txt・計画・issue・レビュー指摘など複数箇所の残作業全体を消化する依頼（「backlog を回して」）。
-  一覧にまとめて組み込み Worker に継続的に振り分ける。常駐 pane プールは指示時のみ。
+  一覧にまとめて組み込み Worker に継続的に振り分ける。T3 スレッドで並列 Worker を立てる場合は `t3-stack` を使う。
   単一タスクは `orchestrator-worker`。
 ---
 

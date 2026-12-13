@@ -1,8 +1,8 @@
 ---
 name: orchestrator-worker
 description: >-
-  高級モデルのセッションで実装依頼（implement/fix/refactor/test/migrate、「実装して」「直して」）を
-  受けたら自分で書かず Worker に委譲し、差分を検証する。委譲判定、Steward の自答・handoff 判断、
+  実装依頼（implement/fix/refactor/test/migrate、「実装して」「直して」）で委譲条件を満たす
+  場合に Worker へ委譲し、差分を検証する（1ファイル軽微修正は自対応）。委譲判定、Steward の自答・handoff 判断、
   他スキルも参照する model tier 表の正本。
 ---
 

@@ -3,7 +3,7 @@ name: todo-changelog-ops
 description: >-
   Route work to todo.txt, issues, docs, or TODO.md. Maintain TODO.md/CHANGELOG.md by adding,
   closing, pruning, moving landed work, or setting up tracking. Release version sections
-  belong to the release workflow. `docs-manager` validates. `docs-review` checks drift.
+  belong to the release workflow. `docs-manager` validates (when installed). `docs-review` checks drift.
 ---
 
 # TODO / CHANGELOG Ops
