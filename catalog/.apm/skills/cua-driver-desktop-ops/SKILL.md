@@ -5,7 +5,8 @@ description: Cua Driver で承認カード以外の macOS GUI を操作すると
 
 # Cua Driver デスクトップ操作
 
-承認カードの判定・クリックにはこのスキルを使わず、[cua-driver-approval](../cua-driver-approval/SKILL.md) の要件を満たす専用セッションに任せる。
+承認カードの検査・クリックは [承認専用セッション](../cua-driver-approval/SKILL.md#承認セッションの分離) に任せる。
+一般 GUI 用の manifest では、自分の承認カードを操作できるウィンドウを対象から外す。分離できなければ MCP を有効にしない。
 それ以外の GUI 操作には、`cua-driver skills install` で導入済みの公式パック `cua-driver` を使う。共通の操作手順は公式の `SKILL.md` と `MACOS.md` を参照する。
 対象の制限と AX 観測の基本は承認スキルの [bounded manifest](../cua-driver-approval/SKILL.md#bounded-manifest) と [AX 観測](../cua-driver-approval/SKILL.md#ax-観測) を参照する。
 Live2D Cubism Editor を操作するときは [ダイアログとメニューの実測メモ](references/cubism-editor.md) も読む。
