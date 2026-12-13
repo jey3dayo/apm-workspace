@@ -11,5 +11,5 @@ Bundle ID は `com.live2d.cubism.CECubismEditorApp`。ボタンの位置は照�
 
 - スタート画面で「FREE版として起動」を選ぶと「確認」ダイアログが開く。OK は右側にある。
 - 「モデル設定」は左が Cancel、右が OK。この OK は Computer Use の `click_element` でも押せた。
-- 「ホーム」（WebView）がフォーカスを奪うことがある。前面操作の許可を得てから、`raise` 付きの `activate` でメインウィンドウを前面化する。
+- 「ホーム」（WebView）がフォーカスを奪うことがある。実測環境では別ツールの `raise` 付き `activate` でメインウィンドウを前面化した。Cua Driver では背面入力の不達を確認し、許可を得たうえで本体の前面操作手順に従う。
 - 保存、すべて選択、ダイアログを開く操作には Computer Use の `menu` が使えた。
