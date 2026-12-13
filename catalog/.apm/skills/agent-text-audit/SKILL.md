@@ -38,7 +38,7 @@ byte size, bucket, evidence, candidate check or `N/A`, and rationale.
 
 Use exactly one bucket per claim:
 
-- `Restates`: verifiable from one source or command. Record source path/line at current `HEAD` or the command and result; keep concise navigation pointers.
+- `Restates`: repeats an existing fact discoverable from a single source file or command. Record source path/line at current `HEAD` or the command and result; keep concise navigation pointers.
 - `Mechanically enforceable`: verifiable by lint, type/compiler check, test, or CI. Record destination, expected coverage, and rationale.
 - `Irreducible judgment call`: depends on policy, trade-off, or load-bearing setup not recoverable from executable sources. Record why; run verifiable setup commands read-only and record results. Keep unverifiable notes marked unresolved.
 

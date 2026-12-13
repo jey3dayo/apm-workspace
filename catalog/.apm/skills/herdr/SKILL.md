@@ -27,7 +27,7 @@ description: >-
 
 - prefix-first: 直接バインド以外は `prefix+` 必須（プレーン印字キー単独禁止）。直接バインドは `ctrl+alt` 系を推奨し、配列併記可（`["prefix+n", "ctrl+alt+]"]`）
 - 例外: `navigate_workspace_*` / `navigate_pane_*` は navigate-mode 専用でプレーンキー可（`prefix+`, `esc`, `enter`, `tab`, `shift+tab`, `left`, `right`, 無修飾 `1`–`9` 不可）
-- インデックスは `prefix+1..9`（legacy `[keys.indexed]` 不使用）、解除は `""`。既定を上書きするなら元アクションを退避する。copy mode にも prefix が効くため、`ctrl+b` を page-up に使う場合は別 prefix を選ぶ
+- インデックスは `prefix+1..9`（legacy `[keys.indexed]` 不使用）、解除は `""`。既存デフォルト上書き時は元アクション退避を検討。copy mode にも prefix が効くため、`ctrl+b` を page-up に使う場合は別 prefix を選ぶ
 - 記法: `ctrl+a` / `shift+n` / `alt+1` / `cmd+k`。JIS の `¥` は `|` でなく `¥`（U+00A5）
 
 ## Custom command keybindings

@@ -12,7 +12,7 @@ Audit Claude Code transcripts for routing errors, attention competition, and cov
 
 ### Step 0: Decide Language and Scope (No Prompting)
 
-Before collecting transcripts, set report language to conversation language (Japanese default) and tell every sub-agent to write all human-readable fields (`health_assessment`, `detail`, `reason`, `suggested_fix`, etc.) in it. Default scope is current project (`--cwd "$(pwd)"`); use cross-project `all` only when explicitly requested.
+Before collection, decide and state both report language and scope. Use the conversation language (Japanese default), and tell every sub-agent to write all human-readable fields (`health_assessment`, `detail`, `reason`, `suggested_fix`, etc.) in it. Scope defaults to current project (`--cwd "$(pwd)"`); use cross-project `all` only when explicitly requested.
 
 ### Step 1: Workspace Setup
 

@@ -31,6 +31,6 @@ For `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, and similar suppressions
 
 Read nearby code before judging a keep claim. If unclear, trace the named symbol/call and/or run `/why` from the **why** skill. Keep foreign behavior only when its exception is proven on a current live path; flag our-code surprises for reshaping.
 
-Delete in-scope comments/suppressions. Do not change application code; only flag exact reshape targets `MUST KILL`.
+Delete only in-scope comments/suppressions that do not meet a keep exception. Do not change application code; only flag exact reshape targets `MUST KILL`.
 
 Report touched files, deletion count, each in-scope `MUST KILL` target on one line, and skips. Do not invent findings.

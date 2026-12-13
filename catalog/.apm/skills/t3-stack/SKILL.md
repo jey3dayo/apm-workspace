@@ -1,7 +1,7 @@
 ---
 name: t3-stack
 description: >-
-  T3 Code で Mac 上の Claude Code / Codex thread に task を委譲し、文脈連携・引継ぎ・再作成する手順。
+  T3 Code で Mac 上の Claude Code / Codex thread に coding task を委譲し、文脈連携・引継ぎ・再作成する手順。
   外部担当bot の T3 MCP 起動と worker 共通規則。steward 運営は `t3-steward`、委譲判定/tier は `orchestrator-worker`。
 ---
 

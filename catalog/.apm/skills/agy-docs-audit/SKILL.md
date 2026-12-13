@@ -33,5 +33,5 @@ Use headless `agy -p` for a read-only docs sweep. Treat findings as unverified; 
 
 ## Guardrails
 
-- Findings are candidates, not facts. In public repos, strip company/product/repository names from `agy` output before putting it in a PR or file.
+- Findings are candidates, not facts. In public repos, follow that repo's rule against company names (products/repositories) and strip them from `agy` output before putting it in a PR or file.
 - Never delegate commit, push, or branch operations to `agy`.

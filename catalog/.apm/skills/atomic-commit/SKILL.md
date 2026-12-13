@@ -5,8 +5,8 @@ context: fork
 agent: general-purpose
 background: false
 description: >-
-  「コミット」「最小単位でコミット」「atomic commit」、未コミット変更整理、commit+push
-  （分割のみ。本スキルは push しない）、dotenvx-managed `.env*` を含む計画に使う。
+  「コミット」「最小単位でコミット」「atomic commit」、未コミット変更整理、dotenvx-managed
+  `.env*` を含むコミット計画、commit+push 依頼（分割のみ。本スキルは push せず、呼び出し元が実行）に使う。
   push 単独、PR 作成、branch 作成は対象外。
 ---
 

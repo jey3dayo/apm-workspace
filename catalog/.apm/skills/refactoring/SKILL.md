@@ -25,7 +25,7 @@ Run applicable tracks in parallel; for broad changes dispatch via `references/pa
 Mark unrun tracks `not run`.
 
 - Critical: `react-doctor` errors plus similarity 95%+; DB/query/transaction logic in UI/route/feature when a repository owner exists.
-- High: `react-doctor` warnings or similarity 90–95%; duplicated schema/`Result`/error conversion outside owner; in-scope mutation real gaps require adversarial tests before consolidation.
+- High: `react-doctor` warnings or similarity 90–95%; duplicated schema/`Result`/error conversion outside owner; add adversarial tests for in-scope mutation real gaps before moving or consolidating.
 - Low: similarity 87–90%; test/mock/seed/migration/thin-wrapper boundary exceptions.
 
 Summarize scores/counts, triaged subagent findings (`do-now`/`accept`/`next`/`park`/`reject`), priorities, and immediate/planned/future scope counts.

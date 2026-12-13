@@ -48,7 +48,7 @@ Layer priority: Skill > Agent > Command > Rules/Steering > Docs. Assign one narr
 - `private` (`private-skills/.apm/skills/<id>/`): machine-local/unpublishable overlay, gitignored here and tracked privately; place manually in `~/.apm/skills/`.
 - `manual` (`manual-skills/.apm/skills/<id>/`): upstream packaging failures only.
 
-If unclear, start in a named consumer repo's `repository-local` lane; if none, record a candidate without installing. For repo-local `apm.yml`, include every active runtime in `targets:` (`[codex]` skips `.claude/skills/`); add `claude`/`agent-skills`, rerun `apm install`, and verify `.claude/skills/<id>`.
+If unclear, start in a named consumer repo's `repository-local` lane; if none, record a candidate without installing. For repo-local `apm.yml`, confirm `targets:` includes every active runtime. For example, if the repo also uses Claude but `[codex]` omits it, add `claude`/`agent-skills`, rerun `apm install`, and verify `.claude/skills/<id>`.
 
 ## Migration Gate
 
