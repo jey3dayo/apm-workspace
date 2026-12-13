@@ -14,5 +14,5 @@ The authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`) is the source
 ## Task Tracking
 
 - Unfinished work: `todo.txt` (`TODO_FILE=todo.txt tuxedo`); completed internal tasks: `done.txt`.
-- Decision history: indexed by `docs/package-decisions.md`. Code history: git log. Local plans: gitignored `plans/`.
+- Decision history: indexed by [docs/package-decisions.md](docs/package-decisions.md). Code history: git log. Local plans: gitignored `plans/`.
 - Do not introduce `CHANGELOG.md` or recreate `TODO.md` for active work.

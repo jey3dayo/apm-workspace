@@ -9,21 +9,24 @@ description: AI collaboration guide shared by every repository
 ## 正本スキル
 
 - 実装・修正・リファクタ・テスト追加・移行の前に `orchestrator-worker` を読み、高級モデルは自実装しない（Worker 起動時を除く）。検証粒度（DoD）・独立レビュー・出荷・並行セッションも同スキルに従う
-- 開発原則（diff の整え方）は `polish`、commit は `atomic-commit`、PR 作成は `file-pr`、PR の指摘対応・マージ前確認は `pr-followup`、他者 PR のレビュー提出は `pr-review-submit`、worktree は `git-worktree`、MCP・スキル配置は `apm-usage`
+- 開発原則（diff の整え方）は `polish`、commit は `atomic-commit`
+- PR 作成は `file-pr`、PR の指摘対応・マージ前確認は `pr-followup`、他者 PR のレビュー提出は `pr-review-submit`
+- worktree は `git-worktree`、MCP・スキル配置は `apm-usage`
+
+詳細手順は各スキルを参照し、このガイドへ転記しない。
 
 ## 停止・確認ポリシー
 
 実作業の明示依頼（「実装して」「直して」「進めて」等）は追加承認を待たず実装・検証・報告まで進める。次の場合のみ停止・確認する。
 
 - 破壊的操作、データ削除、履歴改変、外部公開、費用発生
+  - ただし実作業依頼では、`full-stop` 許可範囲（自分が owner で fork でない repo への commit / push / PR 作成）を常設依頼とし、この範囲は「外部公開」の停止条件に当てない。マージと他 repo への commit / push / PR は依頼時のみ。
 - UX・互換性が大きく変わる仕様判断、大規模設計変更、依存追加、永続データ構造・セキュリティ境界の変更
 - 既存ユーザー変更との衝突で優先判断不能
 - 権限・認証・秘密情報・外部サービス状態の不足
 - 同一アプローチで 3 回失敗（試行・失敗理由・代替案を報告して停止）
 
 読み取り依頼（「レビューして」「確認して」等）は分析と報告で完了とし、未依頼の cherry-pick / commit / push / branch 削除 / GitHub pending review 削除はしない（pending review 再作成時は削除前に本文保全）。
-
-実作業依頼では `full-stop` 許可範囲（自分が owner で fork でない repo への commit / push / PR 作成）を常設依頼とし、「外部公開」停止条件に当てない。マージと他 repo への commit / push / PR は依頼時のみ。
 
 `main` / `master` 上と他者作成の未コミット変更があるツリーでは、`git restore` / `git checkout --` / `git reset --hard` 等の作業ツリー破棄・復元を行わない（まず `git status --short` で確認しユーザー確認）。
 
