@@ -1,35 +1,32 @@
 ---
 name: mutation-testing-audit
 description: >-
-  User-invoked only (`/mutation-testing-audit`). Audit pure-logic test quality in TypeScript/
-  Vitest with `@mizchi/mutator`: classify survivors, add adversarial tests, and clear targeted
-  survivors（「ミューテーションテスト」「mutation testing」「テスト品質の監査」）. Not for
-  UI/jsdom or CI gates.
+  User-invoked only (`/mutation-testing-audit`). Audit pure-logic TypeScript/Vitest test quality
+  with `@mizchi/mutator`: classify and clear targeted survivors, add adversarial tests（「ミューテーションテスト」
+  「mutation testing」「テスト品質の監査」）. Not for UI/jsdom or CI gates.
 disable-model-invocation: true
 ---
 
 # Mutation Testing Audit
 
-Spot-audit pure-logic test quality to close real behavioral gaps — not to chase scores or run in CI.
+Spot-audit pure-logic tests; do not chase scores or add this to CI.
 
 ## Preconditions & Setup (Throwaway Worktree — Never Commit Setup)
 
-- Vitest 5 recommended (4.1 verified), Node 24+, fast machine. On slow/shared-CPU machines, run serially and use a mutator-only Vitest config with raised `testTimeout`/`hookTimeout` (e.g. 60s) so baseline tests do not fail before mutants run.
-- `pnpm add -D @mizchi/mutator` (if `minimumReleaseAge` rejects it, add to `minimumReleaseAgeExclude` in the throwaway worktree only — never commit). Add `.mutator/` to `.gitignore`, create `mutator.config.ts` (`include`, `excludedMutators: ["StringLiteral"]`, `reporters: ["text", "json"]`), and run `pnpm exec mutator` (no `run` subcommand).
-- Judge long-run progress by run log / report timestamps, not process-name grep (wrapper shells stay matched after aborts).
-- Target selection: 2–4 pure-logic files with unit tests (sorting, classification, date math, URL parsing, state derivation; ~300 mutants ≈ 4–6 min on fast laptop). Skip UI/jsdom/rendering tests.
+- Use Vitest 5 (4.1 verified), Node 24+, and a fast machine. On slow/shared CPU, run serially with a mutator-only Vitest config and raised `testTimeout` / `hookTimeout` (e.g. 60s).
+- In a throwaway worktree: `pnpm add -D @mizchi/mutator`; if `minimumReleaseAge` blocks it, add to `minimumReleaseAgeExclude` there only. Add `.mutator/` to `.gitignore`; create `mutator.config.ts` with `include`, `excludedMutators: ["StringLiteral"]`, and `reporters: ["text", "json"]`; run `pnpm exec mutator` (no `run`). Never commit setup.
+- Track long runs by log/report timestamps, not process-name grep (aborted wrapper shells may remain matched).
+- Select 2–4 tested pure-logic files (e.g. sort, classification, date math, URL parsing, state derivation); ~300 mutants takes 4–6 min on a fast laptop. Skip UI/jsdom/rendering.
 
 ## Classification & Adversarial Tests
 
-Statuses: `Killed` / `Survived` / `Timeout` (counts as detected; note load-sensitive timeouts) / `CompileError` (excluded from denominator). Classify every survivor:
+Classify every mutant: `Killed`, `Survived`, `Timeout` (detected; note load-sensitive timeouts), or `CompileError` (excluded from denominator).
 
-- Real gap: observable behavior changes without test failure → write adversarial test naming the concrete bug caught:
-  - Make stages disagree (fixtures where the tested comparator/branch is the only decider); test both normal and reversed input orders.
-  - Pin boundaries with equal values in distinct representations (e.g. UTC offsets for `>` vs `>=`); separate empty/whitespace/invalid error-type contracts.
-- Equivalent: prove from code why no input distinguishes it (downstream fallback, always-true condition, redundant comparator stage, general path reproducing early return) and document in the brief without writing score-chasing tests.
-- Regex / parser mutants that look equivalent: never settle by reading alone — diff original vs mutated code over a 100+ input corpus (valid, boundary, garbage). One discriminating input promotes it to a real gap.
+- Real gap: changed observable behavior passes tests. Add an adversarial test naming the caught bug: make stages disagree so only the target comparator/branch decides, and test normal/reversed order; pin `>`/`>=` boundaries with equal values in distinct representations (e.g. UTC offsets); distinguish empty, whitespace, invalid inputs and error types.
+- Equivalent: prove why no input distinguishes it (downstream fallback, always-true condition, redundant comparator stage, or general path reproducing an early return). Record the proof; do not add score-chasing tests.
+- Regex/parser mutants that seem equivalent require comparing original and mutated code over 100+ valid, boundary, and garbage inputs. One discriminating input makes it a real gap.
 
 ## Loop & Reporting
 
-1. Trial run → classify → add test-only PR (keep production code unchanged; report redundant code separately) → full re-run until targeted survivors reach 0 (on slow machines, substitute per-mutant manual red/green verification and record per cluster).
-2. Report before/after score with machine conditions (CPU class, Timeout count), survivor classification table, killing tests, and documented equivalents.
+1. Trial → classify → add a test-only PR (leave production code unchanged; report redundant code separately) → rerun until targeted survivors are 0. On slow machines, use per-mutant manual red/green checks and record each cluster.
+2. Report before/after score and machine conditions (CPU class, timeout count), survivor classifications, killing tests, and documented equivalents.

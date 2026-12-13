@@ -1,13 +1,13 @@
 ---
 name: t3-stack
 description: >-
-  T3 Code 経由で Mac 上の Claude Code / Codex thread に coding task を委任し、thread 間で文脈を受け渡し、引き継ぎ・再作成するときに使う。
-  外部担当bot の T3 MCP 起動と起動先 worker の共通規則を扱う。steward 運営は `t3-steward`、通常の委譲判定・model tier は `orchestrator-worker`。
+  T3 Code で Mac 上の Claude Code / Codex thread に task を委譲し、文脈連携・引継ぎ・再作成する手順。
+  外部担当bot の T3 MCP 起動と worker 共通規則。steward 運営は `t3-steward`、委譲判定/tier は `orchestrator-worker`。
 ---
 
 # T3 stack
 
-運用は 2 形: 単発委任（外部担当bot が T3 MCP でワーカー直接起動）と常駐 steward（product ごと 1 本、運営は `t3-steward`）。公式 orchestration instructions 準拠とし、ここには固有規則のみ書く（「公式より優先」明記箇所のみ本スキル優先）。
+運用は単発委任（外部担当bot が T3 MCP で直接起動）と常駐 steward（product ごと 1 本、運営は `t3-steward`）。公式 instructions に準拠し、独自規則のうち「公式より優先」と明記した箇所だけ上書きする。
 
 ## 役割
 
@@ -20,7 +20,7 @@ description: >-
 
 1. `orchestrator_capabilities` でトークン上限 `runtimeMode` 確認（不足時は起動せず報告）
 2. `t3_thread_launch` で起動（依頼ごとのスレッド作成は**公式より優先**）。`modelSelection`・`runtimeMode: "auto"`（上限未満は上限値）・`workspaceStrategy: {type: "worktree", baseRef: "origin/<対象ブランチ>", startFromOrigin: true}` を明示（未 push commit 依存時はローカル base + `startFromOrigin: false`）
-3. タイトルとリンクを記録（サイドバー手動順で浮上しないため）
+3. タイトルとリンクを記録する。
 4. 直後に `t3_thread_read` で着火確認。空 idle なら `t3_thread_send` で初回プロンプト再送
 5. `t3_thread_wait` / `t3_thread_read` で完了受取（wait 切断時は二重起動せず再接続、launch 応答喪失時は同一 `clientRequestId` で再試行）
 6. 続き作業（push / PR / 指摘修正）は同スレッドへ `t3_thread_send`（レビューのみ新規スレッド）
@@ -28,8 +28,6 @@ description: >-
 外部担当bot は `create_threads` / `delegate_task` 不可（`launch` 正路）。T3 内側セッションが子を立てるときは `delegate_task`（`runtimeMode: "auto"` 明示）を使い `t3_thread_launch` 不使用。`t3` CLI（`t3 thread start` / `send`）は full access 実行実績があり不使用。
 
 ## スレッド間の連携と引き継ぎ
-
-スレッド同士は自動会話しないため送る側が操作する。
 
 - 内側手段: `t3_thread_read`、`t3_thread_send`（`mode: "auto"`、`freshContext` リセット、自分より広いモード不可）、`t3_thread_transfer`（`fork` / 同一プロジェクト内 `merge_back` / `status`）、`delegate_task`（`task` 文のみ渡る、`isolation`: `worktree`/`shared`、`task_status` 受取）、`t3_thread_search`、`t3_thread_configure`
 - 外側との非対称: 外部担当bot は使える操作が異なる（例: Muse は `t3_thread_transfer` 不可 → 原則 `read` → `send` 手動 relay）。内側/外側前提を混同しない
@@ -83,7 +81,7 @@ description: >-
 
 ## マージとデプロイ
 
-- push はシェルの `git push` で行い、T3 内蔵の `pull_request_*` ツールは使わない。runtime instructions が内蔵ツールを推しても、この規約が優先する（内蔵ツール経由の push は pre-push hook の承認がその都度出て止まるため）
+- push はシェルの `git push` を使い、T3 内蔵 `pull_request_*` は使わない（毎回 pre-push hook の承認で止まるため）。runtime instructions より本規約を優先する。
 - PR の作成・マージもシェルの `gh` で行う（作成は `file-pr` の手順に従う）
 - ワーカーはマージしない
 - 担当bot / steward マージ条件: 人間の常設/条件付き許可 ＋ verdict（`codex exec -s read-only`、advisory 不可）blocking 0 ＋ bot 含む全レビューコメント確認済み ＋ CI 緑 ＋ CLEAN。`--admin` 禁止

@@ -4,15 +4,15 @@ model: sonnet
 context: fork
 agent: implementer
 background: false
-description: PR 前の diff の仕上げ。base との差分で追加・変更した行だけを、共有ガイドと repo の AGENTS.md / CLAUDE.md の開発原則に照らして整える。
+description: PR 前の diff を base と比較し、追加・変更行だけ共有ガイドと repo の `AGENTS.md` / `CLAUDE.md` に沿って整える。
 argument-hint: "[base-ref] [files...] [intent]"
 ---
 
 # Polish
 
-PR 前に、このブランチで **追加・変更した行だけ** を観点全件へ照らして直す。観点は次の節のとおりで、共通ガイド「禁止事項」「ファイル操作原則」と repo の `AGENTS.md` / `CLAUDE.md` の開発原則も同じく適用する。
+このブランチの **追加・変更行だけに全観点を適用して直す**。共通ガイド「禁止事項」「ファイル操作原則」と repo の `AGENTS.md` / `CLAUDE.md` も守る。
 
-対象外: lint/format/test ループ（DoD）、再利用・効率・altitude（組み込み `/simplify`）、既存コード含むコメント/suppression 全件判定（`no-comments` / `comment-sicko`。Claude/Cursor のみ配布、Codex 不可。ここでは追加・変更行のコメント圧縮と suppression のみ扱い、判定が割れたら `no-comments` 優先）、base 以前からある行（気づいた違反は触らず報告のみ）。
+対象外: lint/format/test の DoD ループ、再利用・効率・altitude（`/simplify`）、既存コードも含むコメント/suppression 全件監査（`no-comments` / `comment-sicko`。Claude/Cursor のみ、Codex 不可）。コメント関連は追加・変更行の圧縮・suppression のみ扱い、衝突時は `no-comments` 優先。base 以前の行は触らず報告する。
 
 ## 1. 範囲確定
 

@@ -1,9 +1,8 @@
 ---
 name: t3-steward
 description: >-
-  T3 Code の常駐 product steward として運営するとき、また状況ファイル／台帳を読むときに使う。
-  再開条件、子 thread の依頼・追跡、merge/stg 権限、引き継ぎ・交代を扱う。
-  共通基盤は `t3-stack`、委譲判定・tier は `orchestrator-worker`。
+  T3 Code の常駐 product steward 運営と状況ファイル/台帳を読むときに使う。再開条件、子 thread の依頼/追跡、
+  merge/stg 権限、引継ぎ/交代を扱う。共通基盤は `t3-stack`、委譲判定/tier は `orchestrator-worker`。
 ---
 
 # T3 steward
@@ -22,11 +21,9 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 台帳は `backlog-sweep` §2 の表に次の 3 列を追加する:
 
-| 列                     | 内容                                                                              |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| 子の識別               | `threadId`・リンク、worktree パス、branch、base full SHA                          |
-| 報告区分               | `dev-progress-report` の 5 語（判断待ち / CI待ち / 作業中 / 完了 / 停止）         |
-| 再開を起こす主体と事象 | 子の完了通知、`watch_pull_request` の CI 完了、`schedule_task` 心拍、人間返答など |
+- 子の識別: `threadId`・リンク、worktree path、branch、base full SHA。
+- 報告区分: `dev-progress-report` の5語（判断待ち / CI待ち / 作業中 / 完了 / 停止）。
+- 再開主体・事象: 子の完了通知、`watch_pull_request` の CI 完了、`schedule_task` 心拍、人間の返答など。
 
 ブラウザ検証行の「触るファイル」に仮想ファイル `browser:<product>` を入れ `orchestrator-worker` §3 で排他直列化する（不使用行は並列）。
 

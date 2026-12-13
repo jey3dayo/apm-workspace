@@ -1,11 +1,11 @@
 ---
 name: ci-stability-hooks
-description: "Use when adding or reviewing Lefthook/pre-commit/pre-push gates so local hooks predict CI failures. Not for mise tasks (`mise`) or failing checks (`gh-fix-ci`)."
+description: >-
+  Add/review Lefthook, pre-commit, or pre-push gates that predict CI failures.
+  For mise tasks use `mise`; for failing checks use `gh-fix-ci`.
 ---
 
 # CI Stability Hooks
-
-Use the repository's existing quality checks.
 
 ## 1. Read Contract & Inventory Gates
 

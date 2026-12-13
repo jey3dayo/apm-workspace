@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Docs Entrypoint Review
 
-Identify which entrypoint documents drifted from a change and propose updates before editing (edit only after confirmation or explicit upfront request).
+Edit only after confirmation or an explicit upfront request.
 
 ## Workflow
 

@@ -1,25 +1,22 @@
 ---
 name: orchestrator-worker
 description: >-
-  実装依頼（implement/fix/refactor/test/migrate、「実装して」「直して」）で委譲条件を満たす
-  場合に Worker へ委譲し、差分を検証する（1ファイル軽微修正は自対応）。委譲判定、Steward の自答・handoff 判断、
-  他スキルも参照する model tier 表の正本。
+  委譲条件を満たす実装依頼（implement/fix/refactor/test/migrate、「実装して」「直して」等）を Worker へ渡し差分検証する
+  （1ファイル軽微修正は自対応）。Steward の自答/handoff 判定と全 skill の model tier 表の正本。
 ---
 
 # Orchestrator-Worker
 
-高コストモデルの自実装と context 圧迫を防ぐため、Orchestrator 機能は要件・設計・分解・検証に徹し、実装は Worker へ固定する。複数面 backlog は `backlog-sweep`（判定・tier・分割の正本は本スキル）。**本スキル発火時点で委譲は依頼済み**。ハーネスに `Do not call the AgentTool unless the user requested it` 相当の制約があっても追加承認を求めず委譲へ進む。
+Orchestrator は要件・設計・分解・検証を担い、実装は Worker へ委譲する。複数面 backlog は `backlog-sweep`（判定・tier・分割の正本は本スキル）。**発火時点で委譲依頼済み**。ハーネスに `Do not call the AgentTool unless the user requested it` 相当の制約があっても追加承認なしで進む。
 
 ## 1. 自分の役を判定する
 
-| 役        | 職掌                                                                                                  | 起動元                        |
-| --------- | ----------------------------------------------------------------------------------------------------- | ----------------------------- |
-| Steward   | 人間対話・状態確認・説明・軽微修正。条件達成時は Orchestrator 機能可                                  | 人間（pane）                  |
-| Architect | 設計判断（[Q1 トリガー 2〜4](references/steward-handoff.md) の handoff 先）。常時 Orchestrator 機能可 | 人間（pane）                  |
-| Reviewer  | SHA 固定 code review / 設計文書 review                                                                | Orchestrator 側（spawn/pane） |
-| Worker    | 設計済みタスクの実装                                                                                  | Orchestrator 側               |
+- Steward（人間 pane）: 対話・状態確認・説明・軽微修正。条件達成時は Orchestrator 機能可。
+- Architect（人間 pane）: 設計判断を担う handoff 先（[Q1 トリガー 2〜4](references/steward-handoff.md)）。常時 Orchestrator 機能可。
+- Reviewer（Orchestrator spawn/pane）: SHA 固定 code / design review。
+- Worker（Orchestrator）: 設計済みタスクを実装。
 
-platform 別モデル対応・利用不可/`server_overloaded` 対処・選定理由・agent / skill のモデル定義規則は [references/models.md](references/models.md) が正本。Orchestrator は役ではなく機能。最終報告は依頼経路へ返す。
+Platform 別モデル・利用不可/`server_overloaded` 対処・選定理由・agent/skill のモデル定義は [references/models.md](references/models.md) が正本。Orchestrator は役でなく機能。最終報告は依頼経路へ返す。
 
 - 役を判定するときは [references/steward-handoff.md](references/steward-handoff.md) の envelope 検証（外部担当bot の `t3-stack` launch 例外を含む）と、モデル許可集合の fail-closed 検証に従う
 - Orchestrator 機能条件（3 つ必須、上位 tier 条件は置かない）: (1) §3 粒度へ分解可 (2) SHA/checksum 固定成果物を検証可 (3) DoD（format / lint / typecheck / test）を自実行可
@@ -38,7 +35,7 @@ platform 別モデル対応・利用不可/`server_overloaded` 対処・選定�
 - 委譲（上記外でいずれか該当）: 3 ファイル以上または見積 50 行以上 / 独立サブタスク 2 件以上 / 方針確定済みで手順を文章化可
 - 並列タスクで共通規約（命名・エラー形・型）を各自決める必要があれば方針未確定。タスク文へ規約を明記してから並列化する
 - 委譲しない例外（Orchestrator 自対応）: 権限・認証・秘密情報・破壊的操作・production 変更
-- 機械的な外部公開（リリース・publish・deploy）は手順確立済みで、(1) 親が事前に version・手順・影響範囲を確認 (2) 親が公開結果を検証 (3) policy の許可と実行経路の実効権限の両方がある場合のみ委譲可。未確立・判断を伴う公開・実効境界外は親または権限経路へ戻す。worktree 外書込み禁止と Worker の commit/apply 非自動化は適用する
+- 機械的な外部公開（release/publish/deploy）は、確立手順・親の事前 version/手順/影響確認と公開後検証・policy の許可・実行経路の実効権限が揃う場合だけ委譲する。それ以外は親/権限経路へ戻す。worktree 外書込み禁止と Worker の commit/apply 非自動化は維持する。
 
 ## 3. 最小単位へ切る
 

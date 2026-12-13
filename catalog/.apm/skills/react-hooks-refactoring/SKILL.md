@@ -1,30 +1,30 @@
 ---
 name: react-hooks-refactoring
 description: >-
-  Decide whether React hooks or `useEffect` are needed, choose or refactor them.
-  Covers render-time values, key resets, URL state, Effect anti-patterns,
-  React 19 Actions (`useOptimistic`/`useActionState`/`useFormStatus`),
-  `use`/Suspense, `useEffectEvent`, state/Suspense placement, Compiler memoization, and the
-  recommended `eslint-plugin-react-hooks` gate. General orchestration is `refactoring`.
+  Decide whether React hooks/`useEffect` are needed, choose or refactor them. Covers render values,
+  key resets, URL state, Effect patterns, `useOptimistic`/`useActionState`/`useFormStatus`,
+  `use`/Suspense, `useEffectEvent`, state placement, Compiler memoization, and
+  `eslint-plugin-react-hooks`. General orchestration: `refactoring`.
 ---
 
 # React Hooks Refactoring
 
-どの hook を使うか／そもそも hook が要るかを決める判断基準（API 正本は react.dev、性能規則は `react-best-practices`、変更後診断は `react-doctor`）。最初に `package.json` / lockfile で React と `eslint-plugin-react-hooks` の版を確認する（`useOptimistic`/`useActionState`/`useFormStatus`/`use` は React 19.0+、`useEffectEvent` は 19.2+）。
+API source is `react.dev`; use `react-best-practices` for performance rules and `react-doctor` after changes. Read `package.json` and lockfile first: React 19.0+ provides `useOptimistic`, `useActionState`, `useFormStatus`, `use`; `useEffectEvent` requires 19.2+.
 
 ## 判断の順序（上から当てはめ、最小を選ぶ）
 
-1. **state を作らない**: props/state から計算できる値 → **レンダー中に計算** / prop 変化で子の state 全リセット → **`key`** / 共有・リロード・戻るで復元したい UI 状態 → **URL（search params）**
-2. UI state / 優先度: 独立した画面値 → `useState` / 複数値の一括純粋更新 → `useReducer` / 自分が起こす更新の低優先化・Action pending → `useTransition`（制御 input の値には使わない）/ 受け取った値による重い描画だけ遅らせる → `useDeferredValue`（要求回数削減はデバウンス、Compiler 無効時は重い子を `memo` で包む）
-3. 非同期・フォーム・購読・参照: 楽観 UI → `useOptimistic` / フォーム結果・エラー・pending → `useActionState` / `<form>` 子の pending → `useFormStatus` / 外部ストア・ブラウザ API 購読 → `useSyncExternalStore`（`getSnapshot` は変化無しで同一参照を返す）/ 描画に使わない値・DOM → `useRef`（レンダー中の読み書き禁止）/ キャッシュ済み Promise・context → `use` / 外部システム同期のみ → `useEffect`（理由コメント付き。書く前に [references/effect-and-async.md](references/effect-and-async.md) のチェックリスト全件を通す）
+1. Avoid extra state: derive props/state during render; reset child state on prop change with `key`; use URL search params for UI state shared across reload/back.
+2. UI state and priority: `useState` for independent values, `useReducer` for grouped pure updates, `useTransition` to lower the priority of updates you initiate/track Action pending (not controlled input), `useDeferredValue` for expensive rendering (debounce to reduce requests; without Compiler, memoize the expensive child).
+3. Async, forms, subscriptions, refs: `useOptimistic` for optimistic UI; `useActionState` for form result/error/pending; `useFormStatus` for nested form pending; `useSyncExternalStore` for external stores/browser APIs (unchanged `getSnapshot` must return the same reference); `useRef` for non-render values/DOM (never read/write during render); `use` for cached Promise/context.
+4. Use `useEffect` only to sync external systems, with a reason comment; first pass every checklist item in [references/effect-and-async.md](references/effect-and-async.md).
 
 ## 設計とメモ化
 
-- state は最も近い共通の親に置き、同期したい 2 state は 1 つにまとめる。選択状態はオブジェクトでなく ID を持ちレンダー中に引く。サーバー由来データは state へ複製せずキャッシュ層・SC・loader を正本にする。
-- Suspense 境界は「同時に出てほしい単位」で分け Error Boundary と組で設計する。表示済み内容を fallback に戻したくない更新は Transition にし、重い描画は小さいコンポーネントに分ける。
-- React Compiler（v1.0+）: 新規コードに `useMemo`/`useCallback`/`memo` を既定で書かない（Effect 依存の精密制御のみ例外）。既存の手書きメモ化はテスト確認なしに消さない。Compiler 無効時は `react-best-practices` の `rerender-*` に従う。
+- Put state in the nearest common parent; combine two states that must stay synchronized. Store selected IDs, derive objects during render. Keep server data in cache/SC/loader, not duplicated state.
+- Place Suspense boundaries around content that should appear together and pair with Error Boundary. Use Transition to avoid reverting shown content to fallback; split expensive rendering into small components.
+- React Compiler v1.0+: do not add `useMemo`/`useCallback`/`memo` by default (except precise Effect dependency control); do not remove existing manual memoization without testing. Without Compiler, follow `react-best-practices` `rerender-*`.
 
 ## 完了条件（lint ゲート）
 
-- `eslint-plugin-react-hooks` 7.x の `recommended`（flat: `reactHooks.configs.flat.recommended`、Compiler 未導入でも `set-state-in-effect`/`refs`/`purity`/`immutability`/`static-components` が効く）で変更ファイル違反 0。
-- 無効化コメント・依存配列削除・`exhaustive-deps` 回避目的の `useEffectEvent` / ref 退避で黙らせず、Effect/state の要否から見直す。plugin 未導入・6.x 以前なら勝手に導入せず提案する。
+- `eslint-plugin-react-hooks` 7.x `recommended` (`reactHooks.configs.flat.recommended`) reports 0 violations in changed files. Compiler is not required for `set-state-in-effect`, `refs`, `purity`, `immutability`, and `static-components` checks.
+- Do not silence issues with disable comments, removed dependency entries, or `useEffectEvent`/ref escapes for `exhaustive-deps`; reconsider whether Effect/state is needed. If the plugin is absent or below 7.x, propose it; do not install it unasked.

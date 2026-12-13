@@ -1,15 +1,15 @@
 ---
 name: pr-followup
 description: >-
-  自分の PR の human/bot review 指摘対応・返信、マージ前の未対応指摘確認、「ready」で draft 解除・reviewer assign に使う
-  （`full-stop` / `full-send` 経由を含む）。他人の PR の review 提出・pending review は `pr-review-submit`。
+  自分の PR の指摘対応/返信、マージ前確認、「ready」で draft 解除・reviewer assign
+  （`full-stop` / `full-send` 含む）。他人の PR review/pending review は `pr-review-submit`。
 ---
 
 # PR フォローアップ
 
-自分の PR に付いた指摘対応・返信・推敲・resolve・引き渡しの規則（スレッド取得と修正自体は `gh-address-comments`、PR 本文用スキルがあれば本文作成・更新はそちら）。
+自分の PR の指摘対応・返信・推敲・resolve・引き渡しを扱う。取得と修正は `gh-address-comments`、PR 本文作成・更新は専用スキルがあればそちら。
 
-指摘対応・返信の依頼、または `full-stop` / `full-send` 経由の起動は、見えている actionable な指摘の全修正・返信・bot resolve の依頼として扱う（確認が必要なのは §1 の「確認待ち」のみ。「指摘を見て」等の読み取り依頼は §1 の仕分け報告で終える）。`full-stop` / `full-send` 経由時は commit/push 後に CI を待たず §3〜§4 を終えて CI 確認へ戻る。
+指摘対応/返信依頼または `full-stop` / `full-send` 経由なら、見える actionable 指摘を全件修正・返信し bot 指摘を resolve する（確認は §1 の「確認待ち」のみ）。「指摘を見て」等の読取依頼は §1 で仕分け報告して終える。full-stop/send 経由は commit/push 後に CI を待たず §3〜§4 を終え、CI 確認へ戻る。
 
 ## 1. 指摘を仕分ける
 

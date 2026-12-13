@@ -1,8 +1,8 @@
 ---
 name: git-worktree
 description: >-
-  Manage Git worktrees (create only with `git wt`): branch isolation, `.worktrees/`
-  layout, parallel work, and create/remove errors. Post-merge cleanup belongs to
+  Create worktrees only with `git wt`; manage branch isolation, `.worktrees/`,
+  parallel work, and create/remove errors. Post-merge cleanup belongs to
   `git-branch-cleanup`.
 ---
 
@@ -18,16 +18,7 @@ Create worktrees only with `git wt` (`git worktree add` is denied, including `--
 
 ## Common Operations
 
-```bash
-git wt                              # list (or --json)
-git wt feature/my-task              # switch or create worktree + branch
-git wt feature/my-task origin/main  # create from start-point
-git wt -b feature/my-task my-task   # explicit branch + dir name
-git wt -m old-name new-name         # rename (-M force)
-git wt -d feature/my-task           # delete (-D force)
-git worktree prune -v               # clean stale metadata after manual dir removal
-./scripts/check-worktree-config.sh  # diagnose config
-```
+See [common `git wt` flags](references/git-wt-and-config.md#common-flags) for list, switch/create, rename, and delete syntax. After manual directory removal, run `git worktree prune -v`; diagnose config with `./scripts/check-worktree-config.sh`.
 
 ## Distribute Env Files After Creation
 

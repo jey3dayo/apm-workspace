@@ -1,13 +1,14 @@
 ---
 name: cccc
 description: >-
-  Measure and triage function-level Cognitive/Cyclomatic Complexity（複雑度） with `cccc`.
+  Measure and triage function-level Cognitive Complexity (SonarSource) and
+  Cyclomatic Complexity with `cccc`.
   Decide whether to adopt it as a report or CI/lefthook gate. Duplicate detection is `similarity`.
 ---
 
 # cccc
 
-`cccc` で関数ごとの Cognitive Complexity（SonarSource 方式）と Cyclomatic Complexity を測り triage する（TS / Rust 混在も 1 バイナリで走査可。v1.8.0 実測）。分割実装は `refactoring` へ渡す。
+`cccc` で関数ごとの Cognitive Complexity（SonarSource 方式）と Cyclomatic Complexity を測って分類する。TS / Rust 混在も1バイナリで走査可（v1.8.0 実測）。分割実装は `refactoring` へ渡す。
 
 ## 実行
 

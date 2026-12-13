@@ -1,10 +1,9 @@
 ---
 name: state-machine-audit
 description: >-
-  User-invoked only (`/state-machine-audit`). Read-only, comprehensive audit of implicit app
-  state machines（「状態遷移の棚卸し」「状態管理がぐちゃぐちゃ」「状態を総点検」）.
-  Use before large refactors or as `project-inventory`'s state track. Routine cleanup belongs
-  to `refactoring`. Pre-PR finishing belongs to `polish`.
+  User-invoked only (`/state-machine-audit`). Read-only comprehensive audit of implicit app state
+  machines（「状態遷移の棚卸し」「状態管理がぐちゃぐちゃ」「状態を総点検」）for large refactors or
+  `project-inventory`. Routine cleanup: `refactoring`; pre-PR finishing: `polish`.
 context: fork
 agent: researcher
 background: false

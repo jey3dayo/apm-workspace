@@ -1,13 +1,13 @@
 ---
 name: tuxedo
 description: >-
-  todo.txt via the `tuxedo` CLI/TUI: add, list, prioritize, complete, archive,
-  `--json` scripting, LAN capture / inbox.txt, and its natural-language dates and rec: syntax.
+  Use the `tuxedo` todo.txt CLI/TUI to add/list/prioritize/complete/archive, script with `--json`,
+  capture via LAN/inbox.txt, and parse natural-language dates and `rec:` syntax.
 ---
 
 # tuxedo
 
-tuxedo は todo.txt 形式を扱う TUI + CLI（Rust 製単一バイナリ、Homebrew tap `webstonehq/tap/tuxedo`）。`tuxedo [FILE]` で TUI、`tuxedo <command>` でワンショット実行。正本ドキュメントは https://github.com/webstonehq/tuxedo の README。
+tuxedo は todo.txt の TUI + CLI（Homebrew tap `webstonehq/tap/tuxedo`）。`tuxedo [FILE]` で TUI、`tuxedo <command>` でワンショット実行。正本ドキュメントは https://github.com/webstonehq/tuxedo の README。
 
 タスクを todo.txt に置くべきか（GitHub Issues / docs / `TODO.md` との使い分け）に迷ったら、`todo-changelog-ops` の「置き場の振り分け」に従う。
 
