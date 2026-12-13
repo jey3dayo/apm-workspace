@@ -3,7 +3,8 @@ name: apm-usage
 description: >-
   APM workspace checkout lane/path and `native:*` 再配布 for skill/agent/rule/MCP edits.
   apm.yml/apm.lock.yaml pins, `apmのバージョンあげて`,
-  global MCP add/change/remove (~/.codex/config.toml, `codex mcp add`/`remove`),
+  global MCP add/change/remove (instead of hand-editing ~/.codex/config.toml or
+  `codex mcp add`/`remove`),
   repo-local apm.yml creation/cleanup（「repo に apm.yml を置いて」
   「この repo におすすめ skill 入れて」「ローカルスキル整理」）, manual-skills/orphaned package
   triage. Skill wording → writing-for-agents.

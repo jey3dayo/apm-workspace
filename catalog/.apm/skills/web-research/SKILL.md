@@ -2,8 +2,8 @@
 name: web-research
 description: >-
   Research public web questions for current facts, comparisons, or X/Twitter signals with
-  cited evidence. Large investigations fan out to parallel subagents. Repo-local Markdown
-  write-ups belong to upstream `research`.
+  cited evidence. Large investigations fan out to parallel subagents. Reading a specific
+  X post by URL/ID/handle belongs to `read-x-posts`.
 ---
 
 # Web Research

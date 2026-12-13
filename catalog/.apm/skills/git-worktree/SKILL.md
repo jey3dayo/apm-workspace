@@ -1,8 +1,9 @@
 ---
 name: git-worktree
 description: >-
-  Manage Git worktrees with `git wt` or `git worktree`: branch isolation, `.worktrees/`
-  layout, parallel work, post-merge cleanup, and create/remove errors.
+  Manage Git worktrees (create only with `git wt`): branch isolation, `.worktrees/`
+  layout, parallel work, and create/remove errors. Post-merge cleanup belongs to
+  `git-branch-cleanup`.
 ---
 
 # Git Worktree Management

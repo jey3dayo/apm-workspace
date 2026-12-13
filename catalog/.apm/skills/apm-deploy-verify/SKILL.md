@@ -6,7 +6,8 @@ agent: implementer
 background: false
 description: >-
   APM workspace の full source validation、docs/skill の `--light` verification、配布一致確認を扱う
-  （「検証して」「配布一致を確認して」）。変更・正本の判断は `apm-usage`、検証・報告のみで配布しない。
+  （APM workspace の「検証して」「配布一致を確認して」）。変更・正本の判断は `apm-usage`。
+  配布はしない。標準モードは format＋check を実行し、`--light` のみ read-only。
 ---
 
 # APM Deploy Verify
