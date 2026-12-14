@@ -1,6 +1,6 @@
 ---
 name: prepare-goal
-description: "Use to decide, draft, or start a verifiable `/goal` from rough intent, implementation/fix/proceed or next-step requests, issue text, plans, TODOs, review notes, or a question about the practical landing point."
+description: "Use when rough intent or incomplete source material (such as issue text, plans, TODOs, or review notes) needs to become a verifiable `/goal` contract."
 ---
 
 # Prepare Goal
