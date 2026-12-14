@@ -4,7 +4,9 @@ model: sonnet
 context: fork
 agent: implementer
 background: false
-description: PR 前の diff を base と比較し、追加・変更行だけ共有ガイドと repo の `AGENTS.md` / `CLAUDE.md` に沿って整える。
+description: >-
+  PR 前の差分を整えるときに使う（「PR 前に差分を整えて」「PR 前の diff を polish して」など）。
+  diff を base と比較し、追加・変更行だけ共有ガイドと repo の `AGENTS.md` / `CLAUDE.md` に沿って整える。
 argument-hint: "[base-ref] [files...] [intent]"
 ---
 
