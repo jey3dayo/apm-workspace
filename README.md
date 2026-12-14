@@ -25,7 +25,7 @@ mise run doctor             # hidden: deployed-state and intake diagnostics
 
 ## External Dependency Updates
 
-1. Edit, verify, commit, and push upstream.
-2. Check `docs/dependency-holds.txt`, update the SHA pin in `apm.yml`, and run `mise run upgrade:deps` (`-- --dry-run` previews).
-3. Review `git diff apm.lock.yaml` and run `mise run validate:workspace`.
-4. Open a PR; after merge, follow [`docs/native-distribution.md`](docs/native-distribution.md) and verify `~/.agents/skills/<id>/SKILL.md`. Record add/remove decisions via [`docs/package-decisions.md`](docs/package-decisions.md).
+1. For a dependency you maintain, verify, commit, and push upstream before updating its pin.
+2. Follow the [SHA-pin refresh sequence](catalog/.apm/skills/apm-usage/references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7) for holds, lock regeneration, and validation. Get an [independent review against upstream](catalog/.apm/skills/apm-usage/SKILL.md#fast-paths).
+3. For weekly or manual pin bumps, follow the [checkout and commit policy](AGENTS.md#authoring-checkout-and-worktrees). For additions or removals, open a PR and record the [package decision](docs/package-decisions.md).
+4. Once the change is on `main`, follow the [distribution runbook](docs/native-distribution.md#入口). For removals, verify that the dependency’s deployed assets are absent. Otherwise, compare the deployed files (e.g. `~/.agents/skills/<id>/SKILL.md`) with the resolved commit.

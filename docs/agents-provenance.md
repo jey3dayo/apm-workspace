@@ -1,6 +1,6 @@
 # Curated Agents: Placement, Distribution & Sources
 
-Entry-point memo for curated agents in the catalog. Upstream installability evaluations live in `.apm/skills/agent-curation/references/hired-agents-registry.md`.
+Entry-point memo for curated agents in the catalog. Upstream installability evaluations live in the [external agents registry](../.apm/skills/agent-curation/references/hired-agents-registry.md).
 
 ## Placement & Distribution
 
@@ -24,4 +24,4 @@ Retired verbose persona agents (contracts absorbed, no runtime agent distributed
 
 1. Add under `catalog/.apm/agents/` (or `catalog/agents/<target>/.apm/agents/` when target-specific).
 2. Update Sources & Mapping above (and `agent-curation` registry for new upstreams).
-3. Distribute via `mise run native:sync` (see `docs/native-distribution.md` section B).
+3. Run `mise run check` before opening the PR. After merge, follow the [distribution runbook](native-distribution.md#入口) from the primary checkout and verify the runtime targets.
