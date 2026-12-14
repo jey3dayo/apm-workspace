@@ -7,7 +7,7 @@ description: >-
 
 # T3 steward
 
-product ごと 1 本の常駐メインセッション運営手順。steward は台帳所有者・ゲートキーパー・分配者で重い作業は抱えない。共通基盤 `t3-stack`、委譲・tier・verdict `orchestrator-worker`、複数面統合 `backlog-sweep`（「公式より優先」明記箇所のみ本スキル優先）。
+product ごと 1 本の常駐メインセッション運営手順。steward は台帳所有者・ゲートキーパー・分配者で重い作業は抱えない。共通基盤 `t3-stack`、委譲・tier・verdict `orchestrator-worker`、複数面統合 `backlog-sweep`。
 
 ## 1. 起動時に確かめる
 
@@ -55,7 +55,8 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 ## 6. レビューとマージ
 
-- verdict レビューは `orchestrator-worker` の `codex exec -s read-only` 既定（T3 読み取り専用スレッドは advisory）。差し戻しは同じ子へ `t3_thread_send`（**公式の「小さな指摘は親が直す」より優先**）、再レビューは修正後 `HEAD` で新規 verdict 経路を使い前回指摘・反論を prompt 記載
+- verdict レビューは `orchestrator-worker` の `codex exec -s read-only` 既定（T3 読み取り専用スレッドは advisory）。小さな指摘は親（steward）が直し、それ以外は `t3_thread_send` で同じ子に差し戻す
+- どちらが修正しても、修正後の `HEAD` で新規 verdict 経路を使って再レビューする。前回の指摘・反論を prompt に記載する
 - マージ権限は `t3-stack` 同一条件。反映範囲は stg 常設許可・production 都度承認とし台帳冒頭へ明記
 - PR 作成は `file-pr`。`full-send` は verdict gate 衝突のため人間明示時のみ
 - push は `t3-stack`「マージとデプロイ」の規約どおりシェルの `git push` を使う（内蔵 `pull_request_*` は使わない）

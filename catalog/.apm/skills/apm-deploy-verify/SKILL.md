@@ -7,28 +7,27 @@ background: false
 description: >-
   APM workspace の「検証して」「配布一致を確認して」依頼で full source
   validation、docs/skill の `--light` checks、配布比較を行う。変更判断は
-  `apm-usage`。配布はせず、標準は format＋check、`--light` のみ read-only。
+  `apm-usage`。配布はせず、既定は check のみ。整形は `--format` 明示時に限る。
 ---
 
 # APM Deploy Verify
 
-標準モードは full validation、`--light` は read-only focused checks。配布比較は source 条件を満たす場合のみ行う。配布手順は [runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md)。
+標準モードは全体、`--light` は対象を絞って検証する。どちらも既定では作業ツリーを書き換えない。配布比較は source 条件を満たす場合のみ行う。配布手順は [runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md)。
 
 ## 共通の作業場所と対象指定
 
 - `<checkout>` は現在の作業ツリー。ただし `git -C <checkout> rev-parse --path-format=absolute --git-common-dir` が primary checkout の `.git`（`~/src/github.com/jey3dayo/apm-workspace/.git`）と一致しなければ primary checkout を使う。一致時の作業ルートは `git -C <checkout> rev-parse --show-toplevel`。
-- 全コマンドを `<checkout>` で実行し、ログは `<checkout>/tmp/` へ。`tee` 時は `set -o pipefail`（zsh は `pipestatus`）を使う。
-- 標準モードの引数は skill IDs。省略時は作業ツリーの差分から選ぶ。削除済み skill は `--removed <skill-id>` を指定し、base があれば削除前の存在も確認する。
+- 全コマンドを `<checkout>` で実行する。結果は標準出力・標準エラーで確認し、作業ツリーにログを作らない。
+- 標準モードの位置引数は skill IDs。省略時は作業ツリーの差分から選ぶ。削除済み skill は `--removed <skill-id>` を指定し、base があれば削除前の存在も確認する。
 - `--light` は `--base <ref>` と対象を取る。対象は catalog/workspace-only skill ID または `AGENTS.md`、`README.md`、`docs/*.md`、`docs/**/*.md`。skill dir 内なら Markdown 以外も可。対象省略時は base との差分に staged/unstaged/untracked paths を加える。
 - base 省略時は `origin/main`、なければ `--base <ref>` が必要。clean post-distribution checkout では差分がないため配布確認する ID を明示する。
 - 例: `apm-deploy-verify --light apm-usage apm-deploy-verify` は指定した catalog skill を確認し、pin 一致の clean primary checkout なら両配布先も比較する。
 
 ## 標準モード: full source validation
 
-呼び出し元の worktree で次を順に実行し、失敗時は停止する（pre-PR validation）:
+既定では `mise -C <checkout> run check` のみを実行する。整形違反も含め、失敗したら修正せずに停止して報告する。
 
-1. `mise -C <checkout> run format`
-2. `mise -C <checkout> run check`
+`--format` を明示した場合のみ、検証の前に `mise -C <checkout> run format` を実行する。対象 ID にかかわらず checkout 全体を整形するため、`--light` との併用時や呼び出し元から別の checkout に切り替わる場合は実行前に停止する。整形に失敗したら検証に進まない。
 
 その後、[共通の配布比較](#共通の配布比較)へ進む。
 
@@ -67,6 +66,6 @@ diff -rq <checkout>/catalog/.apm/skills/<skill> ~/.agents/skills/<skill>
 
 ## 報告
 
-- モード、`<checkout>`、base、対象 paths/IDs、実行コマンドと結果を報告する。
+- モード、整形の実施有無、`<checkout>`、base、対象 paths/IDs、実行コマンドと結果を報告する。
 - 比較時は pin 根拠と skill ごとの全ファイル一致/不一致を報告し、skip 時は満たさなかった primary/branch/clean/header/pin 条件を示す。
 - 失敗を自分で修正しない。
