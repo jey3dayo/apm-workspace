@@ -2,7 +2,7 @@
 name: t3-steward
 description: >-
   T3 Code の常駐 product steward 運営と状況ファイル/台帳を読むときに使う。再開条件、子 thread の依頼/追跡、
-  merge/stg 権限、引継ぎ/交代を扱う。共通基盤は `t3-stack`、委譲判定/tier は `orchestrator-worker`。
+  merge/stg 権限、引き継ぎ/交代を扱う。共通基盤は `t3-stack`、委譲判定/tier は `orchestrator-worker`。
 ---
 
 # T3 steward
@@ -11,7 +11,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 ## 1. 起動時に確かめる
 
-- `orchestrator-worker` §1 で Orchestrator 機能可否を判定（Sonnet steward は Opus advisor 可前提。不可なら Opus steward 切替または設計用 Opus high 別スレッドへ handoff）
+- `orchestrator-worker` §1 で Orchestrator 機能可否を判定（Sonnet steward は Opus advisor 可前提。不可なら Opus steward 切り替えまたは設計用 Opus high 別スレッドへ handoff）
 - 状況ファイル（§2）冒頭「現在の owner」が自分であることを確認（別 owner なら作業しない）
 - 依頼が台帳のどの行にも属さなければ先に行を足してから子を起動
 
@@ -29,7 +29,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 - 先書き: 子の起動・push・マージ・デプロイ前後に更新（起動前に行と base、起動直後に `threadId`。後継は他人の子を `task_status` で読めず `threadId` から `t3_thread_read` / `t3_thread_wait` で拾う）
 - 圧縮: 区切りで要約を台帳へ寄せ生ログ・diff は子に残す。さらに重ければ §8 交代
-- settle 追跡: 外側操作で子が settle されても §5 受入完了まで行を閉じず `threadId` で確認（settle だけを理由に再起動しない）
+- settle 追跡: 外側操作で子が settle されても §5 受け入れ完了まで行を閉じず `threadId` で確認（settle だけを理由に再起動しない）
 
 ## 3. 再開条件（心拍）
 
@@ -50,8 +50,8 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 ## 5. 検証・受け入れ
 
 - ブラウザ検証は `t3-stack` 準拠（steward は触らず Verifier へ切り証拠受領後に settle で枠開放。待機中の子はブラウザを握らずターンを閉じ枠が空いたら同スレッドへ追送）
-- 受入確認環境（localhost / preview / stg、origin 含む）を台帳記載。production は読み取り専用 must
-- 子の `DONE` は未検証扱いとし `orchestrator-worker` §5 で SHA・差分照合。受入完了した子は steward が settle する
+- 受け入れ確認環境（localhost / preview / stg、origin 含む）を台帳記載。production は読み取り専用 must
+- 子の `DONE` は未検証扱いとし `orchestrator-worker` §5 で SHA・差分照合。受け入れ完了した子は steward が settle する
 
 ## 6. レビューとマージ
 
@@ -67,5 +67,5 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 ## 8. 引き継ぎ・交代
 
 - 分岐・改名・旧スレッドの整理は `t3-stack` に従う（別プロセス・別セッションは `takeover`）
-- 交代時は台帳の「現在の owner」を先に書換え、新旧 `environmentId`・`threadId` を担当bot へ伝えて保護リスト更新
+- 交代時は台帳の「現在の owner」を先に書き換え、新旧 `environmentId`・`threadId` を担当bot へ伝えて保護リスト更新
 - steward 停止時の中継代行は Codex Steward でなく Codex Architect（`orchestrator-worker` `references/models.md`）として起動。停止検知は外側（担当bot / 別プロバイダ）

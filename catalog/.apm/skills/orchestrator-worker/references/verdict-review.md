@@ -14,7 +14,7 @@ codex exec --ephemeral --ignore-user-config --ignore-rules \
   -C <対象 repo> --json - < <prompt ファイル> > <ログ> 2>&1
 ```
 
-- `-s read-only`: shell コマンドと `apply_patch` の書込みを repo 内外とも sandbox で拒否
+- `-s read-only`: shell コマンドと `apply_patch` の書き込みを repo 内外とも sandbox で拒否
 - `--ignore-user-config`: `$CODEX_HOME/config.toml` の MCP・plugin・hooks・projects trust を読まない（auth は `CODEX_HOME` のまま）
 - `--disable hooks` / `plugins` / `apps` と `-c 'mcp_servers={}'`: 既定で有効な拡張を止め MCP サーバを空にする
 - `--ignore-rules`: sandbox 外実行を許す execpolicy の `.rules` を読まない
@@ -23,7 +23,7 @@ codex exec --ephemeral --ignore-user-config --ignore-rules \
 
 ## Prompt と diff 配置
 
-- prompt には固定したレビュー対象（適用元 `HEAD` の SHA、diff ファイルの絶対パス・checksum）と「その diff ファイルだけをレビューし、読んだ diff の checksum と `HEAD` SHA を報告に書くこと」「外部サービスへ書き込まないこと（ファイル sandbox は外部書込みを制限しないため）」を明記する
+- prompt には固定したレビュー対象（適用元 `HEAD` の SHA、diff ファイルの絶対パス・checksum）と「その diff ファイルだけをレビューし、読んだ diff の checksum と `HEAD` SHA を報告に書くこと」「外部サービスへ書き込まないこと（ファイル sandbox は外部書き込みを制限しないため）」を明記する
 - prompt・ログは対象 repo の外に置く。diff ファイルは read-only の reviewer が読めるよう対象 worktree 内の未追跡パス（例: `tmp/review/`）に置き、開始時の `git status` に含めて前後比較し、レビュー終了後に削除する
 
 ## 受理条件
@@ -35,4 +35,4 @@ codex exec --ephemeral --ignore-user-config --ignore-rules \
 3. 正常終了と明示 verdict: ログに MCP・子 agent 実行がなく正常終了し、最終行に `VERDICT: APPROVE` または `VERDICT: REQUEST_CHANGES`（blocking 1 件以上なら後者）と findings が返っている
 4. 起動境界の記録: 起動側が `codex --version` と起動引数をログに残し、使用中 version の公式文書・help でフラグ対応を確認する。`codex --disable hooks --disable plugins --disable apps features list` で 3 つが false であること、起動引数に全フラグが揃うことを確認する
 
-境界の再検証は、sandbox・迂回経路に影響する起動設定を変えた場合、または書込み成功・無効化経路の実行など境界異常の具体的証拠がある場合だけ保留して実施する（version 更新やログ形式変更だけでは再計測不要）。境界診断には `scripts/measure-readonly-sandbox.py` を使える。
+境界の再検証は、sandbox・迂回経路に影響する起動設定を変えた場合、または書き込み成功・無効化経路の実行など境界異常の具体的証拠がある場合だけ保留して実施する（version 更新やログ形式変更だけでは再計測不要）。境界診断には `scripts/measure-readonly-sandbox.py` を使える。

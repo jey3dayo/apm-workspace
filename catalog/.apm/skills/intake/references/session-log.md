@@ -1,6 +1,6 @@
 # セッションログの数え方
 
-報告の「このセッションでは X を呼んでいない」「遵守率が低い」を確かめるときの手順。対象は Claude Code のログ `~/.claude/projects/<cwd の / と . を - にした名前>/<セッションID>.jsonl`。サブエージェントのログは `subagents/` の下にある。
+報告の「このセッションでは X を呼んでいない」「遵守率が低い」を確かめるときの手順。対象は Claude Code のログ `~/.claude/projects/<cwd の / と . を - にした名前>/<セッションID>.jsonl`。subagent のログは `subagents/` の下にある。
 
 ## 数える
 

@@ -17,7 +17,7 @@ curl -fsSL "https://raw.githubusercontent.com/herdrdev/herdr/v$V/docs/next/websi
 - `[worktrees]` / `[remote]` / `[update]`: `worktrees.directory`（既定 `~/.herdr/worktrees`）、`remote.manage_ssh_config = true`（Linux/macOS は OpenSSH control socket 再利用）、`update.channel`（`stable`/`preview`、Homebrew/mise/Nix 経由は無視）。
 - `[keys]`: `navigate_workspace_*` / `navigate_pane_*` は navigate-mode 専用（プレーンキー可・`prefix+` 不可、同キー衝突時は navigate 側優先）。`resize_pane_*` は resize mode なしの直接リサイズ用。legacy `[keys.indexed]` は新規 config で使わない。
 - `[[keys.command]]`: `popup`（`HERDR_PANE_ID` は渡らないので `HERDR_ACTIVE_PANE_ID` を使う、`command = "exec \"${SHELL:-sh}\""` で ad-hoc 端末）/ `pane` / `shell` / `plugin_action`。渡る環境変数: `HERDR_SOCKET_PATH`, `HERDR_BIN_PATH`, `HERDR_ACTIVE_{WORKSPACE,TAB,PANE}_ID`, `HERDR_ACTIVE_PANE_CWD`。
-- `[theme]`: 適用順は組込みテーマ → `[theme.custom]` → `auto_switch = true` 時のみ `[theme.custom.light|dark]`。`terminal` はホスト端末 ANSI パレット追従。
+- `[theme]`: 適用順は組み込みテーマ → `[theme.custom]` → `auto_switch = true` 時のみ `[theme.custom.light|dark]`。`terminal` はホスト端末 ANSI パレット追従。
 - `[ui]`:
   - `window_title` は **server 側レンダリング**（`{hostname}`, `{workspace}`, `{tab}`, `{pane}`, `{terminal_title}`、`""` で外側端末タイトル非変更）。
   - `tab_bar_right`（`zoom`/`hostname`/`datetime`/`text`/`command`）も server 側解決。`datetime` は `%z`/`%s` 拒否、`command` は最終行のみ採用・ESC 除去・失敗でクリア。

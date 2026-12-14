@@ -1,7 +1,7 @@
 ---
 name: t3-stack
 description: >-
-  T3 Code で Mac 上の Claude Code / Codex thread に coding task を委譲し、文脈連携・引継ぎ・再作成する手順。
+  T3 Code で Mac 上の Claude Code / Codex thread に coding task を委譲し、文脈連携・引き継ぎ・再作成する手順。
   外部担当bot の T3 MCP 起動と worker 共通規則。steward 運営は `t3-steward`、委譲判定/tier は `orchestrator-worker`。
 ---
 
@@ -11,7 +11,7 @@ description: >-
 
 ## 役割
 
-- 担当bot: T3 外窓口（Muse、リポ別 Grok Bot 等）。受付・優先度づけ・起動・追跡・報告・承認伝達・外側 triage（steward 配下の子は対象外）
+- 担当bot: T3 外窓口（Muse、リポ別 Grok Bot 等）。受け付け・優先度づけ・起動・追跡・報告・承認伝達・外側 triage（steward 配下の子は対象外）
 - steward: product 常駐の T3 内側メインセッション（計画・委譲・検証・報告、`t3-steward`）
 - ワーカー: Mac 上 T3 スレッド。1 タスク 1 スレッド・自 worktree 内で実装・検証・PR 作成
 - 人間: 画面承認・進捗確認（直接立てたスレッドもワーカー規約同一）。agent 間連絡は T3 既定
@@ -22,14 +22,14 @@ description: >-
 2. `t3_thread_launch` で起動（依頼ごとのスレッド作成は**公式より優先**）。`modelSelection`・`runtimeMode: "auto"`（上限未満は上限値）・`workspaceStrategy: {type: "worktree", baseRef: "origin/<対象ブランチ>", startFromOrigin: true}` を明示（未 push commit 依存時はローカル base + `startFromOrigin: false`）
 3. タイトルとリンクを記録する。
 4. 直後に `t3_thread_read` で着火確認。空 idle なら `t3_thread_send` で初回プロンプト再送
-5. `t3_thread_wait` / `t3_thread_read` で完了受取（wait 切断時は二重起動せず再接続、launch 応答喪失時は同一 `clientRequestId` で再試行）
+5. `t3_thread_wait` / `t3_thread_read` で完了受け取り（wait 切断時は二重起動せず再接続、launch 応答喪失時は同一 `clientRequestId` で再試行）
 6. 続き作業（push / PR / 指摘修正）は同スレッドへ `t3_thread_send`（レビューのみ新規スレッド）
 
 外部担当bot は `create_threads` / `delegate_task` 不可（`launch` 正路）。T3 内側セッションが子を立てるときは `delegate_task`（`runtimeMode: "auto"` 明示）を使い `t3_thread_launch` 不使用。`t3` CLI（`t3 thread start` / `send`）は full access 実行実績があり不使用。
 
 ## スレッド間の連携と引き継ぎ
 
-- 内側手段: `t3_thread_read`、`t3_thread_send`（`mode: "auto"`、`freshContext` リセット、自分より広いモード不可）、`t3_thread_transfer`（`fork` / 同一プロジェクト内 `merge_back` / `status`）、`delegate_task`（`task` 文のみ渡る、`isolation`: `worktree`/`shared`、`task_status` 受取）、`t3_thread_search`、`t3_thread_configure`
+- 内側手段: `t3_thread_read`、`t3_thread_send`（`mode: "auto"`、`freshContext` リセット、自分より広いモード不可）、`t3_thread_transfer`（`fork` / 同一プロジェクト内 `merge_back` / `status`）、`delegate_task`（`task` 文のみ渡る、`isolation`: `worktree`/`shared`、`task_status` 受け取り）、`t3_thread_search`、`t3_thread_configure`
 - 外側との非対称: 外部担当bot は使える操作が異なる（例: Muse は `t3_thread_transfer` 不可 → 原則 `read` → `send` 手動 relay）。内側/外側前提を混同しない
 - 引き継ぎ方針: (1) 同一プロジェクト内の作り直し・分岐・後継は `fork` 既定 (2) `delegate_task` 子へは `task` 文に自己完結記載 (3) 要約資料は履歴圧縮・T3 外受け渡し・人間判断材料のみ (4) 続き作業は同スレッドへ `t3_thread_send`
 - 作り直し（MCP 変更等）: まずセッション入替・開き直しで足りるか確認（外部紐付けがスレッド単位）。作り直すなら `fork` → 新スレッドに同名継承 → 旧を改名し settle → archive → 外部紐付けを 1 件ずつ付け替え確認
@@ -93,7 +93,7 @@ description: >-
 選択優先順位と ego lite 境界は共通ガイド「ブラウザ操作の選択」、並列セッション制約・認証境界は `apm-usage` `references/repo-local-mcp.md` が正本。
 
 - repo-local のブラウザ MCP を例外利用する場合は、開始前に Claude / Codex 双方の有効化と専用プロファイルの一致を確認する（不一致は `BLOCKED(profile mismatch)`）
-- steward とロック: steward は操作せず Verifier へ切り証拠で判定のみ。排他資源を掴めないときは待機・再試行・`--isolated` 切替せず `BLOCKED(browser busy)` を返し、占有中の子を settle して枠を空けてから追送
+- steward とロック: steward は操作せず Verifier へ切り証拠で判定のみ。排他資源を掴めないときは待機・再試行・`--isolated` 切り替えせず `BLOCKED(browser busy)` を返し、占有中の子を settle して枠を空けてから追送
 - 証拠: 専用タブ新規作成、スクショ・ネットワーク・コンソールは即 `tmp/<task_id>/` へ保存してパス報告（文章再現しない）。production 確認は読み取り専用
 - ツール欠落時: 構成異常として新規セッション作成/開き直しを手配報告（普段の Chrome 代替不可）
 
