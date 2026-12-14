@@ -49,7 +49,7 @@ Platform 別モデル・利用不可/`server_overloaded` 対処・選定理由�
 ## 4. Worker を起動する
 
 - Claude: `Agent(subagent_type: "implementer", prompt: <タスク定義>)`。通常委譲は `model` 省略（frontmatter 既定 tier を上書きしない）。Codex モデル（`luna` / `terra` / `sol` / `astra`）指定時は T3 MCP 経由へ切り替え
-- Codex: `spawn_agent`（Worker はモデルを必ず明示する。未指定だとグローバル既定を継承し Worker tier のコスト隔離が効かない。既定 reasoning effort `xhigh`、モデル上書き時は `fork_turns: "none"` で leaf worker 化。`multi_agent_v2 = false` / `model_catalog_json` 上書き不使用）標準、不可時・別セッション引き継ぎ時のみ T3 MCP
+- Codex: `spawn_agent`（Worker はモデルを必ず明示する。未指定だとグローバル既定を継承し Worker tier のコスト隔離が効かない。reasoning effort の既定は定型実装（`astra` / `sol`）で `medium`、機械的な適用（`luna`）で `xhigh`。モデル上書き時は `fork_turns: "none"` で leaf worker 化。`multi_agent_v2 = false` / `model_catalog_json` 上書き不使用）標準、不可時・別セッション引き継ぎ時のみ T3 MCP
 - 独立タスクは会話履歴を引き継がず §3 の 3 点だけで並列起動
 - Claude から Codex への切り替えや `opencode` / `cursor` への送出を含め、経路・tier 差し替えの理由は起動前と最終報告へ明記
 - 昇格条件（3 点限定）: 再現困難・原因未特定デバッグ / セキュリティ境界・セキュリティレビュー / 複数案トレードオフ判断。昇格先・理由は [references/models.md](references/models.md) に従う。昇格先が親と同モデルでも別 identity・別 session で Worker を起動（不可なら `BLOCKED` → Architect へ handoff）
