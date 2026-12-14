@@ -12,20 +12,20 @@ Create worktrees only with `git wt` (`git worktree add` is denied, including `--
 
 ## First Pass & Core Rules
 
-1. Run `git wt` to inspect existing worktrees and active branches; check `git config --local wt.basedir ".worktrees"` if needed.
+1. Run `git wt` to inspect existing worktrees and active branches; check `git config --local --get wt.basedir` if needed.
 2. Keep default branch (`main` / `develop`) exclusively on the main checkout: never switch the main checkout to a feature branch and never check out the default branch in a linked worktree (unless repo `AGENTS.md` allows direct commits on default branch).
 3. Workers with disjoint file sets may share a feature worktree; when edits may overlap or are unclear, isolate in a dedicated worktree.
 
 ## Common Operations
 
-See [common `git wt` flags](references/git-wt-and-config.md#common-flags) for list, switch/create, rename, and delete syntax. After manual directory removal, run `git worktree prune -v`; diagnose config with `./scripts/check-worktree-config.sh`.
+See [common `git wt` flags](references/git-wt-and-config.md#common-flags) for list, switch/create, rename, and delete syntax. After manual directory removal, run `git worktree prune -v`; diagnose config with `bash "$HOME/.agents/skills/git-worktree/scripts/check-worktree-config.sh"`.
 
 ## Distribute Env Files After Creation
 
 `wt.copy` runs only on new `git wt` creations. For `isolation: "worktree"` or existing worktrees, copy `.env` / `.env.local` / `.env.keys` (including nested) from the main checkout via:
 
 ```bash
-scripts/copy-env-files.sh <worktree-path> [source-checkout-path]
+"$HOME/.agents/skills/git-worktree/scripts/copy-env-files.sh" <worktree-path> [source-checkout-path]
 ```
 
 For dotenvx repos, register `.env.keys` in `wt.copy` globally (`git config --global --add wt.copy ".env.keys"`).

@@ -23,5 +23,6 @@
 - `git wt <name> [start-point]` — switch if exists, else create worktree + branch.
 - `git wt -b <branch> <name> [start-point]` — separate branch name and directory name.
 - `git wt --copy <pattern>` / `--nocopy <pattern>` — one-off copy overrides.
-- `git wt -d <name>` / `-D <name>` — remove worktree and branch (safe / force).
+- `git wt -d <name>` — remove a clean worktree and delete its branch only if fully merged (check the output even on exit 0).
+- `git wt -D <name>` — force-delete both the worktree and its branch.
 - `git wt -m <old> <new>` / `-M` — move/rename worktree.
