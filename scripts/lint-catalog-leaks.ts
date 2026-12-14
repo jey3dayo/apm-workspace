@@ -31,6 +31,7 @@ const DEFAULT_TARGET_DIRS = [
   SHARED_AGENTS_DIR,
   path.join(CATALOG_DIR, ".apm", "instructions"),
   path.join(CATALOG_DIR, ".apm", "skills"),
+  path.join(CATALOG_DIR, "claude-skills", ".apm", "skills"),
   ...AGENT_TARGETS.map(({ agentsDir }) => agentsDir),
 ];
 

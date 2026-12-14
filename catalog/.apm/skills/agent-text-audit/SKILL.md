@@ -9,7 +9,7 @@ disable-model-invocation: true
 # Agent Text Audit
 
 Audit `AGENTS.md`, skills, rules, and spec docs. Use `docs-review` for post-change
-doc drift, `memory-audit` for auto-memory, `writing-for-agents` for wording, and
+doc drift, `memory-audit` for auto-memory in Claude Code only, `writing-for-agents` for wording, and
 `agy-docs-audit` for read-only candidate discovery. This audit does not measure
 how judgment text affects agent behavior.
 

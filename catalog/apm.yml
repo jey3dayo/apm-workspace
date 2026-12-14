@@ -8,5 +8,6 @@ dependencies:
   apm:
     - path: ./agents/claude
     - path: ./agents/cursor
+    - path: ./claude-skills
   mcp: []
 scripts: {}

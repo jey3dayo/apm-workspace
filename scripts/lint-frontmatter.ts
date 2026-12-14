@@ -30,6 +30,7 @@ const DEFAULT_TARGET_SUBDIRS = [
   "catalog/agents/cursor/.apm/agents",
   "catalog/.apm/instructions",
   "catalog/.apm/skills",
+  "catalog/claude-skills/.apm/skills",
   "catalog/commands",
   "catalog/rules",
   "manual-skills/.apm/skills",

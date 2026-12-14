@@ -1,7 +1,7 @@
 ---
 name: memory-audit
 description: >-
-  User-invoked only (`/memory-audit`). Review `MEMORY.md` and auto-memory for stale claims,
+  Claude Code only, user-invoked (`/memory-audit`). Review `MEMORY.md` and auto-memory for stale claims,
   organization issues, or broken indexes and links（「メモリの棚卸し・見直し」「現状との食い違い」）.
 disable-model-invocation: true
 ---
