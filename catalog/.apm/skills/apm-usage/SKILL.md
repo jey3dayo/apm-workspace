@@ -62,7 +62,7 @@ Moving `catalog/` content into a project repo activates every line as new:
 
 ## Task Selection & Routing
 
-- Rollout: [distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md) §B is the sole procedure (legacy writers retired 2026-11-10, `0bcce09`). Include §B and deployed verification in plans unless local-only.
+- Rollout: [distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md) §B is the sole procedure. Include §B and deployed verification in plans unless local-only.
 - Lock refresh without pin bumps: `mise run upgrade:deps` per [refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7).
 - Reusable implementation judgments: add a `concern -> owner candidates -> caller rule` table to the closest `catalog/.apm/skills/<id>/`, not a new skill.
 - Manifest style: `references/manifest-style.md`; repo-local manifest scan/cleanup: `references/repo-manifest.md`; install one external optional skill: `apm install <package-ref> --skill <id>`; non-APM `mise upgrade` / `minimum_release_age`: `mise` skill; missing local MCP lane: record placement and track its build separately.
@@ -87,9 +87,9 @@ A repo's self-reference to `skills/*` resolves the **remote** ref: push before `
 1. Workspace-only skill: edit `.apm/skills/**`; run `apm-deploy-verify --light <id>` for Markdown/symlinks.
 2. Personal skill: edit `catalog/.apm/skills/**`; run `apm-deploy-verify --light <id>`, PR/merge, §B rollout, then verify distribution again.
 3. Optional skill: edit `optional-skills/<id>/**`; test `apm install jey3dayo/apm-workspace/optional-skills/<id>#main` in a fixture repo (no global rollout), then verify.
-4. Shared guidance: edit `catalog/**`; `mise run check`, PR/merge, then §B rollout.
+4. Shared guidance: edit `catalog/**`; `mise run check`, PR/merge, then §B rollout. For `catalog/claude/rules/model-policy.md`, follow the [manual rule update procedure](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md#ルールの更新) instead of §B.
 5. Upstream refresh: follow [refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7); review `git diff apm.lock.yaml` (including gist), get an independent review with upstream comparison even for one-line bumps, then verify `resolved_commit` and deployed hash after rollout.
 6. Add package/MCP: assign a lane. Repo-local: verify `targets:` and `apm install` via `git status --short` plus lock `deployed_files`; on failure revert only newly written files. Global: edit root `apm.yml` and run §B. `global-catalog` follows step 2.
 7. Checked-out external dep: edit/verify/commit/push upstream; run step 5 in the APM authoring checkout; check unrelated lock drift and deployed target; leave unrelated dirty files unstaged.
 8. Promote manual skill: move `manual-skills/.apm/skills/<id>/` to `catalog/.apm/skills/<id>/`; note in `manual-skills/upstreams/**`, run `mise run check` + §B, and confirm one deployed copy.
-9. Remove global dep: clean `apm.lock.yaml`, remove its `apm.yml` line, run [refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7) and §B, verify removal, record in `docs/package-decisions.md`. Never run `apm uninstall -g` on native HOME (`references/rollout-fast-paths.md`).
+9. Remove global dep: remove its `apm.yml` entry, regenerate `apm.lock.yaml` via the [refresh sequence](references/rollout-fast-paths.md#sha-pin-bump-sequence-fast-path-5--fast-path-7), run §B, verify removal, record in `docs/package-decisions.md`. Never run `apm uninstall -g` on native HOME (`references/rollout-fast-paths.md`).
