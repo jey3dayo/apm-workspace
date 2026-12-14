@@ -11,7 +11,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 ## 1. 起動時に確かめる
 
-- `orchestrator-worker` §1 で Orchestrator 機能を担えるかを判定（Sonnet steward は Opus advisor が使えることが前提。不可なら Opus steward 切替または設計用 Opus high 別スレッドへ handoff）
+- `orchestrator-worker` §1 で Orchestrator 機能可否を判定（Sonnet steward は Opus advisor 可前提。不可なら Opus steward 切替または設計用 Opus high 別スレッドへ handoff）
 - 状況ファイル（§2）冒頭「現在の owner」が自分であることを確認（別 owner なら作業しない）
 - 依頼が台帳のどの行にも属さなければ先に行を足してから子を起動
 
