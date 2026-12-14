@@ -16,7 +16,13 @@ description: >-
 - ワーカー: Mac 上 T3 スレッド。1 タスク 1 スレッド・自 worktree 内で実装・検証・PR 作成
 - 人間: 画面承認・進捗確認（直接立てたスレッドもワーカー規約同一）。agent 間連絡は T3 既定
 
-## 起動する側（担当bot）の流れ
+## 起動手段の使い分け
+
+- 外部担当bot のみ `t3_thread_launch` を使う。`create_threads` / `delegate_task` は使えない。
+- T3 内側のセッション（steward など）が子を起動するときは、`t3_thread_launch` ではなく `delegate_task`（`runtimeMode: "auto"` 明示）を使う。
+- 共通: `t3` CLI（`t3 thread start` / `send`）は full access 実行実績があり不使用。
+
+### 外部担当bot 専用の起動手順
 
 1. `orchestrator_capabilities` でトークン上限 `runtimeMode` 確認（不足時は起動せず報告）
 2. `t3_thread_launch` で起動（依頼ごとのスレッド作成は**公式より優先**）。`modelSelection`・`runtimeMode: "auto"`（上限未満は上限値）・`workspaceStrategy: {type: "worktree", baseRef: "origin/<対象ブランチ>", startFromOrigin: true}` を明示（未 push commit 依存時はローカル base + `startFromOrigin: false`）
@@ -24,8 +30,6 @@ description: >-
 4. 直後に `t3_thread_read` で着火確認。空 idle なら `t3_thread_send` で初回プロンプト再送
 5. `t3_thread_wait` / `t3_thread_read` で完了受け取り（wait 切断時は二重起動せず再接続、launch 応答喪失時は同一 `clientRequestId` で再試行）
 6. 続き作業（push / PR / 指摘修正）は同スレッドへ `t3_thread_send`（レビューのみ新規スレッド）
-
-外部担当bot は `create_threads` / `delegate_task` 不可（`launch` 正路）。T3 内側セッションが子を立てるときは `delegate_task`（`runtimeMode: "auto"` 明示）を使い `t3_thread_launch` 不使用。`t3` CLI（`t3 thread start` / `send`）は full access 実行実績があり不使用。
 
 ## スレッド間の連携と引き継ぎ
 
