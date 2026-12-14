@@ -27,15 +27,15 @@ Platform 別モデル・利用不可/`server_overloaded` 対処・選定理由�
 
 - 通常レビュー・相談は同一 runtime の組み込み subagent（Claude Agent tool / Codex `spawn_agent`）を別 context で起動（強制 read-only 未証明の Claude subagent 等は advisory 扱い）。モデル選定と代替手順は [references/models.md](references/models.md) が正本。別 runtime Reviewer は追加脱相関が必要なときのみ
 - verdict が要るレビュー（`full-stop` / `full-send` 非軽微変更、マージ gate 等）は新規セッションの `codex exec -s read-only` が既定。起動手順と受理条件は [references/verdict-review.md](references/verdict-review.md) に従う。条件を欠く結果は advisory 扱い
-- approval gate には作者と別 identity・別 session・別 context の Reviewer が必須。同一 pane / 同一 identity は草案レビュー・相談に限る。Worker が親と同モデルへ昇格した場合、親は調整できるが、最終受入は別 identity・別 session の Reviewer が行う
+- approval gate には作者と別 identity・別 session・別 context の Reviewer が必須。同一 pane / 同一 identity は草案レビュー・相談に限る。Worker が親と同モデルへ昇格した場合、親は調整できるが、最終受け入れは別 identity・別 session の Reviewer が行う
 
 ## 2. 委譲するか決める
 
 - 自対応: 1 ファイル軽微修正・typo・設定値変更 / 編集なし調査 / 設計未確定・対話必要
-- 委譲（上記外でいずれか該当）: 3 ファイル以上または見積 50 行以上 / 独立サブタスク 2 件以上 / 方針確定済みで手順を文章化可
+- 委譲（上記外でいずれか該当）: 3 ファイル以上または見積もり 50 行以上 / 独立サブタスク 2 件以上 / 方針確定済みで手順を文章化可
 - 並列タスクで共通規約（命名・エラー形・型）を各自決める必要があれば方針未確定。タスク文へ規約を明記してから並列化する
 - 委譲しない例外（Orchestrator 自対応）: 権限・認証・秘密情報・破壊的操作・production 変更
-- 機械的な外部公開（release/publish/deploy）は、確立手順・親の事前 version/手順/影響確認と公開後検証・policy の許可・実行経路の実効権限が揃う場合だけ委譲する。それ以外は親/権限経路へ戻す。worktree 外書込み禁止と Worker の commit/apply 非自動化は維持する。
+- 機械的な外部公開（release/publish/deploy）は、確立手順・親の事前 version/手順/影響確認と公開後検証・policy の許可・実行経路の実効権限が揃う場合だけ委譲する。それ以外は親/権限経路へ戻す。worktree 外書き込み禁止と Worker の commit/apply 非自動化は維持する。
 
 ## 3. 最小単位へ切る
 
@@ -48,10 +48,10 @@ Platform 別モデル・利用不可/`server_overloaded` 対処・選定理由�
 
 ## 4. Worker を起動する
 
-- Claude: `Agent(subagent_type: "implementer", prompt: <タスク定義>)`。通常委譲は `model` 省略（frontmatter 既定 tier を上書きしない）。Codex モデル（`luna` / `terra` / `sol` / `astra`）指定時は T3 MCP 経由へ切替
-- Codex: `spawn_agent`（Worker はモデルを必ず明示する。未指定だとグローバル既定を継承し Worker tier のコスト隔離が効かない。既定 reasoning effort `xhigh`、モデル上書き時は `fork_turns: "none"` で leaf worker 化。`multi_agent_v2 = false` / `model_catalog_json` 上書き不使用）標準、不可時・別セッション引継ぎ時のみ T3 MCP
+- Claude: `Agent(subagent_type: "implementer", prompt: <タスク定義>)`。通常委譲は `model` 省略（frontmatter 既定 tier を上書きしない）。Codex モデル（`luna` / `terra` / `sol` / `astra`）指定時は T3 MCP 経由へ切り替え
+- Codex: `spawn_agent`（Worker はモデルを必ず明示する。未指定だとグローバル既定を継承し Worker tier のコスト隔離が効かない。既定 reasoning effort `xhigh`、モデル上書き時は `fork_turns: "none"` で leaf worker 化。`multi_agent_v2 = false` / `model_catalog_json` 上書き不使用）標準、不可時・別セッション引き継ぎ時のみ T3 MCP
 - 独立タスクは会話履歴を引き継がず §3 の 3 点だけで並列起動
-- Claude から Codex への切替や `opencode` / `cursor` への送出を含め、経路・tier 差し替えの理由は起動前と最終報告へ明記
+- Claude から Codex への切り替えや `opencode` / `cursor` への送出を含め、経路・tier 差し替えの理由は起動前と最終報告へ明記
 - 昇格条件（3 点限定）: 再現困難・原因未特定デバッグ / セキュリティ境界・セキュリティレビュー / 複数案トレードオフ判断。昇格先・理由は [references/models.md](references/models.md) に従う。昇格先が親と同モデルでも別 identity・別 session で Worker を起動（不可なら `BLOCKED` → Architect へ handoff）
 - バリアを置かず先に返った Worker から処理
 - 追加指示・スコープ縮小・再実行は既存 Worker へ追送して再利用（Claude `SendMessage` / T3 `t3_thread_send`。独立性が要るレビューのみ新規スレッド）
@@ -59,7 +59,7 @@ Platform 別モデル・利用不可/`server_overloaded` 対処・選定理由�
 
 ## 5. 受け取って検証する
 
-- Worker の `verified` を独立確認の入力とする。受入判断と最終報告の各主張を固定成果物・実行結果へ照合し、確認対象・結果・未確認範囲を対応させて報告する
+- Worker の `verified` を独立確認の入力とする。受け入れ判断と最終報告の各主張を固定成果物・実行結果へ照合し、確認対象・結果・未確認範囲を対応させて報告する
 - `git status --short`、`git diff`、`git ls-files --others --exclude-standard`（各 untracked 内容）を実見（worktree Worker 受領時は主 checkout の `git status --short` も前後比較）
 - 定義外変更やタスク横断衝突の有無を確認し、全体 test / typecheck と DoD を通す
 - 主張の広さと検証の広さを一致させる（途中 commit 主張は各 commit 確認、「参照なし」は対象集合全検索、不存在根拠は `principle-prove-it-works` 準拠）

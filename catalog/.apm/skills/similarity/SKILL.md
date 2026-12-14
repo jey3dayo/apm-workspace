@@ -9,7 +9,7 @@ description: Use when a TS/JS codebase needs duplicate-code or similar-function 
 
 ## Workflow & Quick Start
 
-1. 計測（手順 1・5 は固定計測のため安いサブエージェント `model: haiku` へ委譲し、version・オプション・レポートパス・ペア数を返させる。手順 2〜4 の判断は親が実施）:
+1. 計測（手順 1・5 は固定計測のため安い subagent `model: haiku` へ委譲し、version・オプション・レポートパス・ペア数を返させる。手順 2〜4 の判断は親が実施）:
    ```bash
    similarity-ts -V                                    # 0.5.0+ 推奨（interface 検出）
    mkdir -p tmp && similarity-ts src/ > tmp/similarity-report.md

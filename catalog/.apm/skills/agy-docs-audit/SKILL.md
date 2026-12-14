@@ -15,7 +15,7 @@ Use headless `agy -p` for a read-only docs sweep. Treat findings as unverified; 
 ## Prerequisites
 
 - Require an installed, signed-in `agy`. If `agy models` reports a sign-in error, stop and ask the owner to sign in via the interactive TUI; never store or relay codes/tokens.
-- Invoke only as a sub-agent through `agy -p`. Do not proxy OAuth, expose the raw model, or share quota.
+- Invoke only as a subagent through `agy -p`. Do not proxy OAuth, expose the raw model, or share quota.
 
 ## Procedure
 
