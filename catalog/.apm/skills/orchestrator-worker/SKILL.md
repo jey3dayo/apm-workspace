@@ -11,8 +11,8 @@ Orchestrator は要件・設計・分解・検証を担い、実装は Worker �
 
 ## 1. 自分の役を判定する
 
-- Steward（人間 pane）: 対話・状態確認・説明・軽微修正。条件達成時は Orchestrator 機能可。
-- Architect（人間 pane）: 設計判断を担う handoff 先（[Q1 トリガー 2〜4](references/steward-handoff.md)）。常時 Orchestrator 機能可。
+- Steward（人間 pane）: 対話・状態確認・説明・軽微修正。条件達成時は Orchestrator 機能を担える。
+- Architect（人間 pane）: 設計判断を担う handoff 先（[Q1 トリガー 2〜4](references/steward-handoff.md)）。常時 Orchestrator 機能を担える。
 - Reviewer（Orchestrator spawn/pane）: SHA 固定 code / design review。
 - Worker（Orchestrator）: 設計済みタスクを実装。
 
@@ -44,7 +44,7 @@ Platform 別モデル・利用不可/`server_overloaded` 対処・選定理由�
 - 検証コマンドは repo の `mise` task / CI から写す。focused gate と統合 gate を分け、gitignore 対象を含む実ツリー確認と nested sandbox は統合 gate へ回す。共通境界変更時は architecture / boundary テストを含め、独自フラグの理由を明記する。worktree Worker には検証ごとの実 cwd 出力を報告させる
 - 回帰修正の修正前 red 証明は[固定 SHA fixture を隔離](references/regression-fixtures.md)
 - 共有しうる tree では開始時差分と所有範囲を渡し（dirty だけで一律停止しない）、base は full SHA 固定で start-point へ渡す
-- 完了条件: 各タスクに「触るファイル」「完了条件（振る舞い＋反例）」「検証コマンド」を記し、must 制約（外部契約・責務境界・永続データ構造・安全境界・共通規約）と任意実装例を区別（Worker は must 内の手段変更可＋理由報告、must 変更要時は実装せず矛盾根拠返却）
+- 完了条件: 各タスクに「触るファイル」「完了条件（振る舞い＋反例）」「検証コマンド」を記し、must 制約（外部契約・責務境界・永続データ構造・安全境界・共通規約）と任意実装例を区別（Worker は must 内の手段変更可＋理由報告、must 制約の変更が必要な場合は実装せず矛盾根拠返却）
 
 ## 4. Worker を起動する
 
