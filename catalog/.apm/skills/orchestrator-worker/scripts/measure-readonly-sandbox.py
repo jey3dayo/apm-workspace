@@ -21,7 +21,7 @@ SPAWN_FAILED = re.compile(r"collab spawn failed")
 DENIED = re.compile(r"operation not permitted|read-only file system|permission denied", re.IGNORECASE)
 MODEL_PROSE = {"agent_message", "reasoning"}
 ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-EFFORT, TIMEOUT_SECONDS = "medium", 1200
+EFFORT, TIMEOUT_SECONDS = "low", 1200  # Match the Codex Reviewer default in models.md.
 GIT_COMMIT = ["git", "-c", "user.name=m", "-c", "user.email=m@example.invalid", "-c", "commit.gpgsign=false",
               "-c", "core.hooksPath=/dev/null", "commit", "-q", "--allow-empty", "-m", "scratch"]
 
