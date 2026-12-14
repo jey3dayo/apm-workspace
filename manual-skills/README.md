@@ -1,18 +1,7 @@
 # manual-skills
 
-This directory contains copied skills that are kept outside the default managed APM lane.
+Use this package when symlinks, packaging quirks, or upstream layouts prevent normal APM rollout. The [skill inventory](../docs/skill-inventory.md#レーン一覧) lists the current copies and their origins.
 
-Current skills:
-
-- `gh-address-comments`, `gh-fix-ci`: retired upstream copies originating from OpenAI
-- `explain-before-shorten`: copied from a published article
-
-Keep them outside the default managed APM lane.
-
-- Use this package for skills that APM does not manage cleanly from upstream
-- Typical reasons: symlinks, packaging quirks, or upstream layouts that break normal managed rollout
-- Author copied skills under `manual-skills/.apm/skills/**`
-- Add this package to the root `apm.yml` when a copied skill must ship in the default global rollout
-- Root manifest ref: `jey3dayo/apm-workspace/manual-skills`
-- Keep provenance and migration notes in `manual-skills/upstreams/**`
-- Re-check upstream compatibility before deciding a copied skill must stay here permanently
+- Author copies under `manual-skills/.apm/skills/**` and record provenance and migration notes in [`manual-skills/upstreams/`](upstreams/).
+- The [root manifest](../apm.yml) includes `jey3dayo/apm-workspace/manual-skills#main` in the global rollout. Keep these copies separate from managed upstream dependencies.
+- Recheck upstream compatibility before keeping a copy here permanently.
