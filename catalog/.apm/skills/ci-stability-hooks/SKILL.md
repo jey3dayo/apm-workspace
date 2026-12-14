@@ -1,7 +1,8 @@
 ---
 name: ci-stability-hooks
 description: >-
-  Add/review Lefthook, pre-commit, or pre-push gates that predict CI failures.
+  Add/review Lefthook, pre-commit, or pre-push gates that predict CI failures,
+  or set up and verify GitHub Actions lockfiles.
   For mise tasks use `mise`; for failing checks use `gh-fix-ci`.
 ---
 

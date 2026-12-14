@@ -21,7 +21,7 @@ description: >-
 - 標準モードの引数は skill IDs。省略時は作業ツリーの差分から選ぶ。削除済み skill は `--removed <skill-id>` を指定し、base があれば削除前の存在も確認する。
 - `--light` は `--base <ref>` と対象を取る。対象は catalog/workspace-only skill ID または `AGENTS.md`、`README.md`、`docs/*.md`、`docs/**/*.md`。skill dir 内なら Markdown 以外も可。対象省略時は base との差分に staged/unstaged/untracked paths を加える。
 - base 省略時は `origin/main`、なければ `--base <ref>` が必要。clean post-distribution checkout では差分がないため配布確認する ID を明示する。
-- 例: `apm-deploy-verify --light apm-usage apm-deploy-verify` は指定 skill を確認し、pin 一致の clean primary checkout なら両配布先も比較する。
+- 例: `apm-deploy-verify --light apm-usage apm-deploy-verify` は指定した catalog skill を確認し、pin 一致の clean primary checkout なら両配布先も比較する。
 
 ## 標準モード: full source validation
 

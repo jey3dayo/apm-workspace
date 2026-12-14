@@ -8,7 +8,7 @@ Also used for Fast Path 9 removals.
 
 1. Check `docs/dependency-holds.txt`: never bump a held pin (`validate:workspace` fails). Release a hold by deleting its line in the same PR and recording the decision via `docs/package-decisions.md`.
 2. Edit `apm.yml` by hand (update SHA pin, retain/update branch ref, or delete entry for removal).
-3. Regenerate `apm.lock.yaml` with `mise run upgrade:deps` (preview via `-- --dry-run`), then run `mise run validate:workspace` to verify holds and pin/lock consistency.
+3. Regenerate `apm.lock.yaml` with `mise run upgrade:deps` (`-- --dry-run` only lists holds and the planned command), then run `mise run validate:workspace` to verify holds and pin/lock consistency.
 4. Review `git diff apm.lock.yaml` for the intended `resolved_commit` and report any unrelated drift.
 
 Do not substitute `apm install -g` or `apm update -g` on the native HOME: they operate on consumer `~/.apm`, not the checkout's lock.
@@ -21,7 +21,7 @@ Triage: run `apm update -g --dry-run` and `git ls-remote <url> 'refs/tags/*'`. I
 
 ## `apm uninstall -g` side effects (Fast Path 9)
 
-Never run `apm uninstall -g` on the native HOME: it mutates consumer `~/.apm` and the real HOME, and the next `native:sync` overrides it (discard accidental runs by running `native:sync`).
+Never run `apm uninstall -g` on the native HOME: it mutates consumer `~/.apm` and the real HOME. After an accidental run, follow the [distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md) to fast-forward `main`, redistribute, and verify the result.
 
 ## Guardrail details
 

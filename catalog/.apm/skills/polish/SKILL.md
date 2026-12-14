@@ -47,4 +47,4 @@ ARGUMENTS にファイル指定があればそれに限定し、未指定時は�
 
 ## 3. 軽い確認と報告
 
-touched file の format と関連テストのみ実行する（full gate は親/ユーザーが実施）。commit / push / PR は行わず（`atomic-commit` 担当）、次を報告する: base ref（解決段）と対象ファイル数 / 観点ごとの修正・維持件数と理由 / 未判断箇所 / diff 外の既存違反 / 全件監査が要る場合の `no-comments` 提案（残した例外が再判定される旨を添える）/ 回帰テスト red→green 未確認の旨。
+touched file の format と関連テストのみ実行する（full gate は親/ユーザーが実施）。commit / push / PR は行わず（commit は `atomic-commit`、push は呼び出し元、PR は `file-pr` が担当）、次を報告する: base ref（解決段）と対象ファイル数 / 観点ごとの修正・維持件数と理由 / 未判断箇所 / diff 外の既存違反 / 全件監査が要る場合の `no-comments` 提案（残した例外が再判定される旨を添える）/ 回帰テスト red→green 未確認の旨。

@@ -19,13 +19,13 @@ description: >-
 
 ## サーフェス台帳
 
-- **APM スキル・共有指針**（正本: `apm-workspace` `catalog/**`）: branch → `apm-deploy-verify`（対象 skill 名指定）→ PR（`full-stop`）。merge は人間指示時のみ。相互参照も検索し、merge 後の `native:sync` を残件にする。
+- **APM スキル・共有指針**（正本: `apm-workspace` `catalog/**`）: branch → `apm-deploy-verify`（対象 skill 名指定）→ PR（`full-stop`）。merge は人間指示時のみ。相互参照も検索し、merge 後の `mise run --skip-tools native:distribute` を残件にする。
 - Muse ローカル（Muse VM の custom-skills / custom-connectors / memory が正本）: 直接編集。connector doc の古い実測（「未実行」「当時の上限」等）も確認。
 - Drive `ai-memory/howto`: 対象ファイルを置換更新し、日付・変更を「更新」行に記す。ルール行だけを対象にし、他担当の実務記述は原則維持。担当をまたぐルール変更は note で知らせる。
 - Drive `ai-memory/sources`: `sources/` に `muse-YYYY-MM-DD-<主題>.md` を新規追加。既存原文は編集しない。
 - Drive `ai-memory/profile.md`: 直接編集せず Steward（Grok Bot Trend Scout）へ note。
 - Grok Bot の案内・記憶（box 上の各 bot）: `inbox/steward` に `type: note` で伝える。外向き操作は本人が Grok Bot chat で OK した後。
-- 人間の手元（Mac checkout / app 設定）: `native:sync`・pull 等を具体的な残件として渡し、実行済みと扱わない。
+- 人間の手元（Mac checkout / app 設定）: [配布手順](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md)に沿った配布・pull 等を具体的な残件として渡し、実行済みと扱わない。
 
 ## 主題ごとの効き先
 
