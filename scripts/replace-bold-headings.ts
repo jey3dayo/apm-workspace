@@ -62,27 +62,17 @@ function parseArguments(): ParsedArgs {
 // Path Resolution
 // ========================================
 
-function isApmWorkspaceRoot(targetPath: string): boolean {
-  return (
-    fs.existsSync(path.join(targetPath, "apm.yml")) &&
-    fs.existsSync(path.join(targetPath, "catalog", ".apm", "skills"))
-  );
-}
+const CATALOG_SKILLS_SUFFIXES = [
+  path.join("catalog", ".apm", "skills"),
+  path.join("catalog", "claude-skills", ".apm", "skills"),
+];
 
 function resolveTargetPaths(userInputs: string[]): string[] {
-  // デフォルト値（引数なしの場合）
-  if (userInputs.length === 0) {
-    const cwd = process.cwd();
-    if (isApmWorkspaceRoot(cwd)) {
-      return [path.join(cwd, "catalog", ".apm", "skills")];
-    }
-    return [cwd];
-  }
-
-  // ユーザー指定のパスを解決
-  const resolved = userInputs.map((input) => path.resolve(process.cwd(), input));
-  if (resolved.length === 1 && isApmWorkspaceRoot(resolved[0])) {
-    return [path.join(resolved[0], "catalog", ".apm", "skills")];
+  const inputs = userInputs.length === 0 ? ["."] : userInputs;
+  const resolved = inputs.map((input) => path.resolve(input));
+  if (resolved.length === 1 && fs.existsSync(path.join(resolved[0], "apm.yml"))) {
+    const skills = CATALOG_SKILLS_SUFFIXES.map((suffix) => path.join(resolved[0], suffix)).filter(fs.existsSync);
+    if (skills.length > 0) return skills;
   }
   return resolved;
 }
@@ -296,9 +286,6 @@ const SKIP_PATH_SUFFIXES = [
   path.join("agents", "external"),
 ];
 
-// The managed catalog's skills live in an `.apm/skills` directory that the suffix skip above would otherwise hide.
-const CATALOG_SKILLS_SUFFIX = path.join("catalog", ".apm", "skills");
-
 function shouldSkipDir(fullPath: string): boolean {
   const name = path.basename(fullPath);
 
@@ -316,7 +303,7 @@ function shouldSkipDir(fullPath: string): boolean {
   }
 
   // Path-suffix patterns (e.g. agents/external)
-  if (fullPath.endsWith(path.sep + CATALOG_SKILLS_SUFFIX)) return false;
+  if (CATALOG_SKILLS_SUFFIXES.some((suffix) => fullPath.endsWith(path.sep + suffix))) return false;
   for (const suffix of SKIP_PATH_SUFFIXES) {
     if (fullPath.endsWith(path.sep + suffix)) return true;
   }
@@ -386,7 +373,7 @@ Examples:
   tsx replace-bold-headings.ts
   mise run format:markdown:bold-headings
 
-  # In ~/.apm workspace roots, "." resolves to ./catalog/.apm/skills automatically
+  # In APM workspace roots, "." resolves to the catalog skill directories
   tsx replace-bold-headings.ts .
 
   # Process specific directories

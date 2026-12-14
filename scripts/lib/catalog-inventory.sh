@@ -163,6 +163,7 @@ tracked_catalog_rule_relative_paths() {
 
 tracked_catalog_skill_ids() {
   skill_ids_from_root "$(tracked_catalog_skills_root)"
+  skill_ids_from_root "$(tracked_catalog_dir)/claude-skills/.apm/skills"
 }
 
 manifest_has_catalog_reference() {
@@ -231,7 +232,12 @@ read_runtime_target() {
 managed_catalog_skill_inventory() {
   skill_ids=$(managed_skill_ids)
   managed_catalog_runtime_targets | while read_runtime_target; do
-    printf '%s\n' "$skill_ids" | while IFS= read -r skill_id; do
+    {
+      printf '%s\n' "$skill_ids"
+      if [ "$RT_TARGET_NAME" = claude ]; then
+        skill_ids_from_root "$(tracked_catalog_dir)/claude-skills/.apm/skills"
+      fi
+    } | while IFS= read -r skill_id; do
       [ -n "$skill_id" ] || continue
       printf '%s|%s|%s\n' "$RT_TARGET_NAME" "$skill_id" "$(format_skill_name "$skill_id")"
     done

@@ -53,7 +53,9 @@ description: >-
 
 `head -1 ~/.apm/apm.yml` と `git -C <checkout> rev-parse HEAD` で確認する。header/SHA 不一致、feature worktree、dirty tree なら比較を skipped とし、source validation は報告する。
 
-source に skill directory がある場合は、対象ごとに両方の配布先を再帰比較する:
+Claude Code 専用の `memory-audit` は `catalog/claude-skills/.apm/skills/memory-audit` と `~/.claude/skills/memory-audit` の再帰一致を確認する。`~/.agents/skills/memory-audit` は symlink も含め存在しないことを確認し、共有元からの削除として扱わない。
+
+共有 catalog の source に skill directory がある場合は、対象ごとに両方の配布先を再帰比較する:
 
 ```bash
 diff -rq <checkout>/catalog/.apm/skills/<skill> ~/.claude/skills/<skill>

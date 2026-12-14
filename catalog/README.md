@@ -5,6 +5,7 @@ Managed catalog for the global APM workspace (`jey3dayo/apm-workspace/catalog#ma
 ## Layout & Rules
 
 - Skills: `catalog/.apm/skills/<id>/` (personal global skills; do not recreate top-level `catalog/skills/`). Repo-specific skills belong in `optional-skills/<id>/`.
+- Claude Code only: `catalog/claude-skills/.apm/skills/memory-audit/` uses Claude auto-memory and `CLAUDE_SKILL_DIR`. Its package targets Claude, not the shared `.agents/skills` directory.
 - Instructions: `catalog/.apm/instructions/ai-collaboration.instructions.md` (global guide) and `catalog/.apm/instructions/claude-md-design.instructions.md` (scoped via `applyTo`). `catalog/AGENTS.md` is retired and rejected by `validate:catalog`.
 - Agents: shared agents in `catalog/.apm/agents/<name>.agent.md`; target-specific packages in `catalog/agents/<target>/.apm/agents/` (see [`docs/agents-provenance.md`](../docs/agents-provenance.md)).
 - Manual Claude-only rule: `catalog/claude/rules/model-policy.md`. `catalog/commands/` and `catalog/rules/` currently hold only `.gitkeep` and are not delivered by native distribution.

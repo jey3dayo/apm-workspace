@@ -1,0 +1,8 @@
+name: catalog-claude-skills
+version: 1.0.0
+description: Skills that require Claude Code
+targets: [claude]
+dependencies:
+  apm: []
+  mcp: []
+scripts: {}
