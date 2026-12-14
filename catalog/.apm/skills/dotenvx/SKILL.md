@@ -30,8 +30,8 @@ Decide whether a command runs inside dotenvx, outside dotenvx, or in a sanitized
 - Key rotation (2.x has no `rotate` command): run back-to-back with `--no-native` (file is plaintext between decrypt and encrypt; never stage in between):
   ```bash
   dotenvx decrypt -f .env.production -fk .env.keys --no-native
-  sed -i '' '/^DOTENV_PUBLIC_KEY_PRODUCTION/d' .env.production
-  sed -i '' '/^DOTENV_PRIVATE_KEY_PRODUCTION/d' .env.keys
+  sed -i '' '/^DOTENV_PUBLIC_KEY_PRODUCTION=/d' .env.production
+  sed -i '' '/^DOTENV_PRIVATE_KEY_PRODUCTION=/d' .env.keys
   dotenvx encrypt -f .env.production -fk .env.keys --no-native
   dotenvx get <KEY> -f .env.production -fk .env.keys --no-native >/dev/null
   ```
