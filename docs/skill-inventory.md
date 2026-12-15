@@ -11,8 +11,9 @@
 - **host-local MCP** (`mise.toml` + `scripts/apm-workspace.sh`): `mise bootstrap` で整合を取る（ランタイム設定は手編集しない）。
 - **workspace-only** (`.apm/skills/**`): この workspace 内の symlink bridge のみ。
   - `agent-curation`（エージェント定義・採用記録。共通 `catalog/.apm/agents/`、target 別 `catalog/agents/{claude,cursor}/.apm/agents/`）、`find-skills`（スキル探索）。
-- **manual** (`manual-skills/.apm/skills/**`): 通常レーンで扱えない upstream コピーを [manual-skills パッケージ](../manual-skills/README.md)で配布。
-  - `gh-address-comments`・`gh-fix-ci`（OpenAI 由来退役コピー）、`explain-before-shorten`（Zenn 記事の `SKILL.md` を取り込み、2 点だけローカル調整。来歴は `manual-skills/upstreams/explain-before-shorten/PROVENANCE.md`）。
+- **manual** (`manual-skills/.apm/skills/**`): 上流から直接 APM 依存として導入できない、来歴付きコピーの配布レーン。[manual-skills パッケージ](../manual-skills/README.md)で全 repo に配布する。
+  - パッケージの不備や上流の退役に伴うコピー、記事由来のコピーは、上流の原意を保つ取り込み調整にとどめる限り manual で扱う。独自の仕様・運用を継続保守する場合は catalog へ昇格する。
+  - `gh-address-comments`・`gh-fix-ci`（OpenAI 由来退役コピー）、`explain-before-shorten`（Zenn 記事の `SKILL.md` を取り込み、3 点だけローカル調整。来歴は `manual-skills/upstreams/explain-before-shorten/PROVENANCE.md`）。
 - **optional** (`optional-skills/<id>/**`): [導入手順](../optional-skills/README.md)に従い、利用するリポジトリごとに個別の ref を指定する。
   - `google-forms-survey-builder`（例: `tech-talks`）、`slack-app-ops`（Slack App repo）、`scheduled-audit-ops`（`docs/prompts/config.toml` を持つ repo）、`review-board`（UI レビューレーン）、`docs-manager`（`.docs-manager-config.json` を使うリポジトリでの OKF / YAML フロントマター、タグ、文書サイズ、リンクの検証）。
 - **private** (`private-skills/.apm/skills/**`, gitignored、正本 `github.com/jey3dayo/private-skills`): native 非配布、consumer `~/.apm/skills/` へ配置。
