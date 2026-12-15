@@ -17,22 +17,26 @@ dependencies:
     # --- review ---
     # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - shadcn/improve/skills/improve#cac56e1ebd3c279aa9153616cfeac7b174ab90f9
-    # pstack (v0.15.48): no-comments and the skills it directly references, plus reframe / sharpen, the correct set and how.
+    # pstack (v0.15.51): selected skills and their supporting principles.
     # poteto-mode and arena are intentionally not pinned.
     # docs/package-decisions-distribution-and-maintenance.md#cursorplugins-の-pstack-から-no-comments-一式を採用2026-11-25
     # docs/package-decisions-distribution-and-maintenance.md#cursorplugins-の-pstack-から-correct-セットと-how-を追加採用2026-11-26
-    - cursor/plugins/pstack/skills/no-comments#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/why#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/architect#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/principle-fix-root-causes#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/principle-redesign-from-first-principles#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/reframe#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/sharpen#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/correct#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/how#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/blast-radius#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/principle-prove-it-works#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-    - cursor/plugins/pstack/skills/principle-test-behavior-not-implementation#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+    # docs/package-decisions-distribution-and-maintenance.md#pstack-の-no-prose-と-in-your-own-words-を採用2026-12-15
+    - cursor/plugins/pstack/skills/no-prose#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/principle-encode-lessons-in-structure#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/in-your-own-words#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/no-comments#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/why#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/architect#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/principle-fix-root-causes#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/principle-redesign-from-first-principles#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/reframe#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/sharpen#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/correct#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/how#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/blast-radius#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/principle-prove-it-works#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    - cursor/plugins/pstack/skills/principle-test-behavior-not-implementation#f99500fad55ea7f3fd1e54fc392364c0762321bc
 
     # --- engineering / writing ---
     - git: https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git
