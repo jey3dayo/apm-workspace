@@ -19,7 +19,7 @@ For checkout, worktrees, `~/.apm`, and validation, follow the authoring [AGENTS.
 - `catalog/.apm/instructions/*`, `catalog/claude/rules/model-policy.md`: shared instructions and manual Claude rule.
 - `catalog/.apm/agents/`, `catalog/agents/<target>/.apm/agents/`: shared/target agents; production, approval, rejection agents omit `model:` per `orchestrator-worker`.
 - `optional-skills/<id>/**`: independently installable repo skills; no collection manifest and never add to root `apm.yml`.
-- `manual-skills/.apm/skills/` + `upstreams/`: upstream packaging failures; promote tuned copies to `catalog/.apm/skills/<id>/`.
+- `manual-skills/.apm/skills/` + `upstreams/`: globally distributed copies with recorded provenance that cannot be installed directly from upstream as APM dependencies.
 - Root `apm.yml` + `apm.lock.yaml`: external global deps/lock; edit, commit, and push the specified upstream checkout before bumping the pin here.
 - `README.md`, `docs/`: workspace prose; restage catalog only when `catalog/` changed.
 - `apm_modules/`, `~/.claude/`, `~/.codex/`, `~/.agents/skills/`: cache/delivery; never hand-edit.
@@ -46,7 +46,7 @@ Layer priority: Skill > Agent > Command > Rules/Steering > Docs. Assign one narr
 - `optional` (`optional-skills/<id>/`): install selected repos from `jey3dayo/apm-workspace/optional-skills/<id>#main`.
 - `global-catalog` (`catalog/.apm/skills/<id>/`) / `global-dependency` (root `apm.yml` + lock): cross-repo, credential/runtime-free, expected reuse, publishable as written. Public content must omit colleague handles, internal names/URLs, and personal data; `scripts/lint-catalog-leaks.ts` catches known patterns only.
 - `private` (`private-skills/.apm/skills/<id>/`): machine-local/unpublishable overlay, gitignored here and tracked privately; place manually in `~/.apm/skills/`.
-- `manual` (`manual-skills/.apm/skills/<id>/`): upstream packaging failures only.
+- `manual` (`manual-skills/.apm/skills/<id>/`): keep copies from broken packages, retired upstream skills, or articles here when adaptations preserve the original intent. Promote to `catalog/.apm/skills/<id>/` when maintaining custom requirements or operating procedures.
 
 If unclear, start in a named consumer repo's `repository-local` lane; if none, record a candidate without installing. For repo-local `apm.yml`, confirm `targets:` includes every active runtime. For example, if the repo also uses Claude but `[codex]` omits it, add `claude`/`agent-skills`, rerun `apm install`, and verify `.claude/skills/<id>`.
 
