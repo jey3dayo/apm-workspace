@@ -58,6 +58,7 @@ BACKUP_PATHS=".apm/apm.yml .apm/config.json .apm/apm.lock.yaml .apm/deployment-r
 . "$APM_LIB_DIR/native-manifest.sh"
 . "$APM_LIB_DIR/native-backup.sh"
 . "$APM_LIB_DIR/native-roots.sh"
+. "$APM_LIB_DIR/native-reinstate.sh"
 . "$APM_LIB_DIR/native-rehearsal.sh"
 . "$APM_LIB_DIR/native-migrate.sh"
 . "$APM_LIB_DIR/native-retention.sh"
