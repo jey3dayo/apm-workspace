@@ -481,3 +481,11 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
 - nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max#b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
 - emilkowalski/skills/skills/apple-design#cdc447ac47ade70daa931b5134a56f9ba0b26e95
 ```
+
+## pstack の `no-prose` と `in-your-own-words` を採用（2026-12-15）
+
+- 旧ピンには `no-prose` がないため、採用済みのスキルも含めて pstack v0.15.51（`f99500fa`）に揃えた。
+- `no-prose` は、エージェント向けの指示を一つずつ調べる。コード中のコメントを見直す `no-comments` と対象が異なり、ルールや仕様書に書いた制約を型やテストで守れるか、残った説明が実際の作業に役立つかを確かめる。
+- `no-prose` が参照する `principle-encode-lessons-in-structure` も採用した。同じ注意を繰り返すときは、違反を検出できる仕組みに置き換える。人の判断が必要な場合は、失敗例を添えて指示を目立たせる。
+- `poteto-mode` は [11 月 25 日の決定](#cursorplugins-の-pstack-から-no-comments-一式を採用2026-11-25)どおり採用しない。`no-prose` の Step 3 では、指示の一部を外して成果を比較する。参照先の `poteto-mode` の評価手順は、当面は既存のブラインドテスト流儀で代替する。
+- `in-your-own-words` は、依頼の目的と解決したい問題をエージェントが自分の言葉で言い直し、着手前に認識のずれを見つけるために使う。説明を伝わる形にしてから短くする `explain-before-shorten` と、日本語の表現を整える `yomiyasu` は、文章を仕上げる段階で使う。

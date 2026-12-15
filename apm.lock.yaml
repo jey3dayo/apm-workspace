@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-15T12:30:35.589758+00:00'
+generated_at: '2026-12-15T13:31:08.112176+00:00'
 apm_version: 0.40.3
 manifest_targets:
 - agent-skills
@@ -79,8 +79,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: architect
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/architect
   is_virtual: true
@@ -93,8 +93,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: blast-radius
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/blast-radius
   is_virtual: true
@@ -107,8 +107,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: correct
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/correct
   is_virtual: true
@@ -121,8 +121,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: how
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/how
   is_virtual: true
@@ -133,10 +133,24 @@ dependencies:
     source: pstack/LICENSE
     hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
 - repo_url: cursor/plugins
+  name: in-your-own-words
+  host: github.com
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  version: unknown
+  virtual_path: pstack/skills/in-your-own-words
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:17f052eb4d65dc4641eee8748e773ece335ee9caff9f20dea28ccefe5a8ca929
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
   name: no-comments
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/no-comments
   is_virtual: true
@@ -147,10 +161,38 @@ dependencies:
     source: pstack/LICENSE
     hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
 - repo_url: cursor/plugins
+  name: no-prose
+  host: github.com
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  version: unknown
+  virtual_path: pstack/skills/no-prose
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:f5bef4a6b0962d802d15be2423a5cfca10fda81223599fc0f8b1ed6968b7cc66
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
+  name: principle-encode-lessons-in-structure
+  host: github.com
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  version: unknown
+  virtual_path: pstack/skills/principle-encode-lessons-in-structure
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:a84e8cba2a6ece92809e1413c458f40c73384724c7517b0ad22861ea479ff045
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
   name: principle-fix-root-causes
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/principle-fix-root-causes
   is_virtual: true
@@ -163,8 +205,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: principle-prove-it-works
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/principle-prove-it-works
   is_virtual: true
@@ -177,8 +219,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: principle-redesign-from-first-principles
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/principle-redesign-from-first-principles
   is_virtual: true
@@ -191,8 +233,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: principle-test-behavior-not-implementation
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/principle-test-behavior-not-implementation
   is_virtual: true
@@ -205,8 +247,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: reframe
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/reframe
   is_virtual: true
@@ -219,8 +261,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: sharpen
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/sharpen
   is_virtual: true
@@ -233,8 +275,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: why
   host: github.com
-  resolved_commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
-  resolved_ref: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
   version: unknown
   virtual_path: pstack/skills/why
   is_virtual: true
