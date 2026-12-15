@@ -199,6 +199,8 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
 - 正本: `.apm/skills/find-skills/`。`skill-audit` は `catalog/.apm/skills/skill-audit/` を正本とし、catalog で配布する。
 - 配布面: `.claude/skills/<id>` と `.agents/skills/<id>` は正本のスキルディレクトリへの symlink。両方の skills ルートは実ディレクトリのままにする。
 - 運用ルール: 正本だけを編集し、root `apm.yml` / `apm.lock.yaml` とグローバル `~/.claude/skills` / `~/.agents/skills` には戻さない。詳細な配置契約は `docs/apm-task-coverage.md` を参照。
+- 後続: 監査系スキルの配布先をそろえるため、2026-12-06 に [PR #297](https://github.com/jey3dayo/apm-workspace/pull/297) で `skill-auditor` を catalog 配布に戻し、[2026-12-08 に `skill-audit` に改名](#スキル-2-件の改名2026-12-08)した。引き続き明示起動に限る。`find-skills` は workspace-only のまま。
+- 追記（2026-12-15）: `apm-task-coverage.md` はタスク実行時の検証範囲を扱う。現在の配置は [レーン一覧](skill-inventory.md#レーン一覧)、正本の管理区分は [apm-usage の Ownership](../catalog/.apm/skills/apm-usage/SKILL.md#ownership) を参照。
 
 ## agent-curation
 
@@ -207,6 +209,7 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
 - 理由: `catalog/agents/` と採用台帳を管理する、この APM workspace 自身の運用手順である。通常のリポジトリ作業で常時公開する必要はない。
 - 配布面: `.claude/skills/agent-curation` と `.agents/skills/agent-curation` は正本のスキルディレクトリへの symlink。curated agent 自体は引き続き `catalog/agents/` から通常の catalog rollout で配布する。
 - 運用ルール: スキル内容は正本だけを編集し、bridge は symlink の作成・付け替えのみ行う。root `apm.yml` / `apm.lock.yaml` と global catalog には戻さない。配置契約は `docs/apm-task-coverage.md`、curated agent の日常的な導線は `docs/agents-provenance.md` を参照。
+- 追記（2026-12-15）: `agent-curation` の配置は [レーン一覧](skill-inventory.md#レーン一覧)と [apm-usage の Ownership](../catalog/.apm/skills/apm-usage/SKILL.md#ownership) を参照。`apm-task-coverage.md` はタスク実行時の検証範囲を扱う。
 
 ## mermaid-diagrams
 
@@ -262,6 +265,7 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
   [`docs/skill-overlaps.md`](skill-overlaps.md) の
   「検証中の競合スキル」表を正とする。
 - 再導入する場合: 表の撤去基準を満たさなくなった実運用上の理由を本ファイルに追記してから戻す。
+- 後続: [2026-12-04 に `transitions-dev` を撤去した](package-decisions-packages-and-mcp.md#外部スキル-7-本の撤去2026-12-04)。
 
 ## superpowers / mattpocock 系の再編（2026-08-09）
 
@@ -295,6 +299,7 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
   運用原則に合わせる。内容は git history に残るため、必要なら
   `git show 062960a:docs/superpowers/specs/2026-04-21-apm-global-distribution-design.md`
   のように取り出せる。
+- 後続: [2026-12-04 の撤去](package-decisions-packages-and-mcp.md#外部スキル-7-本の撤去2026-12-04)は、この節では `codebase-design`、`domain-modeling`、`improve-codebase-architecture`、`research`、`setup-matt-pocock-skills`、`thermo-nuclear-code-quality-review` が対象。`prototype`、`wayfinder`、`writing-for-agents` は引き続き [`apm.yml`](../apm.yml) に残る。
 
 ## review 系スキルの整理（2026-08-14）
 
@@ -313,6 +318,7 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
   `scheduled-audit-ops` は 2026-09-02 に `optional-skills` へ移動した
 - 再導入する場合: 組み込みレビューで賄えない要件（プロジェクト設定統合、
   星評価レポート等）が実運用で必要になった理由を本ファイルに追記してから戻す
+- 後続: [2026-09-23 に `quiet-command-auditor`](package-decisions-distribution-and-maintenance.md#利用実績の無いスキルを撤去2026-09-23) を、[2026-11-19 に `review-fix-loop`](package-decisions-distribution-and-maintenance.md#t3dotggtstack-を追加しレビュー出荷まわりを整理2026-11-19) を撤去した。
 
 ## `docs-manager` 降格・`terminal-browser` / `drawio` 撤去・`cccc` 復元（2026-12-04）
 

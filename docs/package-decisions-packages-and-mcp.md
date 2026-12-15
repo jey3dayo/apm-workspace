@@ -116,6 +116,7 @@
 - 互換のために残した書き手: OpenCode は `~/.config/opencode/AGENTS.md` が無いと `~/.claude/CLAUDE.md` を読む（opencode.ai/docs/rules）。APM は host の targets に opencode が無いとこのファイルを書かず、opencode を targets に足すと拒否される agents も配られる。そのため apply が本文を書く（無いとき・旧コピーのときだけ）。Pi の `~/AGENTS.md` も本文のコピーを続ける
 - 残したもの: `claude-md-design` と `model-policy` は custom の rules sync のまま（instruction にすると Codex の root に畳み込まれる）。`claude-md-design` の `paths:` は移動先に合わせた
 - 再検討するなら: APM が user-scope の opencode root を targets と別に書けるようになったら、OpenCode のコピーを外す。分割するなら、本文の位置参照を先に解消する
+- 追記（2026-12-15）: 実 HOME は 2026-11-10 に native へ切り替えた。`mise run migrate:roots` は退役済み。以降は [native の配布手順](native-distribution.md#入口)に従う。
 
 ## agent-desktop (vercel-labs/agent-desktop)
 
@@ -307,6 +308,7 @@
   スキルに入って運用が回っており、起票して追随を待つ利益が小さい。
 - 再検討するなら: worktree からの委譲が日常になり、呼び出し側の正規化を毎回書くのが
   負担になったときに見る。
+- 後続: 2026-11-16（日本時間）に [PR #150](https://github.com/jey3dayo/apm-workspace/pull/150) で `agmsg` への依存を撤去した。[保留解消の追記](package-decisions-distribution-and-maintenance.md#2026-11-12-agmsg-を-v151-に戻した)は 2026-12-04。
 
 ## make-interfaces-feel-better (jakubkrehel)
 
