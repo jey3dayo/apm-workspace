@@ -9,7 +9,7 @@ Usage examples:
   python3 scripts/linear_task.py comment --issue <UUID> --body "追加メモ"
   python3 scripts/linear_task.py archive --team KEY --closed-older-than 90 --dry-run
   python3 scripts/linear_task.py archive --team KEY --closed-older-than 90
-  python3 scripts/linear_task.py unarchive --issue JEY-538
+  python3 scripts/linear_task.py unarchive --issue ABC-123
 """
 
 from __future__ import annotations
@@ -453,7 +453,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("unarchive", help="Unarchive an issue")
     s.add_argument(
-        "--issue", required=True, help="Issue UUID or identifier (e.g. JEY-538)"
+        "--issue", required=True, help="Issue UUID or identifier (e.g. ABC-123)"
     )
     s.set_defaults(func=cmd_unarchive)
 

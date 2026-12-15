@@ -165,13 +165,13 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
   CLI 側（Claude Code / Codex）でも同じ tool 群が必要になった。さらに両アプリの
   コネクタは同一の MCP だと想定していたが実際には剥離があり、issue の作成・編集
   （書き込み系）の反映が信頼できないケースが出た。加えて
-  `catalog/skills/linear-task-ops`（JEY 固有のプロジェクトルーティング・ラベル
+  `catalog/skills/linear-task-ops`（プロジェクトルーティング・ラベル
   規約・取引ログ書式・GraphQL フォールバック）が `adc2578` の catalog 整理で
   誤って削除されていた。
 - 構成: MCP は root `apm.yml` の `mcp:` に `linear`
   （`streamable-http` / `https://mcp.linear.app/mcp`）として登録。旧構成の
-  `npx mcp-remote .../sse` は使わない。スキルは `catalog/skills/linear-task-ops`。
-- 二重管理にならない理由: MCP は CRUD だけを担い、スキルは workspace 固有の
+  `npx mcp-remote .../sse` は使わない。スキルは `catalog/.apm/skills/linear-task-ops`。
+- 二重管理にならない理由: MCP は CRUD だけを担い、スキルは利用者の環境にある対応表を参照する
   ルーティング・書式・運用ルールと MCP に無い操作の GraphQL フォールバックを担う。
   コネクタとの役割被りが無い（「役割が被らないスキルは撤去対象にしない」に該当）。
 - 一般則の更新: 「コネクタ提供サービスは二重管理しない」は、**コネクタが
