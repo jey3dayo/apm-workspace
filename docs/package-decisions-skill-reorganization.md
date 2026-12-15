@@ -265,6 +265,7 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
   [`docs/skill-overlaps.md`](skill-overlaps.md) の
   「検証中の競合スキル」表を正とする。
 - 再導入する場合: 表の撤去基準を満たさなくなった実運用上の理由を本ファイルに追記してから戻す。
+- 後続: [2026-12-04 に `transitions-dev` を撤去した](package-decisions-packages-and-mcp.md#外部スキル-7-本の撤去2026-12-04)。
 
 ## superpowers / mattpocock 系の再編（2026-08-09）
 
@@ -298,6 +299,7 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
   運用原則に合わせる。内容は git history に残るため、必要なら
   `git show 062960a:docs/superpowers/specs/2026-04-21-apm-global-distribution-design.md`
   のように取り出せる。
+- 後続: [2026-12-04 の撤去](package-decisions-packages-and-mcp.md#外部スキル-7-本の撤去2026-12-04)は、この節では `codebase-design`、`domain-modeling`、`improve-codebase-architecture`、`research`、`setup-matt-pocock-skills`、`thermo-nuclear-code-quality-review` が対象。`prototype`、`wayfinder`、`writing-for-agents` は引き続き [`apm.yml`](../apm.yml) に残る。
 
 ## review 系スキルの整理（2026-08-14）
 
@@ -316,6 +318,7 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
   `scheduled-audit-ops` は 2026-09-02 に `optional-skills` へ移動した
 - 再導入する場合: 組み込みレビューで賄えない要件（プロジェクト設定統合、
   星評価レポート等）が実運用で必要になった理由を本ファイルに追記してから戻す
+- 後続: [2026-09-23 に `quiet-command-auditor`](package-decisions-distribution-and-maintenance.md#利用実績の無いスキルを撤去2026-09-23) を、[2026-11-19 に `review-fix-loop`](package-decisions-distribution-and-maintenance.md#t3dotggtstack-を追加しレビュー出荷まわりを整理2026-11-19) を撤去した。
 
 ## `docs-manager` 降格・`terminal-browser` / `drawio` 撤去・`cccc` 復元（2026-12-04）
 
