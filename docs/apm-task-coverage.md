@@ -8,10 +8,18 @@
 
 ## Public Tasks (`mise tasks`)
 
-- **`mise run check`**: sole read-only validation gate (`format:check`, `lint:yaml`, `lint:actions`, `actions-lock:verify`, `lint:frontmatter`, `lint:catalog-leaks`, `validate:workspace`, `validate:catalog`, `test:sh`). Covers skills, agents, rules, `AGENTS.md`, and commands.
+- **`mise run check`**: sole read-only validation gate (`format:check`, `lint:yaml`, `lint:actions`, `actions-lock:verify`, `lint:frontmatter`, `lint:catalog-leaks`, `validate:workspace`, `validate:catalog`, `test:sh`).
 - **`mise run format`**: formats Markdown (incl. bold-heading normalization), TOML, and YAML.
 - **`mise run --skip-tools native:distribute`** fast-forwards the authoring checkout, runs `native:sync`, and reports the rollout checks and counts. `native:sync` also runs directly from an updated checkout.
 - **`mise run upgrade:deps`**: lists dependency holds and regenerates `apm.lock.yaml` via `apm lock` (`-- --dry-run` previews).
+
+## Catalog validation and distribution
+
+[`validate:catalog`](../scripts/lib/catalog-validation.sh) checks paths that serve different purposes:
+
+- **Distribution sources**: Native distribution uses skills from `catalog/.apm/skills/`, agents from `catalog/.apm/agents/` and `catalog/agents/<target>/.apm/agents/`, and instructions from `catalog/.apm/instructions/`. See the [native distribution runbook](native-distribution.md) for generated files and destinations.
+- **Required placeholders**: `catalog/rules/` and `catalog/commands/` are empty and are not distributed. Validation fails if either directory is missing. Rules generated from `catalog/.apm/instructions/` are separate from `catalog/rules/`.
+- **Forbidden path**: Validation rejects the retired `catalog/AGENTS.md`, including symlinks. Edit `catalog/.apm/instructions/ai-collaboration.instructions.md` instead.
 
 ## Hidden Tasks (Directly Runnable)
 
