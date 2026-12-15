@@ -209,12 +209,14 @@
 - 更新手順: `apm.yml` の SHA を同じ repo の全行で揃えて上げ、`mise run install:pins` → `mise run deploy:fresh`。
 - 前回の「ibelick/ui-skills の新構成と互換しない」は誤認だった。update の行き先が 2026-01 の古いタグ `v0.0.7`（`src/SKILL.md` だけの構造）だったためで、pin と HEAD の `skills/` は同一。
 - 再検討するなら: apm の update が pin より古いタグへ戻さなくなったとき。
+- 追記（2026-12-15）: 現在は [`apm.yml`](../apm.yml) の SHA を手動で更新し、[`mise run upgrade:deps`](../mise.toml) で `apm.lock.yaml` を再生成する。
 
 ## `ibelick/ui-skills` を `ref: main` で追跡（2026-09-28）
 
 - 変更: 畳み込み済みの `git: ibelick/ui-skills` エントリを 40 文字 SHA から `ref: main` に切り替えた。`skills:` subset は従来どおり 5 件。
 - 理由: apm 0.31.0 の revision-pin 書き換えは annotated tag だけを見る。upstream の annotated tag は `v0.0.7` までしかなく（`v0.2.3` 以降は lightweight）、SHA pin の `apm update` は毎回 `28b74ce5` へ戻して skill bundle 検証に失敗する。`ref: main` は revision-pin 対象外のため `mise run upgrade` が通る。lock の `resolved_commit` はブランチ先端（2026-09-28 時点 `ee4596c4`）を記録する。
 - 検証: `apm update -g --yes ibelick/ui-skills` と `mise run upgrade` が exit 0、`mise run check` が通ること。
+- 追記（2026-12-15）: [2026-11-03 に SHA 固定に戻した](#2026-11-03-使われていない-fixing-metadata-を撤去しibelick-を-commit-固定にした)。現在の [`apm.yml`](../apm.yml) では `ibelick/ui-skills` を 40 文字の SHA で固定し、`fixing-accessibility` だけを配布する。
 
 ## 社内イベント用スキルを global から撤去（2026-09-25）
 
