@@ -22,6 +22,8 @@
 ## コードレビュー・仕上げ / 日本語推敲
 
 - **コードレビュー・仕上げ**: diff 仕上げ → `polish` / コメント要不要 → `no-comments`（pstack）/ 影響範囲実証 → `blast-radius`（pstack）/ 反復・合議レビュー → `sol-loop` / `council`（heavy 変更）/ コード品質全般 → `/code-review` / 人間 TUI レビュー → `tuicr`
+- **独立レビュー**: 変更に不確実な点がある、明示依頼がある、または他のスキルが要求する場合 → [`cross-review`](../catalog/.apm/skills/cross-review/SKILL.md)（同じ差分を Opus と Codex が独立にレビュー）
+- **コードの診断・分割・共通化**: 関数の複雑度を測る → [`cccc`](../catalog/.apm/skills/cccc/SKILL.md) / TS/JS の重複を検出して共通化候補を絞る → [`similarity`](../catalog/.apm/skills/similarity/SKILL.md) / 診断結果をもとに TS/JS・React で分割・共通化を実装する → [`refactoring`](../catalog/.apm/skills/refactoring/SKILL.md)
 - **日本語推敲**（実行順正本は [`ai-collaboration.instructions.md`](../catalog/.apm/instructions/ai-collaboration.instructions.md)「コミュニケーション原則」、経緯: [2026-11-06 `yomiyasu` 集約](package-decisions-distribution-and-maintenance.md#2026-11-06-日本語の推敲を-yomiyasu-に寄せた)）: `explain-before-shorten`（口頭構成・短縮）/ `natural-japanese`（構成・冗長さ）/ `japanese-tech-writing`（技術文書段落・論証）/ `yomiyasu`（最終仕上げ）
 
 ## 検証中の競合スキル
