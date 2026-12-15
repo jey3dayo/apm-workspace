@@ -4,7 +4,7 @@ description: "User-invoked only (`/docs-review`). After a change, identify drift
 disable-model-invocation: true
 ---
 
-# Docs Entrypoint Review
+# Docs Review
 
 Edit only after confirmation or an explicit upfront request.
 
