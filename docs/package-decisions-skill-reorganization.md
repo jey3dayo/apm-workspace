@@ -199,6 +199,7 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
 - 正本: `.apm/skills/find-skills/`。`skill-audit` は `catalog/.apm/skills/skill-audit/` を正本とし、catalog で配布する。
 - 配布面: `.claude/skills/<id>` と `.agents/skills/<id>` は正本のスキルディレクトリへの symlink。両方の skills ルートは実ディレクトリのままにする。
 - 運用ルール: 正本だけを編集し、root `apm.yml` / `apm.lock.yaml` とグローバル `~/.claude/skills` / `~/.agents/skills` には戻さない。詳細な配置契約は `docs/apm-task-coverage.md` を参照。
+- 後続: 監査系スキルの配布先をそろえるため、2026-12-06 に [PR #297](https://github.com/jey3dayo/apm-workspace/pull/297) で `skill-auditor` を catalog 配布に戻し、[2026-12-08 に `skill-audit` に改名](#スキル-2-件の改名2026-12-08)した。引き続き明示起動に限る。`find-skills` は workspace-only のまま。
 
 ## agent-curation
 
