@@ -5,7 +5,7 @@
 1. 役を決める前に envelope を検証する。T3 MCP 経由では `source_role` / `target_role` / `task_id` / `report_contract` の 4 欄が必須。外部担当bot の `t3-stack` launch スレッドは、依頼文の目的で役を決める。
 2. 必須欄の欠落、または `target_role` と `report_contract` の不整合（Worker=`DONE` / Reviewer=`REVIEW` / Steward・Architect=`HANDOFF`）があれば `BLOCKED(task_id)` を返す。対話セッションではユーザーに報告して停止する。
 3. 検証後は `target_role`、`task_id` と `report_contract` の逆引きの順に判定する。envelope のない対話では起動時の default role を使う。未宣言なら自モデルが Steward の許可集合にあれば Steward、なければ Architect とする。役は本文の口調から推測しない。`HANDOFF` の作業は送り手へ返す。
-4. 役が決まったら [models.md](models.md) の役・platform 別の許可集合を確認する。自モデルが含まれなければ作業を引き受けず、task 契約ではモデル名と要求役を添えて `BLOCKED(task_id)` を返す。handoff は適合する役へ再 handoff し、対話ではユーザーに報告して停止する。
+4. 役が決まったら [MODELS.md](MODELS.md) の役・platform 別の許可集合を確認する。自モデルが含まれなければ作業を引き受けず、task 契約ではモデル名と要求役を添えて `BLOCKED(task_id)` を返す。handoff は適合する役へ再 handoff し、対話ではユーザーに報告して停止する。
 
 ## Steward の応答範囲と handoff
 

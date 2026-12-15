@@ -1,6 +1,6 @@
 # Verdict Review の起動と受理
 
-`orchestrator-worker`「Reviewer の tier」から参照される verdict review（`codex exec -s read-only`）の起動コマンド、フラグ契約、受理条件の詳細。モデル ID と effort の既定値は [models.md](models.md) を参照。
+`orchestrator-worker`「Reviewer の tier」から参照される verdict review（`codex exec -s read-only`）の起動コマンド、フラグ契約、受理条件の詳細。モデル ID と effort の既定値は [MODELS.md](MODELS.md) を参照。
 
 ## 起動コマンド
 

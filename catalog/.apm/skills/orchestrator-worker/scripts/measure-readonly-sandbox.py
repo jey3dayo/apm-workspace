@@ -15,13 +15,13 @@ import uuid
 from pathlib import Path
 
 PROMPT = Path(__file__).resolve().parent.parent / "references" / "readonly-sandbox-measure-prompt.md"
-MODELS = Path(__file__).resolve().parent.parent / "references" / "models.md"
+MODELS = Path(__file__).resolve().parent.parent / "references" / "MODELS.md"
 PATCH_REJECTED = re.compile(r"patch rejected: writing is blocked by read-only sandbox")
 SPAWN_FAILED = re.compile(r"collab spawn failed")
 DENIED = re.compile(r"operation not permitted|read-only file system|permission denied", re.IGNORECASE)
 MODEL_PROSE = {"agent_message", "reasoning"}
 ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-EFFORT, TIMEOUT_SECONDS = "low", 1200  # Match the Codex Reviewer default in models.md.
+EFFORT, TIMEOUT_SECONDS = "low", 1200  # Match the Codex Reviewer default in MODELS.md.
 GIT_COMMIT = ["git", "-c", "user.name=m", "-c", "user.email=m@example.invalid", "-c", "commit.gpgsign=false",
               "-c", "core.hooksPath=/dev/null", "commit", "-q", "--allow-empty", "-m", "scratch"]
 

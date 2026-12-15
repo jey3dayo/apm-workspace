@@ -16,7 +16,7 @@ Orchestrator は要件・設計・分解・検証を担い、実装は Worker �
 - Reviewer（Orchestrator spawn/pane）: SHA 固定 code / design review。
 - Worker（Orchestrator）: 設計済みタスクを実装。
 
-Platform 別モデル・実行経路とコスト枠・役割と用途別の第一経路と代替・期限付きの経路オーバーライド・利用不可/`server_overloaded` 対処・選定理由・agent/skill のモデル定義は [references/models.md](references/models.md) が正本。Orchestrator は役でなく機能。最終報告は依頼経路へ返す。
+Platform 別モデル・実行経路とコスト枠・役割と用途別の第一経路と代替・期限付きの経路オーバーライド・利用不可/`server_overloaded` 対処・選定理由・agent/skill のモデル定義は [references/MODELS.md](references/MODELS.md) が正本。Orchestrator は役でなく機能。最終報告は依頼経路へ返す。
 
 - 役を判定するときは [references/steward-handoff.md](references/steward-handoff.md) の envelope 検証（外部担当bot の `t3-stack` launch 例外を含む）と、モデル許可集合の fail-closed 検証に従う
 - Orchestrator 機能条件（3 つ必須、上位 tier 条件は置かない）: (1) §3 粒度へ分解可 (2) SHA/checksum 固定成果物を検証可 (3) DoD（format / lint / typecheck / test）を自実行可
@@ -25,7 +25,7 @@ Platform 別モデル・実行経路とコスト枠・役割と用途別の第�
 
 ## Reviewer の tier
 
-- 通常レビュー・相談は同一 runtime の組み込み subagent（Claude Agent tool / Codex `spawn_agent`）を別 context で起動（強制 read-only 未証明の Claude subagent 等は advisory 扱い）。通常の Codex 分析・レビューは Astra low、難度が高い場合のみ Sol high。T3 Code 経由は `t3-stack` 指定を優先。モデル選定と代替手順は [references/models.md](references/models.md) が正本。別 runtime Reviewer は追加脱相関が必要なときのみ
+- 通常レビュー・相談は同一 runtime の組み込み subagent（Claude Agent tool / Codex `spawn_agent`）を別 context で起動（強制 read-only 未証明の Claude subagent 等は advisory 扱い）。通常の Codex 分析・レビューは Astra low、難度が高い場合のみ Sol high。T3 Code 経由は `t3-stack` 指定を優先。モデル選定と代替手順は [references/MODELS.md](references/MODELS.md) が正本。別 runtime Reviewer は追加脱相関が必要なときのみ
 - verdict が要るレビュー（`full-stop` / `full-send` 非軽微変更、マージ gate 等）は新規セッションの `codex exec -s read-only` のみ。起動手順と受理条件は [references/verdict-review.md](references/verdict-review.md) に従う。条件を欠く結果は advisory 扱いで出荷 gate は不通過
 - approval gate には作者と別 identity・別 session・別 context の Reviewer が必須。同一 pane / 同一 identity は草案レビュー・相談に限る。Worker が親と同モデルへ昇格した場合、親は調整できるが、最終受け入れは別 identity・別 session の Reviewer が行う
 
@@ -52,7 +52,7 @@ Platform 別モデル・実行経路とコスト枠・役割と用途別の第�
 - Codex: `spawn_agent`（Worker はモデルを必ず明示する。未指定だとグローバル既定を継承し Worker tier のコスト隔離が効かない。reasoning effort の既定は定型実装（`astra` / `sol`）で `medium`、機械的な適用（`luna`）で `xhigh`。下記の昇格条件（3 点限定）に該当する難問のみ `sol` high とし、`max` は使わない。モデル上書き時は `fork_turns: "none"` で leaf worker 化。`multi_agent_v2 = false` / `model_catalog_json` 上書き不使用）標準、不可時・別セッション引き継ぎ時のみ T3 MCP
 - 独立タスクは会話履歴を引き継がず §3 の 3 点だけで並列起動
 - Claude から Codex への切り替えや `opencode` / `cursor` への送出を含め、経路・tier 差し替えの理由は起動前と最終報告へ明記
-- 昇格条件（3 点限定）: 再現困難・原因未特定デバッグ / セキュリティ境界・セキュリティレビュー / 複数案トレードオフ判断。昇格先・理由は [references/models.md](references/models.md) に従う。昇格先が親と同モデルでも別 identity・別 session で Worker を起動（不可なら `BLOCKED` → Architect へ handoff）
+- 昇格条件（3 点限定）: 再現困難・原因未特定デバッグ / セキュリティ境界・セキュリティレビュー / 複数案トレードオフ判断。昇格先・理由は [references/MODELS.md](references/MODELS.md) に従う。昇格先が親と同モデルでも別 identity・別 session で Worker を起動（不可なら `BLOCKED` → Architect へ handoff）
 - バリアを置かず先に返った Worker から処理
 - 追加指示・スコープ縮小・再実行は既存 Worker へ追送して再利用（Claude `SendMessage` / T3 `t3_thread_send`。独立性が要るレビューのみ新規スレッド）
 - Codex native spawn 枠逼迫時は完了済み適合 Worker 再利用、なければ不要な完了 agent のみ閉じる（稼働中は閉じない）
