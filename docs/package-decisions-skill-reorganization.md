@@ -200,6 +200,7 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
 - 配布面: `.claude/skills/<id>` と `.agents/skills/<id>` は正本のスキルディレクトリへの symlink。両方の skills ルートは実ディレクトリのままにする。
 - 運用ルール: 正本だけを編集し、root `apm.yml` / `apm.lock.yaml` とグローバル `~/.claude/skills` / `~/.agents/skills` には戻さない。詳細な配置契約は `docs/apm-task-coverage.md` を参照。
 - 後続: 監査系スキルの配布先をそろえるため、2026-12-06 に [PR #297](https://github.com/jey3dayo/apm-workspace/pull/297) で `skill-auditor` を catalog 配布に戻し、[2026-12-08 に `skill-audit` に改名](#スキル-2-件の改名2026-12-08)した。引き続き明示起動に限る。`find-skills` は workspace-only のまま。
+- 追記（2026-12-15）: `apm-task-coverage.md` はタスク実行時の検証範囲を扱う。現在の配置は [レーン一覧](skill-inventory.md#レーン一覧)、正本の管理区分は [apm-usage の Ownership](../catalog/.apm/skills/apm-usage/SKILL.md#ownership) を参照。
 
 ## agent-curation
 
@@ -208,6 +209,7 @@ ponytail 固有ではない、hooks を持つ任意のパッケージに再発�
 - 理由: `catalog/agents/` と採用台帳を管理する、この APM workspace 自身の運用手順である。通常のリポジトリ作業で常時公開する必要はない。
 - 配布面: `.claude/skills/agent-curation` と `.agents/skills/agent-curation` は正本のスキルディレクトリへの symlink。curated agent 自体は引き続き `catalog/agents/` から通常の catalog rollout で配布する。
 - 運用ルール: スキル内容は正本だけを編集し、bridge は symlink の作成・付け替えのみ行う。root `apm.yml` / `apm.lock.yaml` と global catalog には戻さない。配置契約は `docs/apm-task-coverage.md`、curated agent の日常的な導線は `docs/agents-provenance.md` を参照。
+- 追記（2026-12-15）: `agent-curation` の配置は [レーン一覧](skill-inventory.md#レーン一覧)と [apm-usage の Ownership](../catalog/.apm/skills/apm-usage/SKILL.md#ownership) を参照。`apm-task-coverage.md` はタスク実行時の検証範囲を扱う。
 
 ## mermaid-diagrams
 
