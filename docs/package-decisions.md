@@ -8,6 +8,6 @@
 
 決定を記録するときは、内容に合うファイルに節を追加してください。
 
-- [Packages and MCP](package-decisions-packages-and-mcp.md)
-- [Skill reorganization](package-decisions-skill-reorganization.md)
-- [Distribution and maintenance](package-decisions-distribution-and-maintenance.md)
+- [Packages and MCP](package-decisions-packages-and-mcp.md)。パッケージや MCP の採否、運用上の判断を記録します。[agmsg の回避策](package-decisions-packages-and-mcp.md#agmsg-fujibeeagmsg-の-worktree-path-の癖)に続く[依存の撤去](package-decisions-distribution-and-maintenance.md#2026-11-12-agmsg-を-v151-に戻した)は配布の記録にあります。
+- [Skill reorganization](package-decisions-skill-reorganization.md)。スキルの統合や役割の見直しを記録します。[レビュー系の整理](package-decisions-skill-reorganization.md#review-系スキルの整理2026-08-14)が一例です。
+- [Distribution and maintenance](package-decisions-distribution-and-maintenance.md)。配布範囲や更新手順の変更を記録します。レビュー系の整理後に [`review-board` を global 配布から外した判断](package-decisions-distribution-and-maintenance.md#review-board-を-optional-skills-へ移動2026-09-16)もここにあります。
