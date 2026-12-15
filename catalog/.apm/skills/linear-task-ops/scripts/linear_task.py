@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
 """Minimal Linear task operations via GraphQL API.
 
-Usage examples:
-  python3 scripts/linear_task.py teams
-  python3 scripts/linear_task.py list --team KEY --limit 20
-  python3 scripts/linear_task.py create --team KEY --project PROJECT --title "Task title" --description "details" --due-date 2026-03-20
-  python3 scripts/linear_task.py update --issue <UUID> --title "new title" --state "Done"
-  python3 scripts/linear_task.py comment --issue <UUID> --body "追加メモ"
-  python3 scripts/linear_task.py archive --team KEY --closed-older-than 90 --dry-run
-  python3 scripts/linear_task.py archive --team KEY --closed-older-than 90
-  python3 scripts/linear_task.py unarchive --issue ABC-123
+Usage:
+  python3 "$HOME/.agents/skills/linear-task-ops/scripts/linear_task.py" --help
+  python3 "$HOME/.agents/skills/linear-task-ops/scripts/linear_task.py" archive --team TEAM_KEY --closed-older-than DAYS --dry-run
 """
 
 from __future__ import annotations
