@@ -1,12 +1,12 @@
 ---
 name: model-version-ops
 description: >-
-  モデルの新版・廃止・価格変更・利用不能や週次点検に応じて、models.md の採用版と選定理由を見直す。
+  モデルの新版・廃止・価格変更・利用不能や週次点検に応じて、MODELS.md の採用版と選定理由を見直す。
 ---
 
 # モデルバージョン運用
 
-編集先は authoring checkout の `catalog/.apm/skills/orchestrator-worker/references/models.md`。他スキル・agent はエイリアスを使い、起動時はモデル表の固定 ID を使う。
+編集先は authoring checkout の `catalog/.apm/skills/orchestrator-worker/references/MODELS.md`。他スキル・agent はエイリアスを使い、起動時はモデル表の固定 ID を使う。
 
 ## 照合
 

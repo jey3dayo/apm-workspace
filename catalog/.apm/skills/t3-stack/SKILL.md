@@ -46,7 +46,7 @@ description: >-
 ## 依頼文と分担
 
 - 対象リポ・ゴール・検証可能な完了条件・求める証拠（変更ファイル・commit・検証結果）・制約を記載（合意済み相手は短形式可）。外部担当bot launch は `orchestrator-worker` envelope 不要。steward の `delegate_task` 子は 4 欄必須（`t3-steward` §4）
-- 大作業は設計（Opus high 読み取り専用）と実装（Sonnet 別スレッド）を分離。レビューは新規スレッドへ読み取り専用で Opus か Codex sol（T3 経路では tier 表既定より優先。ただし read-only 非強制のため advisory 止まりで verdict は `orchestrator-worker` の `codex exec -s read-only`）。モデル ID 正本は `orchestrator-worker` `references/models.md`
+- 大作業は設計（Opus high 読み取り専用）と実装（Sonnet 別スレッド）を分離。レビューは新規スレッドへ読み取り専用で Opus か Codex sol（T3 経路では tier 表既定より優先。ただし read-only 非強制のため advisory 止まりで verdict は `orchestrator-worker` の `codex exec -s read-only`）。モデル ID 正本は `orchestrator-worker` `references/MODELS.md`
 - push / PR 作成は常設許可か同一依頼指示がない限り別途 OK 後と明記
 
 ## リポの範囲と境界
