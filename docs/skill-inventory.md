@@ -5,7 +5,7 @@
 ## レーン一覧
 
 - **global（外部）** (`apm.yml` `dependencies.apm` / `apm.lock.yaml`): 横断外部スキル。全 repo 自動 rollout。名前は転記せず manifest / lock を直接確認する。
-- **global（自作 catalog）** (`catalog/.apm/skills/**`): 個人の横断ワークフロー。全 repo 自動 rollout。名前はディレクトリで直接確認する。
+- **global（自作 [catalog](../catalog/README.md)）** (`catalog/.apm/skills/**`): 個人の横断ワークフロー。全 repo 自動 rollout。名前はディレクトリで直接確認する。
 - **Claude Code 専用** (`catalog/claude-skills/.apm/skills/memory-audit/`): Claude の自動メモリ用。共有スキルとしては配布しない。
 - **global MCP** (`apm.yml` `dependencies.mcp`): `native:sync` が Cursor `~/.cursor/mcp.json` を含む各ホストへ配布（手編集非前提。[経緯](package-decisions-packages-and-mcp.md#cursor-user-scope-mcp-cursormcpjson)）。
 - **host-local MCP** (`mise.toml` + `scripts/apm-workspace.sh`): `mise bootstrap` で整合を取る（ランタイム設定は手編集しない）。
