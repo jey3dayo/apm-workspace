@@ -307,6 +307,7 @@
   スキルに入って運用が回っており、起票して追随を待つ利益が小さい。
 - 再検討するなら: worktree からの委譲が日常になり、呼び出し側の正規化を毎回書くのが
   負担になったときに見る。
+- 後続: 2026-11-16（日本時間）に [PR #150](https://github.com/jey3dayo/apm-workspace/pull/150) で `agmsg` への依存を撤去した。[保留解消の追記](package-decisions-distribution-and-maintenance.md#2026-11-12-agmsg-を-v151-に戻した)は 2026-12-04。
 
 ## make-interfaces-feel-better (jakubkrehel)
 
