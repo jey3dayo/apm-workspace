@@ -35,7 +35,6 @@ dependencies:
     - cursor/plugins/pstack/skills/principle-test-behavior-not-implementation#43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
 
     # --- engineering / writing ---
-    - coji/natural-japanese/skills/natural-japanese#840bd400cbcb64c8b64d492a144da54fc05776c5 # v2.0.0
     - git: https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git
       ref: 8f2d57610a73efc97d743c9b0b0ecb1002e09fa4
       alias: japanese-tech-writing
@@ -66,7 +65,6 @@ dependencies:
     # --- design ---
     # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - emilkowalski/skills/skills/animation-performance#cdc447ac47ade70daa931b5134a56f9ba0b26e95
-    - emilkowalski/skills/skills/apple-design#cdc447ac47ade70daa931b5134a56f9ba0b26e95
     - emilkowalski/skills/skills/break-ui#cdc447ac47ade70daa931b5134a56f9ba0b26e95
     - emilkowalski/skills/skills/emil-design-eng#cdc447ac47ade70daa931b5134a56f9ba0b26e95
     - emilkowalski/skills/skills/find-animation-opportunities#cdc447ac47ade70daa931b5134a56f9ba0b26e95
@@ -80,8 +78,6 @@ dependencies:
       ref: 4d766c65fc3c63c611ecbc375882231152dea8c4 # v0.2.3
       skills:
         - fixing-accessibility
-    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
-    - nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max#b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
 
     # --- browser / analysis ---
     - browser-use/browser-harness/skills/browser-harness#83bd7548823fd9fee65463014a79c35ff338ec3d

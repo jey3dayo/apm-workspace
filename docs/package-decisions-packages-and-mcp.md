@@ -66,6 +66,7 @@
 - ui-ux-pro-max の subdirectory pin: 以前は subdir install だと `scripts/` などの相対参照が壊れるとして避けていた（[ui-ux-pro-max（managed skill 化）](package-decisions-skill-reorganization.md#ui-ux-pro-maxmanaged-skill-化)）。pin している版では `.claude/skills/ui-ux-pro-max` の `scripts/` と `data/` が実ファイルで、subdirectory の形でも移行前と同じ内容が配られる
 - 代償: 同じ SHA を共有する行が `apm.yml` に並ぶ（`cursor/plugins` の pstack と同じ形）。上流が skill のディレクトリを移すと、pin 更新のときにその行の path も直す必要がある。lock の対象エントリは作り直しになり、`deployed_files` の記録を持たない（後から足したほかの subdirectory pin と同じ）
 - 再検討するなら: 上流が skill のディレクトリの中に `.claude-plugin` か `.codex-plugin` を置いたら、その skill は plugin として扱われうるので、pin を上げる前に使い捨て HOME で確かめる。`bin/` を持つ版へ上げて配布が保留されたら、`owner/repo/<path>` のキーで `executables.allow` に承認を足す
+- 追記: デザイン系の一部を[2026-12-15 の配布方針](package-decisions-distribution-and-maintenance.md#2026-12-15-スキルの棚卸しで共通配布の範囲を決めた)で共通配布から外した。
 
 ## plugin 形式 package の Claude 配布（2026-11-25）
 

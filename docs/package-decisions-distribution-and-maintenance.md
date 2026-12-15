@@ -322,6 +322,7 @@
 - domain-modeling と improve-codebase-architecture は wayfinder と refactoring から呼ばれるので残す。
 - 根拠：直近60日の利用ログで、撤去した2つは呼ばれていないか、emil-design-eng / improve-ui と役割がほぼ重なっていた。
 - 後続: `fixing-motion-performance` と `transitions-dev` の撤去は [11 月 3 日の節の追記](#2026-11-03-使われていない-fixing-metadata-を撤去しibelick-を-commit-固定にした)を参照。[2026-11-10 に `improve-ui`](#2026-11-10-ibelickui-skills-の重複スキルを外した) を、[2026-12-04 に `domain-modeling` と `improve-codebase-architecture`](package-decisions-packages-and-mcp.md#外部スキル-7-本の撤去2026-12-04) を撤去した。
+- 追記: デザイン選定と Apple 向け UI 設計は[2026-12-15 の配布方針](#2026-12-15-スキルの棚卸しで共通配布の範囲を決めた)でプロジェクトごとの導入に変更した。
 
 ## 2026-10-31 emilkowalski/skills に animation-performance と break-ui を足した
 
@@ -347,6 +348,7 @@
 - 残ること: Codex には `skillOverrides` に当たる設定がないので、Codex では `natural-japanese` がこれまでどおり自動で選ばれることがある。英語向けの unslop 系を日本語の標準の流れから外すかは、まだ決めていない。
 - 戻し方: `~/.claude/settings.json` の `skillOverrides` から `"natural-japanese": "user-invocable-only"` の行を消す。
 - 再検討するなら: 仕事の文書を書くのが中心になり、`natural-japanese` の lint を毎回使いたくなったとき。そのときは `natural-japanese` を担当にして、仕上げの検査に textlint の AI 文検出ルールを足す案がある。
+- 追記: 日本語の推敲に使うスキルは[2026-12-15 の配布方針](#2026-12-15-スキルの棚卸しで共通配布の範囲を決めた)で見直した。
 
 ## 2026-11-10 旧経路の writer と mise task を削除した
 
@@ -466,3 +468,16 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
 - 移管: 検証粒度（DoD）・独立レビュー・並行セッション・依存変更の規約は `orchestrator-worker` へ、YAML 内ロジック・設定コメント・コメント不要の原則・回帰テストの観点は `polish` へ、「issue / PR は本文が正本」は `pr-followup` へ最小限だけ追記した。それ以外（開発原則・MCP 配置・Git 規約・ownership 表・rollout）は既存の `apm-usage` / `atomic-commit` / `pr-followup` / `git-worktree` / `docs/native-distribution.md` を正本とし、本文へ写していない。
 - 矛盾の解消: 推敲は `explain-before-shorten` → `yomiyasu` の 1 本にし、`natural-japanese` は名前で呼ばれたときだけにした（2026-11-06 の決定に合わせた）。削除済みの `llms.txt` を知識レイヤー優先順（`apm-usage`）から外した。コメントは「書かない」側に寄せ、`polish` へ移した設定コメントの契約だけを残した。
 - 要確認: `AGENTS.md` の `~/.config/mise/config.dev.toml` と、本ファイルの `~/.config/mise/config.workstation.toml` は名前が食い違う。repo 内では確定できず、`AGENTS.md` の表記は変えていない。作者の Mac（2026-12-05 時点）には `config.dev.toml` だけがあり、`config.workstation.toml` は無かった。他のホストの構成は未確認。
+
+## 2026-12-15 スキルの棚卸しで共通配布の範囲を決めた
+
+- `unslop`（別名 `unslop-ui`）は共通配布に残す。`refactoring` で UI の改善候補を探したいときだけ呼び出し、広範囲に自動適用しない。
+- 日本語の推敲は `explain-before-shorten` → `yomiyasu` で足りるため、`natural-japanese` を削除した。復元するときは Git 履歴から削除直前のピンをルートの `apm.yml` に戻し、`mise run upgrade:deps` で lock を再生成する。
+- `ui-ux-pro-max` と `apple-design` は使う機会が少なく、常に全プロジェクトに配布するコストに見合わないため、必要なプロジェクトだけで導入する。
+
+導入先の `apm.yml` の `dependencies.apm` に、次のうち必要な行を追加する。どちらも共通配布から外す直前のピンを使っている。対象の設定とインストール後の確認は [apm-usage の手順](../catalog/.apm/skills/apm-usage/SKILL.md#skill-placement--install-gate)に従う。
+
+```yaml
+- nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max#b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
+- emilkowalski/skills/skills/apple-design#cdc447ac47ade70daa931b5134a56f9ba0b26e95
+```

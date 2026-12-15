@@ -28,7 +28,7 @@ issue / PR は本文が正本。前提修正・範囲変更・追加事実はコ
 
 `直す`（対処内容・SHA・検証結果）と `見送る`（判断・理由）の両方に返信する（スレッドは GraphQL `addPullRequestReviewThreadReply`、会話/レビュー本文指摘は会話コメント）。内容更新時は新規投稿せず既存コメントを `updatePullRequestReviewComment` / `updateIssueComment` で編集する。
 
-- 推敲: GitHub へ出す文面（スレッド返信 1 行含む、PR 本文・コメント、issue 本文）は投稿前に共通ガイド「コミュニケーション原則」の `explain-before-shorten` → `yomiyasu` を 1 回通す（`natural-japanese` は重ねない。SHA・コマンド・数値・ファイル名は改変禁止）。
+- 推敲: GitHub へ出す文面（スレッド返信 1 行含む、PR 本文・コメント、issue 本文）は投稿前に共通ガイド「コミュニケーション原則」の `explain-before-shorten` → `yomiyasu` を 1 回通す（SHA・コマンド・数値・ファイル名は改変禁止）。
 - 投稿範囲: PR のスレッド返信・会話コメント・PR 本文は推敲して投稿。issue（PR 会話除く）本文/コメント・Slack 返信は推敲下書きをチャット提示して終える（投稿はユーザー）。
 
 ## 4. resolve
