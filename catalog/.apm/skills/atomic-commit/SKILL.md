@@ -34,11 +34,15 @@ dirty な `.env*` は自動除外せず dotenvx 管理か判定する。どの�
 - 平文 secret 検査（正本は helper の終了コード）:
 
 ```bash
-~/.agents/skills/atomic-commit/scripts/check-env-secrets.sh
+~/.agents/skills/atomic-commit/scripts/check-env-secrets.sh [<repo-root>]
 ```
 
 - `exit 0`: 平文 secret 候補なし → コミット可
-- `exit 1`: 候補あり → stage せず `<file>: <KEY>` を報告して停止
-- `exit 2`: 検査未完 / 未対応形式 → stage せず理由を報告して停止
+- `exit 1`: 候補あり → 標準出力の `<file>: <KEY>`（1 件 1 行）のみ報告し、stage / commit せず停止
+- `exit 2`: 検査未完 / 未対応形式 → 理由を報告し、stage / commit せず停止
 
-重要契約: 空出力を安全の根拠にしない（`0` と `2` を必ず終了コードで区別する）。helper は index・working tree・untracked を独立にファイル全文解析する（`DOTENV_PUBLIC_KEY*` と `encrypted:` 値は除外）。受理・拒否形式の正本は helper の header コメント（`tests/check-env-secrets.bats` で固定）にあり、ここには写さない。
+空出力でなく終了コードで判断する。キー名による推定のため検出漏れはあり得る（`DOTENV_PUBLIC_KEY*` と `encrypted:` 値は除外）。
+
+- commit 対象の index を作業ツリーの変更で見落とさず、binary 属性や rename で追加行が消えても検査できるよう、index・作業ツリー・未追跡の各実体を独立に全文読む。
+- 型変更（`T`）も列挙し、各版の実体で判定する。通常ファイル以外（symlink / gitlink）や未解決の競合は `2`。
+- 通常の dotenv は `KEY=value`（キーは英数字と `_`）、任意の `export`、行頭と `=` 前後の空白、空行、`#` コメント行、CRLF に対応。単一・二重引用符はエスケープを飛ばして同じ行で閉じる場合のみ受理。閉じない引用、バッククォートで始まる値、先頭 BOM、NUL、不正な代入行は `2`。

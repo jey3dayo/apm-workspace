@@ -48,14 +48,12 @@ def generate_report(workspace: str, template_path: str | None = None) -> str:
 
     Returns the HTML string.
     """
-    # Load all analysis results
     audit_report = load_json_safe(os.path.join(workspace, "audit-report.json"))
     portfolio = load_json_safe(os.path.join(workspace, "portfolio-analysis.json"))
     proposals = load_json_safe(os.path.join(workspace, "improvement-proposals.json"))
     manifest = load_json_safe(os.path.join(workspace, "skill-manifest.json"))
     history = load_json_safe(os.path.join(workspace, "health-history.json"))
 
-    # Build embedded data object
     data = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "audit_report": audit_report,
@@ -65,15 +63,12 @@ def generate_report(workspace: str, template_path: str | None = None) -> str:
         "health_history": history or [],
     }
 
-    # Load template
     if template_path and os.path.isfile(template_path):
         with open(template_path, "r", encoding="utf-8") as f:
             html = f.read()
     else:
-        # Use built-in minimal template
         html = _builtin_template()
 
-    # Inject data
     json_data = json.dumps(data, indent=2, ensure_ascii=False, default=str)
     html = html.replace("/*__EMBEDDED_DATA__*/", f"const REPORT_DATA = {json_data};")
 

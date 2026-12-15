@@ -44,6 +44,7 @@ height = "80%"
 
 - `popup`: tab レイアウト非変更の session-modal（ad-hoc シェル/レビュー TUI 第一候補。`HERDR_PANE_ID` は渡らないため `HERDR_ACTIVE_PANE_ID` を使用） / `pane`: 一時 zoom pane / `shell`: detached（`/bin/sh -lc`） / `plugin_action`: プラグイン action id（重複時は qualified id）
 - 渡される env: `HERDR_SOCKET_PATH`, `HERDR_BIN_PATH`, `HERDR_ACTIVE_WORKSPACE_ID`, `HERDR_ACTIVE_TAB_ID`, `HERDR_ACTIVE_PANE_ID`, `HERDR_ACTIVE_PANE_CWD`（詳細 `references/configuration.md`）
+- 手動起動は popup に `command = "bash \"$HOME/.agents/skills/herdr/scripts/spawn-picker.sh\""` を設定（`fzf`/`ghq`/`jq` 必須）。背面 pane の `HERDR_ACTIVE_PANE_ID` / `HERDR_ACTIVE_PANE_CWD` を使い、`fzf` で `ghq` の repo と agent 種別を選んで `spawn-agent.sh` に渡す。
 
 ## Runtime control
 
@@ -51,8 +52,10 @@ runtime 操作前に必ず `herdr --skill` を実行して従う（herdr の「s
 
 ### Agent 検索・段階集計
 
+どちらも読み取り専用。`find-agent.sh` は全稼働 session の workspace と agent を列挙。`herd-status.sh` はその結果と session・現在の pane を照合し、対象 pane 末尾を読む。読み取り失敗は `STATUS なし`、`working` / `blocked` は実状態（作業中 / 判断待ち）を優先し、`idle` / `done` のみ最後の `STATUS:` を採用する。
+
 ```bash
-"$HOME/.agents/skills/herdr/scripts/find-agent.sh"                       # 全 session 横断一覧
+"$HOME/.agents/skills/herdr/scripts/find-agent.sh"
 "$HOME/.agents/skills/herdr/scripts/find-agent.sh" --kind codex --repo my-app --status idle
 pane=$("$HOME/.agents/skills/herdr/scripts/find-agent.sh" -q --kind claude --title 受信トレイ)  # 0件 exit 1、複数 exit 3
 "$HOME/.agents/skills/herdr/scripts/herd-status.sh"                      # STATUS 段階別表（自 pane 除外）
@@ -85,4 +88,6 @@ scripts/spawn-agent.sh --kind claude --cwd ~/src/my-app --name reviewer --json
 scripts/spawn-agent.sh --kind codex --session work --pane w1:p1 -- --model <model>
 ```
 
-名前省略時は `<kind>-N`。exit code: `0` 成功、`1` herdr 失敗、`2` 引数/検証エラー、`3` shell 待機 timeout、`4` 読み戻し不一致、`5` `agent_not_ready`（pane を閉じず `--json` が `ready: false` + `reason` を返す。`agent_status` で推定せず `find-agent.sh --name <name>` と `herdr --skill` に従う）。手動起動 popup は `scripts/spawn-picker.sh`（`fzf`/`ghq`/`jq` 必須、`command = "bash \"$HOME/.agents/skills/herdr/scripts/spawn-picker.sh\""`）。
+現在の pane（または `--pane`）の隣に分割し、既定ではフォーカスを移さない（`--focus` で移動）。新しい shell の待機状態を確認して `herdr agent start` を実行し、pane を読み戻して種別と cwd を照合する。
+
+名前省略時は `<kind>-N`。exit code: `0` 成功、`1` herdr 失敗、`2` 引数/検証エラー、`3` shell 待機 timeout、`4` 読み戻し不一致、`5` `agent_not_ready`（pane を閉じず `--json` が `ready: false` + `reason` を返す。`agent_status` で推定せず `find-agent.sh --name <name>` と `herdr --skill` に従う）。

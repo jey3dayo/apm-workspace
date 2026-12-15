@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# Read a public X post / profile / feed via FxTwitter (no API key).
-# Usage:
-#   fx-x-read.sh status <id-or-url>
-#   fx-x-read.sh thread <id-or-url>
-#   fx-x-read.sh profile <handle>
-#   fx-x-read.sh feed <handle>
 set -euo pipefail
 cmd="${1:-}"
 arg="${2:-}"

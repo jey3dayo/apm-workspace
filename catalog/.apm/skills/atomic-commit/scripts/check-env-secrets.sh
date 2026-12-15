@@ -2,44 +2,12 @@
 
 set -uo pipefail
 
-# `.env*` に平文 secret 候補が含まれていないかを、値を出さずに検査する。
-# `.envrc` は shell 構文なので除外する。
-#
-#   0  平文 secret 候補なし
-#   1  候補あり。`<file>: <KEY>` を1行ずつ標準出力へ出す（値は出さない）
-#   2  検査を完了できなかった。呼び出し側は stage / commit せず停止する
-#
-# ## 対応する形式（これ以外は 2 へ倒す）
-#
-# - `KEY=value`、`export KEY=value`、行頭の空白、`=` 前後の空白
-# - 単行の `KEY="value"` / `KEY='value'`（区切りの引用符が同じ行で閉じるもの）
-# - `#` で始まるコメント行、空行、CRLF
-#
-# ## 明示的に拒否する形式（2）
-#
-# - 引用が同じ行で閉じない値（複数行値）。escape が区切りを食って閉じない場合も含む。
-#   逆に escape を挟んでも同じ行で閉じるもの（`KEY="a\\"b"`）は受理する
-# - backtick で囲んだ値
-# - BOM、NUL を含むファイル、`KEY=` の形になっていない行
-# - regular file でない対象（symlink / gitlink）、type change、conflict 中
-#
+# .env* の平文 secret 候補を値を出さずに検査する。
+# .envrc / .envrc.* は dotenv 解析から外し、scan_envrc で平文代入を調べる。
 # 複数行値と escape を追おうとすると、引用状態を早く抜けたときに**値の断片を
 # key 名として出力する**——「値を出さない」という契約そのものを破る。追うより
 # 拒否するほうが契約を守れる。生の複数行秘密鍵はそもそも stage すべきでない。
 #
-# ## 検査対象
-#
-# commit に入るのは index なので、index を working tree と相殺させない。
-# diff の追加行ではなく対象版の実体を読む（binary 属性や rename 最適化で
-# 追加行が消えても内容を検査できるようにするため）。
-#
-#   1. index   （`git show :<path>`）
-#   2. working tree
-#   3. untracked
-#
-# key 名のヒューリスティックであり、全 secret の検出は保証しない。
-#
-# Usage: check-env-secrets.sh [<repo-root>]
 
 repo=${1:-.}
 cd -- "$repo" || { printf 'check-env-secrets: cannot enter %s\n' "$repo" >&2; exit 2; }

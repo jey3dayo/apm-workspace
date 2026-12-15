@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Pick a repo (ghq) and an agent kind with fzf, then start the agent next to
-# the active Herdr pane via spawn-agent.sh. Built for a `type = "popup"`
-# keybinding: popups get HERDR_ACTIVE_PANE_ID / HERDR_ACTIVE_PANE_CWD (the
-# tiled pane underneath) but no HERDR_PANE_ID of their own.
 set -euo pipefail
 
 usage() {
@@ -51,7 +47,6 @@ session=$("$herdr" session list --json | jq -r --arg sock "${HERDR_SOCKET_PATH:-
   fail "herdr session list failed"
 [ -n "$session" ] || fail "cannot tell which herdr session this is" 2
 
-# The repo that contains the active pane's cwd goes first.
 repos=$(ghq list -p | awk -v here="$here" '
   { n = length($0)
     if ((here == $0 || substr(here, 1, n + 1) == $0 "/") && n > best) { best = n; top = $0 }

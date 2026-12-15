@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Lint an auto-memory directory: per-file frontmatter and the MEMORY.md index.
-# A [[link]] to a memory not written yet is legal (it marks one worth writing),
-# so it prints a `note:` line and does not fail. Read-only.
-# Exit 0 clean, 1 findings, 2 usage.
 set -euo pipefail
 
 dir="${1:-}"
@@ -30,7 +26,7 @@ for f in "$dir"/*.md; do
 done
 
 frontmatter_value() {
-  # $1: frontmatter text, $2: key. Prints the first value, quotes stripped.
+  # $1: frontmatter text, $2: key. Strip only enclosing double quotes from the first value.
   printf '%s\n' "$1" | sed -n "s/^[[:space:]]*$2:[[:space:]]*//p" | head -n 1 | sed 's/^"\(.*\)"$/\1/'
 }
 
