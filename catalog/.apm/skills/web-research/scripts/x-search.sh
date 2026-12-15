@@ -1,13 +1,6 @@
 #!/usr/bin/env bash
-# Optional X search through the xAI Responses API (x_search tool).
-# Runs only when XAI_API_KEY is available. If it is unset, the script re-runs itself once
-# through `dotenvx run` with ${XDG_CONFIG_HOME:-~/.config}/.env.secrets (when that file is
-# readable and dotenvx exists). If the key is still empty, it exits 2 without calling
-# anything, and the caller falls back to site:x.com / site:twitter.com web search.
-# Usage: x-search.sh "<question>" [--handles a,b] [--from YYYY-MM-DD] [--to YYYY-MM-DD]
 # --from and --to are both inclusive (UTC days); --to is sent to the API as the next day
 # because xAI's to_date is an exclusive bound.
-# Env: XAI_API_KEY and XAI_MODEL (required), XAI_MAX_TURNS (default 2)
 set -euo pipefail
 
 config_home="${XDG_CONFIG_HOME:-$HOME/.config}"

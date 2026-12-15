@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Summarize every Herdr agent by the last `STATUS: <stage> | <note>` line in its pane.
-# Read-only: it only calls find-agent.sh --json, `session list`, `pane current` and `pane read`.
 set -euo pipefail
 
 usage() {

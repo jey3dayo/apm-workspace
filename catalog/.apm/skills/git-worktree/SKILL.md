@@ -22,7 +22,7 @@ See [common `git wt` flags](references/git-wt-and-config.md#common-flags) for li
 
 ## Distribute Env Files After Creation
 
-`wt.copy` runs only on new `git wt` creations. For `isolation: "worktree"` or existing worktrees, copy `.env` / `.env.local` / `.env.keys` (including nested) from the main checkout via:
+`wt.copy` runs only on new `git wt` creations. If it did not run (e.g. `isolation: "worktree"` or existing worktrees), copy `.env` / `.env.local` / `.env.keys` (including nested) from the main checkout. The script skips source-tracked files and can overwrite existing regular files:
 
 ```bash
 "$HOME/.agents/skills/git-worktree/scripts/copy-env-files.sh" <worktree-path> [source-checkout-path]

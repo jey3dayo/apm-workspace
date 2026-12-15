@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Find coding agents (claude / codex / ...) running in Herdr, across every
-# running named session. Read-only: it only calls `session list`,
-# `workspace list` and `agent list`.
 set -euo pipefail
 
 usage() {

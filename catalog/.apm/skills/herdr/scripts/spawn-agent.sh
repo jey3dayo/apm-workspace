@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Start a coding agent (claude / codex / ...) in a new sibling Herdr pane.
-# Splits next to the current pane (or --pane) without taking focus, waits
-# for the new shell to be idle, runs `herdr agent start`, then reads the
-# pane back and checks that the expected agent kind runs in the expected cwd.
 set -euo pipefail
 
 usage() {

@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Copy ignored/untracked env files (.env, .env.local, .env.keys) from a source
-# checkout into a worktree. Covers worktrees where wt.copy did not run.
 set -euo pipefail
 
 usage() {

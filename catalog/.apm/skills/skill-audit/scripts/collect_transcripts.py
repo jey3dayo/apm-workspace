@@ -68,22 +68,19 @@ def find_project_dir(project_path: str) -> list[str]:
             if os.path.isdir(os.path.join(claude_projects, d))
         ]
 
-    # Direct path to a claude projects subdirectory
     if os.path.isdir(project_path) and project_path.startswith(claude_projects):
         return [project_path]
 
-    # Path under ~/.claude/projects/ by name
     direct = os.path.join(claude_projects, project_path)
     if os.path.isdir(direct):
         return [direct]
 
-    # Working directory — encode it and try exact match
     encoded = encode_project_path(project_path)
     encoded_path = os.path.join(claude_projects, encoded)
     if os.path.isdir(encoded_path):
         return [encoded_path]
 
-    # Fuzzy: try without trailing dash (backward compat)
+    # For backward compatibility, remove trailing hyphens if present, otherwise append one.
     encoded_trail = encoded.rstrip("-") if encoded.endswith("-") else encoded + "-"
     alt_path = os.path.join(claude_projects, encoded_trail)
     if os.path.isdir(alt_path):
@@ -107,7 +104,6 @@ def auto_detect_project(cwd: str, verbose: bool = False) -> str | None:
     available = set(os.listdir(claude_projects))
     abs_cwd = os.path.abspath(os.path.expanduser(cwd))
 
-    # Try exact match first
     encoded = encode_project_path(abs_cwd)
     if os.path.basename(encoded) in available:
         return os.path.join(claude_projects, os.path.basename(encoded))
@@ -139,14 +135,12 @@ def list_available_projects() -> list[dict]:
         if not os.path.isdir(full):
             continue
 
-        # Decode: -Users-sakasegawa-src-... -> /Users/sakasegawa/src/...
         decoded = name.replace("-", "/")
         if decoded.startswith("/"):
             pass  # already correct
         else:
             decoded = "/" + decoded
 
-        # Count sessions
         sessions = glob.glob(os.path.join(full, "*.jsonl"))
 
         result.append({
@@ -252,7 +246,6 @@ def collect(
         slim["project_dir"] = _extract_project_dir(s["filepath"])
         sessions_slim.append(slim)
 
-    # Per-project session counts
     sessions_by_project = {}
     for s in sessions_slim:
         pdir = s.get("project_dir", "unknown")
@@ -282,7 +275,6 @@ def _extract_project_dir(session_filepath: str) -> str | None:
     Returns the encoded dir name (e.g., '-Users-sakasegawa-src-github-com-nyosegawa-aituber').
     """
     parts = Path(session_filepath).parts
-    # Find 'projects' in the path and take the next segment
     for i, part in enumerate(parts):
         if part == "projects" and i + 1 < len(parts):
             return parts[i + 1]

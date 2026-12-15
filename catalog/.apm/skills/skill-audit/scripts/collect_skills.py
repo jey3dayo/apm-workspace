@@ -21,7 +21,6 @@ import sys
 import argparse
 from pathlib import Path
 
-# Token counting: tiktoken preferred, character-based fallback
 try:
     import tiktoken
     _enc = tiktoken.get_encoding("cl100k_base")
@@ -34,7 +33,6 @@ except ImportError:
         return max(1, len(text) // 4)
 
 
-# Standard skill locations in Claude Code
 DEFAULT_SKILL_DIRS = [
     "/mnt/skills/public",
     "/mnt/skills/private",
@@ -64,7 +62,6 @@ def parse_skill_md(filepath: str) -> dict | None:
         "full_content_length": len(content),
     }
 
-    # Parse YAML frontmatter
     frontmatter_match = re.match(r"^---\s*\n(.*?)\n---\s*\n", content, re.DOTALL)
     if frontmatter_match:
         fm_text = frontmatter_match.group(1)
@@ -76,7 +73,6 @@ def parse_skill_md(filepath: str) -> dict | None:
     if not result["name"]:
         result["name"] = Path(filepath).parent.name
 
-    # Body preview
     body = body.strip()
     if body:
         lines = body.split("\n")
@@ -94,11 +90,9 @@ def parse_skill_md(filepath: str) -> dict | None:
 
     result["description_raw"] = result.get("description", "")
 
-    # Check disable-model-invocation flag
     dmi = result.get("disable-model-invocation", "")
     result["disable_model_invocation"] = str(dmi).lower() in ("true", "yes", "1")
 
-    # Token counting for attention budget analysis
     desc = result.get("description", "") or ""
     result["description_tokens"] = count_tokens(desc) if desc else 0
 
@@ -158,7 +152,6 @@ def discover_project_skill_dirs(verbose: bool = False) -> list[tuple[str, str]]:
             continue
         decoded = name.lstrip("-")
         parts = decoded.split("-")
-        # Try simple slash-join first
         candidate = "/" + "/".join(parts)
         skill_dir = os.path.join(candidate, ".claude", "skills")
         if os.path.isdir(skill_dir):
@@ -251,7 +244,6 @@ def collect(skill_dirs: list[str] | None = None, verbose: bool = False,
 
     skills.sort(key=lambda s: (s.get("scope", ""), s.get("category", ""), s.get("name", "")))
 
-    # Description overlap analysis
     descriptions = {}
     for s in skills:
         desc = s.get("description", "") or ""
@@ -281,7 +273,6 @@ def collect(skill_dirs: list[str] | None = None, verbose: bool = False,
 
     overlaps.sort(key=lambda o: o["shared_count"], reverse=True)
 
-    # Attention budget statistics
     token_counts = [s.get("description_tokens", 0) for s in skills if s.get("description")]
     total_tokens = sum(token_counts)
     mean_tokens = total_tokens / len(token_counts) if token_counts else 0
