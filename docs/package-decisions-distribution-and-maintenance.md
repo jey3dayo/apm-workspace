@@ -26,6 +26,7 @@
 ## `apm-deploy-verify` を workspace-only lane へ移動（2026-09-02）
 
 - 移動理由: 手順が `mise run format / check / deploy:fresh` と `~/.claude/skills` ↔ `~/.agents/skills` の diff で構成され、これらは `~/.apm/mise.toml` にしかない。他 repo へ global 配布しても実行不能である。AGENTS.md ownership 表の Workspace-only skills に該当する。
+- 後続: [2026-10-10 に `apm-deploy-verify` を catalog 配布に戻した](#apm-deploy-verify-を-catalogglobalへ戻す2026-10-10)。
 
 ## `scheduled-audit-ops` を optional-skills へ移動（2026-09-02）
 
@@ -174,6 +175,7 @@
 - 注意（last30days）: `skills/last30days/` に画像・mp3 の `assets/` が同居し、apm は upstream の `.skillignore` を読まないため `~/.claude/skills` と `~/.agents/skills` の両方へそのまま配布される。deploy 時の「Referenced file not found: url」警告は SKILL.md 内のプレースホルダリンクで、動作に影響しない。エンジンは `python3`（3.12+）と `node` を要し、鍵無しでも Reddit / HN / Polymarket / GitHub は動く。
 - 更新: 両方 SHA pin。`apm.yml` の pin を手で上げ、`mise run deploy:pins`（`apm-usage` Fast Path 5）。`mise run upgrade` では動かない。
 - 再検討するなら: 利用実績が 0 のまま次の棚卸しを迎えたら撤去する。last30days は配布サイズが問題になれば `assets/` 抜きで manual-skills へ vendor する。
+- 後続: 2026-10-29 に [`i-have-adhd`](#i-have-adhd-を撤去し-explain-before-shorten-を-manual-skills-へ取り込み2026-10-29) と [`last30days`](#last30days-を撤去2026-10-29) を撤去した。
 
 ## `apm-repo-manifest` を `apm-usage` へ統合（2026-09-23）
 
@@ -244,6 +246,7 @@
 - 形: 自動で出荷へ入るため model-invoked。範囲の判断・herdr での持ち主への依頼・承認待ちを親が担うので fork にせず `model:` も付けない。契機は「作業終わり」ではなく、観測できる行為（最終報告を書く前、commit / push / PR / deploy に進むとき）にした。
 - 許可: 引数・依頼文 > remote / gh が無ければ独立レビューまで > 自分が owner で fork ではない repo は PR まで（停止・確認ポリシーが常設の依頼として扱う）> それ以外は独立レビューまで。終点は repo の AGENTS.md が定めれば読み替えるが、許可は広げない。fork を除くのは `gh pr create` が既定で上流へ PR を作るため。
 - 含めないもの: PR のマージとレビュー指摘への対応。指摘は PR 作成直後には届いておらず、`gh-address-comments` / `gh-fix-ci` は途中で承認を待つ作りのため。
+- 後続: [2026-11-27 に `ship` を廃止した](#catalog-skill-ship-を廃止2026-11-27)。
 
 ## `nanaism/yomiyasu` を追加（2026-10-02）
 
@@ -276,6 +279,7 @@
 - 参照にした理由: upstream は root `apm.yml` で pin され全体に配布済みのため、名前で読み込ませれば足りる。用語集を `refactoring` へ写すと upstream の更新から乖離する。
 - 残す理由: `codebase-design` は `wayfinder` / `improve-codebase-architecture` に加え、`refactoring` からも参照される。
 - 見送り: `polish` は diff の行単位の機械的なチェックリストで、「過剰な差分」の行が呼び出し元1つの helper を既に扱うため配線しなかった。
+- 後続: [2026-12-04 に参照先の `codebase-design` と `improve-codebase-architecture` を撤去した](package-decisions-packages-and-mcp.md#外部スキル-7-本の撤去2026-12-04)。
 
 ## apm 0.33.0 を見送り 0.31.0 に据え置く（2026-10-08）
 
@@ -317,6 +321,7 @@
 - 残す：emilkowalski の5つ（apple-design、emil-design-eng、review-animations、improve-animations、find-animation-opportunities。アニメーション系3つは評判がよいので off から on に戻した）、transitions-dev、ui-ux-pro-max、improve-ui、fixing-motion-performance。improve-ui と fixing-motion-performance は skillOverrides の off を外し、手で呼べるようにした。
 - domain-modeling と improve-codebase-architecture は wayfinder と refactoring から呼ばれるので残す。
 - 根拠：直近60日の利用ログで、撤去した2つは呼ばれていないか、emil-design-eng / improve-ui と役割がほぼ重なっていた。
+- 後続: `fixing-motion-performance` と `transitions-dev` の撤去は [11 月 3 日の節の追記](#2026-11-03-使われていない-fixing-metadata-を撤去しibelick-を-commit-固定にした)を参照。[2026-11-10 に `improve-ui`](#2026-11-10-ibelickui-skills-の重複スキルを外した) を、[2026-12-04 に `domain-modeling` と `improve-codebase-architecture`](package-decisions-packages-and-mcp.md#外部スキル-7-本の撤去2026-12-04) を撤去した。
 
 ## 2026-10-31 emilkowalski/skills に animation-performance と break-ui を足した
 
