@@ -68,5 +68,5 @@ Rules that make delivery work:
 
 ## Boundaries
 
-- Never put secrets, tokens, passwords, or private keys anywhere in the knock — body, headers, or link query strings — including the hook token itself.
+- Never put secrets, tokens, passwords, or private keys in the knock body, other headers, link query strings, or logs. The one exception is the hook token itself in the `Authorization` header, sent only to the configured endpoint — that is how the knock authenticates.
 - Never put source code, conversation content, or personal data about anyone in the body. Names of repos, tasks, and clean links are enough — local filesystem paths (which can reveal usernames and layout) are not.
