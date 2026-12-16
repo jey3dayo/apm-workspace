@@ -40,7 +40,7 @@ agy と Neon の所見は、元資料や実際の差分で裏取りしてから�
 `slack.dot`（Slack の dot bot の subagent（astra）でコーディング）は暫定経路：
 
 - 入口：本人の Slack DM にいる dot bot に頼む。dot が subagent の astra を起動して実装し、PR を作る
-- 役割分担：実装は astra。レビューは Grok Bot 側から T3 経由で Mac の Opus（high、読み取り専用）が行い、指摘を同じ Slack スレッドで dot に返して直させる。stg への migration 適用と stg テストは T3（Mac）の仕事で、dot には振らない。マージ・DB 適用・デプロイは本人の OK
+- 役割分担：実装は astra。レビューは Grok Bot 側から T3 経由で Mac の Opus（high、読み取り専用）が行い、指摘を同じ Slack スレッドで dot に返して直させる。Opus のレビューは advisory 扱いで、出荷判定（verdict）は `codex.exec` だけ。stg への migration 適用と stg テストは T3（Mac）の仕事で、dot には振らない。マージ・DB 適用・デプロイは本人の OK
 - dot への定型指示：PR ごとに毎回「マージ禁止」と「マージするのは誰か」を書く（禁止を受けていたのに dot が自分でマージした事例あり）。直したら push させ、PR 番号と SHA を報告させる
 - マージ権限：リポごとに、そのリポの担当 bot のルールに従う（全部本人 OK のリポも、条件付きで担当 bot がマージできるリポもある）
 - dot への DM：下書きなしで送ると本人の名義になるため、許可の範囲は担当リポの PR／issue の話だけ。仕様判断が要るものは投げずに止めて本人に聞く
@@ -49,7 +49,7 @@ agy と Neon の所見は、元資料や実際の差分で裏取りしてから�
 - リポ差：stg や DB 適用の代わりに本人確認待ちのリリース手順があるリポもある。画面に関わる PR はスクショ確認が要る。PR ごとに課金されるレビュー bot があるリポでは細かく分けすぎない
 - 選ぶ理由：今は費用面で特に有利なので、コードを書く仕事はまずここ
 - 但し書き：費用面で特に有利な間だけの暫定経路。条件が変わったら元の選択（Claude Code／Codex）に戻す
-- 参考：dot は ChatGPT の Dot。カスタム指示で毎回 GPT-6.3 Astra の subagent に委譲させる使い方（参考: https://x.com/tutuMochi/status/2132812530892583231 ）
+- 参考：dot は ChatGPT の Dot。カスタム指示で毎回 Astra の subagent に委譲させる使い方
 
 ## 役割・用途別の第一経路と代替
 
