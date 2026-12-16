@@ -20,36 +20,38 @@ T3 Code 経由のレビューは `t3-stack` 指定（Claude Opus / Codex Sol）�
 
 枠は金額で書かず、消費元への参照として記録する。未確認の枠は `unknown` とし、推測で埋めない。各行に確認日を持ち、model-version-ops の週次照合で見直す。
 
-| 経路 ID         | 実体                                       | 消費元                             | verdict 根拠 | 確認日     | 備考                                                           |
-| --------------- | ------------------------------------------ | ---------------------------------- | ------------ | ---------- | -------------------------------------------------------------- |
-| `codex.spawn`   | 同一 runtime の Codex サブエージェント     | Codex 枠                           | 不可         | 2026-12-16 |                                                                |
-| `claude.agent`  | 同一 runtime の Claude サブエージェント    | Claude 枠（親と rate limit 共有）  | 不可         | 2026-12-16 |                                                                |
-| `t3.codex`      | T3 Code 経由の Codex スレッド              | unknown                            | 不可         | 2026-12-16 | レビューでは t3-stack 指定が優先され Sol になる                |
-| `t3.claude`     | T3 Code 経由の Claude スレッド             | unknown                            | 不可         | 2026-12-16 |                                                                |
-| `codex.exec`    | 新規セッションの `codex exec -s read-only` | Codex 枠                           | 可（唯一）   | 2026-12-16 | 受理条件は [verdict-review.md](verdict-review.md) に委ねる     |
-| `agy`           | Antigravity CLI                            | agy 枠（Gemini／Claude・GPT で別） | 不可         | 2026-12-16 | `/agy-docs-audit` の明示呼び出し時のみ。読み取り専用の資料監査 |
-| `neon`          | MCP 経由の Web 版 Gemini                   | Neon 枠                            | 不可         | 2026-12-16 | プランニングやレビューの叩き台作成                             |
-| `opus.advisor`  | Sonnet Steward への Opus advisor           | Claude 枠                          | 不可         | 2026-12-16 |                                                                |
-| `opencode`      | opencode 経由                              | 独自枠                             | 不可         | 2026-12-16 | Worker 専用                                                    |
-| `cursor`        | cursor 経由                                | 独自枠                             | 不可         | 2026-12-16 | 明示時のみ                                                     |
-| `human.handoff` | 人間 pane への新規スレッド引き継ぎ         | —                                  | 不可         | unknown    | Architect／Steward の引き継ぎ                                  |
-| `slack.dot`     | Slack DM の dot bot の subagent（astra）   | unknown                            | 不可         | 2026-12-16 | 暫定。実装と PR 作成のみ。下の注記を参照                       |
+| 経路 ID         | 実体                                       | 消費元                                               | verdict 根拠 | 確認日     | 備考                                                           |
+| --------------- | ------------------------------------------ | ---------------------------------------------------- | ------------ | ---------- | -------------------------------------------------------------- |
+| `codex.spawn`   | 同一 runtime の Codex サブエージェント     | Codex 枠                                             | 不可         | 2026-12-16 |                                                                |
+| `claude.agent`  | 同一 runtime の Claude サブエージェント    | Claude 枠（親と rate limit 共有）                    | 不可         | 2026-12-16 |                                                                |
+| `t3.codex`      | T3 Code 経由の Codex スレッド              | unknown                                              | 不可         | 2026-12-16 | レビューでは t3-stack 指定が優先され Sol になる                |
+| `t3.claude`     | T3 Code 経由の Claude スレッド             | unknown                                              | 不可         | 2026-12-16 |                                                                |
+| `codex.exec`    | 新規セッションの `codex exec -s read-only` | Codex 枠                                             | 可（唯一）   | 2026-12-16 | 受理条件は [verdict-review.md](verdict-review.md) に委ねる     |
+| `agy`           | Antigravity CLI                            | agy 枠（Gemini／Claude・GPT で別）                   | 不可         | 2026-12-16 | `/agy-docs-audit` の明示呼び出し時のみ。読み取り専用の資料監査 |
+| `neon`          | MCP 経由の Web 版 Gemini                   | Neon 枠                                              | 不可         | 2026-12-16 | プランニングやレビューの叩き台作成                             |
+| `opus.advisor`  | Sonnet Steward への Opus advisor           | Claude 枠                                            | 不可         | 2026-12-16 |                                                                |
+| `opencode`      | opencode 経由                              | 独自枠                                               | 不可         | 2026-12-16 | Worker 専用                                                    |
+| `cursor`        | cursor 経由                                | 独自枠                                               | 不可         | 2026-12-16 | 明示時のみ                                                     |
+| `human.handoff` | 人間 pane への新規スレッド引き継ぎ         | —                                                    | 不可         | unknown    | Architect／Steward の引き継ぎ                                  |
+| `slack.dot`     | Slack DM の Dot の subagent（astra）       | ChatGPT 側のプラン枠（Claude／Codex の枠は使わない） | 不可         | 2026-12-16 | 暫定。実装と PR 作成のみ。下の注記を参照                       |
 
 agy と Neon の所見は、元資料や実際の差分で裏取りしてから使う。どちらの経路も verdict の根拠には使わない。
 
-`slack.dot`（Slack の dot bot の subagent（astra）でコーディング）は暫定経路：
+`slack.dot`（Slack の Dot の subagent（astra）でコーディング）は暫定経路：
 
-- 入口：本人の Slack DM にいる dot bot に頼む。dot が subagent の astra を起動して実装し、PR を作る
-- 役割分担：実装は astra。レビューは Grok Bot 側から T3 経由で Mac の Opus（high、読み取り専用）が行い、指摘を同じ Slack スレッドで dot に返して直させる。Opus のレビューは advisory 扱いで、出荷判定（verdict）は `codex.exec` だけ。stg への migration 適用と stg テストは T3（Mac）の仕事で、dot には振らない。マージ・DB 適用・デプロイは本人の OK
-- dot への定型指示：PR ごとに毎回「マージ禁止」と「マージするのは誰か」を書く（禁止を受けていたのに dot が自分でマージした事例あり）。直したら push させ、PR 番号と SHA を報告させる
-- マージ権限：リポごとに、そのリポの担当 bot のルールに従う（全部本人 OK のリポも、条件付きで担当 bot がマージできるリポもある）
-- dot への DM：下書きなしで送ると本人の名義になるため、許可の範囲は担当リポの PR／issue の話だけ。仕様判断が要るものは投げずに止めて本人に聞く
-- 見張りルーティン：dot の完了報告を見張るルーティンには終了条件を付ける（対象 PR が全部マージされたら、または期限が来たら止める）
-- 戻し先：条件が変わったり使えなくなったりしたら、Mac の Claude Code／Codex に戻す
+- 入口（Muse 系統）：Muse が本人の Slack DM の Dot に頼み、返ってきた結果の回収とまとめを Muse がする
+- 入口（Grok Bot 系統）：Grok Bot が Dot に頼み、T3 経由で Mac のレビューを回して、指摘を同じスレッドで Dot に返して直させる（運用例：Mac の Opus high、読み取り専用）
+- 役割分担：実装と PR 作成は astra。Mac のレビューは advisory 扱いで、出荷判定（verdict）は `codex.exec` だけ。stg への migration 適用と stg テストは T3（Mac）の仕事で、Dot には振らない。マージ・DB 適用・デプロイは原則本人の OK（リポごとに任せるルールがあればそれに従う）
+- 定型指示：毎回、対象リポ・許可する操作・誰がマージするか・返してほしい PR 番号と SHA を書く。既定は PR を作ったところで止める（禁止を受けていたのに Dot が自分でマージした事例あり）。直したら push させ、PR 番号と SHA を報告させる。並列で任せる数やモデルは保証されない
+- マージ権限：原則は本人の OK。リポごとに任せるルールがあればそれに従う（条件付きで担当 bot がマージできるリポもある）
+- DM の範囲：元の DM で扱う担当リポの PR／issue に限る。別の宛先に送るなら別途許可を取る。仕様判断が要るものは止めて本人に聞く
+- 見張りルーティン：Dot の完了報告を見張るルーティンの終了条件は依頼ごとに決める（PR を返した、取り下げた、期限が来た など）
+- Mac 側の作業：Dot は Mac の中を見られない。Mac での実測・実ファイル、会社データ、stg・DB・デプロイは、費用に関係なく承認済みの環境でやる。使えなければ止めて理由を返す
+- 返事の確認：Dot の返事は DM 本体とスレッドの両方に出ることがあるので、届いたかは自分で確かめる
 - リポ差：stg や DB 適用の代わりに本人確認待ちのリリース手順があるリポもある。画面に関わる PR はスクショ確認が要る。PR ごとに課金されるレビュー bot があるリポでは細かく分けすぎない
-- 選ぶ理由：今は費用面で特に有利なので、コードを書く仕事はまずここ
-- 但し書き：費用面で特に有利な間だけの暫定経路。条件が変わったら元の選択（Claude Code／Codex）に戻す
-- 参考：dot は ChatGPT の Dot。カスタム指示で毎回 Astra の subagent に委譲させる使い方
+- 選ぶ理由：対象リポを絞った実装と PR 作成の選択肢の一つ（費用面で特に有利な間）
+- 但し書き：費用面で特に有利な間だけの暫定経路。条件が変わったり使えなくなったりしたら、Mac の Claude Code／Codex に戻す
+- 参考：カスタム指示で毎回 Astra の subagent に委譲させる使い方
 
 ## 役割・用途別の第一経路と代替
 
