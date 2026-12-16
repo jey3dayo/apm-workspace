@@ -33,8 +33,17 @@ T3 Code 経由のレビューは `t3-stack` 指定（Claude Opus / Codex Sol）�
 | `opencode`      | opencode 経由                              | 独自枠                             | 不可         | 2026-12-16 | Worker 専用                                                    |
 | `cursor`        | cursor 経由                                | 独自枠                             | 不可         | 2026-12-16 | 明示時のみ                                                     |
 | `human.handoff` | 人間 pane への新規スレッド引き継ぎ         | —                                  | 不可         | unknown    | Architect／Steward の引き継ぎ                                  |
+| `slack.dot`     | Slack DM の dot bot の subagent（astra）   | unknown                            | 不可         | 2026-12-16 | 暫定。実装と PR 作成のみ。下の注記を参照                       |
 
 agy と Neon の所見は、元資料や実際の差分で裏取りしてから使う。どちらの経路も verdict の根拠には使わない。
+
+`slack.dot`（Slack の dot bot の subagent（astra）でコーディング）は暫定経路：
+
+- 入口：本人の Slack DM にいる dot bot に頼む。dot が subagent の astra を起動して実装し、PR を作る
+- 役割分担：実装は astra。レビューは Grok Bot 側から T3 経由で Mac の Opus（high、読み取り専用）が行い、指摘を同じ Slack スレッドで dot に返して直させる。stg への migration 適用と stg テストは T3（Mac）の仕事で、dot には振らない。マージ・DB 適用・デプロイは本人の OK
+- 選ぶ理由：下記の不具合で今はコーディング費用がほぼかからないため、コードを書く仕事はまずここ
+- 但し書き：dot subagent 経由だとクレジットが減らない計算上の不具合がある間だけの経路。対策されたら元の選択（Claude Code／Codex）に戻す
+- 参考：astra の中で動くモデルは推定 GPT-6.3 Astra（未確認）
 
 ## 役割・用途別の第一経路と代替
 
