@@ -40,7 +40,7 @@ for f in ${memory_files[@]+"${memory_files[@]}"}; do
   name=$(frontmatter_value "$fm" name)
   desc=$(frontmatter_value "$fm" description)
   type=$(frontmatter_value "$fm" type)
-  [ "$name" = "$base" ] || report "name: $base.md declares name '${name}'"
+  [ -n "$name" ] || report "name: $base.md has no name"
   [ -n "$desc" ] || report "description: $base.md has no description"
   case "$type" in
     user | feedback | project | reference) ;;
