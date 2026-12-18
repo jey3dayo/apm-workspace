@@ -63,7 +63,7 @@ EOF
   chmod +x "$doctor_bin/apm"
 
   for target_dir in .claude .codex .cursor .config/opencode; do
-    mkdir -p "$doctor_home/$target_dir/agents" "$doctor_home/$target_dir/commands" "$doctor_home/$target_dir/rules"
+    mkdir -p "$doctor_home/$target_dir/agents"
   done
   mkdir -p \
     "$doctor_home/.claude/skills" \
