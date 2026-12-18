@@ -2,7 +2,7 @@
 
 ## Version Pinning Policy
 
-- Committed repo configs and CI: resolve the newest acceptable version first, then pin concrete versions (`node = "24"`, `"npm:prettier" = "3.9.6"`, `"pipx:yamllint" = "1.38.0"`). No floating channels in CI.
+- Committed repo configs and CI: resolve the newest acceptable version first, then pin concrete versions for tools such as `node`, `npm:prettier`, and `pipx:yamllint`. No floating channels in CI.
 - `pipx:` with dependency-age controls (`minimum_release_age`): pip fallback passes `--uploaded-prior-to` (requires modern pip). Verify `mise latest` against upstream registries when age policy lags behind releases.
 - pnpm exception: keep version only in `package.json` `packageManager`, omit pnpm from `[tools]`, and set `[settings] idiomatic_version_file_enable_tools = ["pnpm"]`. Never use `npm:pnpm` (breaks on modern pnpm) or corepack (removed from Node 25+); pnpm 10+ `managePackageManagerVersions` makes a `mise.toml` pin a drifting duplicate.
 
