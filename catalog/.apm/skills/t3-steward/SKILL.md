@@ -39,6 +39,8 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 `delegate_task`（`runtimeMode: "auto"` 明示）で起動し、依頼文に次を must で入れる:
 
+> レイヤー区別: ここでの `auto` 明示は steward／MCP 経由の起動の規約。アプリ UI で作成される `full-access` の実装子スレッドは別レイヤーで、MCP からは読み取りのみ・操作対象外（新規作成はアプリ UI からのみ）。
+
 - envelope 4 欄: `source_role` / `target_role` / `task_id`（台帳 ID）/ `report_contract`
 - 役割と台帳パス（「steward 配下の子。台帳は `<path>`。`t3-steward` の steward が親」）
 - base full SHA と `origin/<branch>`（`delegate_task` は `baseRef` 指定不可のため開始直後に `git rev-parse HEAD` 照合、不一致は `BLOCKED`）
