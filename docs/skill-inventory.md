@@ -7,13 +7,13 @@
 - **global（外部）** (`apm.yml` `dependencies.apm` / `apm.lock.yaml`): 横断外部スキル。全 repo 自動 rollout。名前は転記せず manifest / lock を直接確認する。
 - **global（自作 [catalog](../catalog/README.md)）** (`catalog/.apm/skills/**`): 個人の横断ワークフロー。全 repo 自動 rollout。名前はディレクトリで直接確認する。
 - **Claude Code 専用** (`catalog/claude-skills/.apm/skills/memory-audit/`): Claude の自動メモリ用。共有スキルとしては配布しない。
-- **global MCP** (`apm.yml` `dependencies.mcp`): `native:sync` が Cursor `~/.cursor/mcp.json` を含む各ホストへ配布（手編集非前提。[経緯](package-decisions-packages-and-mcp.md#cursor-user-scope-mcp-cursormcpjson)）。
+- **global MCP** (`apm.yml` `dependencies.mcp`): `native:sync` が Cursor `~/.cursor/mcp.json` を含む各ホストへ配布する。手動での編集は想定していない（[経緯](package-decisions-packages-and-mcp.md#cursor-user-scope-mcp-cursormcpjson)）。
 - **host-local MCP** (`mise.toml` + `scripts/apm-workspace.sh`): `mise bootstrap` で整合を取る（ランタイム設定は手編集しない）。
 - **workspace-only** (`.apm/skills/**`): この workspace 内の symlink bridge のみ。
   - `agent-curation`（エージェント定義・採用記録。共通 `catalog/.apm/agents/`、target 別 `catalog/agents/{claude,cursor}/.apm/agents/`）、`find-skills`（スキル探索）。
-- **manual** (`manual-skills/.apm/skills/**`): 上流から直接 APM 依存として導入できない、来歴付きコピーの配布レーン。[manual-skills パッケージ](../manual-skills/README.md)で全 repo に配布する。
-  - パッケージの不備や上流の退役に伴うコピー、記事由来のコピーは、上流の原意を保つ取り込み調整にとどめる限り manual で扱う。独自の仕様・運用を継続保守する場合は catalog へ昇格する。
-  - `gh-address-comments`・`gh-fix-ci`（OpenAI 由来退役コピー）、`explain-before-shorten`（Zenn 記事の `SKILL.md` を取り込み、3 点だけローカル調整。来歴は `manual-skills/upstreams/explain-before-shorten/PROVENANCE.md`）。
+- **manual** ([`manual-skills/.apm/skills/`](../manual-skills/.apm/skills/)): 上流から APM で直接導入できないスキルを外部依存と分けて管理し、[ルートの `apm.yml`](../apm.yml) の `manual-skills#main` で全リポジトリに配布する。
+  - [配置・昇格の基準](../catalog/.apm/skills/apm-usage/SKILL.md#skill-placement--install-gate)に従い、来歴と移管記録を [`manual-skills/upstreams/`](../manual-skills/upstreams/) に残す。継続して保守する前に上流との互換性を再確認する。
+  - OpenAI で退役した [`gh-address-comments`](../manual-skills/upstreams/gh-address-comments/PROVENANCE.md) と [`gh-fix-ci`](../manual-skills/upstreams/gh-fix-ci/PROVENANCE.md)、Zenn 記事の `SKILL.md` を 3 点調整した [`explain-before-shorten`](../manual-skills/upstreams/explain-before-shorten/PROVENANCE.md)。
 - **optional** (`optional-skills/<id>/**`): [導入手順](../optional-skills/README.md)に従い、利用するリポジトリごとに個別の ref を指定する。
   - `google-forms-survey-builder`（例: `tech-talks`）、`slack-app-ops`（Slack App repo）、`scheduled-audit-ops`（`docs/prompts/config.toml` を持つ repo）、`review-board`（UI レビューレーン）、`docs-manager`（`.docs-manager-config.json` を使うリポジトリでの OKF / YAML フロントマター、タグ、文書サイズ、リンクの検証）。
 - **private** (`private-skills/.apm/skills/**`, gitignored、正本 `github.com/jey3dayo/private-skills`): native 非配布、consumer `~/.apm/skills/` へ配置。
@@ -24,4 +24,4 @@
 
 ## 更新ルール
 
-レーン変更、optional / manual / private の出入り、repo-local 移管時のみ更新（global の追加・撤去だけでは触らない）。移管手順は `apm-usage` の Install Gate に従う（catalog からの移管は Migration Gate、manual からの昇格は Fast Path 8、global 外部依存の撤去は Fast Path 9）。
+レーン変更、optional / manual / private の出入り、repo-local 移管時のみ更新（global の追加・撤去だけでは触らない）。catalog からの移管は [Migration Gate](../catalog/.apm/skills/apm-usage/SKILL.md#migration-gate)、manual からの昇格と global 外部依存の撤去は [Fast Paths の 8・9](../catalog/.apm/skills/apm-usage/SKILL.md#fast-paths) に従う。
