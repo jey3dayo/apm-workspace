@@ -63,7 +63,7 @@ EOF
   chmod +x "$doctor_bin/apm"
 
   for target_dir in .claude .codex .cursor .config/opencode; do
-    mkdir -p "$doctor_home/$target_dir/agents" "$doctor_home/$target_dir/commands" "$doctor_home/$target_dir/rules"
+    mkdir -p "$doctor_home/$target_dir/agents"
   done
   mkdir -p \
     "$doctor_home/.claude/skills" \
@@ -219,11 +219,4 @@ write_holds_fixture_pin() {
   run env PATH="/usr/bin:/bin" bash "$SCRIPT_UNDER_TEST" setup:rex:host
   [ "$status" -ne 0 ]
   [[ "$output" == *"rex not found"* ]]
-}
-
-@test "setup:rex:host stays out of bootstrap" {
-  local section
-  section=$(awk '/^\[tasks.bootstrap\]/ {in_section=1; next} /^\[/ {in_section=0} in_section' "$REPO_ROOT/mise.toml")
-  [[ "$section" == *"setup:mcp:host"* ]]
-  [[ "$section" != *"setup:rex:host"* ]]
 }

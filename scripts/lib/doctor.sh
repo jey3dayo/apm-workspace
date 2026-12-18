@@ -223,8 +223,6 @@ cmd_doctor() {
     known_instruction_blobs=""
     [ -f "$(tracked_catalog_instructions_path)" ] && known_instruction_blobs=$(legacy_catalog_instructions_blobs)
     tracked_agents_root="$(tracked_catalog_agents_root)"
-    tracked_commands_root="$(tracked_catalog_commands_root)"
-    tracked_rules_root="$(tracked_catalog_rules_root)"
     managed_catalog_skill_inventory >"$inventory_file"
     while read_runtime_target; do
       target_root="$HOME/$RT_TARGET_DIR"
@@ -281,14 +279,6 @@ cmd_doctor() {
           done
           has_failure=1
         fi
-      fi
-      if [ -d "$tracked_commands_root" ] && [ ! -d "$target_root/commands" ]; then
-        error "Required catalog output is missing or has wrong type (directory): $target_root/commands"
-        has_failure=1
-      fi
-      if [ -d "$tracked_rules_root" ] && [ ! -d "$target_root/rules" ]; then
-        error "Required catalog output is missing or has wrong type (directory): $target_root/rules"
-        has_failure=1
       fi
       tracked_claude_rules_root=$(tracked_catalog_claude_rules_root)
       if [ "$RT_TARGET_NAME" = "claude" ] && [ -d "$tracked_claude_rules_root" ]; then

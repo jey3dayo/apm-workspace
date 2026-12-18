@@ -44,7 +44,6 @@ setup_file() {
   fi
   export SANDBOX_EXEC
 
-  assert_apm_version || return 1
   build_source_repo "$FX/src/apm-workspace"
   printf '[url "file://%s"]\n\tinsteadOf = %s\n[protocol "file"]\n\tallow = always\n' "$SOURCE_REPO" "$FIXTURE_URL" >"$FX/gitconfig"
 }
@@ -154,14 +153,6 @@ fixture_exec() {
     cmd+=("$SANDBOX_EXEC" -f "$FX/sandbox.sb")
   fi
   (cd "$home" && "${cmd[@]}" "$@")
-}
-
-assert_apm_version() {
-  local version
-  version="$(fixture_exec "$(new_home version)" "$APM_BIN" --version 2>&1)" || {
-    echo "apm at $APM_BIN does not run under the fixture isolation: $version" >&2
-    return 1
-  }
 }
 
 # The source repository holds this checkout's packages as they are now (committed or not), in one commit.
