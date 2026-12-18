@@ -269,6 +269,8 @@ cmd_sync() (
   sha="$(git -C "$REPO_ROOT" rev-parse --verify "$source_ref^{commit}")" || fail "--source-ref must be a local commit"
   sync_assert_source "$sha"
   python3 "$SCRIPT_DIR/native-home.py" check-opencode "$SYNC_HOME"
+  . "$APM_LIB_DIR/catalog-instructions.sh"
+  check_codex_agents "$SYNC_HOME"
   local home_args=(--real-home)
   if [ "$real_home" = 0 ]; then home_args=(--home "$SYNC_HOME"); fi
   assert_backup_dir_outside_targets "$SYNC_HOME" "$(physical_path "$REPO_ROOT/tmp/native-sync")"
