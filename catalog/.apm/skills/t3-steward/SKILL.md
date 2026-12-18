@@ -44,7 +44,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 - base full SHA と `origin/<branch>`（`delegate_task` は `baseRef` 指定不可のため開始直後に `git rev-parse HEAD` 照合、不一致は `BLOCKED`）
 - 新 worktree の setup 確認（`t3-stack`）と scratch 先 `tmp/<task_id>/`
 - 報告契約（`t3-stack` 機械契約。子→steward で `dev-progress-report` 不使用）
-- effort: steward は medium、実装子は Sonnet / high で起動
+- effort: steward は medium。実装子のモデル・effort の既定は `orchestrator-worker` の `references/MODELS.md`（Worker 行）に従う（ここに固定値を写さない）
 - ブラウザ使用行は `browser:<product>` 行であることと使用プロファイル / 方針
 
 ## 5. 検証・受け入れ

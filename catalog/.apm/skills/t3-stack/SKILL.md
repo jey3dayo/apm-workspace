@@ -89,6 +89,7 @@ description: >-
 - PR の作成・マージもシェルの `gh` で行う（作成は `file-pr` の手順に従う）
 - ワーカーはマージしない
 - 担当bot / steward マージ条件: 人間の常設/条件付き許可 ＋ verdict（`codex exec -s read-only`、advisory 不可）blocking 0 ＋ bot 含む全レビューコメント確認済み ＋ CI 緑 ＋ CLEAN。`--admin` 禁止
+- ゲートの段階化: 小さい定型変更は CI 緑＋Codex レビュー1回（blocking のみ対応）でマージまで進めてよい。verdict（blocking 0）が必須なのは設計変更・secrets・認証の振る舞いの変更・大きな仕様判断。stg 反映・検証は常設許可の範囲で確認なしに進め、本番は毎回人間の GO を取る
 - 指摘対応後、bot の修正済みスレッドのみ resolve（人間スレッドは resolve しない）
 - デプロイ・本番リリースは毎回人間 OK（steward の stg 反映は `t3-steward` 常設許可準拠）
 
