@@ -12,9 +12,7 @@ setup() {
     "$fixture/catalog/.apm/instructions" \
     "$fixture/catalog/.apm/skills/example" \
     "$fixture/catalog/.apm/agents" \
-    "$fixture/catalog/agents/cursor/.apm/agents" \
-    "$fixture/catalog/commands" \
-    "$fixture/catalog/rules"
+    "$fixture/catalog/agents/cursor/.apm/agents"
   git -C "$fixture" init -q
   printf 'dependencies:\n  apm:\n    - jey3dayo/apm-workspace/catalog#main\n' >"$fixture/apm.yml"
   printf 'name: catalog\n' >"$fixture/catalog/apm.yml"

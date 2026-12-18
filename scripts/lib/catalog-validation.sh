@@ -130,7 +130,7 @@ cmd_validate_catalog() {
     done
   done
 
-  for required_root in "$(tracked_catalog_skills_root):skills" "$(tracked_catalog_agents_root):agents" "$(tracked_catalog_commands_root):commands" "$(tracked_catalog_rules_root):rules"; do
+  for required_root in "$(tracked_catalog_skills_root):skills" "$(tracked_catalog_agents_root):agents"; do
     root_path=${required_root%%:*}
     root_label=${required_root#*:}
     if [ ! -d "$root_path" ]; then
