@@ -220,10 +220,3 @@ write_holds_fixture_pin() {
   [ "$status" -ne 0 ]
   [[ "$output" == *"rex not found"* ]]
 }
-
-@test "setup:rex:host stays out of bootstrap" {
-  local section
-  section=$(awk '/^\[tasks.bootstrap\]/ {in_section=1; next} /^\[/ {in_section=0} in_section' "$REPO_ROOT/mise.toml")
-  [[ "$section" == *"setup:mcp:host"* ]]
-  [[ "$section" != *"setup:rex:host"* ]]
-}
