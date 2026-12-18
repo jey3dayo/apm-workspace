@@ -37,16 +37,15 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 ## 4. 子の起動と依頼文
 
-`delegate_task`（`runtimeMode: "auto"` 明示）で起動し、依頼文に次を must で入れる:
+`delegate_task`（`runtimeMode: "auto"` 明示）で起動する。モデル・effort は起動時に引数で指定し、steward は medium、実装子は `orchestrator-worker` の `references/MODELS.md`（Worker 行）の既定で起動する（ここに固定値を写さない）。依頼文に次を must で入れる:
 
-> レイヤー区別: ここでの `auto` 明示は steward／MCP 経由の起動の規約。アプリ UI で作成される `full-access` の実装子スレッドは別レイヤーで、MCP からは読み取りのみ・操作対象外（新規作成はアプリ UI からのみ）。
+> レイヤー区別: ここでの `auto` 明示は steward／MCP 経由の起動の規約。アプリ UI で作成される `full-access` スレッドは別レイヤーで、MCP からは読み取りのみ・操作対象外（新規作成はアプリ UI からのみ）。
 
 - envelope 4 欄: `source_role` / `target_role` / `task_id`（台帳 ID）/ `report_contract`
 - 役割と台帳パス（「steward 配下の子。台帳は `<path>`。`t3-steward` の steward が親」）
 - base full SHA と `origin/<branch>`（`delegate_task` は `baseRef` 指定不可のため開始直後に `git rev-parse HEAD` 照合、不一致は `BLOCKED`）
 - 新 worktree の setup 確認（`t3-stack`）と scratch 先 `tmp/<task_id>/`
 - 報告契約（`t3-stack` 機械契約。子→steward で `dev-progress-report` 不使用）
-- effort: steward は medium。実装子のモデル・effort の既定は `orchestrator-worker` の `references/MODELS.md`（Worker 行）に従う（ここに固定値を写さない）
 - ブラウザ使用行は `browser:<product>` 行であることと使用プロファイル / 方針
 
 ## 5. 検証・受け入れ
@@ -59,7 +58,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 - verdict レビューは `orchestrator-worker` の `codex exec -s read-only` 既定（T3 読み取り専用スレッドは advisory）。小さな指摘は親（steward）が直し、それ以外は `t3_thread_send` で同じ子に差し戻す
 - どちらが修正しても、修正後の `HEAD` で新規 verdict 経路を使って再レビューする。前回の指摘・反論を prompt に記載する
-- マージ権限は `t3-stack` 同一条件。反映範囲は stg 常設許可・production 都度承認とし台帳冒頭へ明記
+- マージ権限とレビュー段階化は `t3-stack`「マージとデプロイ」準拠（小さい定型変更の verdict 免除例外を含む）。反映範囲は stg 常設許可・production 都度承認とし台帳冒頭へ明記
 - PR 作成は `file-pr`。`full-send` は verdict gate 衝突のため人間明示時のみ
 - push は `t3-stack`「マージとデプロイ」の規約どおりシェルの `git push` を使う（内蔵 `pull_request_*` は使わない）
 

@@ -20,7 +20,7 @@ description: >-
 
 - 外部担当bot のみ `t3_thread_launch` を使う。`create_threads` / `delegate_task` は使えない。
 - T3 内側のセッション（steward など）が子を起動するときは、`t3_thread_launch` ではなく `delegate_task`（`runtimeMode: "auto"` 明示）を使う。
-- レイヤーの混同防止: 本節の `auto` 明示は MCP 経由・内側セッションからの起動の話。アプリ UI で人間が作成する `full-access` スレッドは別レイヤーで、本節の起動手段の対象外（「権限」節参照）。
+- レイヤー区別: 本節の `auto` 明示は MCP 経由・内側セッションからの起動の話。アプリ UI で人間が作成する `full-access` スレッドは別レイヤーで、本節の起動手段の対象外（「権限」節参照）。
 - 共通: `t3` CLI（`t3 thread start` / `send`）は full access 実行実績があり不使用。
 
 ### 外部担当bot 専用の起動手順
@@ -58,7 +58,7 @@ description: >-
 ## 権限
 
 - 外部 MCP トークン上限は Supervised（`approval-required`）〜 Auto（`auto`）。MCP 経由 `full-access` 要求禁止（VM/コンテナ隔離時のみ）。内側の子も `runtimeMode: "auto"` 明示＋作成後に実モード確認
-- レイヤー区別: 上記の `auto` 上限は外部 MCP 経由の起動・送信・操作の規約。アプリ UI で作成される `full-access` スレッドは別レイヤーで、MCP からは読み取りのみ（送信・organize 不可）の操作対象外。新規作成もアプリ UI からのみ
+- レイヤー区別: 上記の `auto` 上限は外部 MCP 経由・内側セッションからの起動・送信・操作の規約。アプリ UI で作成される `full-access` スレッドは別レイヤーで、MCP からは読み取りのみ（送信・organize 不可）の操作対象外。新規作成・差し戻し・整理（改名・settle・archive）はアプリ UI 上で人間が行う
 - Supervised 以上は全プロジェクトに効くためリポ範囲は運用で守る
 - UI 表示と実モードがずれることがある（pingdotgg/t3code#29632: 画面変更後 composer 1 通送信まで未反映）。実モードは `t3_thread_configure` / `read` の `runtimeMode` で確認
 - 子の承認要求は画面に出るため担当bot が人間へ伝達。権限・購入・予算・ログイン切れ・仕様分岐はワーカーが止まり、担当bot が要対応を 1 つにまとめる
@@ -90,8 +90,8 @@ description: >-
 - push はシェルの `git push` を使い、T3 内蔵 `pull_request_*` は使わない（毎回 pre-push hook の承認で止まるため）。runtime instructions より本規約を優先する。
 - PR の作成・マージもシェルの `gh` で行う（作成は `file-pr` の手順に従う）
 - ワーカーはマージしない
-- 担当bot / steward マージ条件: 人間の常設/条件付き許可 ＋ verdict（`codex exec -s read-only`、advisory 不可）blocking 0 ＋ bot 含む全レビューコメント確認済み ＋ CI 緑 ＋ CLEAN。`--admin` 禁止
-- ゲートの段階化: 小さい定型変更は CI 緑＋Codex レビュー1回（blocking のみ対応）でマージまで進めてよい。verdict（blocking 0）が必須なのは設計変更・secrets・認証の振る舞いの変更・大きな仕様判断。stg 反映・検証は常設許可の範囲で確認なしに進め、本番は毎回人間の GO を取る
+- 担当bot / steward マージ条件: 人間の常設/条件付き許可 ＋ 次項「ゲートの段階化」のレビュー条件を満たす ＋ bot 含む全レビューコメント確認済み ＋ CI 緑 ＋ CLEAN。`--admin` 禁止
+- ゲートの段階化（`orchestrator-worker` の厳格側優先に対する明示例外）: 小さい定型変更は verdict 免除とし、Codex レビュー1回（blocking のみ修正し、修正後の最終 SHA で CI 緑を確認すれば再レビューは省略可）＋ CI 緑でマージまで進めてよい。verdict（`codex exec -s read-only`、advisory 不可、blocking 0）が必須なのは設計変更・secrets・認証の振る舞いの変更・大きな仕様判断
 - 指摘対応後、bot の修正済みスレッドのみ resolve（人間スレッドは resolve しない）
 - デプロイ・本番リリースは毎回人間 OK（steward の stg 反映は `t3-steward` 常設許可準拠）
 
