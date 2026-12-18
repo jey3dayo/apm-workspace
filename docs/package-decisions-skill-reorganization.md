@@ -352,3 +352,9 @@ repo-local 活用状況は [`docs/skill-inventory.md`](skill-inventory.md) に�
 - `catalog/.apm/skills/docs-review/` に `disable-model-invocation: true` と Codex 側の `allow_implicit_invocation: false` を付け、監査系スキルと同じ user-invocable only の形式に揃えた。名前は `docs-review` のまま。
 - 理由: 性質が監査（変更後のドキュメント drift 検出と更新候補の提示）であり、モデルが文脈から自動発火するより本人が叩くときだけ動く方が回しやすいため。
 - 他スキルからの参照（`intake` / `todo-changelog-ops` / `agent-text-audit` / `docs-manager` の所有境界の記述）は所有関係の記録としてそのまま残す。
+
+## 使用実績の実測に基づき show-me・review-animations・wayfinder を取り下げる（2026-12-19）
+
+11 月 14 日〜12 月 14 日と 11 月 19 日〜12 月 19 日のどちらの期間も、`show-me`、`review-animations`、`wayfinder` の発火はそれぞれ 0 回だった。この実績をもとに、本人がこれらのスキルを APM の管理対象から外すと決めた。
+
+`cccc`、`prepare-goal`、`unslop-ui` は引き続き標準で配布する。

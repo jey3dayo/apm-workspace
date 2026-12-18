@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-15T13:31:08.112176+00:00'
+generated_at: '2026-12-18T18:12:25.310782+00:00'
 apm_version: 0.40.3
 manifest_targets:
 - agent-skills
@@ -356,20 +356,6 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
-- repo_url: emilkowalski/skills
-  name: review-animations
-  host: github.com
-  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
-  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
-  version: unknown
-  virtual_path: skills/review-animations
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:545600f9197bbbbfcb89e920642bed4a24f81883a3730f14865393f5713f33ab
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b
 - repo_url: heydamir/unslop
   alias: unslop-ui
   name: unslop
@@ -385,32 +371,6 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411
-- repo_url: humanlayer/skills
-  name: show-me
-  host: github.com
-  resolved_commit: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
-  resolved_ref: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
-  version: unknown
-  virtual_path: plugins/show-me/skills/show-me
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/show-me
-  - .agents/skills/show-me/SKILL.md
-  - .agents/skills/show-me/agents/openai.yaml
-  - .claude/skills/show-me
-  - .claude/skills/show-me/SKILL.md
-  - .claude/skills/show-me/agents/openai.yaml
-  deployed_file_hashes:
-    .agents/skills/show-me/SKILL.md: sha256:434a2346cc95e313b0d367d477dda2e23ba642dd2181757415a09500664af100
-    .agents/skills/show-me/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-    .claude/skills/show-me/SKILL.md: sha256:434a2346cc95e313b0d367d477dda2e23ba642dd2181757415a09500664af100
-    .claude/skills/show-me/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-  content_hash: sha256:093b6841835acd9106bc530314a58e4c5c31318eb51fee493f37f3ca39cb7595
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:5f13c18ea00ea5c1384f41745feeca774079164f7f59a92e4ac0899ad217b26f
 - repo_url: ibelick/ui-skills
   name: ui-skills
   host: github.com
@@ -1097,20 +1057,6 @@ dependencies:
   is_virtual: true
   package_type: claude_skill
   content_hash: sha256:4d42bb16dc68325fe941153ff3341f8be8f770121479bc41921d477d27a45ad5
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- repo_url: mattpocock/skills
-  name: wayfinder
-  host: github.com
-  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  version: unknown
-  virtual_path: skills/engineering/wayfinder
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:92acbe1ee44d0ecd91e8ff08d09d8d78dabf8f2d5fa56ef3d977db1cb2a5457a
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -6828,33 +6774,6 @@ deployments:
   content_hash: sha256:56eeabe2dac5d23915b9a0fb57a07431fad2d310c5444f60f71f09299899232b
 - kind: project-relative
   target: claude
-  value: .claude/skills/show-me
-  runtime: null
-  scope: project
-  owners:
-  - humanlayer/skills/plugins/show-me/skills/show-me
-  active_owner: humanlayer/skills/plugins/show-me/skills/show-me
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/show-me/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - humanlayer/skills/plugins/show-me/skills/show-me
-  active_owner: humanlayer/skills/plugins/show-me/skills/show-me
-  content_hash: sha256:434a2346cc95e313b0d367d477dda2e23ba642dd2181757415a09500664af100
-- kind: project-relative
-  target: claude
-  value: .claude/skills/show-me/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - humanlayer/skills/plugins/show-me/skills/show-me
-  active_owner: humanlayer/skills/plugins/show-me/skills/show-me
-  content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-- kind: project-relative
-  target: claude
   value: .claude/skills/similarity
   runtime: null
   scope: project
@@ -11551,33 +11470,6 @@ deployments:
   - openai/skills/skills/.curated/screenshot
   active_owner: openai/skills/skills/.curated/screenshot
   content_hash: sha256:56eeabe2dac5d23915b9a0fb57a07431fad2d310c5444f60f71f09299899232b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/show-me
-  runtime: null
-  scope: project
-  owners:
-  - humanlayer/skills/plugins/show-me/skills/show-me
-  active_owner: humanlayer/skills/plugins/show-me/skills/show-me
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/show-me/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - humanlayer/skills/plugins/show-me/skills/show-me
-  active_owner: humanlayer/skills/plugins/show-me/skills/show-me
-  content_hash: sha256:434a2346cc95e313b0d367d477dda2e23ba642dd2181757415a09500664af100
-- kind: project-relative
-  target: codex
-  value: .agents/skills/show-me/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - humanlayer/skills/plugins/show-me/skills/show-me
-  active_owner: humanlayer/skills/plugins/show-me/skills/show-me
-  content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
 - kind: project-relative
   target: codex
   value: .agents/skills/similarity
