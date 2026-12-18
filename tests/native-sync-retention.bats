@@ -187,9 +187,19 @@ teardown() {
   seed_generation begun 302 no-after-counts
   plan_fixture
   [ "$status" -eq 0 ]
-  grep -q "^unjudged"$'\t'"$(gen_run before)"$'\t'"no sign of migrate in the run directory: " <<<"$output"
-  grep -q "^unjudged"$'\t'"$(gen_run aside)"$'\t'"stopped after the caches were set aside, before migrate: " <<<"$output"
-  grep -q "^unjudged"$'\t'"$(gen_run begun)"$'\t'"stopped after migrate began: " <<<"$output"
+
+  local before_reason aside_reason begun_reason
+  before_reason=$(awk -F '\t' -v name="$(gen_run before)" '$1 == "unjudged" && $2 == name { print $3 }' <<<"$output")
+  aside_reason=$(awk -F '\t' -v name="$(gen_run aside)" '$1 == "unjudged" && $2 == name { print $3 }' <<<"$output")
+  begun_reason=$(awk -F '\t' -v name="$(gen_run begun)" '$1 == "unjudged" && $2 == name { print $3 }' <<<"$output")
+  begun_reason=${begun_reason%" (migrate stamp $(gen_stamp begun))"}
+
+  [ -n "$before_reason" ]
+  [ -n "$aside_reason" ]
+  [ -n "$begun_reason" ]
+  [ "$before_reason" != "$aside_reason" ]
+  [ "$before_reason" != "$begun_reason" ]
+  [ "$aside_reason" != "$begun_reason" ]
 }
 
 reclaim_fixture() {

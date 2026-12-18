@@ -19,8 +19,7 @@ usage: spawn-agent.sh --kind KIND [--cwd DIR] [--session NAME] [--pane TARGET]
                       (default: KIND-N, the first free N)
   --focus             focus the new pane (default: keep focus where it is)
   --shell-timeout MS  wait this long for the new shell to be idle (default: 15000)
-  --timeout MS        `herdr agent start` readiness timeout, 3001..300000
-                      (default: herdr's 30000)
+  --timeout MS        `herdr agent start` readiness timeout (default: herdr's)
   --json              print the result as JSON instead of the bare pane_id
   -- AGENT_ARGS...    native agent arguments passed through to the agent
 
@@ -67,10 +66,8 @@ if [ -n "$kinds" ] && [[ " $kinds " != *" $kind "* ]]; then
 fi
 case "$direction" in "" | right | down) ;; *) die "--direction must be right or down" ;; esac
 [[ "$shell_timeout" =~ ^[0-9]+$ ]] || die "--shell-timeout must be milliseconds"
-# herdr 0.9.5 rejects agent start timeouts <= 3000 or > 300000 (invalid_agent_timeout).
-if [ -n "$start_timeout" ] && { ! [[ "$start_timeout" =~ ^[0-9]+$ ]] ||
-  [ "$start_timeout" -le 3000 ] || [ "$start_timeout" -gt 300000 ]; }; then
-  die "--timeout must be milliseconds in 3001..300000"
+if [ -n "$start_timeout" ] && ! [[ "$start_timeout" =~ ^[0-9]+$ ]]; then
+  die "--timeout must be milliseconds"
 fi
 if [ -n "$name" ] && ! [[ "$name" =~ ^[a-z][a-z0-9_-]{0,31}$ ]]; then
   die "--name must match [a-z][a-z0-9_-]{0,31}"
