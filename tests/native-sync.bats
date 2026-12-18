@@ -49,6 +49,14 @@ EOF
   git -C "$FX/repo" add apm.yml scripts/apm-workspace.sh
   git -C "$FX/repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -q -m integration
   git -C "$FX/repo" push -q "$FX/remote.git" HEAD:refs/heads/main
+  mkdir -p "$FX/home/.codex"
+  ln -s "$FX/outside" "$FX/home/.codex/agents"
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Expected a plain directory at $FX/home/.codex/agents"* ]]
+  [ ! -e "$FX/repo/tmp/native-sync" ]
+  mv "$FX/home/.codex/agents" "$FX/rejected-link"
+
   run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
   [ "$status" -eq 0 ]
   [[ "$output" == *".agents/skills: 1 -> 1 (+0)"* ]]

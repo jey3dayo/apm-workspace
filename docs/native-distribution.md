@@ -45,12 +45,14 @@ apm は `env -i` 相当で必要最小限（`HOME`・`PATH`・ロケール・Git
 
 - **`catalog/.apm/skills`・`manual-skills/.apm/skills`**（native）: 使い捨て HOME で Claude・`~/.agents/skills` の `SKILL.md` が byte 一致を確認済み。
 - **catalog エージェント定義**（native）: Claude Code・Cursor へ配布。Codex には配らない（[理由](package-decisions-distribution-and-maintenance.md#codex-の-agents-face-を-opt-out2026-09-24)）。
+  例外は [Codex ネイティブ TOML の管理方針](package-decisions-distribution-and-maintenance.md#codex-ネイティブ-toml-3-本は例外として管理する2026-12-19) を参照。
 - **`catalog/.apm/instructions/ai-collaboration.instructions.md`**（native）: `compile` が Codex / Cursor / Antigravity の `AGENTS.md` を生成、Claude へは rule として配布（手書き `~/.claude/CLAUDE.md` は残る）。
 - **`catalog/.apm/instructions/claude-md-design.instructions.md`**（native）: `applyTo` を Claude `paths`（`~/.claude/rules/claude-md-design.md`）と Cursor `globs`（`~/.cursor/rules/claude-md-design.mdc`）へ変換。global root には入らない。
 - **root `apm.yml` 外部依存**（native）: CI `dependency-install` で `apm.yml` / `apm.lock.yaml` 変更時に使い捨て HOME install を検証（配布内容と `executables.allow` 実効性は CI 外）。
 - **root `apm.yml` `dependencies.mcp` / Cursor `~/.cursor/mcp.json`**（native）: migrate は `--only apm` のため配らず、後続 MCP stage（B5a: `apm install -g --only mcp`）が配布。書換前に `~/.codex/config.toml`・`~/.claude.json`・`~/.gemini/config/mcp_config.json` を `<ファイル>.pre-apm-mcp-<UTC>` へ退避する。`~/.cursor/mcp.json` も同期・stale 除去対象だが**退避しないため手編集前提にしない**（[決定記録](package-decisions-packages-and-mcp.md#cursor-user-scope-mcp-cursormcpjson)）。
 - **Antigravity（`~/.gemini/config/`）**（native）: skills・`AGENTS.md`・`mcp_config.json`（事前退避あり）を配布。APM 非管理の skills は退避・入れ直しで保全。instructions / hooks / agents / commands は target 非提供（agy CLI 確認済み、IDE/App 読込元は未確認）。
 - **OpenCode（`~/.config/opencode/AGENTS.md`）**（APM 外の補完）: opencode target は agent 互換問題で除外し、`native:sync` の `sync:opencode` が手書き保護つきでガイドを配置。
+- **Codex agents**（APM 外の補完）: `sync:codex-agents` が `catalog/codex/agents/` の explorer、fixer、checker を `~/.codex/agents/` にコピーする。配布先での編集は次回の同期で上書きされる。
 - **`catalog/claude/rules/model-policy.md`**（手動・レイアウト）: APM が instruction 単位 `targets: [claude]` を使わないため `~/.claude/rules/model-policy.md` へ手動配置（下節「ルールの更新」）。
 - **host-local MCP / rex / ego lite**（手動・APM 非対応）: host-local MCP は `mise bootstrap`（`setup:mcp:host`）、rex は `mise run setup:rex:host`（`bootstrap` 外）、ego lite 本体と `ego-browser` はアプリ管理（安全ガード例外）。
 - **private skills / Pi（`~/AGENTS.md`） / `.apm/skills`・`optional-skills/`**（first cut の外）: private skills は consumer `~/.apm/skills/` へ配置、Pi は手動配置、workspace 専用と optional は global 配布対象外。

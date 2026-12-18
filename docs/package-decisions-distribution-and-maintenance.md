@@ -202,6 +202,18 @@
 - 検証: `tests/apm-workspace.sh.bats` と `tests/apm-workspace.Tests.ps1` に opencode と同型の
   codex ケース（doctor の `agents=n/a`、deploy 後に `~/.codex/agents` が残らないこと）を追加した。
 
+## Codex ネイティブ TOML 3 本は例外として管理する（2026-12-19）
+
+Codex が Claude 形式の `.md` を無視するため、共通 agents の opt-out は維持する。
+この制約は Codex ネイティブの TOML には当てはまらない。
+
+`catalog/codex/agents/` の explorer、fixer、checker を正本とする。
+`.agent.md` 経由の標準変換では `sandbox_mode` などが失われる可能性があるため、
+`native:sync` の `sync:codex-agents` で TOML をそのまま `~/.codex/agents/` にコピーする。
+この補完配布は backup・retention・rollback の対象外とする。
+
+組み込み explorer と同名で、カスタム優先は意図どおり。
+
 ## `mise run upgrade` の封印と SHA pin の手動更新（2026-09-25）
 
 - Status: 部分解除（2026-09-28）。`ibelick/ui-skills` を `ref: main` にしたうえで `mise run upgrade` を再開。それ以外の SHA pin は引き続き revision-pin 書き換えの後退リスクがあるため、意図しない後退が出たら手動 pin bump を優先する。
