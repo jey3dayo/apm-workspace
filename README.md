@@ -1,6 +1,6 @@
 # apm-workspace
 
-Operational authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`) for the global APM skill rollout (`apm` pinned in `mise.toml`). See [`AGENTS.md`](AGENTS.md#authoring-checkout-and-worktrees) for checkout and worktree policy. Never edit `~/.apm` (consumer state; sole exception: placing private skills under `~/.apm/skills/`), `apm_modules/`, or deployed targets (`~/.claude/`, `~/.codex/`, `~/.agents/skills/`).
+Authoring checkout for the global APM rollout (`apm` pinned in `mise.toml`). Follow the [checkout and worktree policy](AGENTS.md#authoring-checkout-and-worktrees) and edit only the [authoring sources](catalog/.apm/skills/apm-usage/SKILL.md#ownership).
 
 ## Documentation Map
 
@@ -9,13 +9,9 @@ Operational authoring checkout (`~/src/github.com/jey3dayo/apm-workspace`) for t
 - [`docs/native-distribution.md`](docs/native-distribution.md): distribution procedure, manual boundaries, and rollback.
 - [`docs/dependency-holds.txt`](docs/dependency-holds.txt): machine-readable input for `upgrade:deps` and `validate:workspace`. Keep it here because validation silently skips missing holds files.
 - [`docs/apm-task-coverage.md`](docs/apm-task-coverage.md): `mise` task contract and visibility.
-- [`docs/skill-inventory.md`](docs/skill-inventory.md) / [`docs/skill-overlaps.md`](docs/skill-overlaps.md): skill lanes and role boundaries.
+- [`docs/skill-inventory.md`](docs/skill-inventory.md#レーン一覧) / [`docs/skill-overlaps.md`](docs/skill-overlaps.md): skill lanes and role boundaries.
 - [`docs/saas-connectors.md`](docs/saas-connectors.md) / [`docs/agents-provenance.md`](docs/agents-provenance.md): SaaS connector priority and curated agent sources.
 - [`docs/package-decisions.md`](docs/package-decisions.md) / [`docs/learning-ledger.md`](docs/learning-ledger.md): decision history and intake outcomes.
-
-## Skill Placement
-
-The four main skill lanes are [catalog](catalog/README.md) for shared workflows, [workspace-only](.apm/skills/) for this checkout, [manual](manual-skills/README.md) for upstream copies with recorded provenance, and [optional](optional-skills/README.md) for per-repository installs. See the [skill inventory](docs/skill-inventory.md#レーン一覧) for all lanes.
 
 ## Common Commands
 
