@@ -45,7 +45,6 @@ dependencies:
     # mattpocock/skills (after v1.3.2); plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - mattpocock/skills/skills/engineering/prototype#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/engineering/retro#fe3b143d813e0d9f0b22531e4e4c5f239745d643
-    - mattpocock/skills/skills/engineering/wayfinder#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/productivity/grilling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     - mattpocock/skills/skills/productivity/writing-for-agents#fe3b143d813e0d9f0b22531e4e4c5f239745d643
     # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
@@ -73,7 +72,6 @@ dependencies:
     - emilkowalski/skills/skills/emil-design-eng#cdc447ac47ade70daa931b5134a56f9ba0b26e95
     - emilkowalski/skills/skills/find-animation-opportunities#cdc447ac47ade70daa931b5134a56f9ba0b26e95
     - emilkowalski/skills/skills/improve-animations#cdc447ac47ade70daa931b5134a56f9ba0b26e95
-    - emilkowalski/skills/skills/review-animations#cdc447ac47ade70daa931b5134a56f9ba0b26e95
     - git: heydamir/unslop
       path: skills/unslop
       ref: 620163eedb3529d9cd23a3994ed8d287d06f760d
@@ -93,7 +91,6 @@ dependencies:
     # --- agent tools ---
     - vercel-labs/agent-desktop/skills/agent-desktop#43d839c169979447d3f2773193fc99e41ee7fcde # v1.4.0
     - agavra/tuicr/skills/tuicr#502c435dbd1f4d4814e580eb476dad19f478cd70 # v0.30.0
-    - humanlayer/skills/plugins/show-me/skills/show-me#4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
   mcp:
     - name: context7
       registry: false

@@ -6,19 +6,19 @@
 
 経緯: [デザイン / UI・UX / レビュー系スキルの棲み分け](package-decisions-skill-reorganization.md#デザイン--uiux--レビュー系スキルの棲み分け2026-07-16)。表の内容は後続の [2026-10-31 の間引き](package-decisions-distribution-and-maintenance.md#2026-10-31-重なっているスキルを間引いた)・[2026-11-10 の重複スキル除外](package-decisions-distribution-and-maintenance.md#2026-11-10-ibelickui-skills-の重複スキルを外した)と、[`package-decisions-skill-reorganization.md`](package-decisions-skill-reorganization.md) の「`docs-manager` 降格・`terminal-browser` / `drawio` 撤去・`cccc` 復元（2026-12-04）」で更新済み。
 
-| 役割                                               | スキル                                                                                                                                           |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0→1 デザイン選定（スタイル・色・フォント）         | `ui-ux-pro-max`（プロジェクト単位で導入）                                                                                                        |
-| AI っぽい UI の改善・再設計                        | `unslop-ui`（`refactoring` で必要なときに改善候補を探す）                                                                                        |
-| アクセシビリティ修正                               | `fixing-accessibility`（ibelick）                                                                                                                |
-| UI ポリッシュ・モーション設計/レビュー/監査/性能   | `emil-design-eng` / `review-animations` / `improve-animations` / `find-animation-opportunities` / `animation-performance`（emilkowalski/skills） |
-| Apple 向け UI 設計                                 | `apple-design`（プロジェクト単位で導入）                                                                                                         |
-| 最悪データでの UI ストレス検証                     | `break-ui`（emilkowalski/skills）                                                                                                                |
-| UI・フォーム・a11y・デザインシステム準拠レーン選択 | `review-board`（optional、自作。lane 1 がデザインシステム準拠）                                                                                  |
-| デザインドキュメント                               | `design-md-workflow`（catalog 自作）                                                                                                             |
-| コードベース監査→計画（汎用・非実装）              | `improve`（shadcn）                                                                                                                              |
-| React 診断                                         | `react-doctor`（millionco）                                                                                                                      |
-| React hook 選択・Effect 要否・React 19 非同期 hook | `react-hooks-refactoring`（catalog 自作。性能規則は `react-best-practices`）                                                                     |
+| 役割                                               | スキル                                                                                                                     |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 0→1 デザイン選定（スタイル・色・フォント）         | `ui-ux-pro-max`（プロジェクト単位で導入）                                                                                  |
+| AI っぽい UI の改善・再設計                        | `unslop-ui`（`refactoring` で必要なときに改善候補を探す）                                                                  |
+| アクセシビリティ修正                               | `fixing-accessibility`（ibelick）                                                                                          |
+| UI ポリッシュ・モーション設計/レビュー/監査/性能   | `emil-design-eng` / `improve-animations` / `find-animation-opportunities` / `animation-performance`（emilkowalski/skills） |
+| Apple 向け UI 設計                                 | `apple-design`（プロジェクト単位で導入）                                                                                   |
+| 最悪データでの UI ストレス検証                     | `break-ui`（emilkowalski/skills）                                                                                          |
+| UI・フォーム・a11y・デザインシステム準拠レーン選択 | `review-board`（optional、自作。lane 1 がデザインシステム準拠）                                                            |
+| デザインドキュメント                               | `design-md-workflow`（catalog 自作）                                                                                       |
+| コードベース監査→計画（汎用・非実装）              | `improve`（shadcn）                                                                                                        |
+| React 診断                                         | `react-doctor`（millionco）                                                                                                |
+| React hook 選択・Effect 要否・React 19 非同期 hook | `react-hooks-refactoring`（catalog 自作。性能規則は `react-best-practices`）                                               |
 
 ## コードレビュー・仕上げ / 日本語推敲
 
