@@ -24,7 +24,7 @@ T3 Code 経由のレビューは `t3-stack` 指定（Claude Opus / Codex Sol）�
 | --------------- | ------------------------------------------ | ---------------------------------------------------- | ------------ | ---------- | -------------------------------------------------------------- |
 | `codex.spawn`   | 同一 runtime の Codex サブエージェント     | Codex 枠                                             | 不可         | 2026-12-16 |                                                                |
 | `claude.agent`  | 同一 runtime の Claude サブエージェント    | Claude 枠（親と rate limit 共有）                    | 不可         | 2026-12-16 |                                                                |
-| `t3.codex`      | T3 Code 経由の Codex スレッド              | unknown                                              | 不可         | 2026-12-16 | レビューでは t3-stack 指定が優先され Sol になる                |
+| `t3.codex`      | T3 Code 経由の Codex スレッド              | Codex 枠（クレジット単価は API 定価に比例）          | 不可         | 2026-12-19 | レビューでは t3-stack 指定が優先され Sol になる                |
 | `t3.claude`     | T3 Code 経由の Claude スレッド             | unknown                                              | 不可         | 2026-12-16 |                                                                |
 | `codex.exec`    | 新規セッションの `codex exec -s read-only` | Codex 枠                                             | 可（唯一）   | 2026-12-16 | 受理条件は [verdict-review.md](verdict-review.md) に委ねる     |
 | `agy`           | Antigravity CLI                            | agy 枠（Gemini／Claude・GPT で別）                   | 不可         | 2026-12-16 | `/agy-docs-audit` の明示呼び出し時のみ。読み取り専用の資料監査 |
