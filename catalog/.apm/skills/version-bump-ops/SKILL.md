@@ -12,8 +12,8 @@ description: >-
 対象 repo ごとにルートで毎回 grep する。秘密ファイルは除外する。編集前に依頼の一覧と突き合わせ、行番号は現物で取り直す。
 
 ```sh
-git grep -nF -e '<old>' -- . ':!**/.env*'
-git grep -nE -e '<tool>|setup-node|node-version|mise-action|engines|^(ARG|FROM) |image:' -- . ':!**/.env*'
+git grep -nF -e '<old>' -- . ':(exclude,glob)**/.env*'
+git grep -nE -e '<tool>|setup-node|node-version|mise-action|engines|^(ARG|FROM) |image:' -- . ':(exclude,glob)**/.env*'
 git ls-files '*mise.toml' '*.node-version' '*.tool-versions' '*Dockerfile*' '*compose*.y*ml'
 ```
 
