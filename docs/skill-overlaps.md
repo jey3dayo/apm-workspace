@@ -27,6 +27,8 @@
 - **コードの診断・分割・共通化**: 関数の複雑度を測る → [`cccc`](../catalog/.apm/skills/cccc/SKILL.md) / TS/JS の重複を検出して共通化候補を絞る → [`similarity`](../catalog/.apm/skills/similarity/SKILL.md) / 診断結果をもとに TS/JS・React で分割・共通化を実装する → [`refactoring`](../catalog/.apm/skills/refactoring/SKILL.md)
 - **日本語推敲**（実行順正本は [`ai-collaboration.instructions.md`](../catalog/.apm/instructions/ai-collaboration.instructions.md)「コミュニケーション原則」、経緯: [2026-11-06 `yomiyasu` 集約](package-decisions-distribution-and-maintenance.md#2026-11-06-日本語の推敲を-yomiyasu-に寄せた)）: `explain-before-shorten`（口頭構成・短縮）/ `japanese-tech-writing`（技術文書段落・論証）/ `yomiyasu`（最終仕上げ）
 
+- **版上げ**: ランタイム・ツールの更新と実効版確認 → [`version-bump-ops`](../catalog/.apm/skills/version-bump-ops/SKILL.md) / mise の設定・公開後の待機条件 → `mise` / APM 依存の固定・配布 → `apm-usage` / モデルの採用版選定 → `model-version-ops`
+
 ## 検証中の競合スキル
 
 現在検証中の競合スキルはありません（期限・完了条件は `todo.txt`、結論は [`package-decisions.md`](package-decisions.md) に記録。明示起動中心のため発火 0 のみは撤去理由にしない）。
