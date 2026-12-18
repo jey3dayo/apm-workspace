@@ -18,7 +18,7 @@
 [`validate:catalog`](../scripts/lib/catalog-validation.sh) checks paths that serve different purposes:
 
 - **Distribution sources**: Native distribution uses skills from `catalog/.apm/skills/`, agents from `catalog/.apm/agents/` and `catalog/agents/<target>/.apm/agents/`, and instructions from `catalog/.apm/instructions/`. See the [native distribution runbook](native-distribution.md) for generated files and destinations.
-- **Required placeholders**: `catalog/rules/` and `catalog/commands/` are empty and are not distributed. Validation fails if either directory is missing. Rules generated from `catalog/.apm/instructions/` are separate from `catalog/rules/`.
+- **Optional directories**: Validation allows `catalog/rules/` and `catalog/commands/` to be absent. Native distribution skips both directories. Rules generated from `catalog/.apm/instructions/` are separate from `catalog/rules/`.
 - **Forbidden path**: Validation rejects the retired `catalog/AGENTS.md`, including symlinks. Edit `catalog/.apm/instructions/ai-collaboration.instructions.md` instead.
 
 ## Hidden Tasks (Directly Runnable)
