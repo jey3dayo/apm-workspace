@@ -68,6 +68,8 @@
 - 再検討するなら: 上流が skill のディレクトリの中に `.claude-plugin` か `.codex-plugin` を置いたら、その skill は plugin として扱われうるので、pin を上げる前に使い捨て HOME で確かめる。`bin/` を持つ版へ上げて配布が保留されたら、`owner/repo/<path>` のキーで `executables.allow` に承認を足す
 - 追記: デザイン系の一部を[2026-12-15 の配布方針](package-decisions-distribution-and-maintenance.md#2026-12-15-スキルの棚卸しで共通配布の範囲を決めた)で共通配布から外した。
 
+- 追記: [試作の方針とプロジェクト単位での導入](package-decisions-distribution-and-maintenance.md#2026-12-19-試作の方針とプロジェクト単位で導入するスキル)に伴い、`prototype` と `grilling` を共通配布から外した。
+
 ## plugin 形式 package の Claude 配布（2026-11-25）
 
 - Superseded: [plugin 形式 package を subdirectory pin へ移行（2026-12-02）](#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02) で置き換えた。以下は当時の記録

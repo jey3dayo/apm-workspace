@@ -17,10 +17,6 @@ render_manifest() {
   printf '# Rendered by scripts/native.sh from apm.yml with this repository pinned at %s. Do not edit; re-render.\n' "$sha"
   printf '# native-render: workspace_only=%s\n' "$workspace_only"
   awk -v sha="$sha" -v url="$SOURCE_URL" -v only="$workspace_only" '
-    BEGIN {
-      required["ibelick/ui-skills"] = 1
-      required["tt-a1i/archify/archify"] = 1
-    }
     /^[^[:space:]#]/ && $0 !~ /^[A-Za-z_][A-Za-z0-9_-]*:/ { invalid = 1 }
     /^executables:/ {
       if ($0 !~ /^executables:[[:space:]]*$/) invalid = 1
@@ -63,7 +59,6 @@ render_manifest() {
       ok = (pinned["catalog"] == 1 && pinned["manual-skills"] == 1 && exec_seen == 1 && allow_seen == 1 && na > 0 && !invalid)
       for (i = 1; i <= na; i++) if (bins[order[i]] != 1 && mcps[order[i]] != 1) ok = 0
       if (!only) for (i = 1; i <= na; i++) if (bins[order[i]] && deps[order[i]] != 1) ok = 0
-      if (!only) for (id in required) if (grants[id] != 1) ok = 0
       if (ok && !only) {
         print "executables:"
         print "  allow:"
