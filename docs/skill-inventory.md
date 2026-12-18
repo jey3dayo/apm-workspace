@@ -19,6 +19,7 @@
 - **private** (`private-skills/.apm/skills/**`, gitignored、正本 `github.com/jey3dayo/private-skills`): native 非配布、consumer `~/.apm/skills/` へ配置。
   - `work-reports`, `work-log-maintenance`（社内情報を含むため分離）。
 - **repository-local**（各 repo の `apm.yml`）: ランタイム・認証・ブラウザ依存のもの。一覧の複製は置かず `ghq list -p` で各 repo の `apm.yml` を確認する。
+  - 共通配布から外した外部スキルは[プロジェクト単位の導入手順とピン](package-decisions-distribution-and-maintenance.md#2026-12-19-試作の方針とプロジェクト単位で導入するスキル)を参照。
   - 移管済み: `internal-api-a`〜`d`（会社マーケット `plugins/service-integrations/<id>` ref を repo-local 導入）。
 - **APM 外**: `aws-credential-helper`（2026-10-19 に APM の管理対象から外し、会社マーケットプラグイン管理へ一本化）。`<work-marketplace>` の `plugins/service-integrations/<id>` を plugin として有効化しているものも同じ扱い（有効化の場所と APM へ移す場合の形は [`package-decisions-packages-and-mcp.md`](package-decisions-packages-and-mcp.md#会社マーケットの-service-integration-plugin-を-apm-の外で管理する2026-12-08)）。
 

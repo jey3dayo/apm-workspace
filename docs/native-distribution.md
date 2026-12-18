@@ -80,7 +80,7 @@ apm は `env -i` 相当で必要最小限（`HOME`・`PATH`・ロケール・Git
 
 ### bin/ の許可（`executables.allow`）
 
-root `apm.yml` の `executables.allow`（短いキー `<owner>/<repo>[/<path>]`、`bin: true` または `mcp: true`。hooks / LSP / canvas は非承認）を管理元とし、通常配布時に render が出力する（`--workspace-only` では外部承認なし）。`bin/` 必須項目の変更時は `scripts/lib/native-manifest.sh` も更新する。
+root `apm.yml` の `executables.allow`（短いキー `<owner>/<repo>[/<path>]`、`bin: true` または `mcp: true`。hooks / LSP / canvas は非承認）を管理元とし、通常配布時に render が出力する（`--workspace-only` では外部承認なし）。`scripts/lib/native-manifest.sh` は `bin: true` の許可先が依存に含まれることを確認する。
 
 - APM 0.36.1+ は新名 `executables.allow` のみ読み込み（旧名 `allowExecutables` 無視）、0.38.1+ は host 接頭辞なしの短いキーのみ一致する。内容 pin なしの型承認では警告が出るが配布は進む。
 - ブロック記述時は未承認 executable が default-deny（`gated_pending_approval`）となり、該当ファイルがあれば rehearse の `lost` に出る。

@@ -501,3 +501,34 @@ hidden character(s)` で install を止める。rehearsal が失敗し、`native
 - `no-prose` が参照する `principle-encode-lessons-in-structure` も採用した。同じ注意を繰り返すときは、違反を検出できる仕組みに置き換える。人の判断が必要な場合は、失敗例を添えて指示を目立たせる。
 - `poteto-mode` は [11 月 25 日の決定](#cursorplugins-の-pstack-から-no-comments-一式を採用2026-11-25)どおり採用しない。`no-prose` の Step 3 では、指示の一部を外して成果を比較する。参照先の `poteto-mode` の評価手順は、当面は既存のブラインドテスト流儀で代替する。
 - `in-your-own-words` は、依頼の目的と解決したい問題をエージェントが自分の言葉で言い直し、着手前に認識のずれを見つけるために使う。説明を伝わる形にしてから短くする `explain-before-shorten` と、日本語の表現を整える `yomiyasu` は、文章を仕上げる段階で使う。
+- 追記: [試作の方針](#2026-12-19-試作の方針とプロジェクト単位で導入するスキル)に沿って、設計案を比較する `principle-exhaust-the-design-space` も採用した。
+
+## 2026-12-19 試作の方針とプロジェクト単位で導入するスキル
+
+- 本人の方針「時代は matt よりも pstack。似たものがあれば pstack を優先」に従い、`prototype` を取り下げ、既存の pstack と同じコミットから `principle-exhaust-the-design-space` を採用した。前例のない UI 操作や設計判断で複数の案を試作し、並べて比較する。`arena` は採用しない。
+- `prototype` 固有の、単一の使い捨て試作を作る用途は pstack 側に残らない（集計期間内に発火実績が 1 回ある）。
+- 直近 30 日間の集計を 2 回行い、`archify`、`fixing-accessibility`、`japanese-tech-writing`、`grilling` はいずれの期間も発火が 0 回だった。本人の判断で共通配布をやめ、必要なプロジェクトだけで導入する。
+- `animation-performance`、`improve-animations`、`break-ui` は共通配布を続ける。`cccc`、`prepare-goal`、`unslop-ui`、`retro`、`writing-for-agents` も残す。
+
+導入先の `apm.yml` の `dependencies.apm` に、共通配布から外す直前のピンから必要な項目を追加する。[apm-usage の手順](../catalog/.apm/skills/apm-usage/SKILL.md#skill-placement--install-gate)に従い、導入後の状態を確認する。
+
+```yaml
+- tt-a1i/archify/archify#9045d28304f325409b5170198633bb653fc203b9
+- git: ibelick/ui-skills
+  ref: 4d766c65fc3c63c611ecbc375882231152dea8c4
+  skills:
+    - fixing-accessibility
+- git: https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git
+  ref: 8f2d57610a73efc97d743c9b0b0ecb1002e09fa4
+  alias: japanese-tech-writing
+- mattpocock/skills/skills/productivity/grilling#fe3b143d813e0d9f0b22531e4e4c5f239745d643
+```
+
+`archify` と `fixing-accessibility` の導入時は、実行ファイルを確認したうえで、導入するものに限って `executables.allow` に次の許可を追加する。
+
+```yaml
+tt-a1i/archify/archify:
+  bin: true
+ibelick/ui-skills:
+  bin: true
+```
