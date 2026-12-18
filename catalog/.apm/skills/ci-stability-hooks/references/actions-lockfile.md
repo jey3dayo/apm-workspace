@@ -4,7 +4,7 @@ GitHub Actions workflow lockfiles (GA 2026-10-28, github.com & GHEC; not GHES) r
 
 ## Pinning Style (Per Workflow / Reference)
 
-- Onboarded workflow actions: prefer full version tags (`actions/checkout@v7.0.1`) with the commit in `actions.lock` and delete redundant version comments. Deliberate SHA exceptions stay in one table (reference, reason) enforced by an offline checker (`gh-actions-lock` 0.4.0 emits expected `sha-as-ref` warnings, exit 0; verify `gh api repos/<owner>/<repo>/tags` before writing "no tag exists").
+- Onboarded workflow actions: prefer full version tags (`actions/checkout@v<major>.<minor>.<patch>`) with the commit in `actions.lock` and delete redundant version comments. Deliberate SHA exceptions stay in one table (reference, reason) enforced by an offline checker (`gh-actions-lock` 0.4.0 emits expected `sha-as-ref` warnings, exit 0; verify `gh api repos/<owner>/<repo>/tags` before writing "no tag exists").
 - Where the lockfile does not reach (unonboarded workflows, cross-repo reusable workflows `jobs.<id>.uses: owner/repo/...`, GHES): keep 40-hex commit SHAs with version comments and keep the SHA-pin checker scoped to them. Container images also stay pinned by `@sha256:`.
 
 ## Setup & Tasks
@@ -35,7 +35,7 @@ run = "gh-actions-lock --verify-local"
 
 - Always pass `--skip-tools` when mise was set up with `install: false` (otherwise `mise run` installs every `[tools]` entry).
 - Keep this CI check even with runtime enforcement because GitHub ignores malformed lockfiles ([gh-actions-lock#125](https://github.com/github/gh-actions-lock/issues/125)).
-- `--verify` vs `--verify-local` in CI: use `--verify` (with `GH_TOKEN: ${{ github.token }}`; GHEC data residency also needs `GH_ACTIONS_LOCK_GITHUB_COM_TOKEN`) when all locked actions are public/readable and no mutable partial tags (`@v0.2`) remain; use `--verify-local` when private/internal cross-repo actions are referenced. `--verify-local` checks coverage/syntax only, so lockfile diffs must stay visible in code review (never mark `linguist-generated` or ignore in review bots).
+- `--verify` vs `--verify-local` in CI: use `--verify` (with `GH_TOKEN: ${{ github.token }}`; GHEC data residency also needs `GH_ACTIONS_LOCK_GITHUB_COM_TOKEN`) when all locked actions are public/readable and no mutable partial tags (such as `@v<major>.<minor>`) remain; use `--verify-local` when private/internal cross-repo actions are referenced. `--verify-local` checks coverage/syntax only, so lockfile diffs must stay visible in code review (never mark `linguist-generated` or ignore in review bots).
 - Include `.github/workflows/**` and `.github/actions/**` in any `on.<event>.paths` filter.
 
 ## Adoption Pitfalls & Rules

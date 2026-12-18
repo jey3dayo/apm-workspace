@@ -19,7 +19,7 @@ description: >-
 ## Configuration workflow
 
 1. 既存 `config.toml` を読み、コメントの設計判断（prefix、Ghostty 互換、JIS の `¥` 等）を維持
-2. 項目は [references/configuration.md](references/configuration.md)（stable 0.9.1 基準）で確認。未掲載は `herdr --version` + `curl -fsSL https://herdr.dev/llms.txt` → config-reference JSON を `jq` でキー指定取得（構造解説のみ https://herdr.dev/docs/configuration/）。未知キー拒否時は回避策を書かず `herdr update` 確認
+2. 設定項目は [references/configuration.md](references/configuration.md) で確認する。未掲載の項目は `herdr --version` + `curl -fsSL https://herdr.dev/llms.txt` → config-reference JSON を `jq` でキー指定取得（構造解説のみ https://herdr.dev/docs/configuration/）。未知キー拒否時は回避策を書かず `herdr update` 確認
 3. セクション順とコメントを維持して最小編集（新規時も `--default-config` 丸写し禁止）
 4. 上記の検証・反映を行い、`herdr-server.log` 末尾に新規 warning がないことを確認
 
