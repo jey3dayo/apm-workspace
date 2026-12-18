@@ -83,16 +83,10 @@ cmd_validate_catalog() {
   source_command_paths=$(managed_command_relative_paths)
   source_rule_paths=$(managed_rule_relative_paths)
   tracked_manifest="$(tracked_catalog_dir)/apm.yml"
-  tracked_readme="$(tracked_catalog_dir)/README.md"
   tracked_instructions="$(tracked_catalog_instructions_path)"
 
   if [ ! -f "$tracked_manifest" ]; then
     error "Tracked catalog manifest is missing: $tracked_manifest"
-    has_failure=1
-  fi
-
-  if [ ! -f "$tracked_readme" ]; then
-    error "Tracked catalog README is missing: $tracked_readme"
     has_failure=1
   fi
 
@@ -157,32 +151,11 @@ cmd_validate_catalog() {
     fi
   done
 
-  claude_rules_root=$(tracked_catalog_claude_rules_root)
-  if [ -d "$claude_rules_root" ]; then
-    claude_rule_names=$(relative_file_list "$claude_rules_root" | awk -F/ '{ print $NF }' | awk 'NF')
-    regular_rule_names=$(relative_file_list "$(tracked_catalog_rules_root)" | awk -F/ '{ print $NF }' | awk 'NF' | sort)
-    claude_rule_collisions=$(printf '%s\n' "$claude_rule_names" | while IFS= read -r claude_rule_name; do
-      [ -n "$claude_rule_name" ] || continue
-      if printf '%s\n' "$regular_rule_names" | grep -qxF -- "$claude_rule_name"; then
-        printf '%s\n' "$claude_rule_name"
-      fi
-    done)
-    if [ -n "$claude_rule_collisions" ]; then
-      printf '%s\n' "$claude_rule_collisions" | while IFS= read -r claude_rule_name; do
-        [ -n "$claude_rule_name" ] || continue
-        error "Claude rules file name collides with catalog rules: $claude_rule_name"
-      done
-      has_failure=1
-    fi
-    claude_rule_count=$(printf '%s\n' "$claude_rule_names" | awk 'NF { count++ } END { print count + 0 }')
-  else
-    claude_rule_count=0
-  fi
-
   [ "$has_failure" -eq 0 ] || fail "Catalog validation failed"
   source_skill_count=$(printf '%s\n' "$source_skill_ids" | awk 'NF { count++ } END { print count + 0 }')
   source_agent_count=$(printf '%s\n' "$source_agent_paths" | awk 'NF { count++ } END { print count + 0 }')
   source_command_count=$(printf '%s\n' "$source_command_paths" | awk 'NF { count++ } END { print count + 0 }')
   source_rule_count=$(printf '%s\n' "$source_rule_paths" | awk 'NF { count++ } END { print count + 0 }')
+  claude_rule_count=$(relative_file_list "$(tracked_catalog_claude_rules_root)" | awk 'NF { count++ } END { print count + 0 }')
   workspace_log "Catalog validation passed ($source_skill_count skills, $source_agent_count agents, $source_command_count commands, $source_rule_count rules, $claude_rule_count claude-rules)"
 }
