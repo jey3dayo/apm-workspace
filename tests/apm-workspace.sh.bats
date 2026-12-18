@@ -217,3 +217,18 @@ write_holds_fixture_pin() {
   [ "$status" -ne 0 ]
   [[ "$output" == *"rex not found"* ]]
 }
+
+@test "Codex sync replaces only managed agents and preserves local definitions" {
+  local home="$BATS_TEST_TMPDIR/home" agents="$BATS_TEST_TMPDIR/home/.codex/agents" name
+  mkdir -p "$agents"
+  printf 'local\n' >"$agents/local.toml"
+  printf 'outdated\n' >"$agents/fixer.toml"
+
+  HOME="$home" APM_WORKSPACE_DIR="$REPO_ROOT" bash "$SCRIPT_UNDER_TEST" sync:codex-agents
+
+  for name in explorer fixer checker; do
+    cmp "$REPO_ROOT/catalog/codex/agents/$name.toml" "$agents/$name.toml"
+  done
+  [ "$(cat "$agents/local.toml")" = local ]
+  [ "$(find "$agents" -type f | wc -l)" -eq 4 ]
+}

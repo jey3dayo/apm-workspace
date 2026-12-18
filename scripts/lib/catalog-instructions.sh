@@ -127,3 +127,26 @@ cmd_sync_opencode() {
   require_command git
   sync_opencode_instructions
 }
+
+cmd_sync_codex_agents() {
+  local source_dir target_dir="$HOME/.codex/agents" name target temporary
+  source_dir="$(tracked_catalog_dir)/codex/agents"
+  if [ -L "$HOME/.codex" ] || [ -L "$target_dir" ]; then
+    fail "Refusing to follow a symlink to $target_dir"
+  fi
+  mkdir -p "$target_dir"
+  for name in explorer.toml fixer.toml checker.toml; do
+    target="$target_dir/$name"
+    if [ -L "$target" ] || { [ -e "$target" ] && [ ! -f "$target" ]; }; then
+      fail "Expected a regular file at $target"
+    fi
+    if [ -f "$target" ] && cmp -s "$source_dir/$name" "$target"; then
+      continue
+    fi
+    temporary=$(mktemp "$target.XXXXXX")
+    cp "$source_dir/$name" "$temporary" && mv -f "$temporary" "$target" || {
+      rm -f "$temporary"
+      fail "Could not install $target"
+    }
+  done
+}
