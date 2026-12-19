@@ -10,10 +10,11 @@ setup() {
   held=1111111111111111111111111111111111111111
   bin="$BATS_TEST_TMPDIR/bin"
   mkdir "$bin"
+  : >"$BATS_TEST_TMPDIR/tags"
   cat >"$bin/git" <<'EOF'
 #!/bin/sh
 case "$1:$2" in
-  ls-remote:--tags) exit 0 ;;
+  ls-remote:--tags) cat "$BATS_TEST_TMPDIR/tags" ;;
   ls-remote:*) printf '%s\tHEAD\n' "$PROBE_CANDIDATE" ;;
   *) exit 1 ;;
 esac
@@ -119,4 +120,79 @@ probe_hold() {
   [ "$status" -eq 2 ]
   [[ "$output" == *"no SHA-pinned manifest dependency found for fixture-owner/missing"* ]]
   [ ! -e "$PROBE_MANIFEST" ]
+}
+
+probe_failed_install() {
+  cat >"$bin/apm" <<'EOF'
+#!/bin/sh
+touch "$PROBE_MANIFEST"
+printf '%s\n' "$DIAGNOSTIC" >&2
+exit 1
+EOF
+  run env APM_BIN="$bin/apm" DIAGNOSTIC="$1" \
+    bash "$BATS_TEST_TMPDIR/scripts/probe-dependency-install.sh" manifest "$BATS_TEST_TMPDIR/apm.yml"
+  [ -f "$PROBE_MANIFEST" ]
+}
+
+@test "manifest probe reports a security block as exit 1" {
+  probe_failed_install '1 critical security finding(s)'
+  [ "$status" -eq 1 ]
+}
+
+@test "manifest probe reports an ordinary install failure as inconclusive" {
+  probe_failed_install 'connection timed out'
+  [ "$status" -eq 2 ]
+}
+
+@test "holds probe prefers the newest stable tag's commit over a newer prerelease and HEAD" {
+  export HOME="$BATS_TEST_TMPDIR"
+  local remote="$HOME/remote" release
+  git init -q "$remote"
+  git -C "$remote" config user.name fixture
+  git -C "$remote" config user.email fixture@example.invalid
+  git -C "$remote" commit -qm held --allow-empty
+  held="$(git -C "$remote" rev-parse HEAD)"
+  git -C "$remote" commit -qm older --allow-empty
+  git -C "$remote" tag v1.9.0
+  git -C "$remote" commit -qm release --allow-empty
+  release="$(git -C "$remote" rev-parse HEAD)"
+  git -C "$remote" tag -a 1.10.0 -m release
+  git -C "$remote" commit -qm preview --allow-empty
+  git -C "$remote" tag v2.0.0-rc.1
+  git -C "$remote" commit -qm tip --allow-empty
+  git ls-remote --tags "$remote" >"$HOME/tags"
+  export PROBE_CANDIDATE
+  PROBE_CANDIDATE="$(git -C "$remote" rev-parse HEAD)"
+  cat >"$bin/gh" <<'EOF'
+#!/bin/sh
+case "$2" in
+  */compare/"$BASE_SHA"..."$RELEASE_SHA") echo ahead ;;
+  *) exit 1 ;;
+esac
+EOF
+  export BASE_SHA="$held" RELEASE_SHA="$release"
+
+  probe_hold fixture-owner/package "    - fixture-owner/package#$held"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"$release"* ]]
+}
+
+assert_head_skipped() {
+  printf '#!/bin/sh\necho %s\n' "$1" >"$bin/gh"
+  probe_hold fixture-owner/package "    - fixture-owner/package#$held"
+  [ "$status" -eq 0 ]
+  [ ! -e "$PROBE_MANIFEST" ]
+}
+
+@test "holds probe skips installation when HEAD is behind" {
+  assert_head_skipped behind
+}
+
+@test "holds probe skips installation when HEAD has diverged" {
+  assert_head_skipped diverged
+}
+
+@test "holds probe skips installation when HEAD is the held commit" {
+  export PROBE_CANDIDATE="$held"
+  assert_head_skipped ahead
 }
