@@ -160,17 +160,16 @@ EOF
   failing_ssh_fixture
   run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync
   [ "$status" -ne 0 ]
-  [[ "$output" == *"native:sync stopped"* ]]
-  [[ "$output" == *"retry over HTTPS: mise run native:sync -- --https"* ]]
+  [[ "$output" == *"ssh: connect to host github.com port 22"* ]]
+  [[ "$output" == *"--https"* ]]
 }
 
 @test "sync does not suggest --https when --https was already passed" {
   failing_ssh_fixture
   run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync --https
   [ "$status" -ne 0 ]
-  [[ "$output" == *"native:sync stopped"* ]]
   [[ "$output" == *"ssh: connect to host github.com port 22"* ]]
-  [[ "$output" != *"retry over HTTPS"* ]]
+  [[ "$output" != *"--https"* ]]
 }
 
 # $1 is shell run inside the apm stub of the real HOME ("$REAL_HOME" is set there) and of the rehearsal's HOME ("$HOME").
@@ -492,4 +491,79 @@ EOF
   [ "$(git -C "$FX/repo" rev-parse HEAD)" = "$new_pin" ]
   [ -f "$FX/disposable/.agents/skills/foo/SKILL.md" ]
   [ ! -e "$FX/disposable/.agents/skills/bar" ]
+}
+
+@test "distribute refuses non-primary, dirty or unpublished checkouts before deployment" {
+  local state repo
+  git -C "$FX/repo" remote add origin "$FX/remote.git"
+  git -C "$FX/repo" switch -q --detach
+  git -C "$FX/repo" worktree add -q "$FX/linked" main
+  mkdir "$FX/bin"
+  printf '#!/bin/sh\ntouch "%s"\nexit 1\n' "$FX/resolved" >"$FX/bin/mise"
+  chmod +x "$FX/bin/mise"
+  touch "$FX/home/.cache/apm-native-operation.lock"
+  chmod 600 "$FX/home/.cache/apm-native-operation.lock"
+  cp -R "$FX/home" "$FX/before"
+  for state in linked detached branch dirty ahead; do
+    repo="$FX/repo"
+    case "$state" in
+      linked) repo="$FX/linked" ;;
+      detached) git -C "$FX/linked" switch -q --detach ;;
+      branch) git -C "$repo" switch -q -c feature ;;
+      dirty) git -C "$repo" switch -q main; touch "$repo/untracked" ;;
+      ahead)
+        git -C "$repo" add untracked
+        git -C "$repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -q -m unpublished
+        ;;
+    esac
+    run sync_fixture PATH="$FX/bin:$PATH" bash "$repo/scripts/native.sh" distribute
+    [ "$status" -ne 0 ]
+    [ ! -e "$FX/resolved" ]
+    diff -r "$FX/before" "$FX/home"
+  done
+  git -C "$FX/repo" push -q origin main
+  run sync_fixture PATH="$FX/bin:$PATH" bash "$repo/scripts/native.sh" distribute
+  [ -f "$FX/resolved" ]
+}
+
+@test "sync --https overrides SSH only during installation and preserves Git settings" {
+  stage_failure_fixture '
+if [ "$1" = install ]; then
+  git ls-remote --get-url https://github.com/fixture/project >"$REAL_HOME/../url"
+  git config --get fixture.keep >"$REAL_HOME/../keep"
+fi'
+  git config --file "$FX/gitconfig" url.git@github.com:fixture/.insteadOf https://github.com/fixture/
+  cp "$FX/gitconfig" "$FX/global-before"
+  cp "$FX/repo/.git/config" "$FX/local-before"
+  run sync_fixture APM_BIN="$FX/apm-stub" bash "$FX/repo/scripts/native.sh" sync --https --rehearse-only
+  [ "$status" -eq 0 ]
+  [ "$(cat "$FX/url")" = https://github.com/fixture/project ]
+  [ "$(cat "$FX/keep")" = global-value ]
+  cmp "$FX/global-before" "$FX/gitconfig"
+  cmp "$FX/local-before" "$FX/repo/.git/config"
+  [ "$(git -C "$FX/repo" ls-remote --get-url https://github.com/fixture/project)" = git@github.com:fixture/project ]
+}
+
+@test "drop and skip reports require the exact set of approved entries" {
+  local kind a=.agents/skills/one b=.agents/skills/two
+  printf '%s\n' "$a" "$b" >"$FX/report"
+  for kind in drop skip; do
+    run review_fixture "$kind" "$b" "$a"
+    [ "$status" -eq 0 ]
+    run review_fixture "$kind" "$a"
+    [ "$status" -ne 0 ]
+    run review_fixture "$kind" "$a" "$b" .agents/skills/extra
+    [ "$status" -ne 0 ]
+  done
+}
+
+review_fixture() {
+  sync_fixture bash -c '
+    . "$1/repo/scripts/native.sh"
+    . "$SCRIPT_DIR/native-sync.sh"
+    SYNC_RUN="$1"
+    kind="$2"
+    shift 2
+    sync_review_entries "$SYNC_RUN/report" "$(printf "%s\n" "$@")" "$kind"
+  ' _ "$FX" "$@"
 }

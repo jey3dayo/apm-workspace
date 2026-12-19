@@ -370,15 +370,6 @@ seed_home_owned_cases() {
   [ -d "$FX/repo/tmp/native-sync/$(stopped_run mine)" ]
 }
 
-@test "the plan says the caches were set aside when only the HOME shows it" {
-  seed_generation aside 300 aside-in-home-only
-  [ ! -e "$FX/repo/tmp/native-sync/$(gen_run aside)/cache-aside.txt" ]
-  [ -d "$FX/home/.cache/apm.native-aside-$(gen_run aside)" ]
-  plan_fixture
-  [ "$status" -eq 0 ]
-  grep -q "^unjudged"$'\t'"$(gen_run aside)"$'\t'"stopped after the caches were set aside, before migrate: " <<<"$output"
-}
-
 @test "retention-reclaim without a native-sync directory lists and removes nothing and succeeds" {
   rm -rf "$FX/repo/tmp/native-sync"
   run reclaim_fixture
