@@ -241,7 +241,12 @@ write_holds_fixture_pin() {
     cp -R "$BATS_TEST_TMPDIR/$kind" "$BATS_TEST_TMPDIR/before-$kind"
     run env HOME="$home" APM_WORKSPACE_DIR="$REPO_ROOT" bash "$SCRIPT_UNDER_TEST" sync:codex-agents
     [ "$status" -ne 0 ]
-    diff -r --no-dereference "$BATS_TEST_TMPDIR/before-$kind" "$BATS_TEST_TMPDIR/$kind"
+    diff -r "$BATS_TEST_TMPDIR/before-$kind" "$BATS_TEST_TMPDIR/$kind"
+    case "$kind" in
+      codex) [ "$(readlink "$home/.codex")" = ../outside ] ;;
+      agents) [ "$(readlink "$agents")" = ../../outside ] ;;
+      file) [ "$(readlink "$agents/checker.toml")" = explorer.toml ] ;;
+    esac
   done
 }
 
