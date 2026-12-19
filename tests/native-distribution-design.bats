@@ -147,3 +147,23 @@ EOF
   [ ! -e "$home/.apm/apm.yml" ]
 }
 
+
+@test "check-design-rule refuses symlinks and hard links even with pristine content" {
+  local home rule
+  home="$(new_home linked-design)"
+  seed_design_rule "$home"
+  rule="$home/.claude/rules/claude-md-design.md"
+  check_rule() {
+    run python3 "$REPO_ROOT/scripts/native-home.py" check-design-rule "$home" "$SOURCE_REPO" "$SOURCE_SHA"
+  }
+  check_rule
+  [ "$status" -eq 0 ]
+  mv "$rule" "$home/original"
+  ln -s "$home/original" "$rule"
+  check_rule
+  [ "$status" -ne 0 ]
+  mv "$rule" "$home/symlink"
+  ln "$home/original" "$rule"
+  check_rule
+  [ "$status" -ne 0 ]
+}
