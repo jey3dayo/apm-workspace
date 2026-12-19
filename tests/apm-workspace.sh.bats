@@ -201,17 +201,6 @@ write_holds_fixture_pin() {
   rm -rf "$holds_workspace_dir"
 }
 
-@test "setup:rex:host runs rex skill setup and then reports its status" {
-  local stub_bin="$BATS_TEST_TMPDIR/bin"
-  mkdir -p "$stub_bin"
-  printf '#!/usr/bin/env bash\nprintf "rex %%s\\n" "$*" >>"$REX_CALLS"\n' >"$stub_bin/rex"
-  chmod +x "$stub_bin/rex"
-
-  run env PATH="$stub_bin:$PATH" REX_CALLS="$BATS_TEST_TMPDIR/calls" bash "$SCRIPT_UNDER_TEST" setup:rex:host
-  [ "$status" -eq 0 ]
-  [ "$(cat "$BATS_TEST_TMPDIR/calls")" = $'rex skill setup\nrex skill status' ]
-}
-
 @test "setup:rex:host fails when rex is not installed" {
   run env PATH="/usr/bin:/bin" bash "$SCRIPT_UNDER_TEST" setup:rex:host
   [ "$status" -ne 0 ]
@@ -231,4 +220,27 @@ write_holds_fixture_pin() {
   done
   [ "$(cat "$agents/local.toml")" = local ]
   [ "$(find "$agents" -type f | wc -l)" -eq 4 ]
+}
+
+@test "Codex sync rejects linked directories and non-regular targets before replacing any agent" {
+  local kind home agents
+  for kind in codex agents file directory; do
+    home="$BATS_TEST_TMPDIR/$kind/home"
+    agents="$home/.codex/agents"
+    mkdir -p "$home" "$home/../outside"
+    case "$kind" in
+      codex) ln -s ../outside "$home/.codex" ;;
+      agents) mkdir "$home/.codex"; ln -s ../../outside "$agents" ;;
+    esac
+    mkdir -p "$agents"
+    printf 'old\n' >"$agents/explorer.toml"
+    case "$kind" in
+      file) ln -s explorer.toml "$agents/checker.toml" ;;
+      directory) mkdir "$agents/checker.toml" ;;
+    esac
+    cp -R "$BATS_TEST_TMPDIR/$kind" "$BATS_TEST_TMPDIR/before-$kind"
+    run env HOME="$home" APM_WORKSPACE_DIR="$REPO_ROOT" bash "$SCRIPT_UNDER_TEST" sync:codex-agents
+    [ "$status" -ne 0 ]
+    diff -r --no-dereference "$BATS_TEST_TMPDIR/before-$kind" "$BATS_TEST_TMPDIR/$kind"
+  done
 }

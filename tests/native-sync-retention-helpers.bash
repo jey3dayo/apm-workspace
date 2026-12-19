@@ -72,7 +72,6 @@ seed_generation() {
     no-after-counts) rm "$run/after-counts.txt" ;;
     cache-aside-only) rm "$run/after-counts.txt" "$run/migrate.log"; printf 'src\tdst\n' >"$run/cache-aside.txt" ;;
     before-migrate) rm "$run/after-counts.txt" "$run/migrate.log"; rm -r "$home/.cache/apm.native-aside-$run_stamp.$run_suffix" ;;
-    aside-in-home-only) rm "$run/after-counts.txt" "$run/migrate.log" ;;
     other-home) printf 'home=%s/elsewhere\ncreated=fixture\n' "$FX" >"$run/backup/complete" ;;
     missing-bak) rm -r "$home/.claude/skills.bak-$stamp" ;;
     restored) printf 'restored\t.agents/skills\n' >>"$home/.apm/native-migrate-$stamp.txt" ;;
