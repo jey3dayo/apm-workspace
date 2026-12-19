@@ -82,3 +82,41 @@ assert_scratch_clean() {
   [[ "$output" == *"sub/.env.staging: SENTRY_DSN"* ]]
   assert_no_sentinel
 }
+
+@test "unsupported dotenv syntax, BOM and NUL stop scanning without exposing values" {
+  local form
+  for form in 'TOKEN="%s' 'TOKEN=`%s`' 'TOKEN %s' '\357\273\277TOKEN=%s' 'TOKEN=%s\000tail'; do
+    printf "$form\n" "$SENTINEL" >"$REPO/.env"
+    check
+    [ "$status" -eq 2 ]
+    assert_no_sentinel
+  done
+}
+
+@test "a dotenv symlink stops scanning both untracked and staged" {
+  printf 'MODE=dummy\n' >"$REPO/config"
+  ln -s config "$REPO/.env"
+  check
+  [ "$status" -eq 2 ]
+  stage_env .env
+  check
+  [ "$status" -eq 2 ]
+}
+
+@test "envrc allows references and empty values but reports literal secrets without their values" {
+  cat >"$REPO/.envrc" <<'RC'
+dotenv .env.local
+export API_KEY="$DUMMY"
+TOKEN=${DUMMY}
+PASSWORD=$(dummy)
+SECRET=""
+RC
+  check
+  [ "$status" -eq 0 ]
+  printf 'export API_KEY="%s"\nTOKEN=%s\n' "$SENTINEL" "$SENTINEL" >>"$REPO/.envrc"
+  check
+  [ "$status" -eq 1 ]
+  [[ "$output" == *".envrc: API_KEY"* ]]
+  [[ "$output" == *".envrc: TOKEN"* ]]
+  assert_no_sentinel
+}

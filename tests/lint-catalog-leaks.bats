@@ -73,3 +73,32 @@ EOF
   [[ "$output" == *"unresolved agent reference: <redacted>-agent"* ]]
   [[ "$output" != *"example-org"* ]]
 }
+
+@test "literal profiles, account ARNs and checkout paths warn without failing, profile references stay quiet" {
+  cat >"$FIXTURE_DIR/catalog/.apm/skills/examples.md" <<'EXAMPLES'
+--profile dummy-profile
+arn:aws:iam::000000000000:role/dummy
+/Users/dummy/src/example
+--profile $PROFILE
+--profile <profile>
+EXAMPLES
+  run_fixture
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"examples.md:1:"* ]]
+  [[ "$output" == *"examples.md:2:"* ]]
+  [[ "$output" == *"examples.md:3:"* ]]
+  [[ "$output" != *"examples.md:4:"* ]]
+  [[ "$output" != *"examples.md:5:"* ]]
+}
+
+@test "denylisted terms only fail outside alphanumeric words" {
+  local file="$FIXTURE_DIR/catalog/.apm/skills/example.md"
+  printf 'zzq\n' >"$APM_LEAK_DENYLIST"
+  printf 'azzq zzqb 1zzq zzq2\n' >"$file"
+  run_fixture
+  [ "$status" -eq 0 ]
+  printf 'prefix-ZZQ/suffix\n' >>"$file"
+  run_fixture
+  [ "$status" -eq 1 ]
+  [[ "$output" != *"ZZQ"* ]]
+}
