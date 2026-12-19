@@ -340,3 +340,28 @@ pristine_foo_lines() {
     grep -q '^lock-hashes:' <<<"$stderr"
   done
 }
+
+@test "conflicting hashes across dependencies invalidate the lock without approving any entry" {
+  add_conflict() {
+    printf -- '- deployed_file_hashes:\n    .claude/skills/foo/SKILL.md: sha256:%064d\n' 0 >>"$1/.apm/apm.lock.yaml"
+  }
+  run_pristine_with_seeded_foo conflicting-hashes add_conflict
+  [ "$status" -eq 1 ]
+  [ -z "$output" ]
+}
+
+@test "provenance refuses to select one of two sources for the same skill" {
+  local python lock="$FX/lock.yaml"
+  python="$(APM_BIN="$APM_BIN" /bin/bash -c '. "$1/scripts/native.sh"; lock_python' _ "$REPO_ROOT")"
+  printf 'dependencies:\n' >"$lock"
+  record_source() {
+    printf -- '- repo_url: fixture/%s\n  deployed_files: [.claude/skills/foo/SKILL.md]\n' "$1" >>"$lock"
+    run --separate-stderr env -i "$python" -I "$REPO_ROOT/scripts/lock-hashes.py" provenance "$lock" .claude/skills/foo
+  }
+  record_source first
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"fixture/first"* ]]
+  record_source second
+  [ "$status" -eq 1 ]
+  [ -z "$output" ]
+}

@@ -244,3 +244,23 @@ write_holds_fixture_pin() {
     diff -r --no-dereference "$BATS_TEST_TMPDIR/before-$kind" "$BATS_TEST_TMPDIR/$kind"
   done
 }
+
+@test "validate rejects a mismatched SHA, an absent dependency and a missing lock" {
+  local workspace="$BATS_TEST_TMPDIR/workspace" pin=0123456789abcdef0123456789abcdef01234567
+  git init -q "$workspace"
+  printf 'dependencies:\n  apm:\n    - fixture/tool#%s\n' "$pin" >"$workspace/apm.yml"
+  validate_fixture() {
+    run env APM_WORKSPACE_DIR="$workspace" bash "$SCRIPT_UNDER_TEST" validate
+  }
+  validate_fixture
+  [ "$status" -ne 0 ]
+  printf 'dependencies:\n- repo_url: fixture/other\n  resolved_commit: %s\n' "$pin" >"$workspace/apm.lock.yaml"
+  validate_fixture
+  [ "$status" -ne 0 ]
+  printf 'dependencies:\n- repo_url: fixture/tool\n  resolved_commit: %040d\n' 1 >"$workspace/apm.lock.yaml"
+  validate_fixture
+  [ "$status" -ne 0 ]
+  printf 'dependencies:\n- repo_url: fixture/tool\n  resolved_commit: %s\n' "$pin" >"$workspace/apm.lock.yaml"
+  validate_fixture
+  [ "$status" -eq 0 ]
+}
