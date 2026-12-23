@@ -15,13 +15,9 @@ dependencies:
     - jey3dayo/apm-workspace/manual-skills#main
 
     # --- review ---
-    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    # Plugin-form repos use skill-directory pins for Claude distribution.
     - shadcn/improve/skills/improve#cac56e1ebd3c279aa9153616cfeac7b174ab90f9
-    # pstack: selected skills and their supporting principles.
-    # poteto-mode and arena are intentionally not pinned.
-    # docs/package-decisions-distribution-and-maintenance.md#cursorplugins-の-pstack-から-no-comments-一式を採用2026-11-25
-    # docs/package-decisions-distribution-and-maintenance.md#cursorplugins-の-pstack-から-correct-セットと-how-を追加採用2026-11-26
-    # docs/package-decisions-distribution-and-maintenance.md#pstack-の-no-prose-と-in-your-own-words-を採用2026-12-15
+    # Exclude poteto-mode (orchestration conflict) and arena (depends on it).
     - cursor/plugins/pstack/skills/no-prose#48669ee2546d78385e7ef9373fa389050f03b910
     - cursor/plugins/pstack/skills/principle-encode-lessons-in-structure#48669ee2546d78385e7ef9373fa389050f03b910
     - cursor/plugins/pstack/skills/principle-exhaust-the-design-space#48669ee2546d78385e7ef9373fa389050f03b910
@@ -40,10 +36,8 @@ dependencies:
     - cursor/plugins/pstack/skills/principle-test-behavior-not-implementation#48669ee2546d78385e7ef9373fa389050f03b910
 
     # --- engineering / writing ---
-    # mattpocock/skills; plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - mattpocock/skills/skills/engineering/retro#6634aff3416b6cd9cc6ac825ab68349096ff35eb
     - mattpocock/skills/skills/productivity/writing-for-agents#6634aff3416b6cd9cc6ac825ab68349096ff35eb
-    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - nanaism/yomiyasu/skills/yomiyasu#d0cb703cbca12320bbd800bd7a3ec3fd35a03288
     - git: t3dotgg/tstack
       ref: b4260d887cf22bd26617cdf86847138577d46414
@@ -62,7 +56,6 @@ dependencies:
     - vercel-labs/agent-skills/skills/react-best-practices#18e8440f8e9eebe072fe1617bf19af957e942a97
 
     # --- design ---
-    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
     - emilkowalski/skills/skills/animation-performance#82d613b20ae1ef6e8c1951232d8f8edabf784f95
     - emilkowalski/skills/skills/break-ui#82d613b20ae1ef6e8c1951232d8f8edabf784f95
     - emilkowalski/skills/skills/emil-design-eng#82d613b20ae1ef6e8c1951232d8f8edabf784f95
@@ -90,22 +83,21 @@ dependencies:
       args:
         - -y
         - "@upstash/context7-mcp@latest"
-    # Web search, fetch, and research for general verification and up-to-date information (Context7 covers library docs)
+    # General web research; Context7 handles library docs.
     - name: parallel
       registry: false
       transport: http
       url: https://mcp.parallel.ai/mcp
-    # App-side connectors don't reach the CLI agents; ops rules and GraphQL fallback live in catalog/.apm/skills/linear-task-ops.
+    # The app connector is unavailable to CLI agents.
     - name: linear
       registry: false
       transport: http
       url: https://mcp.linear.app/mcp
-    # Voice input dictionary and customization settings (HTTP transport, OAuth via client)
     - name: aqua-voice
       registry: false
       transport: http
       url: https://api.aquavoice.com/mcp
-    # App-side connectors don't reach the CLI agents; CLI agents need this to check error issues during development and releases (OAuth via client, unscoped so the project is chosen per conversation)
+    # The app connector is unavailable to CLI agents.
     - name: sentry
       registry: false
       transport: http
