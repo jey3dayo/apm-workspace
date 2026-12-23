@@ -15,38 +15,32 @@ dependencies:
     - jey3dayo/apm-workspace/manual-skills#main
 
     # --- review ---
-    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
+    # Plugin-form repos use skill-directory pins for Claude distribution.
     - shadcn/improve/skills/improve#cac56e1ebd3c279aa9153616cfeac7b174ab90f9
-    # pstack (v0.15.51): selected skills and their supporting principles.
-    # poteto-mode and arena are intentionally not pinned.
-    # docs/package-decisions-distribution-and-maintenance.md#cursorplugins-の-pstack-から-no-comments-一式を採用2026-11-25
-    # docs/package-decisions-distribution-and-maintenance.md#cursorplugins-の-pstack-から-correct-セットと-how-を追加採用2026-11-26
-    # docs/package-decisions-distribution-and-maintenance.md#pstack-の-no-prose-と-in-your-own-words-を採用2026-12-15
-    - cursor/plugins/pstack/skills/no-prose#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/principle-encode-lessons-in-structure#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/principle-exhaust-the-design-space#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/in-your-own-words#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/no-comments#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/why#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/architect#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/principle-fix-root-causes#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/principle-redesign-from-first-principles#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/reframe#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/sharpen#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/correct#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/how#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/blast-radius#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/principle-prove-it-works#f99500fad55ea7f3fd1e54fc392364c0762321bc
-    - cursor/plugins/pstack/skills/principle-test-behavior-not-implementation#f99500fad55ea7f3fd1e54fc392364c0762321bc
+    # Exclude poteto-mode (orchestration conflict) and arena (depends on it).
+    - cursor/plugins/pstack/skills/no-prose#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/principle-encode-lessons-in-structure#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/principle-exhaust-the-design-space#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/in-your-own-words#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/no-comments#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/why#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/architect#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/principle-fix-root-causes#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/principle-redesign-from-first-principles#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/reframe#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/sharpen#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/correct#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/how#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/blast-radius#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/principle-prove-it-works#48669ee2546d78385e7ef9373fa389050f03b910
+    - cursor/plugins/pstack/skills/principle-test-behavior-not-implementation#48669ee2546d78385e7ef9373fa389050f03b910
 
     # --- engineering / writing ---
-    # mattpocock/skills (after v1.3.2); plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
-    - mattpocock/skills/skills/engineering/retro#fe3b143d813e0d9f0b22531e4e4c5f239745d643
-    - mattpocock/skills/skills/productivity/writing-for-agents#fe3b143d813e0d9f0b22531e4e4c5f239745d643
-    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
-    - nanaism/yomiyasu/skills/yomiyasu#3979c750b5e1fe9892bd47bb354f0fb51d534ff2 # v3.4.1
+    - mattpocock/skills/skills/engineering/retro#6634aff3416b6cd9cc6ac825ab68349096ff35eb
+    - mattpocock/skills/skills/productivity/writing-for-agents#6634aff3416b6cd9cc6ac825ab68349096ff35eb
+    - nanaism/yomiyasu/skills/yomiyasu#d0cb703cbca12320bbd800bd7a3ec3fd35a03288
     - git: t3dotgg/tstack
-      ref: 11e37a74d0a6868c121cd0910ab2b3bd9873b92a
+      ref: b4260d887cf22bd26617cdf86847138577d46414
       skills:
         - babysit-pr
         - council
@@ -58,30 +52,29 @@ dependencies:
         - takeover
 
     # --- react ---
-    - millionco/react-doctor/skills/react-doctor#5557d393ab3f919891e1b242a1821804da4d1f61 # after v2.4.0
-    - vercel-labs/agent-skills/skills/react-best-practices#5a37a6329fbad3666c3207392a6a7c0110e92efb
+    - millionco/react-doctor/skills/react-doctor#6477745de287cea9bae6aecf6d8847d280ba5ee3
+    - vercel-labs/agent-skills/skills/react-best-practices#18e8440f8e9eebe072fe1617bf19af957e942a97
 
     # --- design ---
-    # Plugin-form repo: pin by skill directory, not `git:` + `skills:`. docs/package-decisions-packages-and-mcp.md#plugin-形式-package-を-subdirectory-pin-へ移行2026-12-02
-    - emilkowalski/skills/skills/animation-performance#cdc447ac47ade70daa931b5134a56f9ba0b26e95
-    - emilkowalski/skills/skills/break-ui#cdc447ac47ade70daa931b5134a56f9ba0b26e95
-    - emilkowalski/skills/skills/emil-design-eng#cdc447ac47ade70daa931b5134a56f9ba0b26e95
-    - emilkowalski/skills/skills/find-animation-opportunities#cdc447ac47ade70daa931b5134a56f9ba0b26e95
-    - emilkowalski/skills/skills/improve-animations#cdc447ac47ade70daa931b5134a56f9ba0b26e95
+    - emilkowalski/skills/skills/animation-performance#82d613b20ae1ef6e8c1951232d8f8edabf784f95
+    - emilkowalski/skills/skills/break-ui#82d613b20ae1ef6e8c1951232d8f8edabf784f95
+    - emilkowalski/skills/skills/emil-design-eng#82d613b20ae1ef6e8c1951232d8f8edabf784f95
+    - emilkowalski/skills/skills/find-animation-opportunities#82d613b20ae1ef6e8c1951232d8f8edabf784f95
+    - emilkowalski/skills/skills/improve-animations#82d613b20ae1ef6e8c1951232d8f8edabf784f95
     - git: heydamir/unslop
       path: skills/unslop
-      ref: 620163eedb3529d9cd23a3994ed8d287d06f760d
+      ref: 7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd
       alias: unslop-ui
 
     # --- browser / analysis ---
-    - browser-use/browser-harness/skills/browser-harness#83bd7548823fd9fee65463014a79c35ff338ec3d
-    - jackwener/opencli/skills/opencli-usage#9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8 # v2.0.3
-    - jackwener/opencli/skills/opencli-browser#9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8 # v2.0.3
+    - browser-use/browser-harness/skills/browser-harness#7e378be413d4d16eefd72b7592453b8d5cafea17
+    - jackwener/opencli/skills/opencli-usage#b5f7624f6fe6b77e13ea64216cb700a00c59b48d
+    - jackwener/opencli/skills/opencli-browser#b5f7624f6fe6b77e13ea64216cb700a00c59b48d
     - openai/skills/skills/.curated/screenshot#49f948faa9258a0c61caceaf225e179651397431
 
     # --- agent tools ---
-    - vercel-labs/agent-desktop/skills/agent-desktop#43d839c169979447d3f2773193fc99e41ee7fcde # v1.4.0
-    - agavra/tuicr/skills/tuicr#502c435dbd1f4d4814e580eb476dad19f478cd70 # v0.30.0
+    - vercel-labs/agent-desktop/skills/agent-desktop#433a9ca3624e44ebdd56827e9b5017fb19803a32
+    - agavra/tuicr/skills/tuicr#93060b3cafd5e5fefa09036b23eeeee9ad223ad3
   mcp:
     - name: context7
       registry: false
@@ -90,22 +83,21 @@ dependencies:
       args:
         - -y
         - "@upstash/context7-mcp@latest"
-    # Web search, fetch, and research for general verification and up-to-date information (Context7 covers library docs)
+    # General web research; Context7 handles library docs.
     - name: parallel
       registry: false
       transport: http
       url: https://mcp.parallel.ai/mcp
-    # App-side connectors don't reach the CLI agents; ops rules and GraphQL fallback live in catalog/.apm/skills/linear-task-ops.
+    # The app connector is unavailable to CLI agents.
     - name: linear
       registry: false
       transport: http
       url: https://mcp.linear.app/mcp
-    # Voice input dictionary and customization settings (HTTP transport, OAuth via client)
     - name: aqua-voice
       registry: false
       transport: http
       url: https://api.aquavoice.com/mcp
-    # App-side connectors don't reach the CLI agents; CLI agents need this to check error issues during development and releases (OAuth via client, unscoped so the project is chosen per conversation)
+    # The app connector is unavailable to CLI agents.
     - name: sentry
       registry: false
       transport: http

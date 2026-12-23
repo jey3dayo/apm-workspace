@@ -1,6 +1,6 @@
 lockfile_version: '4'
-generated_at: '2026-12-18T18:20:07.848215+00:00'
-apm_version: 0.40.3
+generated_at: '2026-12-23T09:31:58.257649+00:00'
+apm_version: 1.0.0
 manifest_targets:
 - agent-skills
 - antigravity
@@ -11,8 +11,8 @@ dependencies:
 - repo_url: agavra/tuicr
   name: tuicr
   host: github.com
-  resolved_commit: 502c435dbd1f4d4814e580eb476dad19f478cd70
-  resolved_ref: 502c435dbd1f4d4814e580eb476dad19f478cd70
+  resolved_commit: 93060b3cafd5e5fefa09036b23eeeee9ad223ad3
+  resolved_ref: 93060b3cafd5e5fefa09036b23eeeee9ad223ad3
   version: unknown
   virtual_path: skills/tuicr
   is_virtual: true
@@ -45,7 +45,7 @@ dependencies:
     .claude/skills/tuicr/tuicr-wrapper-herdr.sh: sha256:cb8e9713b049508324cae24d4252b591cf6216307982ce35ed1e646b51e132c0
     .claude/skills/tuicr/tuicr-wrapper-zellij.sh: sha256:e442e97902abaa4924ab295707de455a15371f0d72e89c1b76f0563bbf43125a
     .claude/skills/tuicr/tuicr-wrapper.sh: sha256:69ba7c046e36058a8c5431ac2df1258bf1547df8844ffbbf3c68112d7b546784
-  content_hash: sha256:3b4fa3dc92583cb94045674330547689fe775b59ffc5770d6c68ea9c0678f49d
+  content_hash: sha256:479e0943bca7989cf030aaa3394d3325ee14a79d931590d30c2fdca31e3dcd4a
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -53,8 +53,8 @@ dependencies:
 - repo_url: browser-use/browser-harness
   name: browser-harness
   host: github.com
-  resolved_commit: 83bd7548823fd9fee65463014a79c35ff338ec3d
-  resolved_ref: 83bd7548823fd9fee65463014a79c35ff338ec3d
+  resolved_commit: 7e378be413d4d16eefd72b7592453b8d5cafea17
+  resolved_ref: 7e378be413d4d16eefd72b7592453b8d5cafea17
   version: unknown
   virtual_path: skills/browser-harness
   is_virtual: true
@@ -71,100 +71,16 @@ dependencies:
     .agents/skills/browser-harness/references/install.md: sha256:292e8ef0dbd391e19964ba5b3a230664e6e3baa22c37b6ed9a858ee37f8b7305
     .claude/skills/browser-harness/SKILL.md: sha256:9e25a96375a0e120c16b76ea9d0a57c2fb7a5765813f89d5b9bcdc6dba6ea175
     .claude/skills/browser-harness/references/install.md: sha256:292e8ef0dbd391e19964ba5b3a230664e6e3baa22c37b6ed9a858ee37f8b7305
-  content_hash: sha256:fc1797e9b6e2067ec7175f970e80def9e90f28987073dbc8aa3da7a6773d816d
+  content_hash: sha256:d988186a7ca7bcc67c9d6b12b9b0331ce7c57a2f6278756afe03adf0e1e65530
   carried_licenses:
   - path: LICENSE
     source: LICENSE
     hash: sha256:5afa3d97bf1e6f998d587fa101e3fe0d0c416840b7fe77bcd6ae97690a334631
 - repo_url: cursor/plugins
-  name: architect
-  host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  version: unknown
-  virtual_path: pstack/skills/architect
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:81b89a1deeae80c2d7329f56b8dbe9bc75f4499099d65c18561c8d8ccf726440
-  carried_licenses:
-  - path: LICENSE
-    source: pstack/LICENSE
-    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
-- repo_url: cursor/plugins
-  name: blast-radius
-  host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  version: unknown
-  virtual_path: pstack/skills/blast-radius
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:b681a4ebae1969ce32b2c993ecaf8f676469f0a0d8e956441c52871a175ec193
-  carried_licenses:
-  - path: LICENSE
-    source: pstack/LICENSE
-    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
-- repo_url: cursor/plugins
-  name: correct
-  host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  version: unknown
-  virtual_path: pstack/skills/correct
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:cf2dd7020417f054f1425f0892b2b071a22edb72491e9843c4dd9f0e98da536f
-  carried_licenses:
-  - path: LICENSE
-    source: pstack/LICENSE
-    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
-- repo_url: cursor/plugins
-  name: how
-  host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  version: unknown
-  virtual_path: pstack/skills/how
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:92bf9bf7e00b70651b129eff746f12f0c808b555cc080427947afd32f6a07cf7
-  carried_licenses:
-  - path: LICENSE
-    source: pstack/LICENSE
-    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
-- repo_url: cursor/plugins
-  name: in-your-own-words
-  host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  version: unknown
-  virtual_path: pstack/skills/in-your-own-words
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:17f052eb4d65dc4641eee8748e773ece335ee9caff9f20dea28ccefe5a8ca929
-  carried_licenses:
-  - path: LICENSE
-    source: pstack/LICENSE
-    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
-- repo_url: cursor/plugins
-  name: no-comments
-  host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  version: unknown
-  virtual_path: pstack/skills/no-comments
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:e3d90a5df8d27c742a4b22af649f2a8e0cbaddc470c0226fd6b29b387d04a441
-  carried_licenses:
-  - path: LICENSE
-    source: pstack/LICENSE
-    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
-- repo_url: cursor/plugins
   name: no-prose
   host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
   version: unknown
   virtual_path: pstack/skills/no-prose
   is_virtual: true
@@ -177,8 +93,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: principle-encode-lessons-in-structure
   host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
   version: unknown
   virtual_path: pstack/skills/principle-encode-lessons-in-structure
   is_virtual: true
@@ -191,8 +107,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: principle-exhaust-the-design-space
   host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
   version: unknown
   virtual_path: pstack/skills/principle-exhaust-the-design-space
   is_virtual: true
@@ -203,10 +119,66 @@ dependencies:
     source: pstack/LICENSE
     hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
 - repo_url: cursor/plugins
+  name: in-your-own-words
+  host: github.com
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
+  version: unknown
+  virtual_path: pstack/skills/in-your-own-words
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:17f052eb4d65dc4641eee8748e773ece335ee9caff9f20dea28ccefe5a8ca929
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
+  name: no-comments
+  host: github.com
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
+  version: unknown
+  virtual_path: pstack/skills/no-comments
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:e3d90a5df8d27c742a4b22af649f2a8e0cbaddc470c0226fd6b29b387d04a441
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
+  name: why
+  host: github.com
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
+  version: unknown
+  virtual_path: pstack/skills/why
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:eafa41781e629b5d403fee5e4c953e0cb88322900957bf992de4bde4a0bab298
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
+  name: architect
+  host: github.com
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
+  version: unknown
+  virtual_path: pstack/skills/architect
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:81b89a1deeae80c2d7329f56b8dbe9bc75f4499099d65c18561c8d8ccf726440
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
   name: principle-fix-root-causes
   host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
   version: unknown
   virtual_path: pstack/skills/principle-fix-root-causes
   is_virtual: true
@@ -217,24 +189,10 @@ dependencies:
     source: pstack/LICENSE
     hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
 - repo_url: cursor/plugins
-  name: principle-prove-it-works
-  host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  version: unknown
-  virtual_path: pstack/skills/principle-prove-it-works
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:9e9bd5152516dfe17cd6a5298857f77b538994ab20eeb3f96bf6d89ef6ed32b3
-  carried_licenses:
-  - path: LICENSE
-    source: pstack/LICENSE
-    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
-- repo_url: cursor/plugins
   name: principle-redesign-from-first-principles
   host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
   version: unknown
   virtual_path: pstack/skills/principle-redesign-from-first-principles
   is_virtual: true
@@ -245,24 +203,10 @@ dependencies:
     source: pstack/LICENSE
     hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
 - repo_url: cursor/plugins
-  name: principle-test-behavior-not-implementation
-  host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  version: unknown
-  virtual_path: pstack/skills/principle-test-behavior-not-implementation
-  is_virtual: true
-  package_type: claude_skill
-  content_hash: sha256:efa3211999ef72d82dde691a29839a9c58013ce38f9b3594fad6128fe1639c52
-  carried_licenses:
-  - path: LICENSE
-    source: pstack/LICENSE
-    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
-- repo_url: cursor/plugins
   name: reframe
   host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
   version: unknown
   virtual_path: pstack/skills/reframe
   is_virtual: true
@@ -275,8 +219,8 @@ dependencies:
 - repo_url: cursor/plugins
   name: sharpen
   host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
   version: unknown
   virtual_path: pstack/skills/sharpen
   is_virtual: true
@@ -287,15 +231,71 @@ dependencies:
     source: pstack/LICENSE
     hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
 - repo_url: cursor/plugins
-  name: why
+  name: correct
   host: github.com
-  resolved_commit: f99500fad55ea7f3fd1e54fc392364c0762321bc
-  resolved_ref: f99500fad55ea7f3fd1e54fc392364c0762321bc
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
   version: unknown
-  virtual_path: pstack/skills/why
+  virtual_path: pstack/skills/correct
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:eafa41781e629b5d403fee5e4c953e0cb88322900957bf992de4bde4a0bab298
+  content_hash: sha256:cf2dd7020417f054f1425f0892b2b071a22edb72491e9843c4dd9f0e98da536f
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
+  name: how
+  host: github.com
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
+  version: unknown
+  virtual_path: pstack/skills/how
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:92bf9bf7e00b70651b129eff746f12f0c808b555cc080427947afd32f6a07cf7
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
+  name: blast-radius
+  host: github.com
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
+  version: unknown
+  virtual_path: pstack/skills/blast-radius
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:b681a4ebae1969ce32b2c993ecaf8f676469f0a0d8e956441c52871a175ec193
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
+  name: principle-prove-it-works
+  host: github.com
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
+  version: unknown
+  virtual_path: pstack/skills/principle-prove-it-works
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:9e9bd5152516dfe17cd6a5298857f77b538994ab20eeb3f96bf6d89ef6ed32b3
+  carried_licenses:
+  - path: LICENSE
+    source: pstack/LICENSE
+    hash: sha256:bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e
+- repo_url: cursor/plugins
+  name: principle-test-behavior-not-implementation
+  host: github.com
+  resolved_commit: 48669ee2546d78385e7ef9373fa389050f03b910
+  resolved_ref: 48669ee2546d78385e7ef9373fa389050f03b910
+  version: unknown
+  virtual_path: pstack/skills/principle-test-behavior-not-implementation
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:efa3211999ef72d82dde691a29839a9c58013ce38f9b3594fad6128fe1639c52
   carried_licenses:
   - path: LICENSE
     source: pstack/LICENSE
@@ -303,13 +303,13 @@ dependencies:
 - repo_url: emilkowalski/skills
   name: animation-performance
   host: github.com
-  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
-  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_commit: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
+  resolved_ref: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
   version: unknown
   virtual_path: skills/animation-performance
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:9e224c95167bef91c488dc7504a930e3e0768a98ee760b615dc0e3412c24b0ca
+  content_hash: sha256:93cf3c6b90614146449d45675f6432110c692de17b323a68b41d3b0b8722323e
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -317,13 +317,13 @@ dependencies:
 - repo_url: emilkowalski/skills
   name: break-ui
   host: github.com
-  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
-  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_commit: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
+  resolved_ref: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
   version: unknown
   virtual_path: skills/break-ui
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:d261f744b18851746dc74bf804c0d9feaef1c5d4948d21211f485031c1d2db62
+  content_hash: sha256:a4052f02e0938531b806fee49f96e3399282cf933fab0ea19befb051e7ea1007
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -331,13 +331,13 @@ dependencies:
 - repo_url: emilkowalski/skills
   name: emil-design-eng
   host: github.com
-  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
-  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_commit: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
+  resolved_ref: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
   version: unknown
   virtual_path: skills/emil-design-eng
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:9bf0a1025cc458740ff58599e860c5093a235672d6cb77ac893bff20371afa03
+  content_hash: sha256:bd78f01436a5b6609611d75c66b809bdc013f4ce8e1e82557aa58c465b296dab
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -345,13 +345,13 @@ dependencies:
 - repo_url: emilkowalski/skills
   name: find-animation-opportunities
   host: github.com
-  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
-  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_commit: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
+  resolved_ref: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
   version: unknown
   virtual_path: skills/find-animation-opportunities
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:cc612c4d8033e34c31f3eebfbe2746fb096158aa026810eaf74f1cb908f599d4
+  content_hash: sha256:0229a3ac8c2efa87af326f226d2dfb361b4b6041456a910ddafd4e4614df7223
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -359,13 +359,13 @@ dependencies:
 - repo_url: emilkowalski/skills
   name: improve-animations
   host: github.com
-  resolved_commit: cdc447ac47ade70daa931b5134a56f9ba0b26e95
-  resolved_ref: cdc447ac47ade70daa931b5134a56f9ba0b26e95
+  resolved_commit: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
+  resolved_ref: 82d613b20ae1ef6e8c1951232d8f8edabf784f95
   version: unknown
   virtual_path: skills/improve-animations
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:1c8ef11a4089f5204c18beb5300131c4c17efcc562db67e7189ee821be8b0113
+  content_hash: sha256:931301503c0b395f6e5cc188b76932f8925080d82b73281c7e7bea8a03d7133b
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -374,41 +374,41 @@ dependencies:
   alias: unslop-ui
   name: unslop
   host: github.com
-  resolved_commit: 620163eedb3529d9cd23a3994ed8d287d06f760d
-  resolved_ref: 620163eedb3529d9cd23a3994ed8d287d06f760d
+  resolved_commit: 7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd
+  resolved_ref: 7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd
   version: unknown
   virtual_path: skills/unslop
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:f59fee3f6feee3992b051ce2a3b35a042676861e38a99dec59ee7fd3836bf5d4
+  content_hash: sha256:28511394bba9a95ec7f321bbf05b965b0830f9dcf1b94806fcc7d26fe3a04d59
   carried_licenses:
   - path: LICENSE
     source: LICENSE
     hash: sha256:9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411
 - repo_url: jackwener/opencli
-  name: opencli-browser
+  name: opencli-usage
   host: github.com
-  resolved_commit: 9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8
-  resolved_ref: 9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8
+  resolved_commit: b5f7624f6fe6b77e13ea64216cb700a00c59b48d
+  resolved_ref: b5f7624f6fe6b77e13ea64216cb700a00c59b48d
   version: unknown
-  virtual_path: skills/opencli-browser
+  virtual_path: skills/opencli-usage
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:256bf992b55b177b2460498d6798c9342b26f38090d01f3e2ff25d2cd3bb49d3
+  content_hash: sha256:75f521665a179595fabcb04337085234bb202349cfa959aacecf9907b37c0738
   carried_licenses:
   - path: LICENSE
     source: LICENSE
     hash: sha256:0210b8b66cf00358242cb921ba2be3a46dfe0190159b1b952388a3880ce1ff54
 - repo_url: jackwener/opencli
-  name: opencli-usage
+  name: opencli-browser
   host: github.com
-  resolved_commit: 9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8
-  resolved_ref: 9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8
+  resolved_commit: b5f7624f6fe6b77e13ea64216cb700a00c59b48d
+  resolved_ref: b5f7624f6fe6b77e13ea64216cb700a00c59b48d
   version: unknown
-  virtual_path: skills/opencli-usage
+  virtual_path: skills/opencli-browser
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:4d65f199909839eea2a4885171f94e0e1de750bfaece42bfa37d59932fe883ad
+  content_hash: sha256:697a89212fe8f9c07d5355305ccfcb7c0d6a54af9d5393e2484683a112cb4786
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -979,13 +979,13 @@ dependencies:
 - repo_url: mattpocock/skills
   name: retro
   host: github.com
-  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_commit: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
+  resolved_ref: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
   version: unknown
   virtual_path: skills/engineering/retro
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:4d42bb16dc68325fe941153ff3341f8be8f770121479bc41921d477d27a45ad5
+  content_hash: sha256:359cad1e77cb521e5555362c072eb5f201504dba64cb64d185fd813077921508
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -993,8 +993,8 @@ dependencies:
 - repo_url: mattpocock/skills
   name: writing-for-agents
   host: github.com
-  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  resolved_ref: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_commit: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
+  resolved_ref: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
   version: unknown
   virtual_path: skills/productivity/writing-for-agents
   is_virtual: true
@@ -1007,8 +1007,8 @@ dependencies:
 - repo_url: millionco/react-doctor
   name: react-doctor
   host: github.com
-  resolved_commit: 5557d393ab3f919891e1b242a1821804da4d1f61
-  resolved_ref: 5557d393ab3f919891e1b242a1821804da4d1f61
+  resolved_commit: 6477745de287cea9bae6aecf6d8847d280ba5ee3
+  resolved_ref: 6477745de287cea9bae6aecf6d8847d280ba5ee3
   version: unknown
   virtual_path: skills/react-doctor
   is_virtual: true
@@ -1025,7 +1025,7 @@ dependencies:
     .agents/skills/react-doctor/references/explain.md: sha256:237dd81672c858c8c52325bafeefdde2d5b842c9a98c2ea6a820534a0df8e927
     .claude/skills/react-doctor/SKILL.md: sha256:9efaa6a77162e0aafa75bcb1ac18f162631a9028d646a3cb2367423073517927
     .claude/skills/react-doctor/references/explain.md: sha256:237dd81672c858c8c52325bafeefdde2d5b842c9a98c2ea6a820534a0df8e927
-  content_hash: sha256:a2934dce62ea091587b93ae1feab1df279d597d3878eeafabcc9c68e952ee5dd
+  content_hash: sha256:3115bcd5303910356e1c32790885cc329a613511e033688d8838be5832c724e1
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -1033,8 +1033,8 @@ dependencies:
 - repo_url: nanaism/yomiyasu
   name: yomiyasu
   host: github.com
-  resolved_commit: 3979c750b5e1fe9892bd47bb354f0fb51d534ff2
-  resolved_ref: 3979c750b5e1fe9892bd47bb354f0fb51d534ff2
+  resolved_commit: d0cb703cbca12320bbd800bd7a3ec3fd35a03288
+  resolved_ref: d0cb703cbca12320bbd800bd7a3ec3fd35a03288
   version: unknown
   virtual_path: skills/yomiyasu
   is_virtual: true
@@ -1215,7 +1215,7 @@ dependencies:
     .claude/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:31c46a98bcd987c0a2dda7d9712fb830f3a70b1e0636b6a034ae191530d51ab5
     .claude/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:689ffbeecbaf0380ac99e37b6093f136364b7c7bbf014ada961c8e0781e8ab8b
     .claude/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:b02c21464353b726a8c4e366f89bdfd2f341613f7bf75f779e83cc4dfbc54c9e
-  content_hash: sha256:6b46a2555eb4bf80cac7fde0d29717ecd5bf10485b204c58ea635c3464f35e96
+  content_hash: sha256:4b1cf9e041b53c69f6185d3be38c7eed1e5fbd2e3dc67b357353a341f860b919
 - repo_url: openai/skills
   name: screenshot
   host: github.com
@@ -1291,9 +1291,9 @@ dependencies:
 - repo_url: t3dotgg/tstack
   name: tstack
   host: github.com
-  resolved_commit: 11e37a74d0a6868c121cd0910ab2b3bd9873b92a
-  resolved_ref: 11e37a74d0a6868c121cd0910ab2b3bd9873b92a
-  version: unknown
+  resolved_commit: b4260d887cf22bd26617cdf86847138577d46414
+  resolved_ref: b4260d887cf22bd26617cdf86847138577d46414
+  version: 0.0.0
   package_type: skill_bundle
   deployed_files:
   - .agents/skills/babysit-pr
@@ -1361,7 +1361,7 @@ dependencies:
     .claude/skills/modernize/agents/openai.yaml: sha256:6675e91e10f2b264fe1a027072f6d9f46299f781011e248a5ba075fc1f764e09
     .claude/skills/sol-loop/SKILL.md: sha256:1db1eb4c4a156ee666070e9a12623d520cd1bd9b19c3fc21003fe5a440ba0b10
     .claude/skills/takeover/SKILL.md: sha256:9f00a7c67bf82603af2e80f56e9ce63f1516a1b4339365b79cf786d9d9055465
-  content_hash: sha256:cfffbeae2465ffac52ff0c2623330b1adf09ec41737ee1ec04965cfe3a0ffac0
+  content_hash: sha256:61fa81b3357cb256d3e1b101313ba461578bb794f8e37f0618ce165295791c56
   skill_subset:
   - babysit-pr
   - council
@@ -1373,6 +1373,9 @@ dependencies:
   - takeover
   carried_licenses:
   - path: skills/babysit-pr/LICENSE
+    source: LICENSE
+    hash: sha256:8095f9a9f97d074131f6a2ce09b952d12c18b36f09f4e5df0517c4e64e82c851
+  - path: skills/catch-up/LICENSE
     source: LICENSE
     hash: sha256:8095f9a9f97d074131f6a2ce09b952d12c18b36f09f4e5df0517c4e64e82c851
   - path: skills/council/LICENSE
@@ -1402,8 +1405,8 @@ dependencies:
 - repo_url: vercel-labs/agent-desktop
   name: agent-desktop
   host: github.com
-  resolved_commit: 43d839c169979447d3f2773193fc99e41ee7fcde
-  resolved_ref: 43d839c169979447d3f2773193fc99e41ee7fcde
+  resolved_commit: 433a9ca3624e44ebdd56827e9b5017fb19803a32
+  resolved_ref: 433a9ca3624e44ebdd56827e9b5017fb19803a32
   version: unknown
   virtual_path: skills/agent-desktop
   is_virtual: true
@@ -1434,7 +1437,7 @@ dependencies:
     .claude/skills/agent-desktop/references/commands-observation.md: sha256:983291f1f8272fe3bea0a099d3faaf1aa6694c4e1f1a36c83362d9a1cd58e2f7
     .claude/skills/agent-desktop/references/commands-system.md: sha256:a99042f2cecf66f315f3bc38e4cf265bf36441ff08a4a4e847c718e1b6f2deb4
     .claude/skills/agent-desktop/references/workflows.md: sha256:e78194d24d3963d10a8069833c90a1bdb932f0ab8f6b645df79149d95471645c
-  content_hash: sha256:f565aa18ff425f4a50eeb2ba2b4f4ef9b7eb94020c3dc4044d7cbf5304119477
+  content_hash: sha256:a9075605de32ad804222a556ccaf402daa61a34a1a18e5ba0a1da0c3f824ab27
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -1442,8 +1445,8 @@ dependencies:
 - repo_url: vercel-labs/agent-skills
   name: vercel-react-best-practices
   host: github.com
-  resolved_commit: 5a37a6329fbad3666c3207392a6a7c0110e92efb
-  resolved_ref: 5a37a6329fbad3666c3207392a6a7c0110e92efb
+  resolved_commit: 18e8440f8e9eebe072fe1617bf19af957e942a97
+  resolved_ref: 18e8440f8e9eebe072fe1617bf19af957e942a97
   version: unknown
   virtual_path: skills/react-best-practices
   is_virtual: true
@@ -1756,7 +1759,7 @@ dependencies:
     .claude/skills/react-best-practices/rules/server-parallel-fetching.md: sha256:569a2e9fc04f9606686cd75c5894ef8781b502786a7fffe241396846c7733472
     .claude/skills/react-best-practices/rules/server-parallel-nested-fetching.md: sha256:ad5d9656984d4a959997a2367bf59cc6632297b4634a1dd13a087939d83f30b3
     .claude/skills/react-best-practices/rules/server-serialization.md: sha256:f4c7d68b29c82381baad059c4a7f09e868e71ec9c3115a26ad3ae7d24c0dfe1f
-  content_hash: sha256:bb6e0b8c9463da1d8712a88d2903ae4c915f1a5037bc2bf22fd59a0adccf8f11
+  content_hash: sha256:f1483bb162655d230068500396ae564963ac2d78173cfed5b00dcd8141581fa2
 deployments:
 - kind: project-relative
   target: claude

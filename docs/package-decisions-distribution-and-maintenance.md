@@ -532,3 +532,8 @@ tt-a1i/archify/archify:
 ibelick/ui-skills:
   bin: true
 ```
+
+## 2026-12-23 APM と外部スキルの更新
+
+- APM CLI を 1.0.0 に更新し、直接依存する外部スキルを各 upstream の既定ブランチ HEAD に揃えて lock を再生成した。変更しない pin はそのまま残す。
+- Windows の使い捨て HOME で APM 1.0.0 を使い、`browser-harness` を含む user-scope install が成功した。実 HOME への配布とブラウザ操作は未検証。
