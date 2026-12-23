@@ -6,6 +6,8 @@ APM CLI は `mise.toml` で固定したバージョンを使う。通常の配�
 
 テストは `mise run test:sh` が `tests/native-distribution-{design,lifecycle,lock-hashes}.bats` を実行する（`catalog/` と `manual-skills/` を fixture repo に入れて使い捨て HOME へ実 APM 配布。macOS は `sandbox-exec` で通信・fixture 外書込みを遮断、`APM_NATIVE_FIXTURE_ROOT` で配置先変更可）。
 
+Windows の PowerShell では APM 1.0.0 の user-scope install を使い捨て HOME で確認した。`browser-harness` を含む依存がインストールされ、`no-comments` と `reframe` も生成された。一方、この検証は実 HOME への配布やブラウザ操作の実行を保証しない。Windows の実 HOME では `~/.apm` が checkout の場合があり、既存ファイルとの競合やバックアップを確認せず `apm install -g` を実行しない。下記の `native:sync` は Windows 対象外のまま。
+
 ## 入口
 
 authoring checkout で `mise run --skip-tools native:distribute` を実行する。clean な `main` を `origin/main` へ fast-forward してから `native:sync` を実行する。`--skip-tools` は mise が事前検知より先に自動インストールを始めるのを防ぐ。配布に必要なツールは事前に揃えておく（詳細は [実 HOME を切り替える手順](#実-home-を切り替える手順) B 参照）。
