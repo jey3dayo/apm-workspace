@@ -64,6 +64,14 @@ description: >-
 - 子の承認要求は画面に出るため担当bot が人間へ伝達。権限・購入・予算・ログイン切れ・仕様分岐はワーカーが止まり、担当bot が要対応を 1 つにまとめる
 - 承認で止まったコマンドの回収と allow 候補への集約は `references/approval-harvest.md` の手順に従う（autoMode の切り分け指針も同所）
 
+## Windows の fastsh MCP
+
+- `fastsh` は Windows の短い検索・読み取りをまとめる環境単位の MCP。導入する版は [公式リリース](https://github.com/QwinkleTee/fastsh/releases) で選び、公開 SHA-256、署名状態、Defender の検査結果を確認する。
+- T3 への登録は `t3_mcp_server_update` を使う。登録名は `fastsh`、コマンドは `%LOCALAPPDATA%\fastsh\fastsh.exe` の実パス、引数は `mcp`。Windows 環境全体に登録すると、対応する複数のプロバイダーに配布される。外部コマンドは MCP の起動元である Windows ユーザーの権限で動く。
+- 登録が権限不足で拒否された場合は、ユーザーが設定担当スレッドを一時的に `Full access` に切り替えてから再試行する。登録後は `t3_mcp_servers_read` で有効化を確認し、そのスレッドを `Auto` に戻す。
+- Claude Glimmer の既存スレッドでは `Restart agent session` を実行し、`fastsh` の `run` で `pwd` などの読み取りを 1 回呼ぶ。MCP 単体の疎通と、Glimmer の実セッションでの呼び出しはそれぞれ結果を確認する。
+- 解除は `t3_mcp_server_update` に `server: null` を渡し、環境の一覧から `fastsh` が消えたことを確認する。
+
 ## worktree のセットアップ
 
 - APM workspace の primary checkout と feature worktree の使い分けは root [AGENTS.md](https://github.com/jey3dayo/apm-workspace/blob/main/AGENTS.md#authoring-checkout-and-worktrees) を正本とする

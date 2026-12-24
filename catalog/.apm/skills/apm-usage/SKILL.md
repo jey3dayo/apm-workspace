@@ -33,6 +33,7 @@ Before persistent MCP writes:
    - Global (`dependencies.mcp`): follow [the distribution runbook](https://github.com/jey3dayo/apm-workspace/blob/main/docs/native-distribution.md) §B, including B5a (`~/.cursor/mcp.json` has no backup); verify host configs match the manifest, including removals.
    - Repo-local (target `apm.yml`): for manifest-only changes, stop after editing; otherwise add via `apm install --mcp <name> ...`, change/remove via `apm install --only mcp`. Verify config and lock (`mcp_servers`, `mcp_configs`, `mcp_target_servers`), report transitive retention, and inspect the tree even after failure.
    - Host-local: run `mise run setup:mcp:host`; verify with `codex mcp list` and one real tool call.
+   - T3-managed MCP (for example, Windows fastsh): follow [t3-stack](../t3-stack/SKILL.md#windows-の-fastsh-mcp).
 3. Use temporary `codex -c` for diagnostics. Never durably run `codex mcp add`/`remove` or edit `~/.codex/config.toml`.
 
 Placement rules, tool-by-signal table, and parallel-session browser constraints: `references/repo-local-mcp.md`. SaaS connector priority: `docs/saas-connectors.md`. Removals: `docs/package-decisions.md`.
