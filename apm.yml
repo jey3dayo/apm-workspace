@@ -65,6 +65,7 @@ dependencies:
       path: skills/unslop
       ref: 7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd
       alias: unslop-ui
+    - Jakubantalik/transitions.dev/skills/transitions-dev#fbd2aee22cc504cd8e33a604e1d05efa34719b1b
 
     # --- browser / analysis ---
     - browser-use/browser-harness/skills/browser-harness#7e378be413d4d16eefd72b7592453b8d5cafea17

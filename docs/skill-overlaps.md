@@ -14,6 +14,7 @@
 | UI ポリッシュ・モーション設計/レビュー/監査/性能   | `emil-design-eng` / `improve-animations` / `find-animation-opportunities` / `animation-performance`（emilkowalski/skills） |
 | Apple 向け UI 設計                                 | `apple-design`（プロジェクト単位で導入）                                                                                   |
 | 最悪データでの UI ストレス検証                     | `break-ui`（emilkowalski/skills）                                                                                          |
+| モーション実装スニペット                           | `transitions-dev`                                                                                                          |
 | UI・フォーム・a11y・デザインシステム準拠レーン選択 | `review-board`（optional、自作。lane 1 がデザインシステム準拠）                                                            |
 | デザインドキュメント                               | `design-md-workflow`（catalog 自作）                                                                                       |
 | コードベース監査→計画（汎用・非実装）              | `improve`（shadcn）                                                                                                        |

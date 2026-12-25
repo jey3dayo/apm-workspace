@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-23T09:31:58.257649+00:00'
+generated_at: '2026-12-25T03:33:42.320572+00:00'
 apm_version: 1.0.0
 manifest_targets:
 - agent-skills
@@ -413,6 +413,17 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:0210b8b66cf00358242cb921ba2be3a46dfe0190159b1b952388a3880ce1ff54
+- repo_url: jakubantalik/transitions.dev
+  materialization_repo_url: Jakubantalik/transitions.dev
+  name: transitions-dev
+  host: github.com
+  resolved_commit: fbd2aee22cc504cd8e33a604e1d05efa34719b1b
+  resolved_ref: fbd2aee22cc504cd8e33a604e1d05efa34719b1b
+  version: unknown
+  virtual_path: skills/transitions-dev
+  is_virtual: true
+  package_type: claude_skill
+  content_hash: sha256:092dc68ad8d23eb55db52b1fe5b8468c70a2e60e774e6b2e14f055f6a8e4a909
 - repo_url: jey3dayo/apm-workspace
   name: catalog
   host: github.com

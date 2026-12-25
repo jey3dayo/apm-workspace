@@ -361,3 +361,12 @@
   - `Jakubantalik/transitions-dev/skills/transitions-dev`
 - 理由: ポートフォリオ整理で常時ロードの外部スキル数を絞り込んだ。`thermo-nuclear-code-quality-review` は `/code-review` や `pstack` / `sol-loop` / `council` で足りており実利用がなかった。`mattpocock/skills` の 5 本は初期セットアップ用（`setup-matt-pocock-skills`）や他スキル・組み込み機能と重複する領域を外し、`prototype` / `retro` / `wayfinder` / `grilling` / `writing-for-agents` に絞った。`transitions-dev` も `emilkowalski/skills` 系と重複するため外した。なおレビュー系は `tstack` と併せて `pstack` 系を活かす方針とした。
 - 再検討するなら: 上記領域で既存スキル・組み込み機能に明確な不足が出た場合に個別 SHA pin で再導入する。
+- 再導入: [2026-12-25 に transitions-dev を再導入した](#transitions-dev-を再導入2026-12-25)。
+
+## transitions-dev を再導入（2026-12-25）
+
+- Status: 再導入・global（2026-12-25）
+- 正本: `Jakubantalik/transitions.dev/skills/transitions-dev`（旧依存の `Jakubantalik/transitions-dev` とは別リポジトリ）
+- 理由: 公開リポジトリの repo-local 依存にすると上流スキルの生成物を公開 repo へ同梱することになるため、上流の配布ファイルを repo に置かず global 依存として管理する。`emilkowalski/skills` 系と役割が重なる点は残るが、本人判断で再導入する。
+- 上流: `skills/transitions-dev/` は上流で `index.html` から生成される payload で、再配布には制限がある。`LICENSE.txt` はスキルに同梱される。
+- 再撤去するなら: `apm.yml` から該当行を外し、`mise run upgrade:deps` で lock を再生成する。
