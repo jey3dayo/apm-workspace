@@ -29,7 +29,19 @@ def remove_empty_slot(state_fd, slot):
             raise
 
 
+def entry_identity(directory_fd, name):
+    info = os.stat(name, dir_fd=directory_fd, follow_symlinks=False)
+    return info.st_dev, info.st_ino, info.st_mtime_ns
+
+
 def prune_link(skills_fd, state_fd, profile, name, target):
+    try:
+        candidate = entry_identity(skills_fd, name)
+    except FileNotFoundError:
+        return False
+    if link_target(skills_fd, name) != target:
+        return False
+
     # Capture the entry before unlinking so a replacement at its public path survives.
     slot = secrets.token_hex(16)
     os.mkdir(slot, mode=0o700, dir_fd=state_fd)
@@ -41,7 +53,7 @@ def prune_link(skills_fd, state_fd, profile, name, target):
             os.rename(name, name, src_dir_fd=skills_fd, dst_dir_fd=slot_fd)
         except FileNotFoundError:
             return False
-        if link_target(slot_fd, name) != target:
+        if entry_identity(slot_fd, name) != candidate or link_target(slot_fd, name) != target:
             sys.exit(f"error: changed during pruning, preserved at {profile / STATE / slot / name}")
         os.unlink(name, dir_fd=slot_fd)
         return True
@@ -82,8 +94,7 @@ def sync_profile(profile, source):
             direct = os.path.relpath(source / name, root)
             target = f"../{STATE}/{direct}"
             if name not in eligible:
-                if link_target(skills_fd, name) == target:
-                    removed += prune_link(skills_fd, state_fd, profile, name, target)
+                removed += prune_link(skills_fd, state_fd, profile, name, target)
                 continue
             try:
                 os.symlink(target, name, dir_fd=skills_fd)

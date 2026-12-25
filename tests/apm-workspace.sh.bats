@@ -360,16 +360,22 @@ write_holds_fixture_pin() {
   [ ! -L "$skills/replaced" ]
 }
 
-@test "Claude profile sync preserves and reports a file swapped in during pruning" {
-  local home="$BATS_TEST_TMPDIR/home" profile
-  profile="$home/.claude-glimmer"
-  mkdir -p "$profile" "$home/.claude/skills/retired"
-  touch "$home/.claude/skills/retired/SKILL.md"
-  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
-  mv "$home/.claude/skills/retired" "$home/retired"
-  printf 'local\n' >"$home/replacement"
+@test "Claude profile sync preserves and reports replacements during pruning, even same-target links" {
+  local kind home profile target saved
+  for kind in file symlink; do
+    home="$BATS_TEST_TMPDIR/$kind"
+    profile="$home/.claude-glimmer"
+    mkdir -p "$profile" "$home/.claude/skills/retired"
+    touch "$home/.claude/skills/retired/SKILL.md"
+    HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+    mv "$home/.claude/skills/retired" "$home/retired"
+    target="$(readlink "$profile/skills/retired")"
+    case "$kind" in
+      file) printf 'local\n' >"$home/replacement" ;;
+      symlink) ln -s "$target" "$home/replacement" ;;
+    esac
 
-  run env HOME="$home" python3 -I - "$REPO_ROOT/scripts/claude-profile-skills.py" <<'PY'
+    run env HOME="$home" python3 -I - "$REPO_ROOT/scripts/claude-profile-skills.py" <<'PY'
 import os
 import runpy
 import sys
@@ -385,9 +391,12 @@ def swap_before_capture(*args, **kwargs):
 os.rename = swap_before_capture
 runpy.run_path(sys.argv[1], run_name="__main__")
 PY
-  [ "$status" -ne 0 ]
-  local saved
-  saved="$(find "$profile" -type f -name retired)"
-  [ "$(cat "$saved")" = local ]
-  [[ "$output" == *"$saved"* ]]
+    [ "$status" -ne 0 ]
+    saved="$(find "$profile" -name retired)"
+    case "$kind" in
+      file) [ "$(cat "$saved")" = local ] ;;
+      symlink) [ "$(readlink "$saved")" = "$target" ] ;;
+    esac
+    [[ "$output" == *"$saved"* ]]
+  done
 }
