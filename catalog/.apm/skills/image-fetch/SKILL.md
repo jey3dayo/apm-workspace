@@ -137,7 +137,12 @@ curl -fSL --max-time 20 -A "$UA" -o "$OUT" "$IMAGE_URL"
    sips -g pixelWidth -g pixelHeight "$OUT"
    ```
    - 必要に応じて長辺の最低寸法（例: 400px 以上）を満たすことを確認する。
-4. 拡張子の確定:
+4. 画像全体のデコード確認:
+   ```bash
+   magick -regard-warnings "$OUT" null:
+   ```
+   - ImageMagick または同等のデコーダーで全ピクセルを読み取れることを確認する。コマンドが失敗した候補は破棄する。
+5. 拡張子の確定:
    - 検証に通った実形式に合わせて `.jpg` / `.png` / `.webp` などの拡張子で保存先に移動する。
 
 ## 保存先と出典 URL の記録
