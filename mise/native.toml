@@ -5,3 +5,7 @@ run = "bash ./scripts/native.sh sync"
 ["native:distribute"]
 description = "Fast-forward clean primary main, then run native sync; supports --rehearse-only"
 run = "bash ./scripts/native.sh distribute"
+
+["sync:claude-profile-skills"]
+description = "Link Claude skills into existing Glimmer and Qwen4 profiles without replacing local entries"
+run = "bash ./scripts/apm-workspace.sh sync:claude-profile-skills"

@@ -9,7 +9,8 @@ Usage: scripts/native.sh sync [--source-ref SHA] [--https] [--rehearse-only]
 
 Defaults to the real HOME and HEAD. HEAD must be clean and equal the source repository's current main SHA.
 Takes a fresh backup, rehearses migrate, checks the reports, moves caches aside, migrates, writes the OpenCode guide and Codex agents,
-runs doctor, and reports before/after entry counts. Existing native guards remain active. No sessions are closed.
+links skills into existing Claude profiles, runs doctor, and reports before/after entry counts.
+Existing native guards remain active. No sessions are closed.
 
 --allow-drop and --allow-skip are repeatable exact paths from the rehearsal reports. Missing or extra approvals stop
 before real migration; review the reports printed on failure, then re-run with the intended paths only.
@@ -324,6 +325,7 @@ cmd_sync() (
   sync_stage mcp-distribution run_apm_mcp_distribution "$SYNC_HOME"
   sync_stage opencode sync_workspace sync:opencode
   sync_stage codex-agents sync_workspace sync:codex-agents
+  sync_stage claude-profile-skills sync_workspace sync:claude-profile-skills
   sync_stage doctor sync_workspace doctor
   sync_stage doctor-intake sync_workspace doctor-intake
   SYNC_STAGE=counts

@@ -269,3 +269,56 @@ write_holds_fixture_pin() {
   validate_fixture
   [ "$status" -eq 0 ]
 }
+
+@test "Claude profile sync links deployed skills once and preserves profile overrides" {
+  local home="$BATS_TEST_TMPDIR/home" source glimmer qwen name
+  source="$home/.claude/skills"
+  glimmer="$home/.claude-glimmer/skills"
+  qwen="$home/.claude-qwen4/skills"
+  mkdir -p "$glimmer/image-fetch" "$home/.claude-qwen4" "$source/incomplete"
+  for name in shared image-fetch file foreign dangling; do
+    mkdir -p "$source/$name"
+    touch "$source/$name/SKILL.md"
+  done
+  printf 'local\n' >"$glimmer/image-fetch/SKILL.md"
+  printf 'custom\n' >"$glimmer/file"
+  ln -s image-fetch "$glimmer/foreign"
+  ln -s missing "$glimmer/dangling"
+
+  run env HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ "$status" -eq 0 ]
+  for name in image-fetch file foreign dangling; do
+    [[ "$output" == *"$glimmer/$name"* ]]
+    [ -f "$qwen/$name/SKILL.md" ]
+  done
+  [ "$(readlink "$glimmer/shared")" = "../../.claude/skills/shared" ]
+  [ ! -L "$qwen/incomplete" ]
+  [ "$(cat "$glimmer/image-fetch/SKILL.md")" = local ]
+  [ ! -L "$glimmer/image-fetch/image-fetch" ]
+  [ "$(cat "$glimmer/file")" = custom ]
+  [ "$(readlink "$glimmer/foreign")" = image-fetch ]
+  [ "$(readlink "$glimmer/dangling")" = missing ]
+
+  run env HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"$qwen: linked 0"* ]]
+  [[ "$output" != *"$glimmer/shared"* ]]
+  [ -f "$glimmer/shared/SKILL.md" ]
+}
+
+@test "Claude profile sync leaves absent profiles and symlinked destination roots alone" {
+  local home="$BATS_TEST_TMPDIR/home" outside="$BATS_TEST_TMPDIR/outside"
+  mkdir -p "$home/.claude/skills/shared" "$outside"
+  touch "$home/.claude/skills/shared/SKILL.md"
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ ! -e "$home/.claude-glimmer" ]
+  [ ! -e "$home/.claude-qwen4" ]
+
+  ln -s "$outside" "$home/.claude-glimmer"
+  mkdir "$home/.claude-qwen4"
+  ln -s "$outside" "$home/.claude-qwen4/skills"
+  run env HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ "$status" -eq 0 ]
+  [[ "$output" == *".claude-glimmer"* && "$output" == *".claude-qwen4"* ]]
+  [ -z "$(ls -A "$outside")" ]
+}

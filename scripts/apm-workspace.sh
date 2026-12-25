@@ -50,6 +50,7 @@ if [ "${BASH_SOURCE[0]}" = "${0}" ]; then
     setup:mcp:host) cmd_setup_host_mcp ;;
     setup:rex:host) cmd_setup_host_rex ;;
     sync:opencode) cmd_sync_opencode ;;
+    sync:claude-profile-skills) python3 -I "$SCRIPT_DIR/claude-profile-skills.py" ;;
     sync:codex-agents) cmd_sync_codex_agents ;;
     validate) cmd_validate ;;
     validate:catalog) cmd_validate_catalog ;;
