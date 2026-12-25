@@ -2,32 +2,66 @@
 
 import errno
 import os
+import secrets
 import sys
 from contextlib import ExitStack, suppress
 from pathlib import Path
 
 
-def managed_link(skills_fd, name, target):
+STATE = ".apm-claude-profile-skills"
+DIRECTORY = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+
+
+def link_target(skills_fd, name):
     try:
-        return os.readlink(name, dir_fd=skills_fd) == target
+        return os.readlink(name, dir_fd=skills_fd)
     except OSError as exc:
         if exc.errno not in (errno.EINVAL, errno.ENOENT):
             raise
-        return False
+        return None
+
+
+def remove_empty_slot(state_fd, slot):
+    try:
+        os.rmdir(slot, dir_fd=state_fd)
+    except OSError as exc:
+        if exc.errno != errno.ENOTEMPTY:
+            raise
+
+
+def prune_link(skills_fd, state_fd, profile, name, target):
+    # Capture the entry before unlinking so a replacement at its public path survives.
+    slot = secrets.token_hex(16)
+    os.mkdir(slot, mode=0o700, dir_fd=state_fd)
+    with ExitStack() as stack:
+        stack.callback(remove_empty_slot, state_fd, slot)
+        slot_fd = os.open(slot, DIRECTORY, dir_fd=state_fd)
+        stack.callback(os.close, slot_fd)
+        try:
+            os.rename(name, name, src_dir_fd=skills_fd, dst_dir_fd=slot_fd)
+        except FileNotFoundError:
+            return False
+        if link_target(slot_fd, name) != target:
+            sys.exit(f"error: changed during pruning, preserved at {profile / STATE / slot / name}")
+        os.unlink(name, dir_fd=slot_fd)
+        return True
 
 
 def sync_profile(profile, source):
     # Pin both directories so a concurrent replacement cannot redirect writes.
-    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     with ExitStack() as stack:
         root = profile / "skills"
         try:
-            profile_fd = os.open(profile, flags)
+            profile_fd = os.open(profile, DIRECTORY)
             stack.callback(os.close, profile_fd)
             with suppress(FileExistsError):
                 os.mkdir("skills", dir_fd=profile_fd)
-            skills_fd = os.open("skills", flags, dir_fd=profile_fd)
+            skills_fd = os.open("skills", DIRECTORY, dir_fd=profile_fd)
             stack.callback(os.close, skills_fd)
+            with suppress(FileExistsError):
+                os.mkdir(STATE, mode=0o700, dir_fd=profile_fd)
+            state_fd = os.open(STATE, DIRECTORY, dir_fd=profile_fd)
+            stack.callback(os.close, state_fd)
         except OSError as exc:
             if exc.errno not in (errno.ELOOP, errno.ENOTDIR):
                 raise
@@ -44,18 +78,18 @@ def sync_profile(profile, source):
         for name in sorted(eligible | set(os.listdir(skills_fd))):
             if name.startswith("."):
                 continue
-            target = os.path.relpath(source / name, root)
+            # Use a reserved path component to distinguish our links from manual ones.
+            direct = os.path.relpath(source / name, root)
+            target = f"../{STATE}/{direct}"
             if name not in eligible:
-                if managed_link(skills_fd, name, target):
-                    with suppress(FileNotFoundError):
-                        os.unlink(name, dir_fd=skills_fd)
-                        removed += 1
+                if link_target(skills_fd, name) == target:
+                    removed += prune_link(skills_fd, state_fd, profile, name, target)
                 continue
             try:
                 os.symlink(target, name, dir_fd=skills_fd)
                 linked += 1
             except FileExistsError:
-                if not managed_link(skills_fd, name, target):
+                if link_target(skills_fd, name) not in (target, direct):
                     print(f"warning: keeping existing {root / name}", file=sys.stderr)
         print(f"{root}: linked {linked} new skills, removed {removed} stale links")
 

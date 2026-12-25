@@ -291,7 +291,8 @@ write_holds_fixture_pin() {
     [[ "$output" == *"$glimmer/$name"* ]]
     [ -f "$qwen/$name/SKILL.md" ]
   done
-  [ "$(readlink "$glimmer/shared")" = "../../.claude/skills/shared" ]
+  [[ "$(readlink "$glimmer/shared")" == ../* ]]
+  [ "$glimmer/shared" -ef "$source/shared" ]
   [ ! -L "$qwen/incomplete" ]
   [ "$(cat "$glimmer/image-fetch/SKILL.md")" = local ]
   [ ! -L "$glimmer/image-fetch/image-fetch" ]
@@ -321,9 +322,14 @@ write_holds_fixture_pin() {
   [ "$status" -eq 0 ]
   [[ "$output" == *".claude-glimmer"* && "$output" == *".claude-qwen4"* ]]
   [ -z "$(ls -A "$outside")" ]
+
+  mv "$home/.claude-qwen4/skills" "$home/.claude-qwen4/.apm-claude-profile-skills"
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ ! -L "$home/.claude-qwen4/skills/shared" ]
+  [ -z "$(ls -A "$outside")" ]
 }
 
-@test "Claude profile sync skips app symlinks and prunes only obsolete same-name links" {
+@test "Claude profile sync skips app symlinks and prunes only its own obsolete links" {
   local home="$BATS_TEST_TMPDIR/home" app="$BATS_TEST_TMPDIR/app" source skills
   source="$home/.claude/skills"
   skills="$home/.claude-glimmer/skills"
@@ -331,6 +337,7 @@ write_holds_fixture_pin() {
   touch "$source/retired/SKILL.md" "$source/replaced/SKILL.md" "$app/SKILL.md" "$skills/file"
   ln -s "$app" "$source/ego-browser"
   ln -s ../../.claude/skills/retired "$skills/alias"
+  ln -s ../../.claude/skills/manual "$skills/manual"
 
   HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
   [ ! -L "$skills/ego-browser" ]
@@ -345,8 +352,42 @@ write_holds_fixture_pin() {
   [ ! -L "$skills/replaced" ]
   HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
   [ "$(readlink "$skills/alias")" = ../../.claude/skills/retired ]
+  [ "$(readlink "$skills/manual")" = ../../.claude/skills/manual ]
   [ -d "$skills/local" ]
   [ -f "$skills/file" ]
   [ -f "$source/ego-browser/SKILL.md" ]
+  [ -z "$(ls -A "$home/.claude-glimmer/.apm-claude-profile-skills")" ]
   [ ! -L "$skills/replaced" ]
+}
+
+@test "Claude profile sync preserves and reports a file swapped in during pruning" {
+  local home="$BATS_TEST_TMPDIR/home" profile
+  profile="$home/.claude-glimmer"
+  mkdir -p "$profile" "$home/.claude/skills/retired"
+  touch "$home/.claude/skills/retired/SKILL.md"
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  mv "$home/.claude/skills/retired" "$home/retired"
+  printf 'local\n' >"$home/replacement"
+
+  run env HOME="$home" python3 -I - "$REPO_ROOT/scripts/claude-profile-skills.py" <<'PY'
+import os
+import runpy
+import sys
+from pathlib import Path
+
+rename = os.rename
+
+def swap_before_capture(*args, **kwargs):
+    home = Path.home()
+    os.replace(home / "replacement", home / ".claude-glimmer/skills/retired")
+    return rename(*args, **kwargs)
+
+os.rename = swap_before_capture
+runpy.run_path(sys.argv[1], run_name="__main__")
+PY
+  [ "$status" -ne 0 ]
+  local saved
+  saved="$(find "$profile" -type f -name retired)"
+  [ "$(cat "$saved")" = local ]
+  [[ "$output" == *"$saved"* ]]
 }
