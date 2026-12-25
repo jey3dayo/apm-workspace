@@ -35,7 +35,7 @@ description: >-
 
 ## 一時ファイルの準備
 
-実行ごとに専用ディレクトリを作り、検索・取得・検証で同じパスを使う。別々のシェルで手順を実行する場合も、作成済みのディレクトリのパスを引き継ぐ。
+実行ごとに専用ディレクトリを作り、検索・取得・検証は同じシェルで続ける。別のシェルで再開するときは、作成済みの `IMAGE_FETCH_TMP` を設定し、下の `RESULTS` と `OUT` の代入を実行し直す。検索や取得のコマンドが参照する `UA`、`QUERY`、`VQD`、`IMAGE_URL` も、必要なものを引き継ぐ。
 
 ```bash
 IMAGE_FETCH_TMP=$(mktemp -d "${TMPDIR:-/tmp}/image-fetch.XXXXXXXX") || exit 1
