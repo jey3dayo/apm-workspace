@@ -269,3 +269,134 @@ write_holds_fixture_pin() {
   validate_fixture
   [ "$status" -eq 0 ]
 }
+
+@test "Claude profile sync links deployed skills once and preserves profile overrides" {
+  local home="$BATS_TEST_TMPDIR/home" source glimmer qwen name
+  source="$home/.claude/skills"
+  glimmer="$home/.claude-glimmer/skills"
+  qwen="$home/.claude-qwen4/skills"
+  mkdir -p "$glimmer/image-fetch" "$home/.claude-qwen4" "$source/incomplete"
+  for name in shared image-fetch file foreign dangling; do
+    mkdir -p "$source/$name"
+    touch "$source/$name/SKILL.md"
+  done
+  printf 'local\n' >"$glimmer/image-fetch/SKILL.md"
+  printf 'custom\n' >"$glimmer/file"
+  ln -s image-fetch "$glimmer/foreign"
+  ln -s missing "$glimmer/dangling"
+
+  run env HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ "$status" -eq 0 ]
+  for name in image-fetch file foreign dangling; do
+    [[ "$output" == *"$glimmer/$name"* ]]
+    [ -f "$qwen/$name/SKILL.md" ]
+  done
+  [[ "$(readlink "$glimmer/shared")" == ../* ]]
+  [ "$glimmer/shared" -ef "$source/shared" ]
+  [ ! -L "$qwen/incomplete" ]
+  [ "$(cat "$glimmer/image-fetch/SKILL.md")" = local ]
+  [ ! -L "$glimmer/image-fetch/image-fetch" ]
+  [ "$(cat "$glimmer/file")" = custom ]
+  [ "$(readlink "$glimmer/foreign")" = image-fetch ]
+  [ "$(readlink "$glimmer/dangling")" = missing ]
+
+  run env HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"$qwen: linked 0"* ]]
+  [[ "$output" != *"$glimmer/shared"* ]]
+  [ -f "$glimmer/shared/SKILL.md" ]
+}
+
+@test "Claude profile sync leaves absent profiles and symlinked destination roots alone" {
+  local home="$BATS_TEST_TMPDIR/home" outside="$BATS_TEST_TMPDIR/outside"
+  mkdir -p "$home/.claude/skills/shared" "$outside"
+  touch "$home/.claude/skills/shared/SKILL.md"
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ ! -e "$home/.claude-glimmer" ]
+  [ ! -e "$home/.claude-qwen4" ]
+
+  ln -s "$outside" "$home/.claude-glimmer"
+  mkdir "$home/.claude-qwen4"
+  ln -s "$outside" "$home/.claude-qwen4/skills"
+  run env HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ "$status" -eq 0 ]
+  [[ "$output" == *".claude-glimmer"* && "$output" == *".claude-qwen4"* ]]
+  [ -z "$(ls -A "$outside")" ]
+
+  mv "$home/.claude-qwen4/skills" "$home/.claude-qwen4/.apm-claude-profile-skills"
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ ! -L "$home/.claude-qwen4/skills/shared" ]
+  [ -z "$(ls -A "$outside")" ]
+}
+
+@test "Claude profile sync skips app symlinks and prunes only its own obsolete links" {
+  local home="$BATS_TEST_TMPDIR/home" app="$BATS_TEST_TMPDIR/app" source skills
+  source="$home/.claude/skills"
+  skills="$home/.claude-glimmer/skills"
+  mkdir -p "$source/retired" "$source/replaced" "$app" "$skills/local"
+  touch "$source/retired/SKILL.md" "$source/replaced/SKILL.md" "$app/SKILL.md" "$skills/file"
+  ln -s "$app" "$source/ego-browser"
+  ln -s ../../.claude/skills/retired "$skills/alias"
+  ln -s ../../.claude/skills/manual "$skills/manual"
+
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ ! -L "$skills/ego-browser" ]
+  [ -L "$skills/retired" ]
+  [ -L "$skills/replaced" ]
+
+  mv "$source/retired" "$home/retired"
+  mv "$source/replaced" "$home/replaced"
+  ln -s "$app" "$source/replaced"
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ ! -L "$skills/retired" ]
+  [ ! -L "$skills/replaced" ]
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ "$(readlink "$skills/alias")" = ../../.claude/skills/retired ]
+  [ "$(readlink "$skills/manual")" = ../../.claude/skills/manual ]
+  [ -d "$skills/local" ]
+  [ -f "$skills/file" ]
+  [ -f "$source/ego-browser/SKILL.md" ]
+  [ -z "$(ls -A "$home/.claude-glimmer/.apm-claude-profile-skills")" ]
+  [ ! -L "$skills/replaced" ]
+}
+
+@test "Claude profile sync preserves and reports replacements during pruning, even same-target links" {
+  local kind home profile target saved
+  for kind in file symlink; do
+    home="$BATS_TEST_TMPDIR/$kind"
+    profile="$home/.claude-glimmer"
+    mkdir -p "$profile" "$home/.claude/skills/retired"
+    touch "$home/.claude/skills/retired/SKILL.md"
+    HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+    mv "$home/.claude/skills/retired" "$home/retired"
+    target="$(readlink "$profile/skills/retired")"
+    case "$kind" in
+      file) printf 'local\n' >"$home/replacement" ;;
+      symlink) ln -s "$target" "$home/replacement" ;;
+    esac
+
+    run env HOME="$home" python3 -I - "$REPO_ROOT/scripts/claude-profile-skills.py" <<'PY'
+import os
+import runpy
+import sys
+from pathlib import Path
+
+rename = os.rename
+
+def swap_before_capture(*args, **kwargs):
+    home = Path.home()
+    os.replace(home / "replacement", home / ".claude-glimmer/skills/retired")
+    return rename(*args, **kwargs)
+
+os.rename = swap_before_capture
+runpy.run_path(sys.argv[1], run_name="__main__")
+PY
+    [ "$status" -ne 0 ]
+    saved="$(find "$profile" -name retired)"
+    case "$kind" in
+      file) [ "$(cat "$saved")" = local ] ;;
+      symlink) [ "$(readlink "$saved")" = "$target" ] ;;
+    esac
+    [[ "$output" == *"$saved"* ]]
+  done
+}
