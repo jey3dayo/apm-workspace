@@ -33,6 +33,16 @@ description: >-
 | 代替 1 | 公式画像検索 API / MCP 検索ツール                | 安定性が高く bot 判定を受けにくい。                                                                                   |
 | 代替 2 | 公式サイト・EC 商品ページから直リンク抽出        | 出典が明確。`og:image` 等を参照できる。                                                                               |
 
+## 一時ファイルの準備
+
+実行ごとに専用ディレクトリを作り、検索・取得・検証で同じパスを使う。別々のシェルで手順を実行する場合も、作成済みのディレクトリのパスを引き継ぐ。
+
+```bash
+IMAGE_FETCH_TMP=$(mktemp -d "${TMPDIR:-/tmp}/image-fetch.XXXXXXXX") || exit 1
+RESULTS="$IMAGE_FETCH_TMP/results.json"
+OUT="$IMAGE_FETCH_TMP/candidate.bin"
+```
+
 ## 手順 A: DuckDuckGo 画像検索（非公式経路）
 
 > [!WARNING]
@@ -72,7 +82,7 @@ curl -sS -A "$UA" \
   --data-urlencode "vqd=$VQD" \
   --data-urlencode "f=,,,,," \
   --data-urlencode "p=-1" \
-  -o /tmp/ddg_images.json
+  -o "$RESULTS"
 ```
 
 ### 3. 候補の抽出
@@ -87,12 +97,14 @@ JSON レスポンスの `results[]` から以下を抽出する。
 ```bash
 python3 -c '
 import json
-data = json.load(open("/tmp/ddg_images.json"))
+import sys
+with open(sys.argv[1], encoding="utf-8") as f:
+    data = json.load(f)
 if "challenge" in data:
     raise SystemExit("BLOCKED: DuckDuckGo returned challenge response")
 for r in data.get("results", [])[:5]:
     print(r.get("width"), "x", r.get("height"), r.get("image"), "|", r.get("url"))
-'
+' "$RESULTS"
 ```
 
 ## 手順 B: curl でのダウンロード
@@ -102,7 +114,6 @@ for r in data.get("results", [])[:5]:
 - タイムアウト（`--max-time 20`）を付ける。
 
 ```bash
-OUT="./candidate.bin"
 curl -fSL --max-time 20 -A "$UA" -o "$OUT" "$IMAGE_URL"
 ```
 
@@ -131,7 +142,7 @@ curl -fSL --max-time 20 -A "$UA" -o "$OUT" "$IMAGE_URL"
 
 ## 保存先と出典 URL の記録
 
-- 指定された保存先ディレクトリへ配置する（一時ファイルは検証後に削除する）。
+- 指定された保存先ディレクトリへ配置し、終了時は今回の実行で作った一時ファイルと専用ディレクトリを片付ける。
 - 報告または管理ファイルに以下をセットで記録する。
   - 保存パス
   - 検索クエリ
