@@ -322,3 +322,31 @@ write_holds_fixture_pin() {
   [[ "$output" == *".claude-glimmer"* && "$output" == *".claude-qwen4"* ]]
   [ -z "$(ls -A "$outside")" ]
 }
+
+@test "Claude profile sync skips app symlinks and prunes only obsolete same-name links" {
+  local home="$BATS_TEST_TMPDIR/home" app="$BATS_TEST_TMPDIR/app" source skills
+  source="$home/.claude/skills"
+  skills="$home/.claude-glimmer/skills"
+  mkdir -p "$source/retired" "$source/replaced" "$app" "$skills/local"
+  touch "$source/retired/SKILL.md" "$source/replaced/SKILL.md" "$app/SKILL.md" "$skills/file"
+  ln -s "$app" "$source/ego-browser"
+  ln -s ../../.claude/skills/retired "$skills/alias"
+
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ ! -L "$skills/ego-browser" ]
+  [ -L "$skills/retired" ]
+  [ -L "$skills/replaced" ]
+
+  mv "$source/retired" "$home/retired"
+  mv "$source/replaced" "$home/replaced"
+  ln -s "$app" "$source/replaced"
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ ! -L "$skills/retired" ]
+  [ ! -L "$skills/replaced" ]
+  HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
+  [ "$(readlink "$skills/alias")" = ../../.claude/skills/retired ]
+  [ -d "$skills/local" ]
+  [ -f "$skills/file" ]
+  [ -f "$source/ego-browser/SKILL.md" ]
+  [ ! -L "$skills/replaced" ]
+}

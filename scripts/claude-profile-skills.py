@@ -7,6 +7,15 @@ from contextlib import ExitStack, suppress
 from pathlib import Path
 
 
+def managed_link(skills_fd, name, target):
+    try:
+        return os.readlink(name, dir_fd=skills_fd) == target
+    except OSError as exc:
+        if exc.errno not in (errno.EINVAL, errno.ENOENT):
+            raise
+        return False
+
+
 def sync_profile(profile, source):
     # Pin both directories so a concurrent replacement cannot redirect writes.
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
@@ -25,20 +34,30 @@ def sync_profile(profile, source):
             print(f"warning: skipping {root}: expected plain directories", file=sys.stderr)
             return
 
-        linked = 0
-        for skill in sorted(source.iterdir()):
-            if skill.name.startswith(".") or not (skill / "SKILL.md").is_file():
+        # App-owned symlinks such as ego-browser may resolve outside HOME.
+        eligible = {
+            skill.name
+            for skill in source.iterdir()
+            if not skill.name.startswith(".") and not skill.is_symlink() and (skill / "SKILL.md").is_file()
+        }
+        linked = removed = 0
+        for name in sorted(eligible | set(os.listdir(skills_fd))):
+            if name.startswith("."):
                 continue
-            target = os.path.relpath(skill, root)
+            target = os.path.relpath(source / name, root)
+            if name not in eligible:
+                if managed_link(skills_fd, name, target):
+                    with suppress(FileNotFoundError):
+                        os.unlink(name, dir_fd=skills_fd)
+                        removed += 1
+                continue
             try:
-                os.symlink(target, skill.name, dir_fd=skills_fd)
+                os.symlink(target, name, dir_fd=skills_fd)
                 linked += 1
             except FileExistsError:
-                with suppress(OSError):
-                    if os.readlink(skill.name, dir_fd=skills_fd) == target:
-                        continue
-                print(f"warning: keeping existing {root / skill.name}", file=sys.stderr)
-        print(f"{root}: linked {linked} new skills")
+                if not managed_link(skills_fd, name, target):
+                    print(f"warning: keeping existing {root / name}", file=sys.stderr)
+        print(f"{root}: linked {linked} new skills, removed {removed} stale links")
 
 
 def main():
