@@ -309,18 +309,22 @@ write_holds_fixture_pin() {
 
 @test "Claude profile sync leaves absent profiles and symlinked destination roots alone" {
   local home="$BATS_TEST_TMPDIR/home" outside="$BATS_TEST_TMPDIR/outside"
-  mkdir -p "$home/.claude/skills/shared" "$outside"
+  mkdir -p "$home/.claude/skills/shared" "$home/.claude-worktrees" "$outside"
   touch "$home/.claude/skills/shared/SKILL.md"
   HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
   [ ! -e "$home/.claude-glimmer" ]
   [ ! -e "$home/.claude-qwen4" ]
+  [ ! -e "$home/.claude-nexus" ]
+  [ ! -e "$home/.claude-worktrees/skills" ]
 
+  mkdir "$home/.claude-nexus"
   ln -s "$outside" "$home/.claude-glimmer"
   mkdir "$home/.claude-qwen4"
   ln -s "$outside" "$home/.claude-qwen4/skills"
   run env HOME="$home" bash "$SCRIPT_UNDER_TEST" sync:claude-profile-skills
   [ "$status" -eq 0 ]
   [[ "$output" == *".claude-glimmer"* && "$output" == *".claude-qwen4"* ]]
+  [ "$home/.claude-nexus/skills/shared" -ef "$home/.claude/skills/shared" ]
   [ -z "$(ls -A "$outside")" ]
 
   mv "$home/.claude-qwen4/skills" "$home/.claude-qwen4/.apm-claude-profile-skills"

@@ -8,6 +8,7 @@ from contextlib import ExitStack, suppress
 from pathlib import Path
 
 
+PROFILES = (".claude-glimmer", ".claude-qwen4", ".claude-nexus", ".claude-glimmer-dmix", ".claude-magnitude")
 STATE = ".apm-claude-profile-skills"
 DIRECTORY = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 
@@ -108,7 +109,8 @@ def sync_profile(profile, source):
 def main():
     home = Path.home()
     source = home / ".claude/skills"
-    for profile in (home / ".claude-glimmer", home / ".claude-qwen4"):
+    for name in PROFILES:
+        profile = home / name
         if not os.path.lexists(profile):
             continue
         if not source.is_dir():

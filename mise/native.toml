@@ -7,5 +7,5 @@ description = "Fast-forward clean primary main, then run native sync; supports -
 run = "bash ./scripts/native.sh distribute"
 
 ["sync:claude-profile-skills"]
-description = "Link Claude skills into existing Glimmer and Qwen4 profiles without replacing local entries"
+description = "Link Claude skills into existing target profiles without replacing local entries"
 run = "bash ./scripts/apm-workspace.sh sync:claude-profile-skills"
