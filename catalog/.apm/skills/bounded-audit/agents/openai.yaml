@@ -1,0 +1,6 @@
+interface:
+  display_name: "Bounded Audit"
+  short_description: "Run read-only audits in small context budgets and verify the evidence"
+  default_prompt: "Use $bounded-audit to run an audit skill in a bounded context and aggregate verified findings."
+policy:
+  allow_implicit_invocation: false
