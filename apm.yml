@@ -36,9 +36,9 @@ dependencies:
     - cursor/plugins/pstack/skills/principle-test-behavior-not-implementation#48669ee2546d78385e7ef9373fa389050f03b910
 
     # --- engineering / writing ---
-    - mattpocock/skills/skills/engineering/retro#6634aff3416b6cd9cc6ac825ab68349096ff35eb
-    - mattpocock/skills/skills/productivity/writing-for-agents#6634aff3416b6cd9cc6ac825ab68349096ff35eb
-    - nanaism/yomiyasu/skills/yomiyasu#d0cb703cbca12320bbd800bd7a3ec3fd35a03288
+    - mattpocock/skills/skills/engineering/retro#d1478fcb140db0b93c0c8df17bcfd311844749d0
+    - mattpocock/skills/skills/productivity/writing-for-agents#d1478fcb140db0b93c0c8df17bcfd311844749d0
+    - nanaism/yomiyasu/skills/yomiyasu#c39bffbcac7461f8d93c4f7c0c379d691ad947bc
     - git: t3dotgg/tstack
       ref: b4260d887cf22bd26617cdf86847138577d46414
       skills:
@@ -52,7 +52,7 @@ dependencies:
         - takeover
 
     # --- react ---
-    - millionco/react-doctor/skills/react-doctor#6477745de287cea9bae6aecf6d8847d280ba5ee3
+    - millionco/react-doctor/skills/react-doctor#695e46eee203a5d1855020191aa7e9c010a1250e
     - vercel-labs/agent-skills/skills/react-best-practices#18e8440f8e9eebe072fe1617bf19af957e942a97
 
     # --- design ---

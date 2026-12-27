@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-25T03:33:42.320572+00:00'
+generated_at: '2026-12-27T01:31:36.660939+00:00'
 apm_version: 1.0.0
 manifest_targets:
 - agent-skills
@@ -990,13 +990,13 @@ dependencies:
 - repo_url: mattpocock/skills
   name: retro
   host: github.com
-  resolved_commit: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
-  resolved_ref: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
+  resolved_commit: d1478fcb140db0b93c0c8df17bcfd311844749d0
+  resolved_ref: d1478fcb140db0b93c0c8df17bcfd311844749d0
   version: unknown
   virtual_path: skills/engineering/retro
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:359cad1e77cb521e5555362c072eb5f201504dba64cb64d185fd813077921508
+  content_hash: sha256:4d42bb16dc68325fe941153ff3341f8be8f770121479bc41921d477d27a45ad5
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -1004,8 +1004,8 @@ dependencies:
 - repo_url: mattpocock/skills
   name: writing-for-agents
   host: github.com
-  resolved_commit: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
-  resolved_ref: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
+  resolved_commit: d1478fcb140db0b93c0c8df17bcfd311844749d0
+  resolved_ref: d1478fcb140db0b93c0c8df17bcfd311844749d0
   version: unknown
   virtual_path: skills/productivity/writing-for-agents
   is_virtual: true
@@ -1018,8 +1018,8 @@ dependencies:
 - repo_url: millionco/react-doctor
   name: react-doctor
   host: github.com
-  resolved_commit: 6477745de287cea9bae6aecf6d8847d280ba5ee3
-  resolved_ref: 6477745de287cea9bae6aecf6d8847d280ba5ee3
+  resolved_commit: 695e46eee203a5d1855020191aa7e9c010a1250e
+  resolved_ref: 695e46eee203a5d1855020191aa7e9c010a1250e
   version: unknown
   virtual_path: skills/react-doctor
   is_virtual: true
@@ -1036,7 +1036,7 @@ dependencies:
     .agents/skills/react-doctor/references/explain.md: sha256:237dd81672c858c8c52325bafeefdde2d5b842c9a98c2ea6a820534a0df8e927
     .claude/skills/react-doctor/SKILL.md: sha256:9efaa6a77162e0aafa75bcb1ac18f162631a9028d646a3cb2367423073517927
     .claude/skills/react-doctor/references/explain.md: sha256:237dd81672c858c8c52325bafeefdde2d5b842c9a98c2ea6a820534a0df8e927
-  content_hash: sha256:3115bcd5303910356e1c32790885cc329a613511e033688d8838be5832c724e1
+  content_hash: sha256:88def172e79a6b9b82180418e60b82217f2fc1a480eb2a4dfb4206f22bb0f6ba
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -1044,8 +1044,8 @@ dependencies:
 - repo_url: nanaism/yomiyasu
   name: yomiyasu
   host: github.com
-  resolved_commit: d0cb703cbca12320bbd800bd7a3ec3fd35a03288
-  resolved_ref: d0cb703cbca12320bbd800bd7a3ec3fd35a03288
+  resolved_commit: c39bffbcac7461f8d93c4f7c0c379d691ad947bc
+  resolved_ref: c39bffbcac7461f8d93c4f7c0c379d691ad947bc
   version: unknown
   virtual_path: skills/yomiyasu
   is_virtual: true
@@ -1226,7 +1226,7 @@ dependencies:
     .claude/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:31c46a98bcd987c0a2dda7d9712fb830f3a70b1e0636b6a034ae191530d51ab5
     .claude/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:689ffbeecbaf0380ac99e37b6093f136364b7c7bbf014ada961c8e0781e8ab8b
     .claude/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:b02c21464353b726a8c4e366f89bdfd2f341613f7bf75f779e83cc4dfbc54c9e
-  content_hash: sha256:4b1cf9e041b53c69f6185d3be38c7eed1e5fbd2e3dc67b357353a341f860b919
+  content_hash: sha256:ff7cb90168e3c98afc05ac944d4019b24ac1e6eee63a59b68cfbee5ecafbaaa6
 - repo_url: openai/skills
   name: screenshot
   host: github.com
@@ -1304,7 +1304,7 @@ dependencies:
   host: github.com
   resolved_commit: b4260d887cf22bd26617cdf86847138577d46414
   resolved_ref: b4260d887cf22bd26617cdf86847138577d46414
-  version: 0.0.0
+  version: unknown
   package_type: skill_bundle
   deployed_files:
   - .agents/skills/babysit-pr
