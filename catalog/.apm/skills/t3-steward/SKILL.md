@@ -33,7 +33,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 ## 3. 再開条件（心拍）
 
-待ちを作る前に再開主体と事象を台帳へ割当: CI/レビュー完了 → T3 Code 内の PR は `watch_pull_request`（通知を受けたらターン終了）、子の完了 → 完了通知、その他外部状態 → `schedule_task` 心拍、人間判断 → 返答。全行待ちの idle は正常停止。steward 自身は役割終了・交代時のみ settle。
+待ちを作る前に再開主体と事象を台帳へ割当: CI/レビュー完了 → T3 Code 内の PR は `watch_pull_request`（`babysit-pr`）、子の完了 → 完了通知、その他外部状態 → `schedule_task` 心拍、人間判断 → 返答。全行待ちの idle は正常停止。steward 自身は役割終了・交代時のみ settle。
 
 - CI/PR 待ちで `sleep` や `gh pr view` / `gh run view` のポーリングループを作らない。
   - T3 Code 内の PR: `watch_pull_request` を呼んでターンを終える（再開は通知が担う）。
