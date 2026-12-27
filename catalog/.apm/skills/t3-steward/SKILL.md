@@ -38,13 +38,18 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 - CI/PR 待ちで `sleep` や `gh pr view` / `gh run view` のポーリングループを作らない。
   - T3 Code 内の PR: `watch_pull_request` を呼んでターンを終える（再開は通知が担う）。
   - T3 Code 外の PR: `babysit-pr` に従う（CI だけ待つなら `pr-wait` に `--until green`）。単発の待ちには `gh event listen` も使える（手順は `gh event listen --help`。`--timeout` を付ける）。
-  - PR のない run（push / デプロイ）: `gh run watch <run-id> --exit-status --interval 30`。
+  - PR のない run（push / デプロイ）: `gh run watch <run-id> --exit-status --interval 30`（長時間はバックグラウンド実行）。
+- 後回し・不要の中断: ユーザーが後回し・不要を指示した長時間の子は `task_cancel` で止め、台帳に再実行予定を残して共有チェックアウトや枠を解放する
 
 ## 4. 子の起動と依頼文
 
-`delegate_task`（`runtimeMode: "auto"` 明示）で起動する。モデル・effort は起動時に引数で指定し、steward は medium、実装子は `orchestrator-worker` の `references/MODELS.md`（Worker 行）の既定で起動する（ここに固定値を写さない）。依頼文に次を must で入れる:
+`delegate_task`（`runtimeMode: "auto"` 明示）で起動する。モデル・effort は起動時に引数で指定し、steward は medium、実装子は `orchestrator-worker` の `references/MODELS.md`（Worker 行）の既定で起動する（ここに固定値を写さない）。
 
 > レイヤー区別: ここでの `auto` 明示は steward／MCP 経由の起動の規約。アプリ UI で作成される `full-access` スレッドは別レイヤーで、MCP からは読み取りのみ・操作対象外（新規作成はアプリ UI からのみ）。
+
+- 共有チェックアウトの排他: 同じチェックアウトで子が実装中の間は steward や別タスクがブランチを切り替えない。並列実装は worktree 隔離（起動前にディスク空き容量を確認。`node_modules` や Cargo `target` が大きい）または触るファイルが互いに素な場合のみ同じツリーで行う
+
+依頼文に次を must で入れる:
 
 - envelope 4 欄: `source_role` / `target_role` / `task_id`（台帳 ID）/ `report_contract`
 - 役割と台帳パス（「steward 配下の子。台帳は `<path>`。`t3-steward` の steward が親」）
