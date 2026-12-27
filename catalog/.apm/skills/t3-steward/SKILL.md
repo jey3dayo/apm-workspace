@@ -35,7 +35,11 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 待ちを作る前に再開主体と事象を台帳へ割当: CI/レビュー完了 → T3 Code 内の PR は `watch_pull_request`（通知を受けたらターン終了）、子の完了 → 完了通知、その他外部状態 → `schedule_task` 心拍、人間判断 → 返答。全行待ちの idle は正常停止。steward 自身は役割終了・交代時のみ settle。
 
-PR/CI 待ちは短間隔でポーリングしない。T3 Code 外では `gh event listen --resource <PR URL> --event <types> --timeout 30m` をバックグラウンドで実行する（最初のイベントで終了して再開でき、未完了なら張り直す）。接続後に `gh pr checks --required` で現在状態を一度読み、各イベント後も必須チェック全件を確認する（check suite は複数届く）。イベントは接続後の分だけ届き、timeout は終了コード 8。`gh event listen --help` で event type を確認し、CI は `com.github.pull_request.check_suite.status.changed.v1`、PR 状態・head 変化も追う場合は `com.github.pull_request.state.changed.v1` / `com.github.pull_request.head.changed.v1` を指定する。PR のない run や未対応環境では `gh run watch --exit-status --interval 30`（30 秒以上）を使う。
+- CI/PR 待ちで `sleep` や `gh pr view` / `gh run view` のポーリングループを作らない。
+  - T3 Code 内の PR: `watch_pull_request` を呼んでターンを終える（再開は通知が担う）。
+  - T3 Code 外の PR: レビュー対応を含む監視は `babysit-pr` に従う。自分で待つ場合は `gh event listen --resource <PR URL> --event <types> --timeout 30m` をバックグラウンドで実行する。最初のイベントか timeout（終了コード 8）で終了するので、接続直後と終了のたびに `gh pr checks <PR> --required` を読み、未完了なら張り直す。event type は `com.github.pull_request.check_suite.status.changed.v1` / `com.github.pull_request.state.changed.v1` / `com.github.pull_request.head.changed.v1`、レビューも待つなら `com.github.pull_request.review.submitted.v1` / `com.github.pull_request.comment.created.v1` を足す。
+  - `gh event` が使えない環境の PR: `gh pr checks <PR> --required --watch --interval 30`。
+  - PR のない run（push / デプロイ）: `gh run watch <run-id> --exit-status --interval 30`。
 
 ## 4. 子の起動と依頼文
 

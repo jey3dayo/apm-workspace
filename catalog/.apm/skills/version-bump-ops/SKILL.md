@@ -48,7 +48,7 @@ git ls-files '*mise.toml' '*.node-version' '*.tool-versions' '*Dockerfile*' '*co
 
 - 単一目的で数行の機械的な変更なら steward が自分で実装してよい。範囲を超えたら委任する。
 - 環境の規約と hook に従い、check 成功後だけ commit・push し、PR を作る。連結には `&&` を使い、`;` で失敗を素通りさせない。
-- PR の CI 待ちは `t3-steward` §3 に従う。イベント接続後と各イベント後に `gh pr checks --required` で必須チェック全件を確認する。timeout（終了コード 8）時は `gh pr view --json statusCheckRollup` で必須チェックの終了と結果を確認する。通知だけで判断しない。非必須のレビュー bot の pending は残件にしない。
+- PR の CI 待ちは `t3-steward` §3 に従う。待ちから再開したら `gh pr checks <PR> --required` で必須チェック全件の終了と結果を確認する。通知や timeout だけで判断しない。非必須のレビュー bot の pending は残件にしない。
 - マージまで依頼されたら通常ゲートを通す。版だけの小変更は必須 CI 成功とレビュー 1 回を基準に、blocking のみ修正して最新 head で再確認する。判断待ちで止めるのは major 跨ぎ、CI 失敗の原因を切り分けられない場合、secrets が絡む場合のみ。
 
 ## 6. デプロイと稼働を確認する
