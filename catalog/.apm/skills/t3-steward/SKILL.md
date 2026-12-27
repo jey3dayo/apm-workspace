@@ -37,7 +37,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 - CI/PR 待ちで `sleep` や `gh pr view` / `gh run view` のポーリングループを作らない。
   - T3 Code 内の PR: `watch_pull_request` を呼んでターンを終える（再開は通知が担う）。
-  - T3 Code 外の PR: レビュー対応を含む監視は `babysit-pr` に従う。自分で待つ場合は `gh event listen --resource <PR URL> --event <types> --timeout 30m` をバックグラウンドで実行する。最初のイベントか timeout（終了コード 8）で終了するので、接続直後と終了のたびに `gh pr checks <PR> --required` を読み、未完了なら張り直す。event type は `com.github.pull_request.check_suite.status.changed.v1` / `com.github.pull_request.state.changed.v1` / `com.github.pull_request.head.changed.v1`、レビューも待つなら `com.github.pull_request.review.submitted.v1` / `com.github.pull_request.comment.created.v1` を足す。
+  - T3 Code 外の PR: レビュー対応を含む監視は `babysit-pr` に従う。自分で待つ場合は `gh event listen --resource <PR URL> --event <types> --timeout 30m` をバックグラウンドで実行する。最初のイベントか timeout（終了コード 8）で終了するので、接続完了（stderr の `Listening for events`）を確認してからと、終了のたびに `gh pr checks <PR> --required` を読み、未完了なら張り直す。event type は `com.github.pull_request.check_suite.status.changed.v1` / `com.github.pull_request.state.changed.v1` / `com.github.pull_request.head.changed.v1`、レビューも待つなら `com.github.pull_request.review.submitted.v1` / `com.github.pull_request.comment.created.v1` を足す。
   - `gh event` が使えない環境の PR: `gh pr checks <PR> --required --watch --interval 30`。
   - PR のない run（push / デプロイ）: `gh run watch <run-id> --exit-status --interval 30`。
 
