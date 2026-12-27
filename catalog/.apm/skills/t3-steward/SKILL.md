@@ -37,7 +37,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 - CI/PR 待ちで `sleep` や `gh pr view` / `gh run view` のポーリングループを作らない。
   - T3 Code 内の PR: `watch_pull_request` を呼んでターンを終える（再開は通知が担う）。
-  - T3 Code 外の PR: `babysit-pr` に従う。単発の待ちには `gh event listen` も使える（手順は `gh event listen --help`。`--timeout` を付ける）。
+  - T3 Code 外の PR: `babysit-pr` に従う（CI だけ待つなら `pr-wait` に `--until green`）。単発の待ちには `gh event listen` も使える（手順は `gh event listen --help`。`--timeout` を付ける）。
   - PR のない run（push / デプロイ）: `gh run watch <run-id> --exit-status --interval 30`。
 
 ## 4. 子の起動と依頼文
