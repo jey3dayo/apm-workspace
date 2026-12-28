@@ -5,10 +5,10 @@ This registry tracks external agent collections that were evaluated or curated i
 ## cursor/plugins (pstack)
 
 - Repository: `https://github.com/cursor/plugins`
-- Observed commit: `ca782ed8b3c2c521cead8e1720d55c3a5dbf2347` (pstack v0.15.48)
+- Observed commit: `48669ee2546d78385e7ef9373fa389050f03b910` (pstack v0.15.51)
 - License: MIT, copyright `2026 Lauren Tan`
-- APM direct dependency status: the pstack skills are directly installable as subdirectory skill pins (verified 2026-11-25 in an isolated APM project: `apm install` of the five pins below succeeded and integrated each into `.agents/skills/` and `.claude/skills/`). The agents are not: APM distributes skills, and `pstack/agents/*.md` are plain agent files with no `.agent.md` package shape, so the one agent `no-comments` needs is curated into the catalog instead.
-- Pinned skills (root `apm.yml`): `no-comments`, `why`, `architect`, `principle-fix-root-causes`, `principle-redesign-from-first-principles` — the target skill plus the ones it and `comment-sicko` directly reference. Added 2026-11-25 at the same commit: `reframe` and `sharpen`, a standalone pair the user asked for (reframe teaches the expert words for a vague description; sharpen deepens a task before rewriting its prompt). Added 2026-11-26 at the same commit: `correct`, `how`, `blast-radius`, `principle-prove-it-works` and `principle-test-behavior-not-implementation`, picked individually after reviewing the rest of the bundle against the user's own working rules.
+- APM direct dependency status: the pstack skills are directly installable as subdirectory skill pins (verified 2026-11-25 in an isolated APM project: `apm install` of the five initial pins succeeded and integrated each into `.agents/skills/` and `.claude/skills/`). The agents are not: APM distributes skills, and `pstack/agents/*.md` are plain agent files with no `.agent.md` package shape, so the one agent `no-comments` needs is curated into the catalog instead.
+- Pinned skills (root `apm.yml`, 16 total at the observed commit): `no-prose`, `principle-encode-lessons-in-structure`, `principle-exhaust-the-design-space`, `in-your-own-words`, `no-comments`, `why`, `architect`, `principle-fix-root-causes`, `principle-redesign-from-first-principles`, `reframe`, `sharpen`, `correct`, `how`, `blast-radius`, `principle-prove-it-works`, `principle-test-behavior-not-implementation` — the target skill plus the ones it and `comment-sicko` directly reference. Added 2026-11-25 at commit `ca782ed8` (pstack v0.15.48): `reframe` and `sharpen`, a standalone pair the user asked for (reframe teaches the expert words for a vague description; sharpen deepens a task before rewriting its prompt). Added 2026-11-26 at commit `ca782ed8`: `correct`, `how`, `blast-radius`, `principle-prove-it-works` and `principle-test-behavior-not-implementation`, picked individually after reviewing the rest of the bundle against the user's own working rules. Added 2026-12-15 at the observed commit: `no-prose` and `in-your-own-words`, plus `principle-encode-lessons-in-structure` which `no-prose` references. Added 2026-12-19 at the observed commit: `principle-exhaust-the-design-space`, adopted for comparing design options.
 - Not pinned: `poteto-mode` (a whole operating style whose autonomy and reply rules conflict with this workspace's own orchestrator policy, and whose model selection depends on Cursor-only `~/.cursor/rules/pstack-models.mdc` written by `setup-pstack`) and `arena` (an optional branch from `architect` that pulls in `poteto-mode` and further principles). `no-comments` references `poteto-mode` only for subagent reasoning-level selection; that is covered here by the `orchestrator-worker` models reference.
 
 ### Hired Agents
@@ -19,7 +19,7 @@ This registry tracks external agent collections that were evaluated or curated i
 
 ### Related Candidates
 
-- The remaining pstack skills (47 of 59 total) were not adopted. Revisit individually if a workflow needs one; do not bulk-import the bundle.
+- The remaining pstack skills (44 of 60 total) were not adopted. Revisit individually if a workflow needs one; do not bulk-import the bundle.
 - `pstack/agents/poteto-agent.md` was not hired: it is the general worker for `poteto-mode`, which is not adopted.
 
 ## msitarzewski/agency-agents

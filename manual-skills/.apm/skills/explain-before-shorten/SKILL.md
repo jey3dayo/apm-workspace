@@ -9,8 +9,8 @@ description: >
   専門用語や重要な条件を保ち、異なる話は文を分けて説明する。
   単純な誤字修正、コードの短縮、逐語訳そのものを求める依頼、
   ファイルの表示・書き出しだけの依頼は対象外。
-  本スキルは、説明文を口頭で伝わる形にしてから短くする用途に限る。文書全体の構成や冗長さの見直しは natural-japanese、
-  技術文書の段落構成や論証の厳密さは japanese-tech-writing（いずれも外部スキル）の担当。
+  本スキルは、説明文を口頭で伝わる形にしてから短くする用途に限る。技術文書の段落構成や論証の厳密さは、
+  導入されているプロジェクトでのみ japanese-tech-writing（外部スキル）の担当。
 ---
 
 # Explain Before Shorten
@@ -109,7 +109,7 @@ description: >
 
 日本語の推敲順序（`explain-before-shorten` → `yomiyasu`）の正本は、上位ガイドの[「コミュニケーション原則」](https://github.com/jey3dayo/apm-workspace/blob/main/catalog/.apm/instructions/ai-collaboration.instructions.md#コミュニケーション原則)。
 
-- 本スキルは、説明文を口頭で伝わる形にしてから短く整える用途に限る。構成や冗長さの見直しは `natural-japanese`、技術文書の論証は `japanese-tech-writing` に任せる。
+- 本スキルは、説明文を口頭で伝わる形にしてから短く整える用途に限る。技術文書の論証は、導入されているプロジェクトでのみ `japanese-tech-writing` に任せる。
 - メールや文書の専用スキルがある場合は、その形式・承認・保存のルールに従い、本スキルは説明の整え方にだけ適用する。
 
 ## Post-Run Reflection

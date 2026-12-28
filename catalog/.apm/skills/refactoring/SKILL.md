@@ -15,10 +15,10 @@ Save diagnostics under `tmp/refactoring/` unless requested otherwise. Hook choic
 Run applicable tracks in parallel; for broad changes dispatch via `references/parallel_dispatch.md`. Review loops use `sol-loop`.
 
 - 1-A React: if `react` is in `package.json`, run `npx -y react-doctor@latest . --verbose > tmp/refactoring/react-doctor-report.txt` (0–100 score).
-- 1-B Duplicates: follow `../similarity/SKILL.md`; save 90%+ scan to `tmp/refactoring/similarity-report.md`, optional default scan to `tmp/refactoring/similarity-default.md`, and `similarity-ts --types --threshold 0.95 src/types/` if present.
+- 1-B Duplicates: follow `../similarity/SKILL.md`; save 90%+ scan to `tmp/refactoring/similarity-report.md`, optional default scan to `tmp/refactoring/similarity-default.md`, and `similarity-ts --types-only --threshold 0.95 src/types/` if present.
 - 1-C Boundary ownership: inspect owner folders (`schemas?`, `repositories?`, `db`, `services?`, `actions?`, `adapters?`) and imports (`valibot`, `neverthrow`, `ResultAsync`, `drizzle`, `.select`/`.insert`/`.update`). Treat a folder as owner only with repo evidence; read `references/boundary_ownership.md` when relevant.
 - 1-D Helper extraction: classify by concern/owner via `references/helper_extraction.md`; keep a helper only if deleting it repeats complexity across N callers. Inline pass-throughs; preserve clear module/interface/seam boundaries.
-- 1-F Test safety (conditional): for pure-logic modules with unit tests, especially before 3-3 replaces tests at a consolidated interface, run `../mutation-testing-audit/SKILL.md`, save `tmp/refactoring/mutation-audit.md`, and carry real-gap count forward.
+- 1-E Test safety (conditional): for pure-logic modules with unit tests, especially before 3-3 replaces tests at a consolidated interface, run `../mutation-testing-audit/SKILL.md`, save `tmp/refactoring/mutation-audit.md`, and carry real-gap count forward.
 
 ## Phase 2: Analyze & Plan
 
