@@ -25,7 +25,7 @@
 
 - **`check` components**:
   - `format:check` (`format:{markdown,markdown:bold-headings,toml,yaml}:check`; write twins exist without `:check`).
-  - `lint:yaml` (`yamllint`), `lint:actions` (`jactionlint`), `actions-lock:verify` (offline `.github/workflows/actions.lock` coverage/syntax; online provenance is CI-only `actions-lock:upstream`).
+  - `lint:yaml` (`yamllint`), `lint:actions` (`arbitre`), `actions-lock:verify` (offline `.github/workflows/actions.lock` coverage/syntax; online provenance is CI-only `actions-lock:upstream`).
   - `lint:frontmatter` (catalog + optional/manual lanes), `lint:catalog-leaks` (repo-specific leaks & unresolved agent refs in catalog).
   - `validate:workspace` (checkout scaffold, dependency holds, SHA pins vs. `apm.lock.yaml`), `validate:catalog` (catalog layout & required assets).
   - `test:sh` (full Bats suite; `APM_TEST_PARALLEL=0` forces serial execution as in CI).

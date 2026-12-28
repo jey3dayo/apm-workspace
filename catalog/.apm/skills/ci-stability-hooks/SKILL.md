@@ -24,7 +24,7 @@ description: >-
 
 - Set `assert_lefthook_installed: true` when hooks are the repo's full gate (otherwise a missing `lefthook` binary silently passes).
 - Use repo-matching prefixes (`pnpm exec`, `mise exec --`); install Lefthook via the existing tool source (`package.json` + `pnpm.onlyBuiltDependencies` if used, or `mise.toml`). Preserve `.pre-commit-config.yaml` during migration unless removal was requested.
-- Workflow lint: use `jactionlint` (`"github:jdx/jactionlint"`, pinned; `rhysd/actionlint` stopped maintenance in 2026-04). When replacing actionlint, set `profile: correctness` in `.github/jactionlint.yaml`; keep `--online` out of hooks. If the repo uses `.github/workflows/actions.lock`, run `gh-actions-lock --verify-local` on `.github/**` and follow `references/actions-lockfile.md`.
+- Workflow lint: use `arbitre` (`"github:jdx/arbitre"`, pinned; renamed from `jactionlint` in v3; `rhysd/actionlint` stopped maintenance in 2026-04). When replacing actionlint, set `profile: correctness` in `.github/arbitre.yaml`; keep `--online` out of hooks. If the repo uses `.github/workflows/actions.lock`, run `gh-actions-lock --verify-local` on `.github/**` and follow `references/actions-lockfile.md`.
 - Report side effects (`lefthook run` syncing `.git/hooks`, `stage_fixed: true`). If a hook process hangs after a child exits, set `piped: true`. Concurrent pushes from separate worktrees are already isolated; use `flock` only when same-worktree pushes can race.
 
 ```yaml
