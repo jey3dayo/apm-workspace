@@ -5,9 +5,9 @@ hide = true
 run = "fd -e yml -e yaml --exclude apm.lock.yaml -X yamllint"
 
 ["lint:actions"]
-description = "Lint GitHub Actions workflows with jactionlint"
+description = "Lint GitHub Actions workflows with arbitre"
 hide = true
-run = "jactionlint"
+run = "arbitre"
 
 ["actions-lock:verify"]
 description = "Offline check: every uses: has an actions.lock entry and the lockfile parses"
