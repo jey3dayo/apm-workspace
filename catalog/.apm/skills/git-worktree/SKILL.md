@@ -20,6 +20,8 @@ Create worktrees only with `git wt` (`git worktree add` is denied, including `--
 
 See [common `git wt` flags](references/git-wt-and-config.md#common-flags) for list, switch/create, rename, and delete syntax. After manual directory removal, run `git worktree prune -v`; diagnose config with `bash "$HOME/.agents/skills/git-worktree/scripts/check-worktree-config.sh"`.
 
+Native `git worktree remove` refuses three cases: the target is in use by another worktree, it contains submodules, or it is locked (`git worktree unlock <path>` clears only the lock).
+
 ## Distribute Env Files After Creation
 
 `wt.copy` runs only on new `git wt` creations. If it did not run (e.g. `isolation: "worktree"` or existing worktrees), copy `.env` / `.env.local` / `.env.keys` (including nested) from the main checkout. The script skips source-tracked files and can overwrite existing regular files:
