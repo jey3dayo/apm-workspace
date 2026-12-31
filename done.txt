@@ -100,3 +100,19 @@ x 2026-12-04 2026-11-13 native:sync の rehearsal で本来の HOME の ssh 設�
 x 2026-12-04 2026-11-13 upgrade:deps が pin 変更なしでも lock の版表記を書き換える件：解消済みとして閉じる。APM 0.39.2 で pin 変更なしの apm lock は generated_at 以外の差分 0 件（docs/package-decisions-distribution-and-maintenance.md） +apm
 x 2026-12-05 2026-10-09 cursor reviewer / worker が ~/.cursor の read deny で起動直後に EPERM で落ちる件を直す：agent が ~/.cursor/projects/<slug> を作れず READY 前に exit 1（cymaster の linked worktree、2026-09-30）。helper の preflight は agent 本体の起動を検査していない。報告は tmp/learning-intake/2026-09-30-cursor-reviewer-eperm-cursor-projects.md +apm +agmsg @task 2026-12-05 取り下げ：ユーザー判断で対応しない。profile の緩和と preflight への smoke 追加は行っていない
 x 2026-12-31 2026-12-02 intake 20261202-1022（apm-deploy-verify が linked worktree の feature branch を検証できない）を解消済みとして閉じる：#327 で現在の作業ツリーを検証対象にする形へ変更済み +apm
+x 2026-12-31 2026-12-02 git-branch-cleanup への同梱スクリプト追加を不採用にする：常設承認の分岐は #395 で反映済み。同梱スクリプトはスキル内の明示的な設計判断（scripts を置かず、直接コマンドで証拠をライブ状態に結びつける）と矛盾するため +apm
+x 2026-12-31 2026-12-02 待機コマンドと .env 読み取りを制御する global PreToolUse hook を不採用にする：待機制御は #389 の手順明文化以降、実害の再発が実測されていない。.env の保護は既存対策の不足が確認された時点で個別に扱い、配布経路の確立だけでは再起票しない +apm
+x 2026-12-31 2026-12-02 /retro と writing-for-agents が Claude から解決できない件を不採用にする：実測で再現せず、retro の disable-model-invocation は upstream の仕様どおりの挙動だったため +apm
+x 2026-12-31 2026-12-03 社内 aws-vault スキルの dotenvx get の記述修正を不採用にする：対象スキルの正本が本 repo 外（NAS ai-memory の会社手順）にあり、本 repo では対応しない。事実誤認の内容は会社側の窓口へ申し送る +apm
+x 2026-12-31 2026-10-05 モデル名の許可一覧と現行モデルのずれへの対応を不採用にする：許可一覧方式は MODELS.md の全面改訂（#361）と model-version-ops の新設で置き換え済みのため +apm
+x 2026-12-31 2026-10-11 1Password の GUI コピーの安全手順の追加を不採用にする：owner が決まらないまま観測1回で再発がなく、認証情報の正規経路は CLI と secret-intake に確立済みのため +apm
+x 2026-12-31 2026-10-12 scoped Worker の apm install と global lifecycle lock の preflight 明記を不採用にする：観測は APM 0.31.0 のもので、現行版での再現が確認されていないため。再発時に再起票する +apm
+x 2026-12-31 2026-10-12 run-claude-worker.sh への明示モデル引数の追加を不採用にする：同趣旨の報告が 2026-11-17 に不採用記録済みで、対象は agmsg-delegation ごと PR #150 で削除済みのため +apm
+x 2026-12-31 2026-10-20 agmsg join の Herdr ペイン改名警告への対応を不採用にする：同現象は受入れ時に不採用記録済み（出所は upstream の driver で catalog からは直せない）で、対象の agmsg は PR #150 で撤去済みのため +apm
+x 2026-12-31 2026-10-22 agmsg registry の孤立ロック回復手順の追加を不採用にする：現行 agmsg の source に該当の lock 文言が無く、現行版での再発が未確認のため +apm
+x 2026-12-31 2026-10-26 agmsg reset の別チーム roster 警告への対応を不採用にする：孤立ロックの件と同系統で、現行版での再現が未確認のため +apm
+x 2026-12-31 2026-11-05 ncu --workspaces の意図しない書き換えへの対策を不採用にする：最小構成で再現せず、原因の設定・引数が特定できなかったため。実環境で再現し原因が特定できれば再起票する +apm
+x 2026-12-31 2026-11-05 advisor 未相談への定義・書式対策を不採用にする：受入れ側の集計では相談率は約52%で、原因は基準の曖昧さより注意の向き先と見られ、定義文の追加で改善する根拠が乏しいため。現行の advisor 経路で具体的な相談漏れが再発したら再評価する +apm
+x 2026-12-31 2026-11-06 gh-fix-ci への PR state 確認の追加を不採用にする：対象は改変しない方針（PROVENANCE）の manual-skill で、保守例外の明示承認が前提となるため +apm
+x 2026-12-31 2026-11-06 orchestrator-worker の委譲条件の数値を CLAUDE.md へ転記する提案を不採用にする：正本一元化の既存設計（AGENTS.md）と衝突するため。読込コストは skill の構造側の課題として扱う +apm
+x 2026-12-31 2026-12-02 emilkowalski/skills の marketplace plugin 形式への追随を不採用にする：subdirectory pin（5スキル）で消費を継続できており実害がないため。subset 配布が可能になっても、具体的な移行メリットが生じた場合に限って再検討する（判断の記録は docs/package-decisions-distribution-and-maintenance.md） +apm

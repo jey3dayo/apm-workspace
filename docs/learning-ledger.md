@@ -47,3 +47,6 @@
 | 2026-12-31 | 常設承認がある環境では、ブランチ片付けの計画ごとの y/n を省く | `catalog/.apm/skills/git-branch-cleanup/SKILL.md` | 次の片付けで、常設承認があれば計画を示してそのまま進み、削除前の再検証は行う | 未計測 | |
 | 2026-12-31 | worktree の削除とブランチ削除が拒否される条件と対処 | `catalog/.apm/skills/git-worktree/SKILL.md` | 次に削除が拒否されたとき、未確認の `--force` を使わず条件に合う対処を選ぶ | 未計測 | |
 | 2026-12-31 | `t3_background_wait` は `taskIds` を配列で渡す | `catalog/.apm/skills/t3-stack/SKILL.md` | 次のセッション群で `taskId` を渡した引数エラーが出ない | 未計測 | |
+| 2026-12-31 | 調査メモの未決事項が実装の可否に関わるときは、委譲前に解決するか、その部分を委譲範囲から外す | `catalog/.apm/skills/orchestrator-worker/SKILL.md` | 次の委譲3件で、未決事項を残したまま依存する実装を委譲する事例が0件 | 未計測 | |
+| 2026-12-31 | verdict review の起動と受理確認は手組みせず、補助スクリプトで機械確認する | `catalog/.apm/skills/orchestrator-worker/scripts/verdict-review.py` | 次の verdict review で、受理条件の確認漏れなく受理可否が1行で返る | 未計測 | |
+| 2026-12-31 | 委任の effort 既定は steward medium、実装子は Sonnet／high、Opus への格上げは例外のみ | `catalog/.apm/skills/orchestrator-worker/references/MODELS.md` | 次の委任で、envelope の effort 指定が MODELS.md の既定と一致する | 未計測 | |
