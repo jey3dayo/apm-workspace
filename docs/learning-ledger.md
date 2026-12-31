@@ -43,3 +43,7 @@
 | 2026-11-26 | 長時間実行の進捗はプロセス名の一致でなく、ログと成果物の鮮度で判定する（ラッパーのシェルが検索に一致し、中止した実行を取り違える） | `catalog/.apm/skills/mutation-testing-audit/SKILL.md` | 次の長時間実行で、進捗報告がログの最終更新や成果物の有無を根拠にしている | 未計測 | |
 | 2026-11-26 | 正規表現・パース系の等価判定は目視で決めず、原コードと変異コードを 100 件超のコーパスで差分比較して識別入力を探す | `catalog/.apm/skills/mutation-testing-audit/SKILL.md` | 次の分類で、等価疑いの regex 変異にコーパス比較の結果（識別入力の有無）が brief に付く | 未計測 | |
 | 2026-11-26 | refactoring は対象モジュールのテスト品質を mutation audit で事前確認し、本物の穴があればコードを動かす前に敵対的テストを書く | `catalog/.apm/skills/refactoring/SKILL.md` | 次の refactoring で、対象に純ロジック＋単体テストがあるとき計画に mutation audit の結果（または not run の明記）が入る | 未計測 | |
+| 2026-12-31 | yomiyasu の検査スクリプトは `~/.t3/worktrees/` 配下のファイルを読まないので標準入力で渡す | `catalog/.apm/instructions/ai-collaboration.instructions.md` | 次に T3 worktree で yomiyasu を使うとき、ファイル経路の拒否を踏まず標準入力で実行する | 未計測 | |
+| 2026-12-31 | 常設承認がある環境では、ブランチ片付けの計画ごとの y/n を省く | `catalog/.apm/skills/git-branch-cleanup/SKILL.md` | 次の片付けで、常設承認があれば計画を示してそのまま進み、削除前の再検証は行う | 未計測 | |
+| 2026-12-31 | worktree の削除とブランチ削除が拒否される条件と対処 | `catalog/.apm/skills/git-worktree/SKILL.md` | 次に削除が拒否されたとき、未確認の `--force` を使わず条件に合う対処を選ぶ | 未計測 | |
+| 2026-12-31 | `t3_background_wait` は `taskIds` を配列で渡す | `catalog/.apm/skills/t3-stack/SKILL.md` | 次のセッション群で `taskId` を渡した引数エラーが出ない | 未計測 | |
