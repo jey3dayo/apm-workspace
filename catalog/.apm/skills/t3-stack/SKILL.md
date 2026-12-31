@@ -38,6 +38,7 @@ description: >-
 - 外側との非対称: 外部担当bot は使える操作が異なる（例: Muse は `t3_thread_transfer` 不可 → 原則 `read` → `send` 手動 relay）。内側/外側前提を混同しない
 - 引き継ぎ方針: (1) 同一プロジェクト内の作り直し・分岐・後継は `fork` 既定 (2) `delegate_task` 子へは `task` 文に自己完結記載 (3) 要約資料は履歴圧縮・T3 外受け渡し・人間判断材料のみ (4) 続き作業は同スレッドへ `t3_thread_send`
 - 作り直し（MCP 変更等）: まずセッション入替・開き直しで足りるか確認（外部紐付けがスレッド単位）。作り直すなら `fork` → 新スレッドに同名継承 → 旧を改名し settle → archive → 外部紐付けを 1 件ずつ付け替え確認
+- バックグラウンド待機: `t3_background_wait` は `taskIds`（文字列 ID の配列、1〜20 件、必須）を渡す。`waiting: false` で解除、人間の対応待ちは `needsUserAction: true`。対象は background shell / Monitor（subagent・dev server は対象外）
 
 ## スレッド名
 

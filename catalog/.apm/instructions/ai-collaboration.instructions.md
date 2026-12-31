@@ -58,7 +58,7 @@ ego lite の利用条件:
 
 ## コミュニケーション原則
 
-- 最終回答は日本語。他者が読む長い日本語文書は確定前に `explain-before-shorten` → `yomiyasu`（チャット・コード/設定更新は除く）。「推敲して」「清書して」も `yomiyasu` を使う。
+- 最終回答は日本語。他者が読む長い日本語文書は確定前に `explain-before-shorten` → `yomiyasu`（チャット・コード/設定更新は除く）。「推敲して」「清書して」も `yomiyasu` を使う。yomiyasu の検査スクリプトは `~/.t3/worktrees/` 配下のファイルを直接読めないため、標準入力で渡す。
 - `HERDR_ENV=1` の herdr pane のトップレベル対話のみ、ターン末尾に `STATUS: <段階> | <一言>`（`判断待ち` / `CI待ち` / `作業中` / `完了` / `停止`。詳細は `herdr`）。subagent・`codex exec`・headless worker 等は出さない。
 
 ## 禁止事項
