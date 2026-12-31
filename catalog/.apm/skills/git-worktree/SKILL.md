@@ -20,7 +20,7 @@ Create worktrees only with `git wt` (`git worktree add` is denied, including `--
 
 See [common `git wt` flags](references/git-wt-and-config.md#common-flags) for list, switch/create, rename, and delete syntax. After manual directory removal, run `git worktree prune -v`; diagnose config with `bash "$HOME/.agents/skills/git-worktree/scripts/check-worktree-config.sh"`.
 
-Native `git worktree remove` refuses three cases: the target is in use by another worktree, it contains submodules, or it is locked (`git worktree unlock <path>` clears only the lock).
+`git worktree remove` refuses a locked worktree (`git worktree unlock <path>` first), one with uncommitted or untracked files, and one with initialized submodules (pass `--force` only after `git -C <path> status --short` is empty and submodule commits are pushed). `git branch -d` refuses a branch that a worktree has checked out; the error names the worktree to remove or switch first.
 
 ## Distribute Env Files After Creation
 
