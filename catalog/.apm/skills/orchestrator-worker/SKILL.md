@@ -71,5 +71,5 @@ Platform 別モデル・実行経路とコスト枠・役割と用途別の第�
 - push / PR / deploy 前は repo 定義の full gate（`check` / `test` / `ci` / `verify`）。lefthook 導入 repo は pre-commit / pre-push を full gate とみなし、push 前は `lefthook run pre-push`。省略時は実行した確認と省略理由を報告する
 - 非軽微変更は外部共有前に独立レビューする（指摘対応は最大 3 回）。出荷は `full-stop`（マージ込みは `full-send`）。出荷時は次の手順を優先する
   - 仕上げ前に `polish` へ base-ref・変更ファイル・意図を渡す。コメント削除は親が判断し、書き換え後は gate を再実行する。レビューは `sol-loop`、heavy 変更（大規模・削除含む・配布/権限/認証/セキュリティ境界）は `council`
-  - マージ gate は `t3-stack`「マージとデプロイ」と比べて厳しい方を使う。`leaving-pr-comments` の代替は `gh-address-comments`（取得）と `pr-followup`（返信・resolve）
+  - マージ gate は `t3-stack`「マージとデプロイ」と比べて厳しい方を使う。`t3-stack` の段階化例外（小さい定型変更の verdict 免除）は `t3-stack`「マージとデプロイ」の「ゲートの段階化」に従う。`leaving-pr-comments` の代替は `gh-address-comments`（取得）と `pr-followup`（返信・resolve）
 - 未明示の依存 version / manifest / lockfile 変更は採用しない。並行セッションは編集が重なり得るため、不明なら隔離 worktree に置き、共有ツリーでは他セッション差分を破棄・一括 stage せず明示の完了合図を正とする

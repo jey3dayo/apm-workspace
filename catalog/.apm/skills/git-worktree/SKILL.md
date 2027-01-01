@@ -42,7 +42,7 @@ git -C <main-checkout> rev-parse --abbrev-ref @{upstream}
 git -C <main-checkout> pull --ff-only
 ```
 
-Verify line 1 is the default branch and line 2 is its remote default branch before pulling; otherwise ask before switching. Clean up merged worktrees and branches via `git-branch-cleanup`.
+Verify line 1 is the default branch and line 2 is its remote default branch before pulling; otherwise ask before switching. Clean up merged worktrees and branches via `git-branch-cleanup`. Syncing a worktree that checks out the PR base branch is handled by `pr-followup` §5「マージ後のローカル同期」.
 
 ## References
 

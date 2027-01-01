@@ -40,10 +40,10 @@ tier 表・委譲判定・分割基準・受領後検証は `orchestrator-worker
 
 既定は組み込み subagent（Claude: Agent tool / `SendMessage`、Codex: `spawn_agent`）。並列 Worker を T3 スレッドで立てる場合は `t3-stack` を使う。並列起動・再利用・完了 agent の扱いは `orchestrator-worker` §4 に従う。
 
-- tier は編成時に固定し、実行中に組み替えない（既定 Worker N 枚 + 昇格先 1 枚）:
-  - `luna`×N + `opus`×1（Claude orchestrator + Codex Worker の混成。ユーザーのモデル指定は platform 横断の明示指示にあたる）
+- tier は編成時に固定し、実行中に組み替えない（既定 Worker N 枚 + 昇格先 1 枚）。Codex Worker の既定は定型実装 `astra` / `sol` の `medium`、機械的な適用のみ `luna` の `xhigh`（`orchestrator-worker` `references/MODELS.md`）:
+  - `astra`×N + `opus`×1（Claude orchestrator + Codex Worker の混成。ユーザーのモデル指定は platform 横断の明示指示にあたる）
   - `sonnet`×N + `opus`×1（Claude 完結）
-  - `luna`×N + `sol`×1（Codex 完結）
+  - `astra`×N + `sol`×1（Codex 完結）
 - 昇格先へ回すのは `orchestrator-worker` §4 の昇格条件に該当する行のみ
 
 完了条件: 編成（tier と枚数）を提示した。

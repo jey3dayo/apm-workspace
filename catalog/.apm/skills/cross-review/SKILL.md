@@ -28,7 +28,7 @@ Out of scope: 他人の PR へのレビュー提出・pending review の作成�
 
 - blocking: 意図未達/既存破壊 / データ損失・認可抜け・秘密漏出・本番誤操作 / 検証手段欠如 / 既存規範（AGENTS.md・CLAUDE.md・共通ガイド）への明確な違反
 - non-blocking: 好み・命名・将来拡張・別タスク改善（記録のみ、対応は作者判断）。reviewer が blocking とした項目を下げる場合は根拠を添えて再確認させる
-- PR スレッド: 修正返信済みの bot スレッドのみ作成者が resolve。見送り bot と人間スレッドは返信まで（`pr-followup` §4 準拠）
+- PR スレッドの resolve 規則は `pr-followup` §4 に従う。
 
 ## 秘密情報に関わる変更・決着しない項目
 

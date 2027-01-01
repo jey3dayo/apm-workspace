@@ -1,7 +1,7 @@
 ---
 name: t3-steward
 description: >-
-  T3 Code の常駐 product steward 運営と状況ファイル/台帳を読むときに使う。再開条件、子 thread の依頼/追跡、
+  T3 Code の常駐 product steward 運営と状況ファイル/台帳を読むときに使う。再開条件、子スレッドの依頼/追跡、
   merge/stg 権限、引き継ぎ/交代を扱う。共通基盤は `t3-stack`、委譲判定/tier は `orchestrator-worker`。
 ---
 
@@ -22,7 +22,7 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 台帳は `backlog-sweep` §2 の表に次の 3 列を追加する:
 
 - 子の識別: `threadId`・リンク、worktree path、branch、base full SHA。
-- 報告区分: `dev-progress-report` の5語（判断待ち / CI待ち / 作業中 / 完了 / 停止）。
+- 報告区分: `herdr` の STATUS 5語（判断待ち / CI待ち / 作業中 / 完了 / 停止）。
 - 再開主体・事象: 子の完了通知、`watch_pull_request` の CI 完了、`schedule_task` 心拍、人間の返答など。
 
 ブラウザ検証行の「触るファイル」に仮想ファイル `browser:<product>` を入れ `orchestrator-worker` §3 で排他直列化する（不使用行は並列）。
@@ -45,11 +45,11 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 
 `delegate_task`（`runtimeMode: "auto"` 明示）で起動する。モデル・effort は起動時に引数で指定し、steward は medium、実装子は `orchestrator-worker` の `references/MODELS.md`（Worker 行）の既定で起動する（ここに固定値を写さない）。
 
-> レイヤー区別: ここでの `auto` 明示は steward／MCP 経由の起動の規約。アプリ UI で作成される `full-access` スレッドは別レイヤーで、MCP からは読み取りのみ・操作対象外（新規作成はアプリ UI からのみ）。
+> レイヤー区別: ここでの `auto` 明示は steward／MCP 経由の起動の規約。`full-access` スレッドとの区別は `t3-stack`「権限」節を参照。
 
 - 共有チェックアウトの排他: 同じチェックアウトで子が実装中の間は steward や別タスクがブランチを切り替えない。並列実装は worktree 隔離（起動前にディスク空き容量を確認。`node_modules` や Cargo `target` が大きい）または触るファイルが互いに素な場合のみ同じツリーで行う
 
-依頼文に次を must で入れる:
+依頼文に次を必須で入れる:
 
 - envelope 4 欄: `source_role` / `target_role` / `task_id`（台帳 ID）/ `report_contract`
 - 役割と台帳パス（「steward 配下の子。台帳は `<path>`。`t3-steward` の steward が親」）
@@ -61,15 +61,15 @@ product ごと 1 本の常駐メインセッション運営手順。steward は�
 ## 5. 検証・受け入れ
 
 - ブラウザ検証は `t3-stack` 準拠（steward は触らず Verifier へ切り証拠受領後に settle で枠開放。待機中の子はブラウザを握らずターンを閉じ枠が空いたら同スレッドへ追送）
-- 受け入れ確認環境（localhost / preview / stg、origin 含む）を台帳記載。production は読み取り専用 must
+- 受け入れ確認環境（localhost / preview / stg、origin 含む）を台帳記載。本番は読み取り専用必須
 - 子の `DONE` は未検証扱いとし `orchestrator-worker` §5 で SHA・差分照合。受け入れ完了した子は steward が settle する
 
 ## 6. レビューとマージ
 
-- verdict レビューは `orchestrator-worker` の `codex exec -s read-only` 既定（T3 読み取り専用スレッドは advisory）。小さな指摘は親（steward）が直し、それ以外は `t3_thread_send` で同じ子に差し戻す
-- どちらが修正しても、修正後の `HEAD` で新規 verdict 経路を使って再レビューする。前回の指摘・反論を prompt に記載する
-- マージ権限とレビュー段階化は `t3-stack`「マージとデプロイ」準拠（小さい定型変更の verdict 免除例外を含む）。反映範囲は stg 常設許可・production 都度承認とし台帳冒頭へ明記
-- PR 作成は `file-pr`。`full-send` は verdict gate 衝突のため人間明示時のみ
+- verdict レビューの経路と要件は `t3-stack`「マージとデプロイ」に従う。小さな指摘は親（steward）が直し、それ以外は `t3_thread_send` で同じ子に差し戻す
+- どちらが修正しても、修正後の `HEAD` で再レビューする。前回の指摘・反論を prompt に記載する
+- マージ権限とレビュー段階化は `t3-stack`「マージとデプロイ」準拠（小さい定型変更の verdict 免除例外を含む）。反映範囲は stg 常設許可・本番都度承認とし台帳冒頭へ明記
+- PR 作成は `file-pr`。`full-send` は `t3-stack` の verdict gate と衝突するため人間明示時のみ
 - push は `t3-stack`「マージとデプロイ」の規約どおりシェルの `git push` を使う（内蔵 `pull_request_*` は使わない）
 
 ## 7. 報告

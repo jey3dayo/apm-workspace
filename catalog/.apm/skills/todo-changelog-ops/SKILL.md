@@ -7,7 +7,7 @@ description: >-
 
 # TODO / CHANGELOG Ops
 
-外部トラッカーがない repo 向け。`TODO.md` は未完了、`CHANGELOG.md` は完了済みを記録する。
+外部トラッカーがないリポジトリ向け。`TODO.md` は未完了、`CHANGELOG.md` は完了済みを記録する。
 
 ## 置き場の振り分け
 
@@ -53,7 +53,7 @@ description: >-
 
 ### 完了して CHANGELOG へ移す
 
-管理元（`todo.txt` / `TODO.md` / Issue / PR）を問わず、実装が landed したら 1 エントリ書く（着手中・検証待ちは残す）。
+管理元（`todo.txt` / `TODO.md` / Issue / PR）を問わず、実装が完了したら 1 エントリ書く（着手中・検証待ちは残す）。
 
 1. 元の置き場を閉じる（`TODO.md` は削除〔親へ寄せるなら検証観点を移してから削除〕、`todo.txt` は `done` → `archive`、Issue はクローズ、PR は merge で完了）
 2. モードに従って 1 エントリ追加（Issue / PR 起点は `#12` 番号を添える）
