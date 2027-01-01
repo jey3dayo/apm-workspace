@@ -8,9 +8,10 @@
 
 ## Public Tasks (`mise tasks`)
 
-- **`mise run check`**: sole read-only validation gate (`format:check`, `lint:yaml`, `lint:actions`, `actions-lock:verify`, `lint:frontmatter`, `lint:catalog-leaks`, `validate:workspace`, `validate:catalog`, `test:sh`).
+- **`mise run check`**: the sole read-only validation gate. Its composition is defined by [`[tasks.check]`](../mise.toml); see the hidden task **check components** below for component responsibilities.
 - **`mise run format`**: formats Markdown (incl. bold-heading normalization), TOML, and YAML.
-- **`mise run --skip-tools native:distribute`** fast-forwards the authoring checkout, runs `native:sync`, and reports the rollout checks and counts. `native:sync` also runs directly from an updated checkout.
+- **`mise run --skip-tools native:distribute`** requires a clean primary checkout on `main`, fast-forwards it from `origin/main`, then runs `native:sync` to overwrite managed HOME targets. `--rehearse-only` still fast-forwards `main` but skips HOME migration. See the [native distribution runbook](native-distribution.md#実-home-を切り替える手順).
+- **`mise run --skip-tools native:sync`** performs a one-way sync from the pushed `main` commit to managed HOME targets, with backup, rehearsal, and post-distribution verification; it does not update `main`. See the [native distribution runbook](native-distribution.md#実-home-を切り替える手順).
 - **`mise run upgrade:deps`**: lists dependency holds and regenerates `apm.lock.yaml` via `apm lock` (`-- --dry-run` previews).
 
 ## Catalog validation and distribution
@@ -29,5 +30,5 @@
   - `lint:frontmatter` (catalog + optional/manual lanes), `lint:catalog-leaks` (repo-specific leaks & unresolved agent refs in catalog).
   - `validate:workspace` (checkout scaffold, dependency holds, SHA pins vs. `apm.lock.yaml`), `validate:catalog` (catalog layout & required assets).
   - `test:sh` (full Bats suite; `APM_TEST_PARALLEL=0` forces serial execution as in CI).
-- **Diagnostics & host setup**: `doctor` (workspace + intake diagnostics), `bootstrap` / `setup:mcp:host` (reconciles host-local MCP entries), `setup:rex:host` (one-time manual host setup).
+- **Diagnostics & host setup**: `doctor` (`hide = true`) provides read-only diagnostics of the environment, dependencies, settings, distribution targets, and intake; it performs no automatic repair. This is read-only for an existing checkout: `ensure_workspace_repo` clones when the workspace directory is missing or empty. `bootstrap` / `setup:mcp:host` reconciles host-local MCP entries; `setup:rex:host` is one-time manual host setup.
 - **Opt-in semantic lint** (not in `check` or CI): `jev:dry-run` (plans/prices without API key), `jev:check` (sends code to TypeSafe API; needs `TYPESAFE_API_KEY`).
