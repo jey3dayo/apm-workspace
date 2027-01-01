@@ -23,6 +23,15 @@ Classify first and answer for that mode only:
 - Keep routine aggregates (`update`, `check`, `ci`) non-destructive; name reset/clean/prune/deploy/restore tasks explicitly.
 - Order sections `[settings]`, `[env]`, `[tools]`, `[tasks]` (commands, aggregates, meta-tasks). Use lowercase-kebab-case and describe every task.
 
+## Task Naming and Responsibilities
+
+- `check` is the standard read-only verification gate and is reproducible locally.
+- `ci` reuses `check` and adds only CI-specific verification; omit it when there is no difference.
+- `format` writes formatting; its check-only task is `format:check`.
+- `doctor` provides read-only diagnostics of the environment, dependencies, and settings; it does not auto-repair.
+- `<target>:sync` applies state to an explicitly named target. State the sync direction and side effects in the task `description`.
+- Apply this convention gradually to new or changed tasks and keep existing callers compatible; no bulk rename is required.
+
 ## Tool Pinning & Bootstrap
 
 - Declare only task/setup CLIs in `[tools]` as `"npm:<pkg>"` / `"pipx:<pkg>"`; never use `npm install -g` or `pip install --user`. Pin concrete repo versions.
