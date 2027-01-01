@@ -5,8 +5,8 @@ description: Cua Driver で承認カード以外の macOS GUI を操作すると
 
 # Cua Driver デスクトップ操作
 
-一般操作も [承認セッションの分離](../cua-driver-approval/SKILL.md#承認セッションの分離) に従い、同一デスクトップは同時操作させない。承認カードは専用セッションに任せる。同じデスクトップを引き継ぐ場合、承認要求の前に一般操作を終え、作業側 MCP を停止する。
-作業側に自己承認ツールを渡さない。manifest から自分の承認カードを操作するウィンドウを除外し、分離できなければ MCP を有効化しない。manifest 外の Computer Use 等も自己承認を防げなければ渡さない。
+承認カードは専用セッションに任せ、承認セッションの分離と自己承認の防止は [承認セッションの分離](../cua-driver-approval/SKILL.md#承認セッションの分離) に従う。同じデスクトップを引き継ぐ場合、承認要求の前に一般操作を終え、作業側 MCP を停止する。
+manifest から自分の承認カードを操作するウィンドウを除外し、分離できなければ MCP を有効化しない。manifest 外の Computer Use 等も自己承認を防げなければ渡さない。
 
 一般 GUI 操作には、`cua-driver skills install` で導入済みの公式パック `cua-driver` を使う。共通の操作手順は公式の `SKILL.md` と `MACOS.md` を参照する。
 対象の制限と AX 観測の基本は承認スキルの [bounded manifest](../cua-driver-approval/SKILL.md#bounded-manifest) と [AX 観測](../cua-driver-approval/SKILL.md#ax-観測) を参照する。
@@ -27,7 +27,7 @@ Java 製アプリのモーダルでは背面クリックも背面キー入力も
 
 ## クリックは1回だけ
 
-一般 GUI 操作用の `cua-driver mcp` はグローバルに登録せず、作業中だけ1プロセスを維持する。`get_window_state` と `click` は同一セッションで行い、作業終了時にプロセスを停止する。
+一般 GUI 操作用の `cua-driver mcp` は [承認セッションの分離](../cua-driver-approval/SKILL.md#承認セッションの分離) に従いグローバル登録しない。作業中だけ1プロセスを維持し、`get_window_state` と `click` は同一セッションで行い、作業終了時にプロセスを停止する。
 撮影は既定で禁止し、`include_screenshot: false` と `tree_format: "elements"` を指定して AX 要素の `frame` を確認する。対象を一意に特定できなければ止める。
 対象が `element_token` で操作できる場合は公式手順に従い、撮影せずにクリックする。
 

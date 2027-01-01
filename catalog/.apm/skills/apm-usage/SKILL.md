@@ -18,11 +18,12 @@ For checkout, worktrees, `~/.apm`, and validation, follow the authoring [AGENTS.
 - `catalog/.apm/skills/**`: global personal skills; use `writing-for-agents` for new/migrated skills.
 - `catalog/.apm/instructions/*`, `catalog/claude/rules/model-policy.md`: shared instructions and manual Claude rule.
 - `catalog/.apm/agents/`, `catalog/agents/<target>/.apm/agents/`: shared/target agents; production, approval, rejection agents omit `model:` per `orchestrator-worker`.
+- `catalog/codex/agents/`: Codex native TOML agents copied to `~/.codex/agents/` by `sync:codex-agents`; `catalog/claude-skills/.apm/skills/**`: Claude-only skills.
 - `optional-skills/<id>/**`: independently installable repo skills; no collection manifest and never add to root `apm.yml`.
 - `manual-skills/.apm/skills/` + `upstreams/`: globally distributed copies with recorded provenance that cannot be installed directly from upstream as APM dependencies.
 - Root `apm.yml` + `apm.lock.yaml`: external global dependencies (see [Fast Paths](#fast-paths) 5–7 and 9).
-- `README.md`, `docs/`: workspace prose; restage catalog only when `catalog/` changed.
-- `apm_modules/`, `~/.claude/`, `~/.codex/`, `~/.agents/skills/`: cache/delivery; never hand-edit.
+- `README.md`, `docs/`: workspace prose; not distributed.
+- `apm_modules/`, `~/.claude/`, `~/.codex/`, `~/.agents/skills/`, `~/.cursor/`, `~/.gemini/config/`: cache/delivery; never hand-edit.
 
 ## MCP Ownership Gate
 

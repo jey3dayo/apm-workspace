@@ -38,7 +38,7 @@ issue / PR は本文が正本。前提修正・範囲変更・追加事実はコ
 
 ### Greptile の再採点
 
-Greptile が入っている repo だけで行う。サマリコメントに `greptile_confidence_score` マーカーがなければ何もしない。
+Greptile が入っているリポジトリだけで行う。サマリコメントに `greptile_confidence_score` マーカーがなければ何もしない。
 
 1. §1〜§4 の対応後に、サマリコメントの Confidence Score を読む。5/5 なら何もしない。
 2. 5/5 未満なら、まずそのレビューの指摘に対応する（修正、または理由を付けた返信）。
@@ -55,7 +55,7 @@ Greptile が入っている repo だけで行う。サマリコメントに `gre
 
 ### マージ後のローカル同期
 
-`gh pr merge` の後に実行する。マージ担当者は GitHub 上のマージ完了（auto-merge や merge queue の待ちは未完了。完了を確認できなければ見送って報告）を確認し、PR の base リポジトリを指す remote（通常 `origin`）を `git fetch <remote> <base>` してから、`git worktree list` でマージ先ブランチを checkout している worktree を確認する。その worktree の追跡ファイルに未コミット変更・ローカル独自コミットがなく、他の作業が使用中でなく、更新対象と衝突する未追跡ファイルがなく、`<remote>/<base>` に対して遅れのみなら `git -C <worktree> merge --ff-only <remote>/<base>` で追従する。該当 worktree がなければ見送る。ブランチ切り替え・変更の退避や破棄はしない。同期結果または見送り理由を報告する。
+`gh pr merge` の後に実行する。マージ担当者は GitHub 上のマージ完了（auto-merge や merge queue の待ちは未完了。完了を確認できなければ見送って報告）を確認し、PR の base リポジトリを指す remote（通常 `origin`）を `git fetch <remote> <base>` してから、`git worktree list` でマージ先ブランチを checkout している worktree を確認する。その worktree の追跡ファイルに未コミット変更・ローカル独自コミットがなく、他の作業が使用中でなく、更新対象と衝突する未追跡ファイルがなく、`<remote>/<base>` に対して遅れのみなら `git -C <worktree> merge --ff-only <remote>/<base>` で追従する。該当 worktree がなければ見送る。ブランチ切り替え・変更の退避や破棄はしない。同期結果または見送り理由を報告する。main checkout の既定ブランチ同期は `git-worktree`「After the PR Merges」に従う。
 
 ## 6. ready
 
