@@ -81,7 +81,7 @@ root_lines() {
 has_marker() {
   local first
   first="$(root_lines "$1" | LC_ALL=C sed -n '/[^[:space:]]/{p;q;}')"
-  [ "${first#"$GENERATED_ROOT_MARKER"}" != "$first" ]
+  [ "${first#"$APM_GENERATED_ROOT_MARKER"}" != "$first" ]
 }
 
 # apm_cli/compilation/build_id.py: the 12-hex Build ID is the sha256 of the file without that line, lines joined by

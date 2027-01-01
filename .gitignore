@@ -37,8 +37,6 @@ apm_modules/
 # apm >= 0.31 cross-process lifecycle lock (filelock); runtime state
 /.apm-lifecycle.lock
 
-/.catalog-build/
-
 # Python bytecode left by tests that import catalog scripts
 __pycache__/
 *.pyc

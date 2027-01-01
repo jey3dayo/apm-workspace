@@ -18,9 +18,7 @@ description = "Check bold heading rewrites inside catalog skill and shared guida
 hide = true
 run = "bash ./scripts/format-bold-headings.sh check"
 
-# RUST_LOG=taplo=warn quiets taplo's info logs. POSIX-only on purpose: setting it
-# inside the Windows -Command string depends on which shell mise wraps it in, and
-# that cannot be exercised from a mac/Linux host.
+# RUST_LOG=taplo=warn quiets taplo's info logs.
 ["format:toml"]
 description = "Format TOML files in the authoring checkout"
 hide = true

@@ -4,7 +4,11 @@
 With "pristine <lock> <home> <root>...", prints "<root>/<entry><TAB><digest>" instead for each top-level entry of
 <home>/<root> that holds exactly the files and sha256 the lock records for it (digest: sha256 of those record lines).
 
-Only the top-level dependencies' deployed_file_hashes mappings are read, as YAML structure. Anything unexpected exits
+With "provenance <lock> <path>", prints "<repo_url>|<name>|<resolved_commit>|<virtual_path>" for the single top-level
+dependency whose deployed_files lists <path> or a path under it; prints nothing when none matches and exits non-zero
+when several do.
+
+Only the top-level dependencies are read, as YAML structure. Anything unexpected exits
 non-zero (nothing is printed), so a caller that approves from this output approves nothing from a lock it cannot trust.
 Needs PyYAML; run it with the interpreter apm itself runs on.
 """
