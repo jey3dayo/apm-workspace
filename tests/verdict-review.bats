@@ -38,17 +38,40 @@ EOF
     --prompt-draft "$WORK/draft.md" --manifest "$MANIFEST" --prompt "$PROMPT" --log "$LOG"
   [ "$status" -eq 0 ]
   DIFF_SHA="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["diff_sha256"])' "$MANIFEST")"
+  REPO_REAL="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["repo"])' "$MANIFEST")"
+}
+
+launch_command() {
+  printf 'codex exec --ephemeral --ignore-user-config --ignore-rules --disable hooks --disable plugins --disable apps -c mcp_servers={} -s read-only -m gpt-6.3-astra -c model_reasoning_effort=low -C %s --json -' "$REPO_REAL"
+}
+
+write_header() {
+  printf '# codex --version: codex-cli 0.180.0\n'
+  printf '# command: %s\n' "$(launch_command)"
+  printf '# prompt: %s\n' "$PROMPT"
 }
 
 write_log() {
   local extra="${1:-}"
-  cat >"$LOG" <<EOF
-{"type":"thread.started","thread_id":"t1"}
-{"type":"turn.started"}
-${extra}
-{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: $HEAD_SHA\nDiff-SHA256: $DIFF_SHA\nVERDICT: APPROVE"}}
-{"type":"turn.completed","usage":{}}
-EOF
+  {
+    write_header
+    printf '{"type":"thread.started","thread_id":"t1"}\n'
+    printf '{"type":"turn.started"}\n'
+    [ -z "$extra" ] || printf '%s\n' "$extra"
+    printf '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: %s\\nDiff-SHA256: %s\\nVERDICT: APPROVE"}}\n' "$HEAD_SHA" "$DIFF_SHA"
+    printf '{"type":"turn.completed","usage":{}}\n'
+    printf '# exit status: 0\n'
+  } >"$LOG"
+}
+
+write_log_with_report() {
+  local report="$1"
+  {
+    write_header
+    printf '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"%s"}}\n' "$report"
+    printf '{"type":"turn.completed","usage":{}}\n'
+    printf '# exit status: 0\n'
+  } >"$LOG"
 }
 
 check_review() {
@@ -72,10 +95,11 @@ check_review() {
 }
 
 @test "reports advisory when turn.completed is missing" {
-  cat >"$LOG" <<EOF
-{"type":"thread.started","thread_id":"t1"}
-{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: $HEAD_SHA\nDiff-SHA256: $DIFF_SHA\nVERDICT: APPROVE"}}
-EOF
+  {
+    write_header
+    printf '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: %s\\nDiff-SHA256: %s\\nVERDICT: APPROVE"}}\n' "$HEAD_SHA" "$DIFF_SHA"
+    printf '# exit status: 0\n'
+  } >"$LOG"
   check_review --independent
   [ "$status" -eq 1 ]
   [ "${#lines[@]}" -eq 1 ]
@@ -103,10 +127,7 @@ EOF
 }
 
 @test "reports advisory when the final line is not a VERDICT line" {
-  cat >"$LOG" <<EOF
-{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: $HEAD_SHA\nDiff-SHA256: $DIFF_SHA\nLooks fine."}}
-{"type":"turn.completed","usage":{}}
-EOF
+  write_log_with_report "HEAD: $HEAD_SHA\\nDiff-SHA256: $DIFF_SHA\\nLooks fine."
   check_review --independent
   [ "$status" -eq 1 ]
   [ "${#lines[@]}" -eq 1 ]
@@ -115,10 +136,7 @@ EOF
 }
 
 @test "reports advisory when the report does not echo the fixed HEAD SHA" {
-  cat >"$LOG" <<EOF
-{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: 0000000000000000000000000000000000000000\nDiff-SHA256: $DIFF_SHA\nVERDICT: APPROVE"}}
-{"type":"turn.completed","usage":{}}
-EOF
+  write_log_with_report "HEAD: 0000000000000000000000000000000000000000\\nDiff-SHA256: $DIFF_SHA\\nVERDICT: APPROVE"
   check_review --independent
   [ "$status" -eq 1 ]
   [ "${#lines[@]}" -eq 1 ]
@@ -135,6 +153,66 @@ EOF
   [ "${#lines[@]}" -eq 1 ]
   [[ "$output" == "verdict-review: ADVISORY: "* ]]
   [[ "$output" == *"HEAD changed"* ]]
+}
+
+@test "reports advisory when the log has an unparseable line" {
+  write_log
+  printf '{"type":"item.completed","item":{"type":"mcp_tool_call"\n' >>"$LOG"
+  check_review --independent
+  [ "$status" -eq 1 ]
+  [ "${#lines[@]}" -eq 1 ]
+  [[ "$output" == "verdict-review: ADVISORY: "* ]]
+  [[ "$output" == *"unparseable line"* ]]
+}
+
+@test "reports advisory when the exit status record is missing" {
+  {
+    write_header
+    printf '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: %s\\nDiff-SHA256: %s\\nVERDICT: APPROVE"}}\n' "$HEAD_SHA" "$DIFF_SHA"
+    printf '{"type":"turn.completed","usage":{}}\n'
+  } >"$LOG"
+  check_review --independent
+  [ "$status" -eq 1 ]
+  [ "${#lines[@]}" -eq 1 ]
+  [[ "$output" == "verdict-review: ADVISORY: "* ]]
+  [[ "$output" == *"exit status record is missing"* ]]
+}
+
+@test "reports advisory when the launch boundary record is missing" {
+  {
+    printf '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: %s\\nDiff-SHA256: %s\\nVERDICT: APPROVE"}}\n' "$HEAD_SHA" "$DIFF_SHA"
+    printf '{"type":"turn.completed","usage":{}}\n'
+    printf '# exit status: 0\n'
+  } >"$LOG"
+  check_review --independent
+  [ "$status" -eq 1 ]
+  [ "${#lines[@]}" -eq 1 ]
+  [[ "$output" == "verdict-review: ADVISORY: "* ]]
+  [[ "$output" == *"launch version record is missing"* ]]
+  [[ "$output" == *"launch command record is missing"* ]]
+}
+
+@test "reports advisory when the launch command lacks a required flag" {
+  {
+    printf '# codex --version: codex-cli 0.180.0\n'
+    printf '# command: codex exec --ephemeral --ignore-user-config --disable hooks --disable plugins --disable apps -c mcp_servers={} -s read-only -m gpt-6.3-astra -c model_reasoning_effort=low -C %s --json -\n' "$REPO_REAL"
+    printf '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: %s\\nDiff-SHA256: %s\\nVERDICT: APPROVE"}}\n' "$HEAD_SHA" "$DIFF_SHA"
+    printf '{"type":"turn.completed","usage":{}}\n'
+    printf '# exit status: 0\n'
+  } >"$LOG"
+  check_review --independent
+  [ "$status" -eq 1 ]
+  [ "${#lines[@]}" -eq 1 ]
+  [[ "$output" == "verdict-review: ADVISORY: "* ]]
+  [[ "$output" == *"--ignore-rules"* ]]
+}
+
+@test "reports advisory when independence is undeclared even if the manifest is unreadable" {
+  run python3 "$SCRIPT" check --manifest "$WORK/missing.json" --log "$LOG"
+  [ "$status" -eq 1 ]
+  [ "${#lines[@]}" -eq 1 ]
+  [[ "$output" == "verdict-review: ADVISORY: "* ]]
+  [[ "$output" == *"--independent"* ]]
 }
 
 @test "rejects when the manifest cannot be read" {

@@ -19,9 +19,25 @@ DEFAULT_EFFORT = "low"
 DEFAULT_DIFF_PATH = "tmp/review/verdict-review.diff"
 PLACEHOLDERS = ("HEAD_SHA", "BASE_SHA", "DIFF_PATH", "DIFF_SHA256")
 VERDICT_LINE = re.compile(r"^VERDICT: (APPROVE|REQUEST_CHANGES)$")
-EXIT_STATUS_LINE = re.compile(r"^# exit status: (\d+)$")
 CHILD_AGENT_COMMAND = re.compile(r"\bspawn_agent\b")
 FORBIDDEN_ITEM_TYPES = {"mcp_tool_call", "collab_tool_call"}
+HEADER_FIELDS = {
+    "# codex --version: ": "version",
+    "# command: ": "command",
+    "# prompt: ": "prompt",
+    "# exit status: ": "exit_status",
+}
+REQUIRED_FLAG_GROUPS = (
+    ("--ephemeral",),
+    ("--ignore-user-config",),
+    ("--ignore-rules",),
+    ("--disable", "hooks"),
+    ("--disable", "plugins"),
+    ("--disable", "apps"),
+    ("-c", "mcp_servers={}"),
+    ("-s", "read-only"),
+    ("--json",),
+)
 MODELS = Path(__file__).resolve().parent.parent / "references" / "MODELS.md"
 
 
@@ -260,16 +276,31 @@ def check_repo(manifest: dict) -> list[str]:
     return reasons
 
 
-def load_events(text: str) -> list[dict]:
-    events: list[dict] = []
+def header_values(text: str) -> dict[str, str]:
+    values: dict[str, str] = {}
     for line in text.splitlines():
+        for prefix, field in HEADER_FIELDS.items():
+            if line.startswith(prefix):
+                values[field] = line[len(prefix):]
+    return values
+
+
+def load_events(text: str) -> tuple[list[dict], int]:
+    events: list[dict] = []
+    unparseable = 0
+    for line in text.splitlines():
+        if not line.strip() or line.startswith(tuple(HEADER_FIELDS)):
+            continue
         try:
             value = json.loads(line)
         except json.JSONDecodeError:
+            unparseable += 1
             continue
         if isinstance(value, dict):
             events.append(value)
-    return events
+        else:
+            unparseable += 1
+    return events, unparseable
 
 
 def item_of(event: dict) -> dict:
@@ -277,12 +308,56 @@ def item_of(event: dict) -> dict:
     return item if isinstance(item, dict) else {}
 
 
+def contains_sequence(tokens: list[str], sequence: tuple[str, ...]) -> bool:
+    width = len(sequence)
+    return any(tuple(tokens[index:index + width]) == sequence for index in range(len(tokens) - width + 1))
+
+
+def has_option(tokens: list[str], option: str, accept) -> bool:
+    return any(
+        tokens[index] == option and index + 1 < len(tokens) and accept(tokens[index + 1])
+        for index in range(len(tokens))
+    )
+
+
+def check_boundary(header: dict[str, str], manifest: dict) -> list[str]:
+    reasons: list[str] = []
+    version = header.get("version")
+    if version is None:
+        reasons.append("launch version record is missing")
+    elif version != EXPECTED_CODEX_VERSION:
+        reasons.append(f"launch version {version!r} does not match expected {EXPECTED_CODEX_VERSION!r}")
+    command = header.get("command")
+    if command is None:
+        reasons.append("launch command record is missing")
+        return reasons
+    tokens = command.split()
+    missing = [" ".join(group) for group in REQUIRED_FLAG_GROUPS if not contains_sequence(tokens, group)]
+    if not has_option(tokens, "-m", lambda value: bool(value) and not value.startswith("-")):
+        missing.append("-m <model>")
+    if not any(token.startswith("model_reasoning_effort=") for token in tokens):
+        missing.append("-c model_reasoning_effort=<effort>")
+    if not has_option(tokens, "-C", lambda value: value == manifest["repo"]):
+        missing.append(f"-C {manifest['repo']}")
+    if not tokens or tokens[-1] != "-":
+        missing.append("-")
+    if missing:
+        reasons.append(f"launch command is missing required flags: {', '.join(missing)}")
+    return reasons
+
+
 def check_log(text: str, manifest: dict) -> list[str]:
     reasons: list[str] = []
-    exit_codes = [match.group(1) for match in map(EXIT_STATUS_LINE.match, text.splitlines()) if match]
-    if exit_codes and exit_codes[-1] != "0":
-        reasons.append(f"codex exec exit status is {exit_codes[-1]}")
-    events = load_events(text)
+    header = header_values(text)
+    reasons += check_boundary(header, manifest)
+    exit_status = header.get("exit_status")
+    if exit_status is None:
+        reasons.append("exit status record is missing")
+    elif exit_status != "0":
+        reasons.append(f"codex exec exit status is {exit_status}")
+    events, unparseable = load_events(text)
+    if unparseable:
+        reasons.append(f"log has {unparseable} unparseable line(s)")
     if not events:
         reasons.append("log has no JSON events")
         return reasons
@@ -318,6 +393,9 @@ def check_log(text: str, manifest: dict) -> list[str]:
 
 
 def check_review(args: argparse.Namespace) -> int:
+    if not args.independent:
+        print("verdict-review: ADVISORY: independence is not declared (--independent)")
+        return 1
     try:
         manifest = load_manifest(args.manifest)
         log_path = Path(args.log) if args.log else Path(manifest["log_path"])
@@ -326,8 +404,6 @@ def check_review(args: argparse.Namespace) -> int:
         print(f"verdict-review: REJECT: {error}")
         return 1
     reasons = check_repo(manifest) + check_log(log_text, manifest)
-    if not args.independent:
-        reasons.append("independence is not declared (--independent)")
     if reasons:
         print(f"verdict-review: ADVISORY: {'; '.join(reasons)}")
         return 1
