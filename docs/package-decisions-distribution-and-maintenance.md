@@ -537,3 +537,9 @@ ibelick/ui-skills:
 
 - APM CLI を 1.0.0 に更新し、直接依存する外部スキルを各 upstream の既定ブランチ HEAD に揃えて lock を再生成した。変更しない pin はそのまま残す。
 - Windows の使い捨て HOME で APM 1.0.0 を使い、`browser-harness` を含む user-scope install が成功した。実 HOME への配布とブラウザ操作は未検証。
+
+## 2026-12-31 emilkowalski/skills の marketplace plugin 形式には追随しない
+
+- 上流が marketplace plugin 形式（package 名 emil、全スキル入り）へ移行したが、追随しない。現行は subdirectory pin（animation-performance / break-ui / emil-design-eng / find-animation-opportunities / improve-animations の5スキル、82d613b）で消費を継続できており、実害はない
+- plugin 形式で消費分だけを選べるかは未検証で、全スキル入りは過剰
+- 再検討は、subset 配布が可能になったこと自体ではなく、具体的な移行メリットが生じた場合に限る
