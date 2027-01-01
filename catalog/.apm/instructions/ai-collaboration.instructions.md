@@ -34,6 +34,11 @@ permission / PreToolUse hook に拒否されたコマンドは同一・類似（
 - 追跡済み `.env.example` 等を除く秘密を含み得る `.env*` は読まない（Read / `cat` / `sed` / `grep` / `head` / `tail` も禁止）。キー名はユーザーに聞く。例外は `dotenvx` 診断・鍵ローテーション、`atomic-commit` secret 検査等、値を出さないスキル手順のみ。
 - 環境変数の未反映・上書きを判断する前に、値を出さず解決後環境と注入元（`mise` の `env_file`、`.env.local` の shadowing を含む）を確認する。`witr --env` / `--verbose` の出力は外部共有前に秘密情報を除く。
 
+## Windows での検索と読み取り
+
+- Windows ネイティブ環境で fastsh MCP が利用できる場合は、短い検索・読み取りに fastsh の `run`、互いに独立した複数の検索・読み取りに `run_batch` を優先する。
+- ビルド・テスト・長時間処理・PowerShell 固有の操作には通常のシェルを使う。WSL・macOS や fastsh MCP が利用できないセッションでは、各環境の既定の実行手段を使う。
+
 ## ブラウザ操作の選択
 
 優先順位はスキルの description より本節を優先。手順は各スキルに従う。
