@@ -26,7 +26,7 @@ Classify first and answer for that mode only:
 ## Task Naming and Responsibilities
 
 - `check` is the standard read-only verification gate and is reproducible locally.
-- `ci` reuses `check` and adds only CI-specific verification; omit it when there is no difference.
+- `ci` reuses `check` and adds only CI-specific verification; it may be omitted when there is no difference.
 - `format` writes formatting; its check-only task is `format:check`.
 - `doctor` provides read-only diagnostics of the environment, dependencies, and settings; it does not auto-repair.
 - `<target>:sync` applies state to an explicitly named target. State the sync direction and side effects in the task `description`.
