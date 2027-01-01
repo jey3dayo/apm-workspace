@@ -38,6 +38,6 @@
 See the [task naming and responsibilities convention](../catalog/.apm/skills/mise/SKILL.md#task-naming-and-responsibilities) for the rule; it is not repeated here.
 
 - `check`, `format`, `format:check`, and `doctor` follow the convention; `format:check` is a hidden task.
-- `native:sync` matches `<target>:sync`. `native:distribute` does not, but its name stays for existing caller compatibility. Both descriptions state the sync direction and side effects.
+- Neither `native:sync` nor `native:distribute` fits `<target>:sync`: `native` names the mechanism, not the target (this HOME). Both names stay for existing caller compatibility, and both descriptions state the sync direction and side effects.
 - `sync:claude-profile-skills` uses `sync:<target>` order, but its description states the direction and effect, so its name stays.
 - There is no `ci` task. CI (`.github/workflows/ci.yml`) runs `actions-lock:upstream` after `check`, so a CI-specific difference exists. It is recorded for gradual adoption; no `ci` task is added now.
