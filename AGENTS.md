@@ -5,9 +5,8 @@ Authoring source: `~/src/github.com/jey3dayo/apm-workspace`. Find owners in [apm
 ## Authoring Checkout and Worktrees
 
 - Keep primary checkout on `main`; use linked worktrees for feature branches.
-- Weekly/manual external-pin bumps: respect `docs/dependency-holds.txt`; update `apm.yml` and regenerate `apm.lock.yaml` via `mise run upgrade:deps` in primary, and commit directly to `main` after `mise run check` passes. Additions, removals, and hold releases go through a PR and are recorded in `docs/package-decisions.md`.
-- `mise.toml` tool pins: bump with `mise outdated --bump` / `mise upgrade --bump` (always excluding `pipx:apm-cli`) and commit separately to `main`.
-- Workflow action pins: update `.github/workflows/actions.lock` (verified by `actions-lock:verify` in check and `actions-lock:upstream` in CI).
+- Weekly/manual external-pin bumps: respect `docs/dependency-holds.txt`; update `apm.yml` and regenerate `apm.lock.yaml` via `mise run upgrade:deps` in primary; commit directly to `main` after `mise run check`. Additions, removals, and hold releases go through a PR recorded in `docs/package-decisions.md`.
+- `mise.toml` tool pins and `.github/workflows/actions.lock` action pins: bump separately to `main` (always excluding `pipx:apm-cli`); details in [apm-task-coverage](docs/apm-task-coverage.md).
 - After merges and pin bumps, use the primary checkout's [distribution runbook](docs/native-distribution.md) to fast-forward `main` and distribute; use it for rollback too.
 - Regenerate generated/delivered copies; never edit them. On native HOME, preserve `~/.apm` consumer state except when placing private skills in `~/.apm/skills/`.
 - Full validation: `mise run check`; read-only diagnostics: `mise run doctor`. Supported skill-only/docs-only changes: `apm-deploy-verify --light` with changed skill IDs or Markdown paths; after distribution, re-run it with the changed skill IDs to compare deployed files.

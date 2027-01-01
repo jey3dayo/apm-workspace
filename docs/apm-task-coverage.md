@@ -14,6 +14,11 @@
 - **`mise run --skip-tools native:sync`** performs a one-way sync from the pushed `main` commit to managed HOME targets, with backup, rehearsal, and post-distribution verification; it does not update `main`. See the [native distribution runbook](native-distribution.md#実-home-を切り替える手順).
 - **`mise run upgrade:deps`**: lists dependency holds and regenerates `apm.lock.yaml` via `apm lock` (`-- --dry-run` previews).
 
+## Pin Bumps
+
+- `mise.toml` tool pins: bump with `mise outdated --bump` / `mise upgrade --bump`, always excluding `pipx:apm-cli`; commit separately to `main`.
+- `.github/workflows/actions.lock`: update the lock file; `actions-lock:verify` (in `check`) and `actions-lock:upstream` (CI) verify it.
+
 ## Catalog validation and distribution
 
 [`validate:catalog`](../scripts/lib/catalog-validation.sh) checks paths that serve different purposes:
