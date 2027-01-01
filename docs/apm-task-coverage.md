@@ -32,3 +32,12 @@
   - `test:sh` (full Bats suite; `APM_TEST_PARALLEL=0` forces serial execution as in CI).
 - **Diagnostics & host setup**: `doctor` (`hide = true`) provides read-only diagnostics of the environment, dependencies, settings, distribution targets, and intake; it performs no automatic repair. This is read-only for an existing checkout: `ensure_workspace_repo` clones when the workspace directory is missing or empty. `bootstrap` / `setup:mcp:host` reconciles host-local MCP entries; `setup:rex:host` is one-time manual host setup.
 - **Opt-in semantic lint** (not in `check` or CI): `jev:dry-run` (plans/prices without API key), `jev:check` (sends code to TypeSafe API; needs `TYPESAFE_API_KEY`).
+
+## Naming rule re-measurement
+
+See the [task naming and responsibilities convention](../catalog/.apm/skills/mise/SKILL.md#task-naming-and-responsibilities) for the rule; it is not repeated here.
+
+- `check`, `format`, `format:check`, and `doctor` follow the convention; `format:check` is a hidden task.
+- `native:sync` matches `<target>:sync`. `native:distribute` does not, but its name stays for existing caller compatibility. Both descriptions state the sync direction and side effects.
+- `sync:claude-profile-skills` uses `sync:<target>` order, but its description states the direction and effect, so its name stays.
+- There is no `ci` task. CI (`.github/workflows/ci.yml`) runs `actions-lock:upstream` after `check`, so a CI-specific difference exists. It is recorded for gradual adoption; no `ci` task is added now.

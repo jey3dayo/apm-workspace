@@ -1,9 +1,9 @@
 ["native:sync"]
-description = "Back up, rehearse, migrate and verify pushed main in one command; exact removal/override approvals: -- --help"
+description = "One-way sync from pushed main to this HOME: back up and rehearse before overwriting managed targets, then verify; does not update main; exact removal/override approvals: -- --help"
 run = "bash ./scripts/native.sh sync"
 
 ["native:distribute"]
-description = "Fast-forward clean primary main, then run native sync; supports --rehearse-only"
+description = "Fast-forward clean primary main from origin/main, then run native:sync to overwrite and verify managed HOME targets; --rehearse-only still fast-forwards main but skips HOME migration"
 run = "bash ./scripts/native.sh distribute"
 
 ["sync:claude-profile-skills"]
