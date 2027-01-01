@@ -39,10 +39,12 @@ EOF
   [ "$status" -eq 0 ]
   DIFF_SHA="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["diff_sha256"])' "$MANIFEST")"
   REPO_REAL="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["repo"])' "$MANIFEST")"
+  MODEL="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["model"])' "$MANIFEST")"
+  EFFORT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["effort"])' "$MANIFEST")"
 }
 
 launch_command() {
-  printf 'codex exec --ephemeral --ignore-user-config --ignore-rules --disable hooks --disable plugins --disable apps -c mcp_servers={} -s read-only -m gpt-6.3-astra -c model_reasoning_effort=low -C %s --json -' "$REPO_REAL"
+  printf 'codex exec --ephemeral --ignore-user-config --ignore-rules --disable hooks --disable plugins --disable apps -c mcp_servers={} -s read-only -m %s -c model_reasoning_effort=%s -C %s --json -' "$MODEL" "$EFFORT" "$REPO_REAL"
 }
 
 write_header() {
@@ -195,7 +197,7 @@ check_review() {
 @test "reports advisory when the launch command lacks a required flag" {
   {
     printf '# codex --version: codex-cli 0.180.0\n'
-    printf '# command: codex exec --ephemeral --ignore-user-config --disable hooks --disable plugins --disable apps -c mcp_servers={} -s read-only -m gpt-6.3-astra -c model_reasoning_effort=low -C %s --json -\n' "$REPO_REAL"
+    printf '# command: codex exec --ephemeral --ignore-user-config --disable hooks --disable plugins --disable apps -c mcp_servers={} -s read-only -m %s -c model_reasoning_effort=%s -C %s --json -\n' "$MODEL" "$EFFORT" "$REPO_REAL"
     printf '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: %s\\nDiff-SHA256: %s\\nVERDICT: APPROVE"}}\n' "$HEAD_SHA" "$DIFF_SHA"
     printf '{"type":"turn.completed","usage":{}}\n'
     printf '# exit status: 0\n'
@@ -204,7 +206,46 @@ check_review() {
   [ "$status" -eq 1 ]
   [ "${#lines[@]}" -eq 1 ]
   [[ "$output" == "verdict-review: ADVISORY: "* ]]
-  [[ "$output" == *"--ignore-rules"* ]]
+  [[ "$output" == *"launch command does not match"* ]]
+}
+
+@test "reports advisory when the recorded command replaces codex exec with echo" {
+  {
+    printf '# codex --version: codex-cli 0.180.0\n'
+    printf '# command: %s\n' "$(launch_command | sed 's/^codex exec/echo/')"
+    printf '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: %s\\nDiff-SHA256: %s\\nVERDICT: APPROVE"}}\n' "$HEAD_SHA" "$DIFF_SHA"
+    printf '{"type":"turn.completed","usage":{}}\n'
+    printf '# exit status: 0\n'
+  } >"$LOG"
+  check_review --independent
+  [ "$status" -eq 1 ]
+  [ "${#lines[@]}" -eq 1 ]
+  [[ "$output" == "verdict-review: ADVISORY: "* ]]
+  [[ "$output" == *"launch command does not match"* ]]
+}
+
+@test "reports advisory when the recorded effort value is empty" {
+  {
+    printf '# codex --version: codex-cli 0.180.0\n'
+    printf '# command: %s\n' "$(launch_command | sed "s/model_reasoning_effort=$EFFORT/model_reasoning_effort=/")"
+    printf '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"HEAD: %s\\nDiff-SHA256: %s\\nVERDICT: APPROVE"}}\n' "$HEAD_SHA" "$DIFF_SHA"
+    printf '{"type":"turn.completed","usage":{}}\n'
+    printf '# exit status: 0\n'
+  } >"$LOG"
+  check_review --independent
+  [ "$status" -eq 1 ]
+  [ "${#lines[@]}" -eq 1 ]
+  [[ "$output" == "verdict-review: ADVISORY: "* ]]
+  [[ "$output" == *"launch command does not match"* ]]
+}
+
+@test "reports advisory on a log event with an unexpected JSON shape" {
+  write_log '{"type":[]}'
+  check_review --independent
+  [ "$status" -eq 1 ]
+  [ "${#lines[@]}" -eq 1 ]
+  [[ "$output" == "verdict-review: ADVISORY: "* ]]
+  [[ "$output" == *"unexpected JSON event"* ]]
 }
 
 @test "keeps the check output on one line when git fails with a multi-line error" {

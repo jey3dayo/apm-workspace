@@ -28,17 +28,6 @@ HEADER_FIELDS = {
     "# prompt: ": "prompt",
     "# exit status: ": "exit_status",
 }
-REQUIRED_FLAG_GROUPS = (
-    ("--ephemeral",),
-    ("--ignore-user-config",),
-    ("--ignore-rules",),
-    ("--disable", "hooks"),
-    ("--disable", "plugins"),
-    ("--disable", "apps"),
-    ("-c", "mcp_servers={}"),
-    ("-s", "read-only"),
-    ("--json",),
-)
 MODELS = Path(__file__).resolve().parent.parent / "references" / "MODELS.md"
 
 
@@ -141,6 +130,7 @@ def load_manifest(path: str) -> dict:
     for key in (
         "repo", "base_ref", "base_sha", "head_sha", "diff_path", "diff_sha256",
         "prompt_path", "prompt_sha256", "log_path", "git_status_short", "untracked",
+        "model", "effort",
     ):
         if key not in data:
             raise ValueError(f"manifest is missing {key}: {path}")
@@ -192,6 +182,8 @@ def prepare(args: argparse.Namespace) -> int:
         "log_path": str(Path(args.log).resolve()),
         "git_status_short": status_lines(root),
         "untracked": untracked_lines(root),
+        "model": default_reviewer_model(),
+        "effort": DEFAULT_EFFORT,
     }
     manifest_path = Path(args.manifest).resolve()
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -212,8 +204,8 @@ def run_review(args: argparse.Namespace) -> int:
     enabled = [name for name in DISABLED_FEATURES if flags.get(name) != "false"]
     if enabled:
         raise RuntimeError(f"features are not disabled: {', '.join(enabled)}")
-    model = args.model or default_reviewer_model()
-    effort = args.effort or DEFAULT_EFFORT
+    model = manifest["model"]
+    effort = manifest["effort"]
     command = launch_command(manifest["repo"], model, effort)
     log_path = Path(manifest["log_path"])
     log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -286,9 +278,20 @@ def header_values(text: str) -> dict[str, str]:
     return values
 
 
-def load_events(text: str) -> tuple[list[dict], int]:
+def event_shape_is_valid(event: dict) -> bool:
+    if not isinstance(event.get("type"), str):
+        return False
+    item = event.get("item")
+    if item is not None:
+        if not isinstance(item, dict) or not isinstance(item.get("type"), str):
+            return False
+    return True
+
+
+def load_events(text: str) -> tuple[list[dict], int, int]:
     events: list[dict] = []
     unparseable = 0
+    malformed = 0
     for line in text.splitlines():
         if not line.strip() or line.startswith(tuple(HEADER_FIELDS)):
             continue
@@ -297,28 +300,18 @@ def load_events(text: str) -> tuple[list[dict], int]:
         except json.JSONDecodeError:
             unparseable += 1
             continue
-        if isinstance(value, dict):
-            events.append(value)
-        else:
+        if not isinstance(value, dict):
             unparseable += 1
-    return events, unparseable
+        elif not event_shape_is_valid(value):
+            malformed += 1
+        else:
+            events.append(value)
+    return events, unparseable, malformed
 
 
 def item_of(event: dict) -> dict:
     item = event.get("item")
     return item if isinstance(item, dict) else {}
-
-
-def contains_sequence(tokens: list[str], sequence: tuple[str, ...]) -> bool:
-    width = len(sequence)
-    return any(tuple(tokens[index:index + width]) == sequence for index in range(len(tokens) - width + 1))
-
-
-def has_option(tokens: list[str], option: str, accept) -> bool:
-    return any(
-        tokens[index] == option and index + 1 < len(tokens) and accept(tokens[index + 1])
-        for index in range(len(tokens))
-    )
 
 
 def check_boundary(header: dict[str, str], manifest: dict) -> list[str]:
@@ -332,18 +325,9 @@ def check_boundary(header: dict[str, str], manifest: dict) -> list[str]:
     if command is None:
         reasons.append("launch command record is missing")
         return reasons
-    tokens = command.split()
-    missing = [" ".join(group) for group in REQUIRED_FLAG_GROUPS if not contains_sequence(tokens, group)]
-    if not has_option(tokens, "-m", lambda value: bool(value) and not value.startswith("-")):
-        missing.append("-m <model>")
-    if not any(token.startswith("model_reasoning_effort=") for token in tokens):
-        missing.append("-c model_reasoning_effort=<effort>")
-    if not has_option(tokens, "-C", lambda value: value == manifest["repo"]):
-        missing.append(f"-C {manifest['repo']}")
-    if not tokens or tokens[-1] != "-":
-        missing.append("-")
-    if missing:
-        reasons.append(f"launch command is missing required flags: {', '.join(missing)}")
+    expected = launch_command(manifest["repo"], manifest["model"], manifest["effort"])
+    if command.split() != expected:
+        reasons.append("launch command does not match the expected flags and values")
     return reasons
 
 
@@ -356,9 +340,11 @@ def check_log(text: str, manifest: dict) -> list[str]:
         reasons.append("exit status record is missing")
     elif exit_status != "0":
         reasons.append(f"codex exec exit status is {exit_status}")
-    events, unparseable = load_events(text)
+    events, unparseable, malformed = load_events(text)
     if unparseable:
         reasons.append(f"log has {unparseable} unparseable line(s)")
+    if malformed:
+        reasons.append(f"log has {malformed} unexpected JSON event(s)")
     if not events:
         reasons.append("log has no JSON events")
         return reasons
@@ -402,18 +388,22 @@ def check_review(args: argparse.Namespace) -> int:
         print("verdict-review: ADVISORY: independence is not declared (--independent)")
         return 1
     try:
-        manifest = load_manifest(args.manifest)
-        log_path = Path(args.log) if args.log else Path(manifest["log_path"])
-        log_text = log_path.read_text(encoding="utf-8", errors="replace")
-    except (OSError, ValueError, KeyError) as error:
-        print(f"verdict-review: REJECT: {single_line(str(error))}")
+        try:
+            manifest = load_manifest(args.manifest)
+            log_path = Path(args.log) if args.log else Path(manifest["log_path"])
+            log_text = log_path.read_text(encoding="utf-8", errors="replace")
+        except (OSError, ValueError, KeyError) as error:
+            print(f"verdict-review: REJECT: {single_line(str(error))}")
+            return 1
+        reasons = check_repo(manifest) + check_log(log_text, manifest)
+        if reasons:
+            print(f"verdict-review: ADVISORY: {single_line('; '.join(reasons))}")
+            return 1
+        print("verdict-review: ACCEPT")
+        return 0
+    except Exception as error:
+        print(f"verdict-review: ADVISORY: {single_line(f'{type(error).__name__}: {error}')}")
         return 1
-    reasons = check_repo(manifest) + check_log(log_text, manifest)
-    if reasons:
-        print(f"verdict-review: ADVISORY: {single_line('; '.join(reasons))}")
-        return 1
-    print("verdict-review: ACCEPT")
-    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -432,8 +422,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     run_parser = subparsers.add_parser("run", help="Launch codex exec with the pinned flags.")
     run_parser.add_argument("--manifest", required=True)
-    run_parser.add_argument("--model")
-    run_parser.add_argument("--effort")
     run_parser.set_defaults(handler=run_review)
 
     check_parser = subparsers.add_parser("check", help="Check the acceptance conditions.")
