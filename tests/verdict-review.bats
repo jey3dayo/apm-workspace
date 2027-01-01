@@ -207,6 +207,22 @@ check_review() {
   [[ "$output" == *"--ignore-rules"* ]]
 }
 
+@test "keeps the check output on one line when git fails with a multi-line error" {
+  write_log
+  mkdir "$WORK/bin"
+  cat >"$WORK/bin/git" <<'EOF'
+#!/bin/sh
+printf 'fatal: first line\nfatal: second line\n' >&2
+exit 1
+EOF
+  chmod +x "$WORK/bin/git"
+  run env PATH="$WORK/bin:$PATH" python3 "$SCRIPT" check --manifest "$MANIFEST" --log "$LOG" --independent
+  [ "$status" -eq 1 ]
+  [ "${#lines[@]}" -eq 1 ]
+  [[ "$output" == "verdict-review: ADVISORY: "* ]]
+  [[ "$output" == *"fatal: first line fatal: second line"* ]]
+}
+
 @test "reports advisory when independence is undeclared even if the manifest is unreadable" {
   run python3 "$SCRIPT" check --manifest "$WORK/missing.json" --log "$LOG"
   [ "$status" -eq 1 ]

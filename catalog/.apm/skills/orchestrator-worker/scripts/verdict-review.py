@@ -19,6 +19,7 @@ DEFAULT_EFFORT = "low"
 DEFAULT_DIFF_PATH = "tmp/review/verdict-review.diff"
 PLACEHOLDERS = ("HEAD_SHA", "BASE_SHA", "DIFF_PATH", "DIFF_SHA256")
 VERDICT_LINE = re.compile(r"^VERDICT: (APPROVE|REQUEST_CHANGES)$")
+NEWLINES = re.compile(r"[\r\n]+")
 CHILD_AGENT_COMMAND = re.compile(r"\bspawn_agent\b")
 FORBIDDEN_ITEM_TYPES = {"mcp_tool_call", "collab_tool_call"}
 HEADER_FIELDS = {
@@ -392,6 +393,10 @@ def check_log(text: str, manifest: dict) -> list[str]:
     return reasons
 
 
+def single_line(value: str) -> str:
+    return NEWLINES.sub(" ", value).strip()
+
+
 def check_review(args: argparse.Namespace) -> int:
     if not args.independent:
         print("verdict-review: ADVISORY: independence is not declared (--independent)")
@@ -401,11 +406,11 @@ def check_review(args: argparse.Namespace) -> int:
         log_path = Path(args.log) if args.log else Path(manifest["log_path"])
         log_text = log_path.read_text(encoding="utf-8", errors="replace")
     except (OSError, ValueError, KeyError) as error:
-        print(f"verdict-review: REJECT: {error}")
+        print(f"verdict-review: REJECT: {single_line(str(error))}")
         return 1
     reasons = check_repo(manifest) + check_log(log_text, manifest)
     if reasons:
-        print(f"verdict-review: ADVISORY: {'; '.join(reasons)}")
+        print(f"verdict-review: ADVISORY: {single_line('; '.join(reasons))}")
         return 1
     print("verdict-review: ACCEPT")
     return 0
