@@ -12,6 +12,7 @@
 - **`mise run format`**: formats Markdown (incl. bold-heading normalization), TOML, and YAML.
 - **`mise run --skip-tools native:distribute`** requires a clean primary checkout on `main`, fast-forwards it from `origin/main`, then runs `native:sync` to overwrite managed HOME targets. `--rehearse-only` still fast-forwards `main` but skips HOME migration. See the [native distribution runbook](native-distribution.md#実-home-を切り替える手順).
 - **`mise run --skip-tools native:sync`** performs a one-way sync from the pushed `main` commit to managed HOME targets, with backup, rehearsal, and post-distribution verification; it does not update `main`. See the [native distribution runbook](native-distribution.md#実-home-を切り替える手順).
+- **`mise run sync:claude-profile-skills`**: links deployed Claude skills into existing local Claude profiles (`.claude-*`) without replacing local entries.
 - **`mise run upgrade:deps`**: lists dependency holds and regenerates `apm.lock.yaml` via `apm lock` (`-- --dry-run` previews).
 
 ## Pin Bumps
