@@ -1,5 +1,6 @@
 """Expose APM's deployed skills to Claude profiles on Windows."""
 
+import json
 import os
 import re
 import secrets
@@ -17,7 +18,13 @@ PROFILES = (
 )
 VALID_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 STATE = ".apm-claude-profile-skills-windows"
-MARKER_SUFFIX = ".managed"
+MARKER_SUFFIX = ".owned-v3"
+
+
+def report(message, stream):
+    encoding = stream.encoding or "utf-8"
+    safe = message.encode(encoding, errors="backslashreplace").decode(encoding)
+    print(safe, file=stream)
 
 
 def path_key(path):
@@ -29,12 +36,56 @@ def path_key(path):
     return os.path.normcase(os.path.abspath(value))
 
 
-def marker_matches(marker, source):
-    return (
-        marker.is_file()
-        and not marker.is_symlink()
-        and marker.read_text(encoding="utf-8") == path_key(source)
-    )
+def marker_matches(marker, source, junction=None):
+    if not marker.is_file() or marker.is_symlink():
+        return False
+    try:
+        data = json.loads(marker.read_text(encoding="utf-8"))
+    except (UnicodeError, json.JSONDecodeError):
+        return False
+    if (
+        not isinstance(data, dict)
+        or data.get("source") != path_key(source)
+        or type(data.get("device")) is not int
+        or type(data.get("inode")) is not int
+        or data["inode"] == 0
+    ):
+        return False
+    if junction is None:
+        return True
+    info = os.lstat(junction)
+    return data["device"] == info.st_dev and data["inode"] == info.st_ino
+
+
+def mark_owned(marker, source, junction):
+    info = os.lstat(junction)
+    if (
+        not junction.is_junction()
+        or not info.st_ino
+        or path_key(os.readlink(junction)) != path_key(source)
+    ):
+        raise RuntimeError(f"cannot identify created junction: {junction}")
+    temp = marker.parent / f".marker-{secrets.token_hex(16)}"
+    try:
+        with temp.open("x", encoding="utf-8") as handle:
+            json.dump(
+                {
+                    "source": path_key(source),
+                    "device": info.st_dev,
+                    "inode": info.st_ino,
+                },
+                handle,
+            )
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            os.rename(temp, marker)
+        except FileExistsError:
+            if not marker_matches(marker, source, junction):
+                raise RuntimeError(f"invalid managed marker: {marker}") from None
+    finally:
+        if os.path.lexists(temp):
+            temp.unlink()
 
 
 def prune_stale(target, state, source, eligible):
@@ -44,21 +95,52 @@ def prune_stale(target, state, source, eligible):
             continue
         name = marker.name.removesuffix(MARKER_SUFFIX)
         expected = source / name
-        if not VALID_NAME.fullmatch(name) or name in eligible:
+        if not VALID_NAME.fullmatch(name):
             continue
         if not marker_matches(marker, expected):
             continue
         dest = target / name
+        moved = state / f".prune-{name}"
+        if name in eligible:
+            if os.path.lexists(moved) and not os.path.lexists(dest):
+                if (
+                    moved.is_junction()
+                    and path_key(os.readlink(moved)) == path_key(expected)
+                    and marker_matches(marker, expected, moved)
+                ):
+                    os.rename(moved, dest)
+                else:
+                    report(
+                        f"warning: keeping replaced staged skill {moved}", sys.stderr
+                    )
+            continue
         if not os.path.lexists(dest):
+            if os.path.lexists(moved):
+                if (
+                    not moved.is_junction()
+                    or path_key(os.readlink(moved)) != path_key(expected)
+                    or not marker_matches(marker, expected, moved)
+                ):
+                    report(
+                        f"warning: keeping replaced staged skill {moved}", sys.stderr
+                    )
+                    continue
+                os.rmdir(moved)
+                removed += 1
             marker.unlink()
             continue
-        if not dest.is_junction() or path_key(os.readlink(dest)) != path_key(expected):
-            print(f"warning: keeping replaced skill {dest}", file=sys.stderr)
+        if (
+            not dest.is_junction()
+            or path_key(os.readlink(dest)) != path_key(expected)
+            or not marker_matches(marker, expected, dest)
+        ):
+            report(f"warning: keeping replaced skill {dest}", sys.stderr)
             continue
-        moved = state / f".prune-{secrets.token_hex(16)}"
         os.rename(dest, moved)
-        if not moved.is_junction() or path_key(os.readlink(moved)) != path_key(
-            expected
+        if (
+            not moved.is_junction()
+            or path_key(os.readlink(moved)) != path_key(expected)
+            or not marker_matches(marker, expected, moved)
         ):
             if not os.path.lexists(dest):
                 os.rename(moved, dest)
@@ -92,6 +174,7 @@ def sync(source, profiles):
     ):
         raise RuntimeError(f"no deployed skills found: {source}")
     eligible = {skill.name for skill in skills}
+    invalid = []
     for profile in profiles:
         if not os.path.lexists(profile):
             continue
@@ -111,34 +194,51 @@ def sync(source, profiles):
         created = kept = 0
         for skill in sorted(skills):
             dest = target / skill.name
+            marker = state / f"{skill.name}{MARKER_SUFFIX}"
             if os.path.lexists(dest):
+                if marker_matches(marker, skill) and (
+                    not dest.is_junction()
+                    or path_key(os.readlink(dest)) != path_key(skill)
+                    or not marker_matches(marker, skill, dest)
+                ):
+                    marker.unlink()
                 if not (dest / "SKILL.md").is_file():
-                    raise RuntimeError(f"existing skill is not readable: {dest}")
+                    report(
+                        f"warning: existing skill is not readable: {dest}", sys.stderr
+                    )
+                    invalid.append(str(dest))
+                    continue
                 kept += 1
                 continue
             if any(char in str(dest) + str(skill) for char in '&|<>^%!()"\r\n'):
                 raise RuntimeError(
                     "paths containing cmd metacharacters are unsupported"
                 )
-            marker = state / f"{skill.name}{MARKER_SUFFIX}"
-            try:
-                with marker.open("x", encoding="utf-8") as handle:
-                    handle.write(path_key(skill))
-            except FileExistsError:
+            if os.path.lexists(marker):
                 if not marker_matches(marker, skill):
                     raise RuntimeError(f"invalid managed marker: {marker}")
+                marker.unlink()
             result = subprocess.run(
                 ["cmd.exe", "/d", "/c", "mklink", "/J", str(dest), str(skill)],
                 check=False,
                 stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
             )
             if result.returncode:
+                try:
+                    detail = result.stderr.decode("utf-8")
+                except UnicodeDecodeError:
+                    detail = result.stderr.decode("oem", errors="replace")
                 raise RuntimeError(
-                    f"could not create junction {dest}: mklink exited {result.returncode}"
+                    f"could not create junction {dest}: mklink exited {result.returncode}: {detail.strip()}"
                 )
+            mark_owned(marker, skill, dest)
             created += 1
-        print(f"{target}: created {created}, kept {kept}, removed {removed}")
+        report(
+            f"{target}: created {created}, kept {kept}, removed {removed}", sys.stdout
+        )
+    if invalid:
+        raise RuntimeError(f"existing skills are not readable: {', '.join(invalid)}")
 
 
 def main():
@@ -154,5 +254,5 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, RuntimeError) as error:
-        print(f"error: {error}", file=sys.stderr)
+        report(f"error: {error}", sys.stderr)
         sys.exit(1)

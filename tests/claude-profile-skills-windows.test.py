@@ -1,6 +1,10 @@
+import contextlib
 import importlib.util
+import io
+import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -60,6 +64,24 @@ class WindowsSyncTests(unittest.TestCase):
                 module.sync(source, [profile])
             self.assertTrue((profile / "skills" / "sample").is_dir())
 
+    def test_invalid_local_skill_does_not_block_other_skills_or_profiles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            for name in ("a", "b", "c"):
+                (source / name).mkdir(parents=True)
+                (source / name / "SKILL.md").write_text(name)
+            first, second = root / "first", root / "second"
+            (first / "skills" / "b").mkdir(parents=True)
+            second.mkdir()
+            with self.assertRaises(RuntimeError):
+                module.sync(source, [first, second])
+            for name in ("a", "c"):
+                self.assertTrue((first / "skills" / name).is_junction())
+            for name in ("a", "b", "c"):
+                self.assertTrue((second / "skills" / name).is_junction())
+            self.assertFalse((first / "skills" / "b" / "SKILL.md").exists())
+
     def test_removed_skills_prune_only_managed_junctions(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -104,6 +126,149 @@ class WindowsSyncTests(unittest.TestCase):
             self.assertTrue(dest.is_junction())
             self.assertEqual((dest / "SKILL.md").read_text(), "manual")
 
+    def test_replaced_directory_detaches_old_ownership(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            for name in ("sample", "keep"):
+                (source / name).mkdir(parents=True)
+                (source / name / "SKILL.md").write_text(name)
+            profile.mkdir()
+            module.sync(source, [profile])
+            dest = profile / "skills" / "sample"
+            os.rmdir(dest)
+            dest.mkdir()
+            (dest / "SKILL.md").write_text("local")
+            module.sync(source, [profile])
+            (dest / "SKILL.md").unlink()
+            dest.rmdir()
+            subprocess.run(
+                [
+                    "cmd.exe",
+                    "/d",
+                    "/c",
+                    "mklink",
+                    "/J",
+                    str(dest),
+                    str(source / "sample"),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+            )
+            (source / "sample").rename(root / "moved")
+            module.sync(source, [profile])
+            self.assertTrue(dest.is_junction())
+
+    def test_interrupted_prune_recovers_on_next_sync(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            (source / "sample").mkdir(parents=True)
+            (source / "sample" / "SKILL.md").write_text("source")
+            profile.mkdir()
+            module.sync(source, [profile])
+            (source / "sample").rename(root / "moved")
+            with (
+                mock.patch.object(module.os, "rmdir", side_effect=OSError("busy")),
+                self.assertRaises(OSError),
+            ):
+                module.sync(source, [profile])
+            staged = profile / module.STATE / ".prune-sample"
+            self.assertTrue(staged.is_junction())
+            module.sync(source, [profile])
+            self.assertFalse(os.path.lexists(staged))
+            self.assertEqual((root / "moved" / "SKILL.md").read_text(), "source")
+
+    def test_interrupted_marker_write_never_claims_the_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            (source / "sample").mkdir(parents=True)
+            (source / "sample" / "SKILL.md").write_text("source")
+            profile.mkdir()
+            with (
+                mock.patch.object(module.os, "rename", side_effect=OSError("busy")),
+                self.assertRaises(OSError),
+            ):
+                module.sync(source, [profile])
+            dest = profile / "skills" / "sample"
+            self.assertTrue(dest.is_junction())
+            self.assertFalse((profile / module.STATE / "sample.owned-v3").exists())
+            module.sync(source, [profile])
+            self.assertTrue(dest.is_junction())
+
+    def test_interrupted_prune_restores_link_if_source_returns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            (source / "sample").mkdir(parents=True)
+            (source / "sample" / "SKILL.md").write_text("source")
+            profile.mkdir()
+            module.sync(source, [profile])
+            (source / "sample").rename(root / "moved")
+            with (
+                mock.patch.object(module.os, "rmdir", side_effect=OSError("busy")),
+                self.assertRaises(OSError),
+            ):
+                module.sync(source, [profile])
+            (root / "moved").rename(source / "sample")
+            module.sync(source, [profile])
+            self.assertTrue((profile / "skills" / "sample").is_junction())
+            self.assertFalse(os.path.lexists(profile / module.STATE / ".prune-sample"))
+
+    def test_recreated_junction_to_same_source_is_not_removed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            for name in ("sample", "keep"):
+                (source / name).mkdir(parents=True)
+                (source / name / "SKILL.md").write_text(name)
+            profile.mkdir()
+            module.sync(source, [profile])
+            dest = profile / "skills" / "sample"
+            os.rmdir(dest)
+            subprocess.run(
+                [
+                    "cmd.exe",
+                    "/d",
+                    "/c",
+                    "mklink",
+                    "/J",
+                    str(dest),
+                    str(source / "sample"),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+            )
+            (source / "sample").rename(root / "moved")
+            module.sync(source, [profile])
+            self.assertTrue(dest.is_junction())
+
+    def test_junction_identity_is_stable_across_processes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            (source / "sample").mkdir(parents=True)
+            (source / "sample" / "SKILL.md").write_text("source")
+            profile.mkdir()
+            module.sync(source, [profile])
+            marker = profile / module.STATE / "sample.owned-v3"
+            record = json.loads(marker.read_text(encoding="utf-8"))
+            command = (
+                "import os,sys; s=os.lstat(sys.argv[1]); print(s.st_dev, s.st_ino)"
+            )
+            identity = subprocess.check_output(
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    command,
+                    str(profile / "skills" / "sample"),
+                ],
+                text=True,
+            ).strip()
+            self.assertEqual(identity, f"{record['device']} {record['inode']}")
+
     def test_unicode_paths_work_with_utf8_mode(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "日本語"
@@ -115,6 +280,21 @@ class WindowsSyncTests(unittest.TestCase):
             self.assertEqual(
                 (profile / "skills" / "sample" / "SKILL.md").read_text(), "source"
             )
+
+    def test_unicode_paths_work_with_non_unicode_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "日本語"
+            source, profile = root / "source", root / "profile"
+            (source / "sample").mkdir(parents=True)
+            (source / "sample" / "SKILL.md").write_text("source")
+            profile.mkdir()
+            with (
+                io.TextIOWrapper(io.BytesIO(), encoding="cp1252") as output,
+                contextlib.redirect_stdout(output),
+                contextlib.redirect_stderr(output),
+            ):
+                module.sync(source, [profile])
+            self.assertTrue((profile / "skills" / "sample").is_junction())
 
     def test_manually_created_junction_is_never_adopted(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -153,10 +333,38 @@ class WindowsSyncTests(unittest.TestCase):
             profile.mkdir()
             with mock.patch.object(module.subprocess, "run") as run:
                 run.return_value.returncode = 1
-                with self.assertRaises(RuntimeError):
+                run.return_value.stderr = b"access denied"
+                with self.assertRaisesRegex(RuntimeError, "access denied"):
                     module.sync(source, [profile])
             module.sync(source, [profile])
             self.assertTrue((profile / "skills" / "sample").is_junction())
+
+    def test_failed_creation_does_not_adopt_a_manual_junction(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            for name in ("a", "keep"):
+                (source / name).mkdir(parents=True)
+                (source / name / "SKILL.md").write_text(name)
+            profile.mkdir()
+            with mock.patch.object(module.subprocess, "run") as run:
+                run.return_value.returncode = 1
+                run.return_value.stderr = b"access denied"
+                with self.assertRaises(RuntimeError):
+                    module.sync(source, [profile])
+            (profile / module.STATE / "a.managed").write_text(
+                module.path_key(source / "a"), encoding="utf-8"
+            )
+            manual = profile / "skills" / "a"
+            subprocess.run(
+                ["cmd.exe", "/d", "/c", "mklink", "/J", str(manual), str(source / "a")],
+                check=True,
+                stdout=subprocess.DEVNULL,
+            )
+            module.sync(source, [profile])
+            (source / "a").rename(root / "moved")
+            module.sync(source, [profile])
+            self.assertTrue(manual.is_junction())
 
 
 if __name__ == "__main__":
