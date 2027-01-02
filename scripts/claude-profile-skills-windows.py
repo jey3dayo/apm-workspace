@@ -36,7 +36,7 @@ def path_key(path):
     return os.path.normcase(os.path.abspath(value))
 
 
-def marker_matches(marker, source, junction=None):
+def marker_matches(marker, source, junction=None, info=None):
     if not marker.is_file() or marker.is_symlink():
         return False
     try:
@@ -51,20 +51,14 @@ def marker_matches(marker, source, junction=None):
         or data["inode"] == 0
     ):
         return False
-    if junction is None:
+    if junction is None and info is None:
         return True
-    info = os.lstat(junction)
+    if info is None:
+        info = os.lstat(junction)
     return data["device"] == info.st_dev and data["inode"] == info.st_ino
 
 
-def mark_owned(marker, source, junction):
-    info = os.lstat(junction)
-    if (
-        not junction.is_junction()
-        or not info.st_ino
-        or path_key(os.readlink(junction)) != path_key(source)
-    ):
-        raise RuntimeError(f"cannot identify created junction: {junction}")
+def mark_owned(marker, source, info):
     temp = marker.parent / f".marker-{secrets.token_hex(16)}"
     try:
         with temp.open("x", encoding="utf-8") as handle:
@@ -81,8 +75,8 @@ def mark_owned(marker, source, junction):
         try:
             os.rename(temp, marker)
         except FileExistsError:
-            if not marker_matches(marker, source, junction):
-                raise RuntimeError(f"invalid managed marker: {marker}") from None
+            if not marker_matches(marker, source, info=info):
+                raise RuntimeError(f"managed marker changed: {marker}") from None
     finally:
         if os.path.lexists(temp):
             temp.unlink()
@@ -218,21 +212,47 @@ def sync(source, profiles):
                 if not marker_matches(marker, skill):
                     raise RuntimeError(f"invalid managed marker: {marker}")
                 marker.unlink()
-            result = subprocess.run(
-                ["cmd.exe", "/d", "/c", "mklink", "/J", str(dest), str(skill)],
-                check=False,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
-            )
-            if result.returncode:
-                try:
-                    detail = result.stderr.decode("utf-8")
-                except UnicodeDecodeError:
-                    detail = result.stderr.decode("oem", errors="replace")
-                raise RuntimeError(
-                    f"could not create junction {dest}: mklink exited {result.returncode}: {detail.strip()}"
+            staged = state / f".create-{secrets.token_hex(16)}"
+            info = None
+            try:
+                result = subprocess.run(
+                    ["cmd.exe", "/d", "/c", "mklink", "/J", str(staged), str(skill)],
+                    check=False,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.PIPE,
                 )
-            mark_owned(marker, skill, dest)
+                if result.returncode:
+                    try:
+                        detail = result.stderr.decode("utf-8")
+                    except UnicodeDecodeError:
+                        detail = result.stderr.decode("oem", errors="replace")
+                    raise RuntimeError(
+                        f"could not create junction {dest}: mklink exited {result.returncode}: {detail.strip()}"
+                    )
+                info = os.lstat(staged)
+                if (
+                    not staged.is_junction()
+                    or not info.st_ino
+                    or path_key(os.readlink(staged)) != path_key(skill)
+                ):
+                    raise RuntimeError(f"cannot identify created junction: {staged}")
+                os.rename(staged, dest)
+                mark_owned(marker, skill, info)
+            finally:
+                if info is not None and os.path.lexists(staged):
+                    current = os.lstat(staged)
+                    if (
+                        staged.is_junction()
+                        and current.st_dev == info.st_dev
+                        and current.st_ino == info.st_ino
+                        and path_key(os.readlink(staged)) == path_key(skill)
+                    ):
+                        os.rmdir(staged)
+                    else:
+                        report(
+                            f"warning: preserving changed staged skill {staged}",
+                            sys.stderr,
+                        )
             created += 1
         report(
             f"{target}: created {created}, kept {kept}, removed {removed}", sys.stdout

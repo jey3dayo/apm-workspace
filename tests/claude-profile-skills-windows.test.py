@@ -186,8 +186,15 @@ class WindowsSyncTests(unittest.TestCase):
             (source / "sample").mkdir(parents=True)
             (source / "sample" / "SKILL.md").write_text("source")
             profile.mkdir()
+            rename = os.rename
+
+            def fail_marker_rename(src, dst):
+                if Path(src).name.startswith(".marker-"):
+                    raise OSError("busy")
+                rename(src, dst)
+
             with (
-                mock.patch.object(module.os, "rename", side_effect=OSError("busy")),
+                mock.patch.object(module.os, "rename", side_effect=fail_marker_rename),
                 self.assertRaises(OSError),
             ):
                 module.sync(source, [profile])
@@ -323,6 +330,73 @@ class WindowsSyncTests(unittest.TestCase):
             module.sync(source, [profile])
             self.assertTrue(manual.is_junction())
             self.assertFalse(manual.exists())
+
+    def test_manual_junction_created_before_publish_is_not_adopted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            (source / "sample").mkdir(parents=True)
+            (source / "sample" / "SKILL.md").write_text("source")
+            profile.mkdir()
+            dest = profile / "skills" / "sample"
+            run = subprocess.run
+
+            def create_competing_junction(*args, **kwargs):
+                result = run(*args, **kwargs)
+                run(
+                    [
+                        "cmd.exe",
+                        "/d",
+                        "/c",
+                        "mklink",
+                        "/J",
+                        str(dest),
+                        str(source / "sample"),
+                    ],
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                )
+                return result
+
+            with (
+                mock.patch.object(
+                    module.subprocess, "run", side_effect=create_competing_junction
+                ),
+                self.assertRaises(FileExistsError),
+            ):
+                module.sync(source, [profile])
+            self.assertTrue(dest.is_junction())
+            self.assertFalse((profile / module.STATE / "sample.owned-v3").exists())
+            self.assertFalse(any((profile / module.STATE).glob(".create-*")))
+
+    def test_replacement_before_recording_keeps_original_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            for name in ("keep", "sample"):
+                (source / name).mkdir(parents=True)
+                (source / name / "SKILL.md").write_text(name)
+            profile.mkdir()
+            dest = profile / "skills" / "sample"
+            mark_owned = module.mark_owned
+
+            def replace_before_recording(marker, skill, info):
+                if skill.name == "sample":
+                    os.rmdir(dest)
+                    subprocess.run(
+                        ["cmd.exe", "/d", "/c", "mklink", "/J", str(dest), str(skill)],
+                        check=True,
+                        stdout=subprocess.DEVNULL,
+                    )
+                mark_owned(marker, skill, info)
+
+            with mock.patch.object(
+                module, "mark_owned", side_effect=replace_before_recording
+            ):
+                module.sync(source, [profile])
+            (source / "sample").rename(root / "moved")
+            module.sync(source, [profile])
+            self.assertTrue(dest.is_junction())
 
     def test_failed_creation_can_be_retried(self):
         with tempfile.TemporaryDirectory() as tmp:
