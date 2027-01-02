@@ -54,7 +54,7 @@ apm は `env -i` 相当で必要最小限（`HOME`・`PATH`・ロケール・Git
 - **root `apm.yml` `dependencies.mcp` / Cursor `~/.cursor/mcp.json`**（native）: migrate は `--only apm` のため配らず、後続 MCP stage（B5a: `apm install -g --only mcp`）が配布。書換前に `~/.codex/config.toml`・`~/.claude.json`・`~/.gemini/config/mcp_config.json` を `<ファイル>.pre-apm-mcp-<UTC>` へ退避する。`~/.cursor/mcp.json` も同期・stale 除去対象だが**退避しないため手編集前提にしない**（[決定記録](package-decisions-packages-and-mcp.md#cursor-user-scope-mcp-cursormcpjson)）。
 - **Antigravity（`~/.gemini/config/`）**（native）: skills・`AGENTS.md`・`mcp_config.json`（事前退避あり）を配布。APM 非管理の skills は退避・入れ直しで保全。instructions / hooks / agents / commands は target 非提供（agy CLI 確認済み、IDE/App 読込元は未確認）。
 - **OpenCode（`~/.config/opencode/AGENTS.md`）**（APM 外の補完）: opencode target は agent 互換問題で除外し、`native:sync` の `sync:opencode` が手書き保護つきでガイドを配置。
-- **Codex agents**（APM 外の補完）: `sync:codex-agents` が `catalog/codex/agents/` の explorer、fixer、checker を `~/.codex/agents/` にコピーする。配布先での編集は次回の同期で上書きされる。
+- **Codex agents**（APM 外の補完）: `native:sync` の `sync:codex-agents` が `catalog/codex/agents/` の explorer、fixer、checker を `~/.codex/agents/` にコピーする。配布先での編集は次回の同期で上書きされる。
 - **`catalog/claude/rules/model-policy.md`**（手動・レイアウト）: APM が instruction 単位 `targets: [claude]` を使わないため `~/.claude/rules/model-policy.md` へ手動配置（下節「ルールの更新」）。
 - **host-local MCP / rex / ego lite**（手動・APM 非対応）: host-local MCP は `mise bootstrap`（`setup:mcp:host`）、rex は `mise run setup:rex:host`（`bootstrap` 外）、ego lite 本体と `ego-browser` はアプリ管理（安全ガード例外）。
 - **private skills / Pi（`~/AGENTS.md`） / `.apm/skills`・`optional-skills/`**（first cut の外）: private skills は consumer `~/.apm/skills/` へ配置、Pi は手動配置、workspace 専用と optional は global 配布対象外。
@@ -119,7 +119,7 @@ backup 複製内で `migrate_roots` と `reinstate_entries` を通し、allowlis
 
 手順 B は切り替え・通常更新とも共通。`mise run --skip-tools native:distribute` が checkout の更新から配布後の pin 照合、rehearsal の `lost`・`allowed_lost`・`dropped`・`baseline_skips`・`skip`、5 root の前後件数の表示まで行う。更新済みの checkout で配布本体を直接呼ぶ場合は `mise run --skip-tools native:sync` を使う。
 
-- **オプション**: SSH 不可環境は `mise run --skip-tools native:distribute -- --https`（checkout の `tmp/native-https/` に専用 Git config を生成し既存設定非変更）。`--rehearse-only` では backup と rehearsal で停止する。`native:sync` では `--source-ref <SHA>` で SHA を指定できる。
+- **オプション**: SSH 不可環境は `mise run --skip-tools native:distribute -- --https`（checkout の `tmp/native-https/` に専用 Git config を生成し既存設定非変更）。`--rehearse-only` は `main` の fast-forward を行い、backup と rehearsal で停止する。`native:sync` では `--source-ref <SHA>` で SHA を指定できる。
 - **rehearsal は本来の HOME の ssh 設定を使わない**: rehearsal は仮 HOME で動くため、`~/.ssh/config` の `Include` が仮 HOME 基準で展開され、port 22 遮断のネットワークでは clone が落ちる。この場合は `--https` を使う（標準手順として定着済み）。ssh 設定だけ本来の HOME を使わせる仕組みは、仮 HOME の隔離を崩すため作らない（2026-12-04 決定）。
 - **承認オプション**: `dropped.txt` / `skipped.txt` に未承認のパスがあれば、実 HOME を書き換える前に停止する。drop ごとの旧名の根拠と候補パスを確認し、意図した変更だけ完全一致する `--allow-drop <root>/<entry>` / `--allow-skip <root>/<entry>` を指定して再実行する（pristine な `auto-approved-skips.txt` と `.claude/skills/synced` は指定不要・指定すると拒否。allowlist 外 `lost` と `baseline_skips` は許可不可）。
 - **ログと世代間引き（`retention`）**: 実行ログ・backup・rehearsal は `tmp/native-sync/<UTC>.<suffix>/` に作られる。全 stage 完走後、成功世代（`after-counts.txt` / `before-counts.txt`、`migrate.log` の stamp と完了行、`native-migrate-<UTC>.txt` の `moved`/`done` 一致・symlink 不使用・rollback/失敗痕跡なし、manifest 退避整合、一意 stamp をすべて満たす世代）のうち、**直近 3 世代にも直近 7 日以内にも入らない世代**（実行ディレクトリ・`<root>.bak-<UTC>`・`native-migrate-<UTC>.*`・`apm.yml.<UTC>.bak`）を削除し `retention-report.txt`（`pruned` / `retained` / `unjudged`）を残す（cache 退避・`*.pre-apm-mcp-*`・`tmp/native-https` は対象外。retention 失敗は配布完了済みのため rollback 不要）。
@@ -132,7 +132,7 @@ backup 複製内で `migrate_roots` と `reinstate_entries` を通し、allowlis
     - その run が退避した cache（`<HOME>/.cache/apm.native-aside-<run 名>`、`<HOME>/Library/Caches/apm.native-aside-<run 名>`）の痕跡が HOME に無い。
   - 次の run は対象外で、手動判断に残す。理由が `stopped after the caches were set aside, before migrate`（`cache-aside.txt` がある、または HOME に退避先がある）のものと、`stopped after migrate began`（`migrate.log` がある）のもの。
 
-B1〜B6 は `mise run native:sync` が一括実行する内部 stage、B7 は異常時の手動復旧:
+B1〜B6 は `mise run --skip-tools native:sync` が一括実行する内部 stage、B7 は異常時の手動復旧:
 
 - **B1**: merge 済み SHA の manifest と手順を plan log へ出力。
 - **B2**: 非秘密対象の backup 作成。
