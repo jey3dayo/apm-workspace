@@ -5,4 +5,5 @@ run = "bash ./scripts/run-bats.sh"
 
 ["test:windows-profile-skills"]
 description = "Test Windows Claude profile skill distribution"
-run = "python -I ./tests/claude-profile-skills-windows.test.py"
+run = "python3 -I ./tests/claude-profile-skills-windows.test.py"
+run_windows = "python -I ./tests/claude-profile-skills-windows.test.py"
