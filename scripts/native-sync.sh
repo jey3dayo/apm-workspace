@@ -9,7 +9,7 @@ Usage: scripts/native.sh sync [--source-ref SHA] [--https] [--rehearse-only]
 
 Defaults to the real HOME and HEAD. HEAD must be clean and equal the source repository's current main SHA.
 Takes a fresh backup, rehearses migrate, checks the reports, moves caches aside, migrates, updates skill links in existing Claude profiles,
-writes the OpenCode guide and Codex agents, runs doctor, and reports before/after entry counts.
+distributes MCP configs, writes the OpenCode guide and Codex agents, runs doctor and doctor-intake, and reports before/after entry counts.
 Existing native guards remain active. No sessions are closed.
 
 --allow-drop and --allow-skip are repeatable exact paths from the rehearsal reports. Missing or extra approvals stop

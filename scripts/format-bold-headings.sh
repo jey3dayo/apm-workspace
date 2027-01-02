@@ -6,7 +6,7 @@ set -euo pipefail
 # checkout (including CI runners, which have no ~/.config).
 #
 # Fail loudly when it is missing instead of skipping: this runs inside
-# `format:check` -> `check` and both lefthook gates, so a silent skip would let
+# `format:check` -> `check` and the pre-commit lefthook gate, so a silent skip would let
 # the gate report success on a broken checkout — invisible precisely where it
 # matters. APM_BOLD_HEADINGS_SCRIPT remains available to point at an alternate
 # copy for development/testing.

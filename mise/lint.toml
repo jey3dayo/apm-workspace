@@ -1,4 +1,4 @@
-# yamllint has no ignore file here, so lint:yaml excludes apm.lock.yaml at the fd level.
+# yamllint reads the ignore list in .yamllint.yml; lint:yaml also excludes apm.lock.yaml at the fd level.
 ["lint:yaml"]
 description = "Lint YAML files in the authoring checkout"
 hide = true
@@ -31,10 +31,7 @@ description = "Detect repository-specific values and unresolved agent references
 hide = true
 run = "bash ./scripts/lint-catalog-leaks.sh"
 
-# jev-lint is opt-in and deliberately NOT part of `check`: a run sends the
-# judged code to the TypeSafe API and needs TYPESAFE_API_KEY in the
-# environment. The dry-run plans and prices a run without sending anything
-# and needs no key.
+# jev-lint is opt-in and not part of `check`; see .jev-lint.yaml for the API key and cost requirements.
 ["jev:dry-run"]
 description = "Plan and price a jev-lint run without sending code (no API key needed)"
 hide = true
