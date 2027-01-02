@@ -53,6 +53,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  windows-profile-skills:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v6.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up mise
+        uses: jdx/mise-action@v5.2.4
+        with:
+          install: false
+
+      - name: Test Windows profile skill distribution
+        run: mise run --skip-tools test:windows-profile-skills
+
+      - name: Test Windows profile skills in UTF-8 mode
+        run: python -X utf8=1 -I tests/claude-profile-skills-windows.test.py
+
   ci-check:
     runs-on: ubuntu-latest
     env:

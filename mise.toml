@@ -90,4 +90,5 @@ depends = [
   "validate:workspace",
   "validate:catalog",
   "test:sh",
+  "test:windows-profile-skills",
 ]

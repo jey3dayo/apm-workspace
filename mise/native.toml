@@ -9,3 +9,4 @@ run = "bash ./scripts/native.sh distribute"
 ["sync:claude-profile-skills"]
 description = "Link Claude skills into existing target profiles without replacing local entries"
 run = "bash ./scripts/apm-workspace.sh sync:claude-profile-skills"
+run_windows = "python -I ./scripts/claude-profile-skills-windows.py"

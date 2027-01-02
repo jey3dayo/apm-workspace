@@ -2,3 +2,8 @@
 description = "Run bats unit tests for the workspace's bash scripts"
 hide = true
 run = "bash ./scripts/run-bats.sh"
+
+["test:windows-profile-skills"]
+description = "Test Windows Claude profile skill distribution"
+run = "python3 -I ./tests/claude-profile-skills-windows.test.py"
+run_windows = "python -I ./tests/claude-profile-skills-windows.test.py"
