@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 
 PROFILES = (
-    ".claude",
     ".claude-glimmer",
     ".claude-qwen4",
     ".claude-nexus",
@@ -96,6 +95,16 @@ def prune_stale(target, state, source, eligible):
         dest = target / name
         moved = state / f".prune-{name}"
         if name in eligible:
+            if os.path.lexists(moved) and os.path.lexists(dest):
+                if (
+                    moved.is_junction()
+                    and path_key(os.readlink(moved)) == path_key(expected)
+                    and marker_matches(marker, expected, moved)
+                ):
+                    os.rmdir(moved)
+                    marker.unlink()
+                else:
+                    report(f"warning: keeping replaced staged skill {moved}", sys.stderr)
             if os.path.lexists(moved) and not os.path.lexists(dest):
                 if (
                     moved.is_junction()
@@ -173,11 +182,15 @@ def sync(source, profiles):
         if not os.path.lexists(profile):
             continue
         if not profile.is_dir() or profile.is_symlink() or profile.is_junction():
-            raise RuntimeError(f"expected an ordinary profile directory: {profile}")
+            report(f"warning: skipping non-ordinary profile directory: {profile}", sys.stderr)
+            continue
         target = profile / "skills"
+        if os.path.lexists(target) and (
+            target.is_symlink() or target.is_junction() or not target.is_dir()
+        ):
+            report(f"warning: skipping non-ordinary skills directory: {target}", sys.stderr)
+            continue
         target.mkdir(exist_ok=True)
-        if target.is_symlink() or target.is_junction() or not target.is_dir():
-            raise RuntimeError(f"expected an ordinary skills directory: {target}")
         state = profile / STATE
         if not skills and not os.path.lexists(state):
             continue
@@ -267,7 +280,7 @@ def main():
     if sys.version_info < (3, 12):
         raise RuntimeError("Python 3.12 or later is required")
     home = Path.home()
-    sync(home / ".agents" / "skills", [home / p for p in PROFILES])
+    sync(home / ".claude" / "skills", [home / p for p in PROFILES])
 
 
 if __name__ == "__main__":

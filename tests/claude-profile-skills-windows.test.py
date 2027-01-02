@@ -20,6 +20,40 @@ spec.loader.exec_module(module)
 
 @unittest.skipUnless(os.name == "nt", "Windows junctions are required")
 class WindowsSyncTests(unittest.TestCase):
+    def test_apm_claude_target_is_not_a_profile_destination(self):
+        self.assertNotIn(".claude", module.PROFILES)
+        home = Path(tempfile.gettempdir()) / "apm-test-home"
+        with mock.patch.object(module.Path, "home", return_value=home), mock.patch.object(
+            module, "sync"
+        ) as sync:
+            module.main()
+        sync.assert_called_once_with(
+            home / ".claude" / "skills", [home / name for name in module.PROFILES]
+        )
+
+    def test_linked_profile_and_skills_roots_do_not_block_other_profiles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            (source / "sample").mkdir(parents=True)
+            (source / "sample" / "SKILL.md").write_text("source")
+            actual = root / "actual"
+            actual.mkdir()
+            linked_profile = root / "linked-profile"
+            linked_skills = root / "linked-skills"
+            linked_skills.mkdir()
+            for dest in (linked_profile, linked_skills / "skills"):
+                subprocess.run(
+                    ["cmd.exe", "/d", "/c", "mklink", "/J", str(dest), str(actual)],
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                )
+            valid = root / "valid"
+            valid.mkdir()
+            module.sync(source, [linked_profile, linked_skills, valid])
+            self.assertTrue((valid / "skills" / "sample").is_junction())
+            self.assertFalse((actual / "sample").exists())
+
     def test_sync_preserves_existing_skills_and_links_new_ones(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -222,6 +256,35 @@ class WindowsSyncTests(unittest.TestCase):
             module.sync(source, [profile])
             self.assertTrue((profile / "skills" / "sample").is_junction())
             self.assertFalse(os.path.lexists(profile / module.STATE / ".prune-sample"))
+
+    def test_interrupted_prune_with_local_replacement_recovers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, profile = root / "source", root / "profile"
+            for name in ("sample", "keep"):
+                (source / name).mkdir(parents=True)
+                (source / name / "SKILL.md").write_text(name)
+            profile.mkdir()
+            module.sync(source, [profile])
+            (source / "sample").rename(root / "moved")
+            with (
+                mock.patch.object(module.os, "rmdir", side_effect=OSError("busy")),
+                self.assertRaises(OSError),
+            ):
+                module.sync(source, [profile])
+            (root / "moved").rename(source / "sample")
+            dest = profile / "skills" / "sample"
+            dest.mkdir()
+            (dest / "SKILL.md").write_text("local")
+            module.sync(source, [profile])
+            self.assertEqual((dest / "SKILL.md").read_text(), "local")
+            self.assertFalse(os.path.lexists(profile / module.STATE / ".prune-sample"))
+            (dest / "SKILL.md").unlink()
+            dest.rmdir()
+            module.sync(source, [profile])
+            (source / "sample").rename(root / "moved")
+            module.sync(source, [profile])
+            self.assertFalse(os.path.lexists(dest))
 
     def test_recreated_junction_to_same_source_is_not_removed(self):
         with tempfile.TemporaryDirectory() as tmp:
