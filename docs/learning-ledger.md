@@ -36,7 +36,7 @@
 | 2026-11-17 | git 管理外の対象を `codex exec` でレビューするときは `--skip-git-repo-check` を足し、結果は advisory に留める | `catalog/.apm/skills/orchestrator-worker/SKILL.md` | 次に git 管理外の対象をレビューするとき、flag 付きで起動が通り、結果が出荷工程の通過根拠に使われていない | 未計測 | |
 | 2026-11-17 | verdict review の diff ファイルは対象 worktree 内の未追跡パスに置く | `catalog/.apm/skills/orchestrator-worker/SKILL.md` | 次の verdict review で reviewer が diff を読み checksum が一致し、レビュー終了後に diff ファイルが削除されている | 未計測 | |
 | 2026-11-17 | nested sandbox を含む検証は Worker に割り当てず、Orchestrator の統合 gate へ集約する | `catalog/.apm/skills/orchestrator-worker/SKILL.md` | 次に `sandbox-exec` を使う bats を含むタスクで、Worker への割当てが無く、Orchestrator が最後にまとめて1回だけ実行している | 未計測 | |
-| 2026-11-17 | PR 本文に関連 issue が無いときはその旨と理由を書き、PR テンプレートがあるときは `--body` の本文もその節構成に合わせる | `catalog/.apm/skills/ship/SKILL.md`（退役済み） | 次に ship で PR を作るとき、本文に issue の有無と理由が明記され、テンプレートがある repo では節構成が一致する | 未計測 | 次に `file-pr` で PR を作るとき、本文に関連 issue の有無と、ない場合はその理由があり、テンプレートがある場合は節構成が一致するか確認する |
+| 2026-11-17 | PR 本文に関連 issue が無いときはその旨と理由を書き、PR テンプレートがあるときは `--body` の本文もその節構成に合わせる | `catalog/.apm/skills/ship/SKILL.md`（退役済み） | 次に ship で PR を作るとき、本文に issue の有無と理由が明記され、テンプレートがある repo では節構成が一致する | 対応済み | 2027-01-02: テンプレート準拠の部分は効かなかった（テンプレートがある 2 repo の直近各 6 件で準拠 0 件。ship 撤去後、後継の `file-pr` に同じ規則がない）。共通指示へ作り直した（2027-01-02 の行）。関連 issue の有無と理由を書く部分は今回測定せず、戻していない |
 | 2026-11-26 | 遅い環境では mutator 専用 config で testTimeout / hookTimeout を上げないと、変異なしでも baseline が落ちて実行自体が中止される | `catalog/.apm/skills/mutation-testing-audit/SKILL.md` | 次に遅い環境で監査するとき、専用 config の timeout 設定が最初から入り、baseline 落ちで中止しない | 未計測 | |
 | 2026-11-26 | mutator は Vitest 4.1 でも動作する。前提は「5 推奨、4.1 は動作実績あり」に緩める | `catalog/.apm/skills/mutation-testing-audit/SKILL.md` | 次に Vitest 4 系の repo で監査するとき、前提で弾かれず試走が始まる | 未計測 | |
 | 2026-11-26 | pnpm の minimumReleaseAge が新しい mutator を弾く場合は、試走 worktree 内だけで minimumReleaseAgeExclude に足す（コミットしない） | `catalog/.apm/skills/mutation-testing-audit/SKILL.md` | 次に minimumReleaseAge のある repo で監査するとき、除外が試走側だけに留まり PR の diff に混ざらない | 未計測 | |
@@ -50,3 +50,4 @@
 | 2026-12-31 | 調査メモの未決事項が実装の可否に関わるときは、委譲前に解決するか、その部分を委譲範囲から外す | `catalog/.apm/skills/orchestrator-worker/SKILL.md` | 次の委譲3件で、未決事項を残したまま依存する実装を委譲する事例が0件 | 未計測 | |
 | 2026-12-31 | verdict review の起動と受理確認は手組みせず、補助スクリプトで機械確認する | `catalog/.apm/skills/orchestrator-worker/scripts/verdict-review.py` | 次の verdict review で、受理条件の確認漏れなく受理可否が1行で返る | 未計測 | |
 | 2026-12-31 | 委任の effort 既定は steward medium、実装子は Sonnet／high、Opus への格上げは例外のみ | `catalog/.apm/skills/orchestrator-worker/references/MODELS.md` | 次の委任で、envelope の effort 指定が MODELS.md の既定と一致する | 未計測 | |
+| 2027-01-02 | repo に PR テンプレートがあれば、スキルの本文構成より優先してその見出しと順序に従う | `catalog/.apm/instructions/ai-collaboration.instructions.md` | 配布後に始めたセッションで、テンプレートがある 2 repo の次の各 5 件の PR 本文が節構成に従う | 未計測 | |
